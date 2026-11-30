@@ -187,21 +187,9 @@ export class PythonVisitorSource extends PythonVisitor<string> {
   override visitLambda = (ctx: LambdaContext) => {
     const lambda = this.visit(ctx.LAMBDA()) ?? "";
     const colon = this.visit(ctx.COLON());
-    const params = ctx.paramList() ? this.visit(ctx.paramList()!) : "";
+    const params = ctx.identifierList() ? this.visit(ctx.identifierList()!) : "";
     return `${lambda} ${params} ${colon} ${this.visit(ctx.expression())}`;
   };
-
-  // override visitExpression = (ctx: ExpressionContext) => {
-  //   //TODO Not yet handling 'elif' clauses
-  //   if (ctx.expression().length > 0) {
-  //     const exprIfTrue = ctx.expression(0) ? this.visit(ctx.expression(1)!) : "";
-  //     const condition = ctx.expression(1) ? this.visit(ctx.expression(0)!) : "";
-  //     const exprIfFalse = ctx.expression(2) ? this.visit(ctx.expression(2)!) : "";
-  //     return `${exprIfTrue} if ${condition} else ${exprIfFalse})`;
-  //   } else {
-  //     return this.visitChildren(ctx) ?? "";
-  //   }
-  // };
 
   override visitIfExpression = (ctx: IfExpressionContext) => {
     const condition = this.visit(ctx._condition!);

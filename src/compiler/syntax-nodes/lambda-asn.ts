@@ -12,6 +12,10 @@ export class LambdaAsn extends AbstractAstNode implements AstNode {
     super();
   }
 
+  set index(value: number) {
+    this.signature.index = value;
+  }
+
   compile(): string {
     this.compileErrors = [];
 

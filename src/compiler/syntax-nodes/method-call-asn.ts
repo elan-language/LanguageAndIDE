@@ -38,6 +38,7 @@ import {
   matchParametersAndTypes,
 } from "./ast-helpers";
 import { TupleScopeAsn } from "./globals/tuple-scope-asn";
+import { LambdaAsn } from "./lambda-asn";
 
 export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
   constructor(
@@ -48,6 +49,13 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
     public scope: Scope,
   ) {
     super();
+    let index = 0;
+    for (const param of this.parameters) {
+      if (param instanceof LambdaAsn) {
+        param.index = index;
+      }
+      index++;
+    }
   }
 
   get id() {

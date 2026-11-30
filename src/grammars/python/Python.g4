@@ -250,7 +250,7 @@ constantValue: litBoolean | litInt | litFloat | litString;
 argList: argument (COMMA argument)*;
 argument: lambda | expression;
 paramList: paramDef (COMMA paramDef)*;
-identifierList: identifierDef (COMMA identifierDef)+;
+identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
 enumDefValue: identifierDef SINGLE_EQUALS litInt;
@@ -373,7 +373,7 @@ typeTuple:
 ;
 
 lambda:
-    LAMBDA paramList COLON expression
+    LAMBDA identifierList COLON expression
 ; // TODO should change to identiferList
 
 // END SubNodes

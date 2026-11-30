@@ -20,7 +20,7 @@ suite("Lambda", () => {
     const code = `${testRefLangHeader}
 
 main
-  call printModified(4, lambda x as Int => x * 3)
+  call printModified(4, lambda x => x * 3)
 end main
 
 procedure printModified(i as Int, f as Func<of Int => Int>)

@@ -216,7 +216,7 @@ constantValue: litBoolean | litInt | litFloat | litString;
 argList: argument (COMMA argument)*;
 argument: lambda | expression;
 paramList: paramDef (COMMA paramDef)*;
-identifierList: identifierDef (COMMA identifierDef)+;
+identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
 type: typeTuple | typeName | typeGeneric | typeFunc;
@@ -336,6 +336,6 @@ typeFunc: FUNC_NAME LT OF type (COMMA type)* ARROW type GT;
 typeTuple: OPEN_BRACKET type (COMMA type)+ CLOSE_BRACKET;
 
 lambda:
-    LAMBDA paramList ARROW expression
+    LAMBDA identifierList ARROW expression
 ; // TODO should change to identiferList
 // END SubNodes

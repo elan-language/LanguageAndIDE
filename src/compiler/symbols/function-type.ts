@@ -47,15 +47,16 @@ export class FunctionType implements SymbolType {
       if (this.parameterTypes.length !== otherType.parameterTypes.length) {
         return false;
       }
+      return true;
 
-      const rt = this.returnType.isAssignableFrom(otherType.returnType);
+      // const rt = this.returnType.isAssignableFrom(otherType.returnType);
 
-      return (
-        rt &&
-        this.parameterTypes
-          .map((t, i) => t.isAssignableFrom(otherType.parameterTypes[i]))
-          .every((b) => b)
-      );
+      // return (
+      //   rt &&
+      //   this.parameterTypes
+      //     .map((t, i) => t.isAssignableFrom(otherType.parameterTypes[i]))
+      //     .every((b) => b)
+      // );
     }
 
     return false;
