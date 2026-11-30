@@ -662,7 +662,7 @@ suite("Parsing Rules Python", () => {
   //     LanguagePython.Instance,
   //     (p: Parser) => p.lambda(),
   //   ];
-  //   testAntlrParse(lambda, `lambda x: int: x * x`, true, "lambda x as int => x * x", "", "");
+  //   testAntlrParse(lambda, `lambda x: x * x`, true, "lambda x => x * x", "", "");
   //   testAntlrParse(lambda, `lambda x`, false);
   //   //testAntlrParse(lambda, `lambda x => x * x`, true); // parameter types are optional!
   //   testAntlrParse(

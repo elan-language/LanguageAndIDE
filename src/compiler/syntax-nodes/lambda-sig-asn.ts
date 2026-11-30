@@ -4,12 +4,12 @@ import { Scope } from "../../compiler/compiler-interfaces/scope";
 import { SymbolType } from "../../compiler/compiler-interfaces/symbol-type";
 import { getGlobalScope, isDefinitionScope } from "../../compiler/symbols/symbol-helpers";
 import { UnknownType } from "../../compiler/symbols/unknown-type";
-import { AstIdNode } from "../compiler-interfaces/ast-id-node";
 import { FunctionType } from "../symbols/function-type";
 import { ProcedureType } from "../symbols/procedure-type";
 import { SymbolScope } from "../symbols/symbol-scope";
 import { AbstractAstNode } from "./abstract-ast-node";
-import { isAstIdNode } from "./ast-helpers";
+import { getCurrentScope } from "./ast-helpers";
+import { EmptyAsn } from "./empty-asn";
 import { IdentifierDefAsn } from "./identifier-def-asn";
 
 export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
@@ -21,7 +21,11 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
     super();
   }
 
+  precedingNode: AstNode = EmptyAsn.Instance;
+
   index = 0;
+
+  enclosingMethodName = "";
 
   getParentScope(): Scope {
     return this.scope;
@@ -45,19 +49,18 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
     return this.parameters.map((p) => p.compile()).join(", ");
   }
 
-  resolveSymbol(id: string, caseSensitive: boolean, initialScope: Scope): ElanSymbol {
-    const searchScope =
-      isDefinitionScope(this.scope) || this.scope === initialScope
-        ? this.scope.getParentScope()
-        : this.scope;
+  resolveSymbol(id: string, caseSensitive: boolean, _initialScope: Scope): ElanSymbol {
+    const searchScope = getCurrentScope(this.precedingNode, this.scope);
 
     let argIndex = 0;
     for (const arg of this.parameters) {
       if (id === arg.id) {
-        if (isAstIdNode(this.scope as unknown as AstNode)) {
-          const methodId = (this.scope as unknown as AstIdNode).id;
-
-          const methodDef = searchScope.resolveSymbol(methodId, caseSensitive, this.scope);
+        if (this.enclosingMethodName) {
+          const methodDef = searchScope.resolveSymbol(
+            this.enclosingMethodName,
+            caseSensitive,
+            this.scope,
+          );
 
           const st = methodDef.symbolType();
 

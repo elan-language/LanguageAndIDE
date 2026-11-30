@@ -811,7 +811,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = [1, 2, 3, 4, 5, 6] # variable definition
-  printNoLine(a.filter(lambda x: int: x > 2).map(lambda x: int: x*x).reduce(0, lambda s: int, x: int: s + x)) 
+  printNoLine(a.filter(lambda x: x > 2).map(lambda x: x*x).reduce(0, lambda s, x: s + x)) 
 # end main
 
 main()
@@ -847,8 +847,8 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = [1, 2, 3, 4, 5, 6] # variable definition
-  c = a.subList(0, 5).map(lambda x: int: x*x) # variable definition
-  printNoLine(c.subList(2, c.length()).reduce(0, lambda s: int, x: int: s + x)) 
+  c = a.subList(0, 5).map(lambda x: x*x) # variable definition
+  printNoLine(c.subList(2, c.length()).reduce(0, lambda s, x: s + x)) 
 # end main
 
 main()

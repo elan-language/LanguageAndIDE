@@ -42,9 +42,9 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(
       // using lambda as argument
       expression,
-      `foo(lambda bestSoFar as String, newWord as String => betterOf(bestSoFar, newWord, possAnswers))`,
+      `foo(lambda bestSoFar, newWord => betterOf(bestSoFar, newWord, possAnswers))`,
       true,
-      `foo(lambda bestSoFar as String, newWord as String => betterOf(bestSoFar, newWord, possAnswers))`,
+      `foo(lambda bestSoFar, newWord => betterOf(bestSoFar, newWord, possAnswers))`,
     );
     testAntlrParse(
       // if expression
@@ -699,12 +699,12 @@ suite("Parsing Rules RefLang", () => {
       LanguageRefLang.Instance,
       (p: Parser) => p.lambda(),
     ];
-    testAntlrParse(lambda, `lambda x as Int => x * x`, true, "lambda x as Int => x * x", "", "");
+    testAntlrParse(lambda, `lambda x => x * x`, true, "lambda x => x * x", "", "");
     testAntlrParse(lambda, `lambda x`, false);
     //testAntlrParse(lambda, `lambda x => x * x`, true); // parameter types are optional!
     testAntlrParse(
       lambda,
-      `lambda bestSoFar as String, newWord as String => betterOf(bestSoFar, newWord, possAnswers)`,
+      `lambda bestSoFar, newWord => betterOf(bestSoFar, newWord, possAnswers)`,
       true,
       "",
       "",
@@ -712,11 +712,11 @@ suite("Parsing Rules RefLang", () => {
     );
     testAntlrParse(
       lambda,
-      `lambda a as (String, String), x as Int => (setAttemptIfGreen(a.attempt, a.target, x), setTargetIfGreen(a.attempt, a.target, x))`,
+      `lambda a, x => (setAttemptIfGreen(a.attempt, a.target, x), setTargetIfGreen(a.attempt, a.target, x))`,
       true,
       "",
       "",
-      "<el-kw>lambda</el-kw> <el-id>a</el-id> <el-kw>as</el-kw> (<el-type>String</el-type>, <el-type>String</el-type>), <el-id>x</el-id> <el-kw>as</el-kw> <el-type>Int</el-type> => (<el-method>setAttemptIfGreen</el-method>(<el-id>a</el-id>.<el-id>attempt</el-id>, <el-id>a</el-id>.<el-id>target</el-id>, <el-id>x</el-id>), <el-method>setTargetIfGreen</el-method>(<el-id>a</el-id>.<el-id>attempt</el-id>, <el-id>a</el-id>.<el-id>target</el-id>, <el-id>x</el-id>))",
+      "<el-kw>lambda</el-kw> <el-id>a</el-id>, <el-id>x</el-id> => (<el-method>setAttemptIfGreen</el-method>(<el-id>a</el-id>.<el-id>attempt</el-id>, <el-id>a</el-id>.<el-id>target</el-id>, <el-id>x</el-id>), <el-method>setTargetIfGreen</el-method>(<el-id>a</el-id>.<el-id>attempt</el-id>, <el-id>a</el-id>.<el-id>target</el-id>, <el-id>x</el-id>))",
     );
   });
 
