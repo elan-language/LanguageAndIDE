@@ -216,6 +216,7 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
   }
 
   symbolType() {
+    this.updateLambda();
     const [, methodSymbolType] = this.getSymbolAndType();
 
     if (methodSymbolType instanceof FunctionType) {
