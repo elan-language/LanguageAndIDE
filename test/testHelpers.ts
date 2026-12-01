@@ -620,7 +620,7 @@ export function testFieldParse(
     assert.equal(field.renderAsSource(), exprt);
   }
 
-  assert.equal(parses, parsed, `Parsing: '${text}'`);
+  assert.equal(parsed, parses, `Parsing: '${text}'`);
 }
 
 export function fileWithPython(): FileImpl {

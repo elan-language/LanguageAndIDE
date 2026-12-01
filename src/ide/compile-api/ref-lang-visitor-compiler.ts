@@ -369,9 +369,9 @@ export class RefLangVisitorCompiler extends RefLangVisitor<AstNode> {
 
   override visitLambda = (ctx: LambdaContext) => {
     const parameters = (ctx
-      .paramList()
-      ?.paramDef()
-      .map((p) => this.visit(p)) ?? []) as ParamDefAsn[];
+      .identifierList()
+      ?.identifierDef()
+      .map((p) => this.visit(p)) ?? []) as IdentifierDefAsn[];
 
     const currentScope = this.scope;
 

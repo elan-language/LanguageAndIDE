@@ -14,10 +14,12 @@ import { IntType } from "../../compiler/symbols/int-type";
 import { ProcedureType } from "../../compiler/symbols/procedure-type";
 import { StringType } from "../../compiler/symbols/string-type";
 import {
+  getGlobalScope,
   isClass,
   isClassType,
   isGenericSymbolType,
   isReifyableSymbolType,
+  isScope,
   parameterNamesWithTypes,
 } from "../../compiler/symbols/symbol-helpers";
 import { TupleType } from "../../compiler/symbols/tuple-type";
@@ -33,6 +35,7 @@ import { IdentifierListAsn } from "./fields/identifier-list-asn";
 import { FileAsn } from "./file-asn";
 import { AbstractFunctionAsn } from "./globals/abstract-function-asn";
 import { ClassAsn } from "./globals/class-asn";
+import { TupleScopeAsn } from "./globals/tuple-scope-asn";
 import { IndexAsn } from "./index-asn";
 
 // interface type guards
@@ -425,4 +428,26 @@ export function getChildRange(compileChildren: AstNode[], initialScope: Scope) {
 
 export function getSuperClasses(cf: ClassAsn) {
   return cf.getInheritanceItems();
+}
+
+export function getCurrentScope(precedingNode: AstNode, currentScope: Scope) {
+  const qualifierScope = precedingNode.symbolType();
+  if (qualifierScope instanceof ClassType) {
+    const classSymbol = currentScope.resolveSymbol(qualifierScope.className, true, currentScope);
+    // replace scope with class scope
+    currentScope = isScope(classSymbol) ? classSymbol : currentScope;
+
+    if (isClass(currentScope)) {
+      if (isClass(qualifierScope.scope)) {
+        currentScope = currentScope.updateOfTypes(qualifierScope.scope.ofTypes);
+      }
+    }
+  } else if (qualifierScope instanceof TupleType) {
+    currentScope = new TupleScopeAsn(qualifierScope, currentScope);
+  } else if (!isEmptyNode(precedingNode)) {
+    currentScope = getGlobalScope(currentScope).libraryScope;
+  } else {
+    currentScope = currentScope.getParentScope();
+  }
+  return currentScope;
 }

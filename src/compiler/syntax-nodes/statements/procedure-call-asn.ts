@@ -13,6 +13,10 @@ export class ProcedureCallAsn extends BreakpointAsn {
     super(fieldId, scope);
   }
 
+  get id() {
+    return isAstIdNode(this.term) ? this.term.id : "";
+  }
+
   isCall = true;
 
   term: AstNode = EmptyAsn.Instance;
@@ -20,10 +24,9 @@ export class ProcedureCallAsn extends BreakpointAsn {
   compile(): string {
     this.compileErrors = [];
 
-    const id = isAstIdNode(this.term) ? this.term.id : "";
-    const termSymbolType = this.scope.resolveSymbol(id, true, this.scope).symbolType();
+    const termSymbolType = this.scope.resolveSymbol(this.id, true, this.scope).symbolType();
     if (termSymbolType instanceof FunctionType) {
-      mustBeProcedure(id, termSymbolType, this.symbolScope, this.compileErrors, this.fieldId);
+      mustBeProcedure(this.id, termSymbolType, this.symbolScope, this.compileErrors, this.fieldId);
     }
 
     if (isInsideFunctionOrConstructor(this.scope)) {

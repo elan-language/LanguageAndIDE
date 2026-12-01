@@ -15,29 +15,26 @@ import { AstNode } from "../compiler-interfaces/ast-node";
 import { ElanSymbol } from "../compiler-interfaces/elan-symbol";
 import { Scope } from "../compiler-interfaces/scope";
 import { SymbolType } from "../compiler-interfaces/symbol-type";
-import { ClassType } from "../symbols/class-type";
 import { FunctionType } from "../symbols/function-type";
 import { ProcedureType } from "../symbols/procedure-type";
 import {
   getGlobalScope,
   isCall,
-  isClass,
   isDefinitionScope,
   isMemberOnFieldsClass,
-  isScope,
   scopePrefix,
 } from "../symbols/symbol-helpers";
-import { TupleType } from "../symbols/tuple-type";
 import { AbstractAstNode } from "./abstract-ast-node";
 import {
   containsGenericType,
   generateType,
+  getCurrentScope,
   isAstIdNode,
   isEmptyNode,
   matchGenericTypes,
   matchParametersAndTypes,
 } from "./ast-helpers";
-import { TupleScopeAsn } from "./globals/tuple-scope-asn";
+import { LambdaAsn } from "./lambda-asn";
 
 export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
   constructor(
@@ -50,6 +47,30 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
     super();
   }
 
+  updateLambda() {
+    let index = 0;
+    for (const param of this.parameters) {
+      if (param instanceof LambdaAsn) {
+        const [, st] = this.getSymbolAndType();
+
+        if (st instanceof FunctionType || st instanceof ProcedureType) {
+          let parameterTypes = st.parameterTypes;
+
+          if (parameterTypes.some((pt) => containsGenericType(pt))) {
+            const matches = matchGenericTypes(st, this.parameters);
+            parameterTypes = parameterTypes.map((pt) => generateType(pt, matches));
+            param.matches = matches;
+          }
+
+          param.index = index;
+          param.enclosingmethodName = this.id;
+          param.precedingNode = this.precedingNode;
+        }
+      }
+      index++;
+    }
+  }
+
   get id() {
     return isAstIdNode(this.idNode) ? this.idNode.id : "";
   }
@@ -59,27 +80,7 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
   isExtensionMethod: boolean = false;
 
   getCurrentScope() {
-    const qualifierScope = this.precedingNode.symbolType();
-    let currentScope = this.scope;
-
-    if (qualifierScope instanceof ClassType) {
-      const classSymbol = currentScope.resolveSymbol(qualifierScope.className, true, currentScope);
-      // replace scope with class scope
-      currentScope = isScope(classSymbol) ? classSymbol : currentScope;
-
-      if (isClass(currentScope)) {
-        if (isClass(qualifierScope.scope)) {
-          currentScope = currentScope.updateOfTypes(qualifierScope.scope.ofTypes);
-        }
-      }
-    } else if (qualifierScope instanceof TupleType) {
-      currentScope = new TupleScopeAsn(qualifierScope, currentScope);
-    } else if (!isEmptyNode(this.precedingNode)) {
-      currentScope = getGlobalScope(currentScope).libraryScope;
-    } else {
-      currentScope = currentScope.getParentScope();
-    }
-    return currentScope;
+    return getCurrentScope(this.precedingNode, this.scope);
   }
 
   getSymbolAndType(): [ElanSymbol, SymbolType] {
@@ -146,6 +147,7 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
   }
 
   compile(): string {
+    this.updateLambda();
     this.compileErrors = [];
 
     let parameters = [...this.parameters];
@@ -214,6 +216,7 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
   }
 
   symbolType() {
+    this.updateLambda();
     const [, methodSymbolType] = this.getSymbolAndType();
 
     if (methodSymbolType instanceof FunctionType) {

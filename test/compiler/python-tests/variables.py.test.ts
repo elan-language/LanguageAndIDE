@@ -320,7 +320,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = [1, 2] # variable definition
-  b = a.map(lambda x: int: x) # variable definition
+  b = a.map(lambda x: x) # variable definition
   b = [1, 2] # assignment
   printNoLine(b) 
 # end main
@@ -360,7 +360,7 @@ return [main, _tests];}`;
 
   // def main() -> None:
   //   a = [1, 2] # variable definition
-  //   b = a.map(lambda x: int: x) # variable definition
+  //   b = a.map(lambda x: x) # variable definition
   //   b = [1, 2] # assignment
   //   printNoLine(b)
   // # end main

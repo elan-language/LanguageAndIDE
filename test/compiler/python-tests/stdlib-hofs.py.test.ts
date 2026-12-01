@@ -20,9 +20,9 @@ suite("Python StdLib HOFs", () => {
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  printNoLine(source.filter(lambda x: int: x > 20)) 
-  printNoLine(source.filter(lambda x: int: x > 20)) 
-  printNoLine(source.filter(lambda x: int: (x < 3) or (x > 35))) 
+  printNoLine(source.filter(lambda x: x > 20)) 
+  printNoLine(source.filter(lambda x: x > 20)) 
+  printNoLine(source.filter(lambda x: (x < 3) or (x > 35))) 
 # end main
 
 main()
@@ -62,7 +62,7 @@ source = "onetwo" # constant
 
 def main() -> None:
   li = source.split("") # variable definition
-  printNoLine(li.filter(lambda x: str: x.equals("o"))) 
+  printNoLine(li.filter(lambda x: x.equals("o"))) 
 # end main
 
 main()
@@ -104,7 +104,7 @@ def main() -> None:
 # end main
 
 def filterIt(tofilter: list[int]) -> list[int]: # function
-  return tofilter.filter(lambda x: int: x > 20)
+  return tofilter.filter(lambda x: x > 20)
 # end function
 
 def source() -> list[int]: # function
@@ -153,8 +153,8 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  printNoLine(source.map(lambda x: int: x + 1)) 
-  printNoLine(source.map(lambda x: int: x.toString() + "*")) 
+  printNoLine(source.map(lambda x: x + 1)) 
+  printNoLine(source.map(lambda x: x.toString() + "*")) 
 # end main
 
 main()
@@ -196,7 +196,7 @@ source = "onetwo" # constant
 
 def main() -> None:
   li = source.split("") # variable definition
-  printNoLine(li.map(lambda x: str: x + "*")) 
+  printNoLine(li.map(lambda x: x + "*")) 
 # end main
 
 main()
@@ -235,7 +235,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  source = source.map(lambda x: int: x + 1) # assignment
+  source = source.map(lambda x: x + 1) # assignment
   printNoLine(source) 
 # end main
 
@@ -273,9 +273,9 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  printNoLine(source.reduce(0, lambda s: int, x: int: s + x)) 
-  printNoLine(source.reduce(100, lambda s: int, x: int: s + x)) 
-  printNoLine(source.reduce("Concat:", lambda s: str, x: int: s + x.toString())) 
+  printNoLine(source.reduce(0, lambda s, x: s + x)) 
+  printNoLine(source.reduce(100, lambda s, x: s + x)) 
+  printNoLine(source.reduce("Concat:", lambda s, x: s + x.toString())) 
 # end main
 
 main()
@@ -315,7 +315,7 @@ source = "onetwo" # constant
 
 def main() -> None:
   li = source.split("") # variable definition
-  printNoLine(li.reduce("Concat:", lambda s: str, x: str: s + "*" + x)) 
+  printNoLine(li.reduce("Concat:", lambda s, x: s + "*" + x)) 
 # end main
 
 main()
@@ -354,7 +354,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  printNoLine(source.maxBy(lambda x: int: x % 5)) 
+  printNoLine(source.maxBy(lambda x: x % 5)) 
 # end main
 
 main()
@@ -390,7 +390,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [[1], [2, 2]] # variable definition
-  printNoLine(source.maxBy(lambda x: list[int]: x.length())) 
+  printNoLine(source.maxBy(lambda x: x.length())) 
 # end main
 
 main()
@@ -425,7 +425,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(source().maxBy(lambda t: str: t.length())) 
+  printNoLine(source().maxBy(lambda t: t.length())) 
 # end main
 
 def source() -> list[str]: # function
@@ -648,7 +648,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  printNoLine(source.minBy(lambda x: int: x % 5)) 
+  printNoLine(source.minBy(lambda x: x % 5)) 
 # end main
 
 main()
@@ -683,7 +683,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  printNoLine(source.orderBy(lambda x: int, y: int: x < y)) 
+  printNoLine(source.orderBy(lambda x, y: x < y)) 
   printNoLine(source) 
 # end main
 
@@ -855,7 +855,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(source().maxBy(lambda t: str: t)) 
+  printNoLine(source().maxBy(lambda t: t)) 
 # end main
 
 def source() -> list[str]: # function
@@ -887,8 +887,8 @@ main()
 
 def main() -> None:
   source = [2.3, 3.4, 5.6, 7.8] # variable definition
-  printNoLine(source.sumBy(lambda x: float: x).round(2)) 
-  printNoLine(source.sumBy(lambda x: float: x*x).round(2)) 
+  printNoLine(source.sumBy(lambda x: x).round(2)) 
+  printNoLine(source.sumBy(lambda x: x*x).round(2)) 
 # end main
 
 main()
@@ -925,7 +925,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = ["a", "bb", "ccc"] # variable definition
-  printNoLine(source.sumBy(lambda x: str: x.length())) 
+  printNoLine(source.sumBy(lambda x: x.length())) 
 # end main
 
 main()

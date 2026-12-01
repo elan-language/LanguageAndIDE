@@ -4,18 +4,30 @@ import { Scope } from "../../compiler/compiler-interfaces/scope";
 import { SymbolType } from "../../compiler/compiler-interfaces/symbol-type";
 import { getGlobalScope, isDefinitionScope } from "../../compiler/symbols/symbol-helpers";
 import { UnknownType } from "../../compiler/symbols/unknown-type";
-import { UnknownSymbol } from "../symbols/unknown-symbol";
+import { FunctionType } from "../symbols/function-type";
+import { ProcedureType } from "../symbols/procedure-type";
+import { SymbolScope } from "../symbols/symbol-scope";
 import { AbstractAstNode } from "./abstract-ast-node";
-import { ParamDefAsn } from "./param-def-asn";
+import { containsGenericType, generateType, getCurrentScope } from "./ast-helpers";
+import { EmptyAsn } from "./empty-asn";
+import { IdentifierDefAsn } from "./identifier-def-asn";
 
 export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
   constructor(
-    private readonly parameters: ParamDefAsn[],
+    private readonly parameters: IdentifierDefAsn[],
     public readonly fieldId: string,
     private readonly scope: Scope,
   ) {
     super();
   }
+
+  precedingNode: AstNode = EmptyAsn.Instance;
+
+  index = 0;
+
+  enclosingMethodName = "";
+
+  matches: Map<string, SymbolType> | undefined;
 
   getParentScope(): Scope {
     return this.scope;
@@ -27,7 +39,7 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
 
   parameterNamesAndTypes(): [string[], SymbolType[]] {
     const names = this.parameters.map((p) => p.id);
-    const types = this.parameters.map((p) => p.symbolType());
+    const types = names.map((n) => this.resolveSymbol(n, false, this).symbolType());
     return [names, types];
   }
 
@@ -39,18 +51,47 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
     return this.parameters.map((p) => p.compile()).join(", ");
   }
 
-  resolveSymbol(id: string, caseSensitive: boolean, initialScope: Scope): ElanSymbol {
-    for (const p of this.parameters) {
-      const ss = p.resolveSymbol(id, caseSensitive, initialScope);
-      if (!(ss instanceof UnknownSymbol)) {
-        return ss;
-      }
-    }
+  resolveSymbol(id: string, caseSensitive: boolean, _initialScope: Scope): ElanSymbol {
+    const searchScope = getCurrentScope(this.precedingNode, this.scope);
 
-    const searchScope =
-      isDefinitionScope(this.scope) || this.scope === initialScope
-        ? this.scope.getParentScope()
-        : this.scope;
+    let argIndex = 0;
+    for (const arg of this.parameters) {
+      if (id === arg.id) {
+        if (this.enclosingMethodName) {
+          const methodDef = searchScope.resolveSymbol(
+            this.enclosingMethodName,
+            caseSensitive,
+            this.scope,
+          );
+
+          const st = methodDef.symbolType();
+
+          if (st instanceof ProcedureType || st instanceof FunctionType) {
+            if (this.index < st.parameterTypes.length) {
+              const matchingType = st.parameterTypes[this.index];
+
+              if (matchingType instanceof FunctionType) {
+                let parameterTypes = matchingType.parameterTypes;
+
+                if (parameterTypes.some((pt) => containsGenericType(pt)) && this.matches) {
+                  parameterTypes = parameterTypes.map((pt) => generateType(pt, this.matches!));
+                }
+
+                const parameterType = parameterTypes[argIndex];
+
+                return {
+                  symbolId: id,
+                  symbolType: () => parameterType,
+                  symbolScope: SymbolScope.parameter,
+                  symbolIsType: false,
+                };
+              }
+            }
+          }
+        }
+      }
+      argIndex++;
+    }
 
     return searchScope.resolveSymbol(id, caseSensitive, this.scope);
   }
@@ -62,11 +103,11 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
         : this.scope;
 
     const matches = searchScope.symbolMatches(id, all, this.scope);
-    let localMatches: ElanSymbol[] = [];
+    const localMatches: ElanSymbol[] = [];
 
-    for (const p of this.parameters) {
-      localMatches = localMatches.concat(p.symbolMatches(id, all, this));
-    }
+    // for (const p of this.parameters) {
+    //   localMatches = localMatches.concat(p.symbolMatches(id, all, this));
+    // }
 
     return localMatches.concat(matches);
   }

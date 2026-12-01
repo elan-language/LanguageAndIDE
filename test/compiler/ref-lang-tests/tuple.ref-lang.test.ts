@@ -155,7 +155,7 @@ return [main, _tests];}`;
 
 main
   variable a set to [(1,2)]
-  variable t set to a.reduce((1, 1), lambda i as (Int, Int), j as (Int, Int) => j)
+  variable t set to a.reduce((1, 1), lambda i, j => j)
   variable fst set to t.item_0
   call printNoLine(fst)
 end main`;

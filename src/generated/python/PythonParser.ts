@@ -4013,10 +4013,10 @@ export class PythonParser extends antlr.Parser {
       {
         this.state = 946;
         this.identifierDef();
-        this.state = 949;
+        this.state = 951;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        do {
+        while (_la === 82) {
           {
             {
               this.state = 947;
@@ -4025,10 +4025,10 @@ export class PythonParser extends antlr.Parser {
               this.identifierDef();
             }
           }
-          this.state = 951;
+          this.state = 953;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
-        } while (_la === 82);
+        }
       }
     } catch (re) {
       if (re instanceof antlr.RecognitionException) {
@@ -4049,21 +4049,21 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 953;
+        this.state = 954;
         this.expression(0);
-        this.state = 958;
+        this.state = 959;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 82) {
           {
             {
-              this.state = 954;
-              this.match(PythonParser.COMMA);
               this.state = 955;
+              this.match(PythonParser.COMMA);
+              this.state = 956;
               this.expression(0);
             }
           }
-          this.state = 960;
+          this.state = 961;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
@@ -4086,11 +4086,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 961;
-        this.identifierDef();
         this.state = 962;
-        this.match(PythonParser.SINGLE_EQUALS);
+        this.identifierDef();
         this.state = 963;
+        this.match(PythonParser.SINGLE_EQUALS);
+        this.state = 964;
         this.litInt();
       }
     } catch (re) {
@@ -4112,23 +4112,23 @@ export class PythonParser extends antlr.Parser {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 965;
+        this.state = 966;
         this.enumDefValue();
-        this.state = 970;
+        this.state = 971;
         this.errorHandler.sync(this);
         alternative = this.interpreter.adaptivePredict(this.tokenStream, 122, this.context);
         while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
           if (alternative === 1) {
             {
               {
-                this.state = 966;
-                this.match(PythonParser.NL);
                 this.state = 967;
+                this.match(PythonParser.NL);
+                this.state = 968;
                 this.enumDefValue();
               }
             }
           }
-          this.state = 972;
+          this.state = 973;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 122, this.context);
         }
@@ -4149,34 +4149,34 @@ export class PythonParser extends antlr.Parser {
     let localContext = new TypeContext(this.context, this.state);
     this.enterRule(localContext, 118, PythonParser.RULE_type);
     try {
-      this.state = 977;
+      this.state = 978;
       this.errorHandler.sync(this);
       switch (this.interpreter.adaptivePredict(this.tokenStream, 123, this.context)) {
         case 1:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 973;
+            this.state = 974;
             this.typeTuple();
           }
           break;
         case 2:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 974;
+            this.state = 975;
             this.typeName();
           }
           break;
         case 3:
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 975;
+            this.state = 976;
             this.typeGeneric();
           }
           break;
         case 4:
           this.enterOuterAlt(localContext, 4);
           {
-            this.state = 976;
+            this.state = 977;
             this.typeFunc();
           }
           break;
@@ -4199,7 +4199,7 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 979;
+        this.state = 980;
         this.expression(0);
       }
     } catch (re) {
@@ -4220,7 +4220,7 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 981;
+        this.state = 982;
         this.expression(0);
       }
     } catch (re) {
@@ -4239,14 +4239,14 @@ export class PythonParser extends antlr.Parser {
     let localContext = new LitValueContext(this.context, this.state);
     this.enterRule(localContext, 124, PythonParser.RULE_litValue);
     try {
-      this.state = 989;
+      this.state = 990;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case PythonParser.TRUE:
         case PythonParser.FALSE:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 983;
+            this.state = 984;
             this.litBoolean();
           }
           break;
@@ -4255,28 +4255,28 @@ export class PythonParser extends antlr.Parser {
         case PythonParser.LITERAL_INTEGER:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 984;
+            this.state = 985;
             this.litInt();
           }
           break;
         case PythonParser.LITERAL_FLOAT:
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 985;
+            this.state = 986;
             this.litFloat();
           }
           break;
         case PythonParser.LITERAL_STRING:
           this.enterOuterAlt(localContext, 4);
           {
-            this.state = 986;
+            this.state = 987;
             this.litString();
           }
           break;
         case PythonParser.START_INTERPOLATED_STRING:
           this.enterOuterAlt(localContext, 5);
           {
-            this.state = 987;
+            this.state = 988;
             this.interpolatedString();
           }
           break;
@@ -4289,7 +4289,7 @@ export class PythonParser extends antlr.Parser {
         case PythonParser.NAME_STARTING_UC:
           this.enterOuterAlt(localContext, 6);
           {
-            this.state = 988;
+            this.state = 989;
             this.enumValue();
           }
           break;
@@ -4312,14 +4312,14 @@ export class PythonParser extends antlr.Parser {
     let localContext = new LitBooleanContext(this.context, this.state);
     this.enterRule(localContext, 126, PythonParser.RULE_litBoolean);
     try {
-      this.state = 993;
+      this.state = 994;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case PythonParser.TRUE:
           localContext = new LitBooleanTrueContext(localContext);
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 991;
+            this.state = 992;
             this.match(PythonParser.TRUE);
           }
           break;
@@ -4327,7 +4327,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new LitBooleanFalseContext(localContext);
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 992;
+            this.state = 993;
             this.match(PythonParser.FALSE);
           }
           break;
@@ -4350,14 +4350,14 @@ export class PythonParser extends antlr.Parser {
     let localContext = new LitIntContext(this.context, this.state);
     this.enterRule(localContext, 128, PythonParser.RULE_litInt);
     try {
-      this.state = 998;
+      this.state = 999;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case PythonParser.LITERAL_INTEGER:
           localContext = new LitIntegerContext(localContext);
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 995;
+            this.state = 996;
             this.match(PythonParser.LITERAL_INTEGER);
           }
           break;
@@ -4365,7 +4365,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new LitBinaryContext(localContext);
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 996;
+            this.state = 997;
             this.match(PythonParser.LITERAL_BINARY);
           }
           break;
@@ -4373,7 +4373,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new LitHexContext(localContext);
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 997;
+            this.state = 998;
             this.match(PythonParser.LITERAL_HEX);
           }
           break;
@@ -4398,7 +4398,7 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1000;
+        this.state = 1001;
         this.match(PythonParser.LITERAL_FLOAT);
       }
     } catch (re) {
@@ -4419,7 +4419,7 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1002;
+        this.state = 1003;
         this.match(PythonParser.LITERAL_STRING);
       }
     } catch (re) {
@@ -4441,23 +4441,23 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1004;
+        this.state = 1005;
         this.match(PythonParser.START_INTERPOLATED_STRING);
-        this.state = 1008;
+        this.state = 1009;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 75 || _la === 127) {
           {
             {
-              this.state = 1005;
+              this.state = 1006;
               this.segment();
             }
           }
-          this.state = 1010;
+          this.state = 1011;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
-        this.state = 1011;
+        this.state = 1012;
         this.match(PythonParser.DOUBLE_QUOTES);
       }
     } catch (re) {
@@ -4476,20 +4476,20 @@ export class PythonParser extends antlr.Parser {
     let localContext = new SegmentContext(this.context, this.state);
     this.enterRule(localContext, 136, PythonParser.RULE_segment);
     try {
-      this.state = 1015;
+      this.state = 1016;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case PythonParser.Grapheme:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 1013;
+            this.state = 1014;
             this.interpolatedStringText();
           }
           break;
         case PythonParser.OPEN_BRACE:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 1014;
+            this.state = 1015;
             this.interpolatedStringExpression();
           }
           break;
@@ -4515,7 +4515,7 @@ export class PythonParser extends antlr.Parser {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1018;
+        this.state = 1019;
         this.errorHandler.sync(this);
         alternative = 1;
         do {
@@ -4523,7 +4523,7 @@ export class PythonParser extends antlr.Parser {
             case 1:
               {
                 {
-                  this.state = 1017;
+                  this.state = 1018;
                   this.match(PythonParser.Grapheme);
                 }
               }
@@ -4531,7 +4531,7 @@ export class PythonParser extends antlr.Parser {
             default:
               throw new antlr.NoViableAltException(this);
           }
-          this.state = 1020;
+          this.state = 1021;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 129, this.context);
         } while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER);
@@ -4554,11 +4554,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1022;
-        this.match(PythonParser.OPEN_BRACE);
         this.state = 1023;
-        this.expression(0);
+        this.match(PythonParser.OPEN_BRACE);
         this.state = 1024;
+        this.expression(0);
+        this.state = 1025;
         this.match(PythonParser.CLOSE_BRACE);
       }
     } catch (re) {
@@ -4579,11 +4579,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1026;
-        this.typeName();
         this.state = 1027;
-        this.match(PythonParser.DOT);
+        this.typeName();
         this.state = 1028;
+        this.match(PythonParser.DOT);
+        this.state = 1029;
         this.identifierUse();
       }
     } catch (re) {
@@ -4604,11 +4604,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1030;
-        this.match(PythonParser.OPEN_SQ_BRACKET);
         this.state = 1031;
-        this.expression(0);
+        this.match(PythonParser.OPEN_SQ_BRACKET);
         this.state = 1032;
+        this.expression(0);
+        this.state = 1033;
         this.match(PythonParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -4642,7 +4642,7 @@ export class PythonParser extends antlr.Parser {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1038;
+        this.state = 1039;
         this.errorHandler.sync(this);
         switch (this.interpreter.adaptivePredict(this.tokenStream, 130, this.context)) {
           case 1:
@@ -4651,7 +4651,7 @@ export class PythonParser extends antlr.Parser {
               this.context = localContext;
               previousContext = localContext;
 
-              this.state = 1035;
+              this.state = 1036;
               this.newInstance();
             }
             break;
@@ -4660,7 +4660,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new TermExpressionContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1036;
+              this.state = 1037;
               this.term(0);
             }
             break;
@@ -4669,13 +4669,13 @@ export class PythonParser extends antlr.Parser {
               localContext = new BinaryExpressionLabelContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1037;
+              this.state = 1038;
               this.binaryExpression();
             }
             break;
         }
         this.context!.stop = this.tokenStream.LT(-1);
-        this.state = 1055;
+        this.state = 1056;
         this.errorHandler.sync(this);
         alternative = this.interpreter.adaptivePredict(this.tokenStream, 132, this.context);
         while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -4695,38 +4695,38 @@ export class PythonParser extends antlr.Parser {
                   _startState,
                   PythonParser.RULE_expression,
                 );
-                this.state = 1040;
+                this.state = 1041;
                 if (!this.precpred(this.context, 1)) {
                   throw this.createFailedPredicateException("this.precpred(this.context, 1)");
                 }
-                this.state = 1041;
-                this.match(PythonParser.IF);
                 this.state = 1042;
+                this.match(PythonParser.IF);
+                this.state = 1043;
                 (localContext as IfExpressionContext)._condition = this.expression(0);
-                this.state = 1047;
+                this.state = 1048;
                 this.errorHandler.sync(this);
                 _la = this.tokenStream.LA(1);
                 while (_la === 2) {
                   {
                     {
-                      this.state = 1043;
-                      this.match(PythonParser.ELIF);
                       this.state = 1044;
+                      this.match(PythonParser.ELIF);
+                      this.state = 1045;
                       (localContext as IfExpressionContext)._elifCondition = this.expression(0);
                     }
                   }
-                  this.state = 1049;
+                  this.state = 1050;
                   this.errorHandler.sync(this);
                   _la = this.tokenStream.LA(1);
                 }
-                this.state = 1050;
-                this.match(PythonParser.ELSE);
                 this.state = 1051;
+                this.match(PythonParser.ELSE);
+                this.state = 1052;
                 (localContext as IfExpressionContext)._falseExpr = this.expression(2);
               }
             }
           }
-          this.state = 1057;
+          this.state = 1058;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 132, this.context);
         }
@@ -4761,7 +4761,7 @@ export class PythonParser extends antlr.Parser {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1068;
+        this.state = 1069;
         this.errorHandler.sync(this);
         switch (this.interpreter.adaptivePredict(this.tokenStream, 133, this.context)) {
           case 1:
@@ -4770,7 +4770,7 @@ export class PythonParser extends antlr.Parser {
               this.context = localContext;
               previousContext = localContext;
 
-              this.state = 1059;
+              this.state = 1060;
               this.thisInstance();
             }
             break;
@@ -4779,7 +4779,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new BracketedExpressionTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1060;
+              this.state = 1061;
               this.bracketedExpression();
             }
             break;
@@ -4788,7 +4788,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new UnaryExpressionTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1061;
+              this.state = 1062;
               this.unaryExpression();
             }
             break;
@@ -4797,7 +4797,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new LitValueTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1062;
+              this.state = 1063;
               this.litValue();
             }
             break;
@@ -4806,7 +4806,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new ListTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1063;
+              this.state = 1064;
               this.list();
             }
             break;
@@ -4815,7 +4815,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new DictionaryTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1064;
+              this.state = 1065;
               this.dictionary();
             }
             break;
@@ -4824,7 +4824,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new TupleTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1065;
+              this.state = 1066;
               this.tuple();
             }
             break;
@@ -4833,7 +4833,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new IdentifierUseTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1066;
+              this.state = 1067;
               this.identifierUse();
             }
             break;
@@ -4842,13 +4842,13 @@ export class PythonParser extends antlr.Parser {
               localContext = new MethodCallTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1067;
+              this.state = 1068;
               this.methodCall();
             }
             break;
         }
         this.context!.stop = this.tokenStream.LT(-1);
-        this.state = 1077;
+        this.state = 1078;
         this.errorHandler.sync(this);
         alternative = this.interpreter.adaptivePredict(this.tokenStream, 135, this.context);
         while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -4858,7 +4858,7 @@ export class PythonParser extends antlr.Parser {
             }
             previousContext = localContext;
             {
-              this.state = 1075;
+              this.state = 1076;
               this.errorHandler.sync(this);
               switch (this.interpreter.adaptivePredict(this.tokenStream, 134, this.context)) {
                 case 1:
@@ -4867,11 +4867,11 @@ export class PythonParser extends antlr.Parser {
                       new TermContext(parentContext, parentState),
                     );
                     this.pushNewRecursionContext(localContext, _startState, PythonParser.RULE_term);
-                    this.state = 1070;
+                    this.state = 1071;
                     if (!this.precpred(this.context, 2)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 2)");
                     }
-                    this.state = 1071;
+                    this.state = 1072;
                     this.index();
                   }
                   break;
@@ -4881,20 +4881,20 @@ export class PythonParser extends antlr.Parser {
                       new TermContext(parentContext, parentState),
                     );
                     this.pushNewRecursionContext(localContext, _startState, PythonParser.RULE_term);
-                    this.state = 1072;
+                    this.state = 1073;
                     if (!this.precpred(this.context, 1)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 1)");
                     }
-                    this.state = 1073;
-                    this.match(PythonParser.DOT);
                     this.state = 1074;
+                    this.match(PythonParser.DOT);
+                    this.state = 1075;
                     this.chainable();
                   }
                   break;
               }
             }
           }
-          this.state = 1079;
+          this.state = 1080;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 135, this.context);
         }
@@ -4915,20 +4915,20 @@ export class PythonParser extends antlr.Parser {
     let localContext = new ChainableContext(this.context, this.state);
     this.enterRule(localContext, 150, PythonParser.RULE_chainable);
     try {
-      this.state = 1082;
+      this.state = 1083;
       this.errorHandler.sync(this);
       switch (this.interpreter.adaptivePredict(this.tokenStream, 136, this.context)) {
         case 1:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 1080;
+            this.state = 1081;
             this.identifierUse();
           }
           break;
         case 2:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 1081;
+            this.state = 1082;
             this.methodCall();
           }
           break;
@@ -4951,7 +4951,7 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1084;
+        this.state = 1085;
         this.match(PythonParser.THIS_INSTANCE);
       }
     } catch (re) {
@@ -4972,11 +4972,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1086;
-        this.match(PythonParser.OPEN_BRACKET);
         this.state = 1087;
-        this.expression(0);
+        this.match(PythonParser.OPEN_BRACKET);
         this.state = 1088;
+        this.expression(0);
+        this.state = 1089;
         this.match(PythonParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -4995,20 +4995,20 @@ export class PythonParser extends antlr.Parser {
     let localContext = new UnaryExpressionContext(this.context, this.state);
     this.enterRule(localContext, 156, PythonParser.RULE_unaryExpression);
     try {
-      this.state = 1092;
+      this.state = 1093;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case PythonParser.MINUS:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 1090;
+            this.state = 1091;
             this.negateNumeric();
           }
           break;
         case PythonParser.NOT:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 1091;
+            this.state = 1092;
             this.negateLogical();
           }
           break;
@@ -5033,9 +5033,9 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1094;
-        this.match(PythonParser.MINUS);
         this.state = 1095;
+        this.match(PythonParser.MINUS);
+        this.state = 1096;
         this.term(0);
       }
     } catch (re) {
@@ -5056,9 +5056,9 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1097;
-        this.match(PythonParser.NOT);
         this.state = 1098;
+        this.match(PythonParser.NOT);
+        this.state = 1099;
         this.term(0);
       }
     } catch (re) {
@@ -5079,11 +5079,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1100;
-        localContext._left = this.term(0);
         this.state = 1101;
-        this.binaryOperator();
+        localContext._left = this.term(0);
         this.state = 1102;
+        this.binaryOperator();
+        this.state = 1103;
         localContext._right = this.expression(0);
       }
     } catch (re) {
@@ -5104,11 +5104,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1104;
-        this.match(PythonParser.OPEN_SQ_BRACKET);
         this.state = 1105;
-        this.expressionList();
+        this.match(PythonParser.OPEN_SQ_BRACKET);
         this.state = 1106;
+        this.expressionList();
+        this.state = 1107;
         this.match(PythonParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -5129,11 +5129,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1108;
-        this.match(PythonParser.OPEN_BRACKET);
         this.state = 1109;
-        this.expressionList();
+        this.match(PythonParser.OPEN_BRACKET);
         this.state = 1110;
+        this.expressionList();
+        this.state = 1111;
         this.match(PythonParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -5154,11 +5154,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1112;
-        this.match(PythonParser.OPEN_BRACE);
         this.state = 1113;
-        this.kvpList();
+        this.match(PythonParser.OPEN_BRACE);
         this.state = 1114;
+        this.kvpList();
+        this.state = 1115;
         this.match(PythonParser.CLOSE_BRACE);
       }
     } catch (re) {
@@ -5180,21 +5180,21 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1116;
+        this.state = 1117;
         this.kvp();
-        this.state = 1121;
+        this.state = 1122;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 82) {
           {
             {
-              this.state = 1117;
-              this.match(PythonParser.COMMA);
               this.state = 1118;
+              this.match(PythonParser.COMMA);
+              this.state = 1119;
               this.kvp();
             }
           }
-          this.state = 1123;
+          this.state = 1124;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
@@ -5217,11 +5217,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1124;
-        localContext._key = this.expression(0);
         this.state = 1125;
-        this.match(PythonParser.COLON);
+        localContext._key = this.expression(0);
         this.state = 1126;
+        this.match(PythonParser.COLON);
+        this.state = 1127;
         localContext._value = this.expression(0);
       }
     } catch (re) {
@@ -5243,11 +5243,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1128;
-        this.methodName();
         this.state = 1129;
+        this.methodName();
+        this.state = 1130;
         this.match(PythonParser.OPEN_BRACKET);
-        this.state = 1131;
+        this.state = 1132;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         if (
@@ -5256,12 +5256,12 @@ export class PythonParser extends antlr.Parser {
           (((_la - 85) & ~0x1f) === 0 && ((1 << (_la - 85)) & 522241) !== 0)
         ) {
           {
-            this.state = 1130;
+            this.state = 1131;
             this.argList();
           }
         }
 
-        this.state = 1133;
+        this.state = 1134;
         this.match(PythonParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -5280,14 +5280,14 @@ export class PythonParser extends antlr.Parser {
     let localContext = new BinaryOperatorContext(this.context, this.state);
     this.enterRule(localContext, 176, PythonParser.RULE_binaryOperator);
     try {
-      this.state = 1151;
+      this.state = 1152;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case PythonParser.EQUAL:
           localContext = new OpEQUALContext(localContext);
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 1135;
+            this.state = 1136;
             this.match(PythonParser.EQUAL);
           }
           break;
@@ -5295,7 +5295,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpNOT_EQUALContext(localContext);
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 1136;
+            this.state = 1137;
             this.match(PythonParser.NOT_EQUAL);
           }
           break;
@@ -5303,7 +5303,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpREF_EQUALContext(localContext);
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 1137;
+            this.state = 1138;
             this.match(PythonParser.REF_EQUAL);
           }
           break;
@@ -5311,7 +5311,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpREF_NOT_EQUALContext(localContext);
           this.enterOuterAlt(localContext, 4);
           {
-            this.state = 1138;
+            this.state = 1139;
             this.match(PythonParser.REF_NOT_EQUAL);
           }
           break;
@@ -5319,7 +5319,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpGTContext(localContext);
           this.enterOuterAlt(localContext, 5);
           {
-            this.state = 1139;
+            this.state = 1140;
             this.match(PythonParser.GT);
           }
           break;
@@ -5327,7 +5327,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpLTContext(localContext);
           this.enterOuterAlt(localContext, 6);
           {
-            this.state = 1140;
+            this.state = 1141;
             this.match(PythonParser.LT);
           }
           break;
@@ -5335,7 +5335,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpGEContext(localContext);
           this.enterOuterAlt(localContext, 7);
           {
-            this.state = 1141;
+            this.state = 1142;
             this.match(PythonParser.GE);
           }
           break;
@@ -5343,7 +5343,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpLEContext(localContext);
           this.enterOuterAlt(localContext, 8);
           {
-            this.state = 1142;
+            this.state = 1143;
             this.match(PythonParser.LE);
           }
           break;
@@ -5351,7 +5351,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpMULTContext(localContext);
           this.enterOuterAlt(localContext, 9);
           {
-            this.state = 1143;
+            this.state = 1144;
             this.match(PythonParser.MULT);
           }
           break;
@@ -5359,7 +5359,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpDIVIDEContext(localContext);
           this.enterOuterAlt(localContext, 10);
           {
-            this.state = 1144;
+            this.state = 1145;
             this.match(PythonParser.DIVIDE);
           }
           break;
@@ -5367,7 +5367,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpPLUSContext(localContext);
           this.enterOuterAlt(localContext, 11);
           {
-            this.state = 1145;
+            this.state = 1146;
             this.match(PythonParser.PLUS);
           }
           break;
@@ -5375,7 +5375,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpMINUSContext(localContext);
           this.enterOuterAlt(localContext, 12);
           {
-            this.state = 1146;
+            this.state = 1147;
             this.match(PythonParser.MINUS);
           }
           break;
@@ -5383,7 +5383,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpANDContext(localContext);
           this.enterOuterAlt(localContext, 13);
           {
-            this.state = 1147;
+            this.state = 1148;
             this.match(PythonParser.AND);
           }
           break;
@@ -5391,7 +5391,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpORContext(localContext);
           this.enterOuterAlt(localContext, 14);
           {
-            this.state = 1148;
+            this.state = 1149;
             this.match(PythonParser.OR);
           }
           break;
@@ -5399,7 +5399,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpMODContext(localContext);
           this.enterOuterAlt(localContext, 15);
           {
-            this.state = 1149;
+            this.state = 1150;
             this.match(PythonParser.MOD);
           }
           break;
@@ -5407,7 +5407,7 @@ export class PythonParser extends antlr.Parser {
           localContext = new OpPOWERContext(localContext);
           this.enterOuterAlt(localContext, 16);
           {
-            this.state = 1150;
+            this.state = 1151;
             this.match(PythonParser.POWER);
           }
           break;
@@ -5433,11 +5433,11 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1153;
-        this.type_();
         this.state = 1154;
+        this.type_();
+        this.state = 1155;
         this.match(PythonParser.OPEN_BRACKET);
-        this.state = 1156;
+        this.state = 1157;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         if (
@@ -5446,12 +5446,12 @@ export class PythonParser extends antlr.Parser {
           (((_la - 85) & ~0x1f) === 0 && ((1 << (_la - 85)) & 522241) !== 0)
         ) {
           {
-            this.state = 1155;
+            this.state = 1156;
             this.argList();
           }
         }
 
-        this.state = 1158;
+        this.state = 1159;
         this.match(PythonParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -5472,27 +5472,27 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1162;
+        this.state = 1163;
         this.errorHandler.sync(this);
         switch (this.tokenStream.LA(1)) {
           case PythonParser.NAME_STARTING_LC:
             {
-              this.state = 1160;
+              this.state = 1161;
               this.identifierDef();
             }
             break;
           case PythonParser.THIS_INSTANCE:
             {
-              this.state = 1161;
+              this.state = 1162;
               this.match(PythonParser.THIS_INSTANCE);
             }
             break;
           default:
             throw new antlr.NoViableAltException(this);
         }
-        this.state = 1164;
-        this.match(PythonParser.COLON);
         this.state = 1165;
+        this.match(PythonParser.COLON);
+        this.state = 1166;
         this.type_();
       }
     } catch (re) {
@@ -5514,29 +5514,29 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1167;
-        this.typeName();
         this.state = 1168;
-        this.match(PythonParser.OPEN_SQ_BRACKET);
+        this.typeName();
         this.state = 1169;
+        this.match(PythonParser.OPEN_SQ_BRACKET);
+        this.state = 1170;
         this.type_();
-        this.state = 1174;
+        this.state = 1175;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 82) {
           {
             {
-              this.state = 1170;
-              this.match(PythonParser.COMMA);
               this.state = 1171;
+              this.match(PythonParser.COMMA);
+              this.state = 1172;
               this.type_();
             }
           }
-          this.state = 1176;
+          this.state = 1177;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
-        this.state = 1177;
+        this.state = 1178;
         this.match(PythonParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -5558,37 +5558,37 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1179;
-        this.match(PythonParser.FUNC_NAME);
         this.state = 1180;
-        this.match(PythonParser.OPEN_SQ_BRACKET);
+        this.match(PythonParser.FUNC_NAME);
         this.state = 1181;
         this.match(PythonParser.OPEN_SQ_BRACKET);
         this.state = 1182;
+        this.match(PythonParser.OPEN_SQ_BRACKET);
+        this.state = 1183;
         this.type_();
-        this.state = 1187;
+        this.state = 1188;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 82) {
           {
             {
-              this.state = 1183;
-              this.match(PythonParser.COMMA);
               this.state = 1184;
+              this.match(PythonParser.COMMA);
+              this.state = 1185;
               this.type_();
             }
           }
-          this.state = 1189;
+          this.state = 1190;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
-        this.state = 1190;
-        this.match(PythonParser.CLOSE_SQ_BRACKET);
         this.state = 1191;
-        this.match(PythonParser.COMMA);
+        this.match(PythonParser.CLOSE_SQ_BRACKET);
         this.state = 1192;
-        this.type_();
+        this.match(PythonParser.COMMA);
         this.state = 1193;
+        this.type_();
+        this.state = 1194;
         this.match(PythonParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -5610,29 +5610,29 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1195;
-        this.match(PythonParser.TUPLE);
         this.state = 1196;
-        this.match(PythonParser.OPEN_SQ_BRACKET);
+        this.match(PythonParser.TUPLE);
         this.state = 1197;
+        this.match(PythonParser.OPEN_SQ_BRACKET);
+        this.state = 1198;
         this.type_();
-        this.state = 1200;
+        this.state = 1201;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         do {
           {
             {
-              this.state = 1198;
-              this.match(PythonParser.COMMA);
               this.state = 1199;
+              this.match(PythonParser.COMMA);
+              this.state = 1200;
               this.type_();
             }
           }
-          this.state = 1202;
+          this.state = 1203;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         } while (_la === 82);
-        this.state = 1204;
+        this.state = 1205;
         this.match(PythonParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -5653,13 +5653,13 @@ export class PythonParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1206;
-        this.match(PythonParser.LAMBDA);
         this.state = 1207;
-        this.paramList();
+        this.match(PythonParser.LAMBDA);
         this.state = 1208;
-        this.match(PythonParser.COLON);
+        this.identifierList();
         this.state = 1209;
+        this.match(PythonParser.COLON);
+        this.state = 1210;
         this.expression(0);
       }
     } catch (re) {
@@ -5715,7 +5715,7 @@ export class PythonParser extends antlr.Parser {
   }
 
   public static readonly _serializedATN: number[] = [
-    4, 1, 129, 1212, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7, 4, 2, 5, 7, 5, 2, 6,
+    4, 1, 129, 1213, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7, 4, 2, 5, 7, 5, 2, 6,
     7, 6, 2, 7, 7, 7, 2, 8, 7, 8, 2, 9, 7, 9, 2, 10, 7, 10, 2, 11, 7, 11, 2, 12, 7, 12, 2, 13, 7,
     13, 2, 14, 7, 14, 2, 15, 7, 15, 2, 16, 7, 16, 2, 17, 7, 17, 2, 18, 7, 18, 2, 19, 7, 19, 2, 20,
     7, 20, 2, 21, 7, 21, 2, 22, 7, 22, 2, 23, 7, 23, 2, 24, 7, 24, 2, 25, 7, 25, 2, 26, 7, 26, 2,
@@ -5791,38 +5791,38 @@ export class PythonParser extends antlr.Parser {
     48, 1, 49, 1, 49, 1, 50, 1, 50, 1, 50, 1, 50, 1, 50, 1, 50, 1, 50, 3, 50, 919, 8, 50, 1, 51, 1,
     51, 1, 51, 1, 51, 3, 51, 925, 8, 51, 1, 52, 1, 52, 1, 52, 5, 52, 930, 8, 52, 10, 52, 12, 52,
     933, 9, 52, 1, 53, 1, 53, 3, 53, 937, 8, 53, 1, 54, 1, 54, 1, 54, 5, 54, 942, 8, 54, 10, 54, 12,
-    54, 945, 9, 54, 1, 55, 1, 55, 1, 55, 4, 55, 950, 8, 55, 11, 55, 12, 55, 951, 1, 56, 1, 56, 1,
-    56, 5, 56, 957, 8, 56, 10, 56, 12, 56, 960, 9, 56, 1, 57, 1, 57, 1, 57, 1, 57, 1, 58, 1, 58, 1,
-    58, 5, 58, 969, 8, 58, 10, 58, 12, 58, 972, 9, 58, 1, 59, 1, 59, 1, 59, 1, 59, 3, 59, 978, 8,
-    59, 1, 60, 1, 60, 1, 61, 1, 61, 1, 62, 1, 62, 1, 62, 1, 62, 1, 62, 1, 62, 3, 62, 990, 8, 62, 1,
-    63, 1, 63, 3, 63, 994, 8, 63, 1, 64, 1, 64, 1, 64, 3, 64, 999, 8, 64, 1, 65, 1, 65, 1, 66, 1,
-    66, 1, 67, 1, 67, 5, 67, 1007, 8, 67, 10, 67, 12, 67, 1010, 9, 67, 1, 67, 1, 67, 1, 68, 1, 68,
-    3, 68, 1016, 8, 68, 1, 69, 4, 69, 1019, 8, 69, 11, 69, 12, 69, 1020, 1, 70, 1, 70, 1, 70, 1, 70,
-    1, 71, 1, 71, 1, 71, 1, 71, 1, 72, 1, 72, 1, 72, 1, 72, 1, 73, 1, 73, 1, 73, 1, 73, 3, 73, 1039,
-    8, 73, 1, 73, 1, 73, 1, 73, 1, 73, 1, 73, 5, 73, 1046, 8, 73, 10, 73, 12, 73, 1049, 9, 73, 1,
-    73, 1, 73, 1, 73, 5, 73, 1054, 8, 73, 10, 73, 12, 73, 1057, 9, 73, 1, 74, 1, 74, 1, 74, 1, 74,
-    1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 3, 74, 1069, 8, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74,
-    5, 74, 1076, 8, 74, 10, 74, 12, 74, 1079, 9, 74, 1, 75, 1, 75, 3, 75, 1083, 8, 75, 1, 76, 1, 76,
-    1, 77, 1, 77, 1, 77, 1, 77, 1, 78, 1, 78, 3, 78, 1093, 8, 78, 1, 79, 1, 79, 1, 79, 1, 80, 1, 80,
-    1, 80, 1, 81, 1, 81, 1, 81, 1, 81, 1, 82, 1, 82, 1, 82, 1, 82, 1, 83, 1, 83, 1, 83, 1, 83, 1,
-    84, 1, 84, 1, 84, 1, 84, 1, 85, 1, 85, 1, 85, 5, 85, 1120, 8, 85, 10, 85, 12, 85, 1123, 9, 85,
-    1, 86, 1, 86, 1, 86, 1, 86, 1, 87, 1, 87, 1, 87, 3, 87, 1132, 8, 87, 1, 87, 1, 87, 1, 88, 1, 88,
+    54, 945, 9, 54, 1, 55, 1, 55, 1, 55, 5, 55, 950, 8, 55, 10, 55, 12, 55, 953, 9, 55, 1, 56, 1,
+    56, 1, 56, 5, 56, 958, 8, 56, 10, 56, 12, 56, 961, 9, 56, 1, 57, 1, 57, 1, 57, 1, 57, 1, 58, 1,
+    58, 1, 58, 5, 58, 970, 8, 58, 10, 58, 12, 58, 973, 9, 58, 1, 59, 1, 59, 1, 59, 1, 59, 3, 59,
+    979, 8, 59, 1, 60, 1, 60, 1, 61, 1, 61, 1, 62, 1, 62, 1, 62, 1, 62, 1, 62, 1, 62, 3, 62, 991, 8,
+    62, 1, 63, 1, 63, 3, 63, 995, 8, 63, 1, 64, 1, 64, 1, 64, 3, 64, 1000, 8, 64, 1, 65, 1, 65, 1,
+    66, 1, 66, 1, 67, 1, 67, 5, 67, 1008, 8, 67, 10, 67, 12, 67, 1011, 9, 67, 1, 67, 1, 67, 1, 68,
+    1, 68, 3, 68, 1017, 8, 68, 1, 69, 4, 69, 1020, 8, 69, 11, 69, 12, 69, 1021, 1, 70, 1, 70, 1, 70,
+    1, 70, 1, 71, 1, 71, 1, 71, 1, 71, 1, 72, 1, 72, 1, 72, 1, 72, 1, 73, 1, 73, 1, 73, 1, 73, 3,
+    73, 1040, 8, 73, 1, 73, 1, 73, 1, 73, 1, 73, 1, 73, 5, 73, 1047, 8, 73, 10, 73, 12, 73, 1050, 9,
+    73, 1, 73, 1, 73, 1, 73, 5, 73, 1055, 8, 73, 10, 73, 12, 73, 1058, 9, 73, 1, 74, 1, 74, 1, 74,
+    1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 3, 74, 1070, 8, 74, 1, 74, 1, 74, 1, 74, 1, 74,
+    1, 74, 5, 74, 1077, 8, 74, 10, 74, 12, 74, 1080, 9, 74, 1, 75, 1, 75, 3, 75, 1084, 8, 75, 1, 76,
+    1, 76, 1, 77, 1, 77, 1, 77, 1, 77, 1, 78, 1, 78, 3, 78, 1094, 8, 78, 1, 79, 1, 79, 1, 79, 1, 80,
+    1, 80, 1, 80, 1, 81, 1, 81, 1, 81, 1, 81, 1, 82, 1, 82, 1, 82, 1, 82, 1, 83, 1, 83, 1, 83, 1,
+    83, 1, 84, 1, 84, 1, 84, 1, 84, 1, 85, 1, 85, 1, 85, 5, 85, 1121, 8, 85, 10, 85, 12, 85, 1124,
+    9, 85, 1, 86, 1, 86, 1, 86, 1, 86, 1, 87, 1, 87, 1, 87, 3, 87, 1133, 8, 87, 1, 87, 1, 87, 1, 88,
     1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1, 88, 1,
-    88, 3, 88, 1152, 8, 88, 1, 89, 1, 89, 1, 89, 3, 89, 1157, 8, 89, 1, 89, 1, 89, 1, 90, 1, 90, 3,
-    90, 1163, 8, 90, 1, 90, 1, 90, 1, 90, 1, 91, 1, 91, 1, 91, 1, 91, 1, 91, 5, 91, 1173, 8, 91, 10,
-    91, 12, 91, 1176, 9, 91, 1, 91, 1, 91, 1, 92, 1, 92, 1, 92, 1, 92, 1, 92, 1, 92, 5, 92, 1186, 8,
-    92, 10, 92, 12, 92, 1189, 9, 92, 1, 92, 1, 92, 1, 92, 1, 92, 1, 92, 1, 93, 1, 93, 1, 93, 1, 93,
-    1, 93, 4, 93, 1201, 8, 93, 11, 93, 12, 93, 1202, 1, 93, 1, 93, 1, 94, 1, 94, 1, 94, 1, 94, 1,
-    94, 1, 94, 0, 3, 92, 146, 148, 95, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30,
-    32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78,
-    80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120,
-    122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158,
-    160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 0, 0, 1333, 0, 191,
-    1, 0, 0, 0, 2, 211, 1, 0, 0, 0, 4, 224, 1, 0, 0, 0, 6, 227, 1, 0, 0, 0, 8, 249, 1, 0, 0, 0, 10,
-    254, 1, 0, 0, 0, 12, 284, 1, 0, 0, 0, 14, 322, 1, 0, 0, 0, 16, 325, 1, 0, 0, 0, 18, 354, 1, 0,
-    0, 0, 20, 365, 1, 0, 0, 0, 22, 386, 1, 0, 0, 0, 24, 418, 1, 0, 0, 0, 26, 421, 1, 0, 0, 0, 28,
-    455, 1, 0, 0, 0, 30, 458, 1, 0, 0, 0, 32, 463, 1, 0, 0, 0, 34, 466, 1, 0, 0, 0, 36, 483, 1, 0,
-    0, 0, 38, 494, 1, 0, 0, 0, 40, 497, 1, 0, 0, 0, 42, 506, 1, 0, 0, 0, 44, 515, 1, 0, 0, 0, 46,
+    88, 1, 88, 3, 88, 1153, 8, 88, 1, 89, 1, 89, 1, 89, 3, 89, 1158, 8, 89, 1, 89, 1, 89, 1, 90, 1,
+    90, 3, 90, 1164, 8, 90, 1, 90, 1, 90, 1, 90, 1, 91, 1, 91, 1, 91, 1, 91, 1, 91, 5, 91, 1174, 8,
+    91, 10, 91, 12, 91, 1177, 9, 91, 1, 91, 1, 91, 1, 92, 1, 92, 1, 92, 1, 92, 1, 92, 1, 92, 5, 92,
+    1187, 8, 92, 10, 92, 12, 92, 1190, 9, 92, 1, 92, 1, 92, 1, 92, 1, 92, 1, 92, 1, 93, 1, 93, 1,
+    93, 1, 93, 1, 93, 4, 93, 1202, 8, 93, 11, 93, 12, 93, 1203, 1, 93, 1, 93, 1, 94, 1, 94, 1, 94,
+    1, 94, 1, 94, 1, 94, 0, 3, 92, 146, 148, 95, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26,
+    28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74,
+    76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116,
+    118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154,
+    156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 0, 0, 1334,
+    0, 191, 1, 0, 0, 0, 2, 211, 1, 0, 0, 0, 4, 224, 1, 0, 0, 0, 6, 227, 1, 0, 0, 0, 8, 249, 1, 0, 0,
+    0, 10, 254, 1, 0, 0, 0, 12, 284, 1, 0, 0, 0, 14, 322, 1, 0, 0, 0, 16, 325, 1, 0, 0, 0, 18, 354,
+    1, 0, 0, 0, 20, 365, 1, 0, 0, 0, 22, 386, 1, 0, 0, 0, 24, 418, 1, 0, 0, 0, 26, 421, 1, 0, 0, 0,
+    28, 455, 1, 0, 0, 0, 30, 458, 1, 0, 0, 0, 32, 463, 1, 0, 0, 0, 34, 466, 1, 0, 0, 0, 36, 483, 1,
+    0, 0, 0, 38, 494, 1, 0, 0, 0, 40, 497, 1, 0, 0, 0, 42, 506, 1, 0, 0, 0, 44, 515, 1, 0, 0, 0, 46,
     543, 1, 0, 0, 0, 48, 547, 1, 0, 0, 0, 50, 566, 1, 0, 0, 0, 52, 584, 1, 0, 0, 0, 54, 606, 1, 0,
     0, 0, 56, 630, 1, 0, 0, 0, 58, 639, 1, 0, 0, 0, 60, 662, 1, 0, 0, 0, 62, 666, 1, 0, 0, 0, 64,
     687, 1, 0, 0, 0, 66, 701, 1, 0, 0, 0, 68, 704, 1, 0, 0, 0, 70, 719, 1, 0, 0, 0, 72, 727, 1, 0,
@@ -5830,16 +5830,16 @@ export class PythonParser extends antlr.Parser {
     812, 1, 0, 0, 0, 84, 841, 1, 0, 0, 0, 86, 863, 1, 0, 0, 0, 88, 887, 1, 0, 0, 0, 90, 889, 1, 0,
     0, 0, 92, 896, 1, 0, 0, 0, 94, 905, 1, 0, 0, 0, 96, 907, 1, 0, 0, 0, 98, 909, 1, 0, 0, 0, 100,
     918, 1, 0, 0, 0, 102, 924, 1, 0, 0, 0, 104, 926, 1, 0, 0, 0, 106, 936, 1, 0, 0, 0, 108, 938, 1,
-    0, 0, 0, 110, 946, 1, 0, 0, 0, 112, 953, 1, 0, 0, 0, 114, 961, 1, 0, 0, 0, 116, 965, 1, 0, 0, 0,
-    118, 977, 1, 0, 0, 0, 120, 979, 1, 0, 0, 0, 122, 981, 1, 0, 0, 0, 124, 989, 1, 0, 0, 0, 126,
-    993, 1, 0, 0, 0, 128, 998, 1, 0, 0, 0, 130, 1000, 1, 0, 0, 0, 132, 1002, 1, 0, 0, 0, 134, 1004,
-    1, 0, 0, 0, 136, 1015, 1, 0, 0, 0, 138, 1018, 1, 0, 0, 0, 140, 1022, 1, 0, 0, 0, 142, 1026, 1,
-    0, 0, 0, 144, 1030, 1, 0, 0, 0, 146, 1038, 1, 0, 0, 0, 148, 1068, 1, 0, 0, 0, 150, 1082, 1, 0,
-    0, 0, 152, 1084, 1, 0, 0, 0, 154, 1086, 1, 0, 0, 0, 156, 1092, 1, 0, 0, 0, 158, 1094, 1, 0, 0,
-    0, 160, 1097, 1, 0, 0, 0, 162, 1100, 1, 0, 0, 0, 164, 1104, 1, 0, 0, 0, 166, 1108, 1, 0, 0, 0,
-    168, 1112, 1, 0, 0, 0, 170, 1116, 1, 0, 0, 0, 172, 1124, 1, 0, 0, 0, 174, 1128, 1, 0, 0, 0, 176,
-    1151, 1, 0, 0, 0, 178, 1153, 1, 0, 0, 0, 180, 1162, 1, 0, 0, 0, 182, 1167, 1, 0, 0, 0, 184,
-    1179, 1, 0, 0, 0, 186, 1195, 1, 0, 0, 0, 188, 1206, 1, 0, 0, 0, 190, 192, 3, 30, 15, 0, 191,
+    0, 0, 0, 110, 946, 1, 0, 0, 0, 112, 954, 1, 0, 0, 0, 114, 962, 1, 0, 0, 0, 116, 966, 1, 0, 0, 0,
+    118, 978, 1, 0, 0, 0, 120, 980, 1, 0, 0, 0, 122, 982, 1, 0, 0, 0, 124, 990, 1, 0, 0, 0, 126,
+    994, 1, 0, 0, 0, 128, 999, 1, 0, 0, 0, 130, 1001, 1, 0, 0, 0, 132, 1003, 1, 0, 0, 0, 134, 1005,
+    1, 0, 0, 0, 136, 1016, 1, 0, 0, 0, 138, 1019, 1, 0, 0, 0, 140, 1023, 1, 0, 0, 0, 142, 1027, 1,
+    0, 0, 0, 144, 1031, 1, 0, 0, 0, 146, 1039, 1, 0, 0, 0, 148, 1069, 1, 0, 0, 0, 150, 1083, 1, 0,
+    0, 0, 152, 1085, 1, 0, 0, 0, 154, 1087, 1, 0, 0, 0, 156, 1093, 1, 0, 0, 0, 158, 1095, 1, 0, 0,
+    0, 160, 1098, 1, 0, 0, 0, 162, 1101, 1, 0, 0, 0, 164, 1105, 1, 0, 0, 0, 166, 1109, 1, 0, 0, 0,
+    168, 1113, 1, 0, 0, 0, 170, 1117, 1, 0, 0, 0, 172, 1125, 1, 0, 0, 0, 174, 1129, 1, 0, 0, 0, 176,
+    1152, 1, 0, 0, 0, 178, 1154, 1, 0, 0, 0, 180, 1163, 1, 0, 0, 0, 182, 1168, 1, 0, 0, 0, 184,
+    1180, 1, 0, 0, 0, 186, 1196, 1, 0, 0, 0, 188, 1207, 1, 0, 0, 0, 190, 192, 3, 30, 15, 0, 191,
     190, 1, 0, 0, 0, 191, 192, 1, 0, 0, 0, 192, 196, 1, 0, 0, 0, 193, 195, 3, 4, 2, 0, 194, 193, 1,
     0, 0, 0, 195, 198, 1, 0, 0, 0, 196, 194, 1, 0, 0, 0, 196, 197, 1, 0, 0, 0, 197, 200, 1, 0, 0, 0,
     198, 196, 1, 0, 0, 0, 199, 201, 3, 8, 4, 0, 200, 199, 1, 0, 0, 0, 200, 201, 1, 0, 0, 0, 201,
@@ -6057,97 +6057,97 @@ export class PythonParser extends antlr.Parser {
     934, 937, 3, 188, 94, 0, 935, 937, 3, 146, 73, 0, 936, 934, 1, 0, 0, 0, 936, 935, 1, 0, 0, 0,
     937, 107, 1, 0, 0, 0, 938, 943, 3, 180, 90, 0, 939, 940, 5, 82, 0, 0, 940, 942, 3, 180, 90, 0,
     941, 939, 1, 0, 0, 0, 942, 945, 1, 0, 0, 0, 943, 941, 1, 0, 0, 0, 943, 944, 1, 0, 0, 0, 944,
-    109, 1, 0, 0, 0, 945, 943, 1, 0, 0, 0, 946, 949, 3, 88, 44, 0, 947, 948, 5, 82, 0, 0, 948, 950,
-    3, 88, 44, 0, 949, 947, 1, 0, 0, 0, 950, 951, 1, 0, 0, 0, 951, 949, 1, 0, 0, 0, 951, 952, 1, 0,
-    0, 0, 952, 111, 1, 0, 0, 0, 953, 958, 3, 146, 73, 0, 954, 955, 5, 82, 0, 0, 955, 957, 3, 146,
-    73, 0, 956, 954, 1, 0, 0, 0, 957, 960, 1, 0, 0, 0, 958, 956, 1, 0, 0, 0, 958, 959, 1, 0, 0, 0,
-    959, 113, 1, 0, 0, 0, 960, 958, 1, 0, 0, 0, 961, 962, 3, 88, 44, 0, 962, 963, 5, 74, 0, 0, 963,
-    964, 3, 128, 64, 0, 964, 115, 1, 0, 0, 0, 965, 970, 3, 114, 57, 0, 966, 967, 5, 94, 0, 0, 967,
-    969, 3, 114, 57, 0, 968, 966, 1, 0, 0, 0, 969, 972, 1, 0, 0, 0, 970, 968, 1, 0, 0, 0, 970, 971,
-    1, 0, 0, 0, 971, 117, 1, 0, 0, 0, 972, 970, 1, 0, 0, 0, 973, 978, 3, 186, 93, 0, 974, 978, 3,
-    100, 50, 0, 975, 978, 3, 182, 91, 0, 976, 978, 3, 184, 92, 0, 977, 973, 1, 0, 0, 0, 977, 974, 1,
-    0, 0, 0, 977, 975, 1, 0, 0, 0, 977, 976, 1, 0, 0, 0, 978, 119, 1, 0, 0, 0, 979, 980, 3, 146, 73,
-    0, 980, 121, 1, 0, 0, 0, 981, 982, 3, 146, 73, 0, 982, 123, 1, 0, 0, 0, 983, 990, 3, 126, 63, 0,
-    984, 990, 3, 128, 64, 0, 985, 990, 3, 130, 65, 0, 986, 990, 3, 132, 66, 0, 987, 990, 3, 134, 67,
-    0, 988, 990, 3, 142, 71, 0, 989, 983, 1, 0, 0, 0, 989, 984, 1, 0, 0, 0, 989, 985, 1, 0, 0, 0,
-    989, 986, 1, 0, 0, 0, 989, 987, 1, 0, 0, 0, 989, 988, 1, 0, 0, 0, 990, 125, 1, 0, 0, 0, 991,
-    994, 5, 59, 0, 0, 992, 994, 5, 60, 0, 0, 993, 991, 1, 0, 0, 0, 993, 992, 1, 0, 0, 0, 994, 127,
-    1, 0, 0, 0, 995, 999, 5, 100, 0, 0, 996, 999, 5, 98, 0, 0, 997, 999, 5, 99, 0, 0, 998, 995, 1,
-    0, 0, 0, 998, 996, 1, 0, 0, 0, 998, 997, 1, 0, 0, 0, 999, 129, 1, 0, 0, 0, 1000, 1001, 5, 101,
-    0, 0, 1001, 131, 1, 0, 0, 0, 1002, 1003, 5, 103, 0, 0, 1003, 133, 1, 0, 0, 0, 1004, 1008, 5,
-    102, 0, 0, 1005, 1007, 3, 136, 68, 0, 1006, 1005, 1, 0, 0, 0, 1007, 1010, 1, 0, 0, 0, 1008,
-    1006, 1, 0, 0, 0, 1008, 1009, 1, 0, 0, 0, 1009, 1011, 1, 0, 0, 0, 1010, 1008, 1, 0, 0, 0, 1011,
-    1012, 5, 92, 0, 0, 1012, 135, 1, 0, 0, 0, 1013, 1016, 3, 138, 69, 0, 1014, 1016, 3, 140, 70, 0,
-    1015, 1013, 1, 0, 0, 0, 1015, 1014, 1, 0, 0, 0, 1016, 137, 1, 0, 0, 0, 1017, 1019, 5, 127, 0, 0,
-    1018, 1017, 1, 0, 0, 0, 1019, 1020, 1, 0, 0, 0, 1020, 1018, 1, 0, 0, 0, 1020, 1021, 1, 0, 0, 0,
-    1021, 139, 1, 0, 0, 0, 1022, 1023, 5, 75, 0, 0, 1023, 1024, 3, 146, 73, 0, 1024, 1025, 5, 76, 0,
-    0, 1025, 141, 1, 0, 0, 0, 1026, 1027, 3, 100, 50, 0, 1027, 1028, 5, 81, 0, 0, 1028, 1029, 3, 90,
-    45, 0, 1029, 143, 1, 0, 0, 0, 1030, 1031, 5, 77, 0, 0, 1031, 1032, 3, 146, 73, 0, 1032, 1033, 5,
-    78, 0, 0, 1033, 145, 1, 0, 0, 0, 1034, 1035, 6, 73, -1, 0, 1035, 1039, 3, 178, 89, 0, 1036,
-    1039, 3, 148, 74, 0, 1037, 1039, 3, 162, 81, 0, 1038, 1034, 1, 0, 0, 0, 1038, 1036, 1, 0, 0, 0,
-    1038, 1037, 1, 0, 0, 0, 1039, 1055, 1, 0, 0, 0, 1040, 1041, 10, 1, 0, 0, 1041, 1042, 5, 5, 0, 0,
-    1042, 1047, 3, 146, 73, 0, 1043, 1044, 5, 2, 0, 0, 1044, 1046, 3, 146, 73, 0, 1045, 1043, 1, 0,
-    0, 0, 1046, 1049, 1, 0, 0, 0, 1047, 1045, 1, 0, 0, 0, 1047, 1048, 1, 0, 0, 0, 1048, 1050, 1, 0,
-    0, 0, 1049, 1047, 1, 0, 0, 0, 1050, 1051, 5, 3, 0, 0, 1051, 1052, 3, 146, 73, 2, 1052, 1054, 1,
-    0, 0, 0, 1053, 1040, 1, 0, 0, 0, 1054, 1057, 1, 0, 0, 0, 1055, 1053, 1, 0, 0, 0, 1055, 1056, 1,
-    0, 0, 0, 1056, 147, 1, 0, 0, 0, 1057, 1055, 1, 0, 0, 0, 1058, 1059, 6, 74, -1, 0, 1059, 1069, 3,
-    152, 76, 0, 1060, 1069, 3, 154, 77, 0, 1061, 1069, 3, 156, 78, 0, 1062, 1069, 3, 124, 62, 0,
-    1063, 1069, 3, 164, 82, 0, 1064, 1069, 3, 168, 84, 0, 1065, 1069, 3, 166, 83, 0, 1066, 1069, 3,
-    90, 45, 0, 1067, 1069, 3, 174, 87, 0, 1068, 1058, 1, 0, 0, 0, 1068, 1060, 1, 0, 0, 0, 1068,
-    1061, 1, 0, 0, 0, 1068, 1062, 1, 0, 0, 0, 1068, 1063, 1, 0, 0, 0, 1068, 1064, 1, 0, 0, 0, 1068,
-    1065, 1, 0, 0, 0, 1068, 1066, 1, 0, 0, 0, 1068, 1067, 1, 0, 0, 0, 1069, 1077, 1, 0, 0, 0, 1070,
-    1071, 10, 2, 0, 0, 1071, 1076, 3, 144, 72, 0, 1072, 1073, 10, 1, 0, 0, 1073, 1074, 5, 81, 0, 0,
-    1074, 1076, 3, 150, 75, 0, 1075, 1070, 1, 0, 0, 0, 1075, 1072, 1, 0, 0, 0, 1076, 1079, 1, 0, 0,
-    0, 1077, 1075, 1, 0, 0, 0, 1077, 1078, 1, 0, 0, 0, 1078, 149, 1, 0, 0, 0, 1079, 1077, 1, 0, 0,
-    0, 1080, 1083, 3, 90, 45, 0, 1081, 1083, 3, 174, 87, 0, 1082, 1080, 1, 0, 0, 0, 1082, 1081, 1,
-    0, 0, 0, 1083, 151, 1, 0, 0, 0, 1084, 1085, 5, 73, 0, 0, 1085, 153, 1, 0, 0, 0, 1086, 1087, 5,
-    79, 0, 0, 1087, 1088, 3, 146, 73, 0, 1088, 1089, 5, 80, 0, 0, 1089, 155, 1, 0, 0, 0, 1090, 1093,
-    3, 158, 79, 0, 1091, 1093, 3, 160, 80, 0, 1092, 1090, 1, 0, 0, 0, 1092, 1091, 1, 0, 0, 0, 1093,
-    157, 1, 0, 0, 0, 1094, 1095, 5, 85, 0, 0, 1095, 1096, 3, 148, 74, 0, 1096, 159, 1, 0, 0, 0,
-    1097, 1098, 5, 63, 0, 0, 1098, 1099, 3, 148, 74, 0, 1099, 161, 1, 0, 0, 0, 1100, 1101, 3, 148,
-    74, 0, 1101, 1102, 3, 176, 88, 0, 1102, 1103, 3, 146, 73, 0, 1103, 163, 1, 0, 0, 0, 1104, 1105,
-    5, 77, 0, 0, 1105, 1106, 3, 112, 56, 0, 1106, 1107, 5, 78, 0, 0, 1107, 165, 1, 0, 0, 0, 1108,
-    1109, 5, 79, 0, 0, 1109, 1110, 3, 112, 56, 0, 1110, 1111, 5, 80, 0, 0, 1111, 167, 1, 0, 0, 0,
-    1112, 1113, 5, 75, 0, 0, 1113, 1114, 3, 170, 85, 0, 1114, 1115, 5, 76, 0, 0, 1115, 169, 1, 0, 0,
-    0, 1116, 1121, 3, 172, 86, 0, 1117, 1118, 5, 82, 0, 0, 1118, 1120, 3, 172, 86, 0, 1119, 1117, 1,
-    0, 0, 0, 1120, 1123, 1, 0, 0, 0, 1121, 1119, 1, 0, 0, 0, 1121, 1122, 1, 0, 0, 0, 1122, 171, 1,
-    0, 0, 0, 1123, 1121, 1, 0, 0, 0, 1124, 1125, 3, 146, 73, 0, 1125, 1126, 5, 83, 0, 0, 1126, 1127,
-    3, 146, 73, 0, 1127, 173, 1, 0, 0, 0, 1128, 1129, 3, 94, 47, 0, 1129, 1131, 5, 79, 0, 0, 1130,
-    1132, 3, 104, 52, 0, 1131, 1130, 1, 0, 0, 0, 1131, 1132, 1, 0, 0, 0, 1132, 1133, 1, 0, 0, 0,
-    1133, 1134, 5, 80, 0, 0, 1134, 175, 1, 0, 0, 0, 1135, 1152, 5, 64, 0, 0, 1136, 1152, 5, 65, 0,
-    0, 1137, 1152, 5, 66, 0, 0, 1138, 1152, 5, 67, 0, 0, 1139, 1152, 5, 89, 0, 0, 1140, 1152, 5, 88,
-    0, 0, 1141, 1152, 5, 91, 0, 0, 1142, 1152, 5, 90, 0, 0, 1143, 1152, 5, 86, 0, 0, 1144, 1152, 5,
-    87, 0, 0, 1145, 1152, 5, 84, 0, 0, 1146, 1152, 5, 85, 0, 0, 1147, 1152, 5, 61, 0, 0, 1148, 1152,
-    5, 62, 0, 0, 1149, 1152, 5, 68, 0, 0, 1150, 1152, 5, 70, 0, 0, 1151, 1135, 1, 0, 0, 0, 1151,
-    1136, 1, 0, 0, 0, 1151, 1137, 1, 0, 0, 0, 1151, 1138, 1, 0, 0, 0, 1151, 1139, 1, 0, 0, 0, 1151,
-    1140, 1, 0, 0, 0, 1151, 1141, 1, 0, 0, 0, 1151, 1142, 1, 0, 0, 0, 1151, 1143, 1, 0, 0, 0, 1151,
-    1144, 1, 0, 0, 0, 1151, 1145, 1, 0, 0, 0, 1151, 1146, 1, 0, 0, 0, 1151, 1147, 1, 0, 0, 0, 1151,
-    1148, 1, 0, 0, 0, 1151, 1149, 1, 0, 0, 0, 1151, 1150, 1, 0, 0, 0, 1152, 177, 1, 0, 0, 0, 1153,
-    1154, 3, 118, 59, 0, 1154, 1156, 5, 79, 0, 0, 1155, 1157, 3, 104, 52, 0, 1156, 1155, 1, 0, 0, 0,
-    1156, 1157, 1, 0, 0, 0, 1157, 1158, 1, 0, 0, 0, 1158, 1159, 5, 80, 0, 0, 1159, 179, 1, 0, 0, 0,
-    1160, 1163, 3, 88, 44, 0, 1161, 1163, 5, 73, 0, 0, 1162, 1160, 1, 0, 0, 0, 1162, 1161, 1, 0, 0,
-    0, 1163, 1164, 1, 0, 0, 0, 1164, 1165, 5, 83, 0, 0, 1165, 1166, 3, 118, 59, 0, 1166, 181, 1, 0,
-    0, 0, 1167, 1168, 3, 100, 50, 0, 1168, 1169, 5, 77, 0, 0, 1169, 1174, 3, 118, 59, 0, 1170, 1171,
-    5, 82, 0, 0, 1171, 1173, 3, 118, 59, 0, 1172, 1170, 1, 0, 0, 0, 1173, 1176, 1, 0, 0, 0, 1174,
-    1172, 1, 0, 0, 0, 1174, 1175, 1, 0, 0, 0, 1175, 1177, 1, 0, 0, 0, 1176, 1174, 1, 0, 0, 0, 1177,
-    1178, 5, 78, 0, 0, 1178, 183, 1, 0, 0, 0, 1179, 1180, 5, 58, 0, 0, 1180, 1181, 5, 77, 0, 0,
-    1181, 1182, 5, 77, 0, 0, 1182, 1187, 3, 118, 59, 0, 1183, 1184, 5, 82, 0, 0, 1184, 1186, 3, 118,
-    59, 0, 1185, 1183, 1, 0, 0, 0, 1186, 1189, 1, 0, 0, 0, 1187, 1185, 1, 0, 0, 0, 1187, 1188, 1, 0,
-    0, 0, 1188, 1190, 1, 0, 0, 0, 1189, 1187, 1, 0, 0, 0, 1190, 1191, 5, 78, 0, 0, 1191, 1192, 5,
-    82, 0, 0, 1192, 1193, 3, 118, 59, 0, 1193, 1194, 5, 78, 0, 0, 1194, 185, 1, 0, 0, 0, 1195, 1196,
-    5, 51, 0, 0, 1196, 1197, 5, 77, 0, 0, 1197, 1200, 3, 118, 59, 0, 1198, 1199, 5, 82, 0, 0, 1199,
-    1201, 3, 118, 59, 0, 1200, 1198, 1, 0, 0, 0, 1201, 1202, 1, 0, 0, 0, 1202, 1200, 1, 0, 0, 0,
-    1202, 1203, 1, 0, 0, 0, 1203, 1204, 1, 0, 0, 0, 1204, 1205, 5, 78, 0, 0, 1205, 187, 1, 0, 0, 0,
-    1206, 1207, 5, 7, 0, 0, 1207, 1208, 3, 108, 54, 0, 1208, 1209, 5, 83, 0, 0, 1209, 1210, 3, 146,
-    73, 0, 1210, 189, 1, 0, 0, 0, 146, 191, 196, 200, 205, 213, 224, 227, 240, 245, 254, 260, 267,
-    273, 279, 284, 304, 310, 315, 322, 325, 331, 338, 344, 349, 354, 360, 365, 374, 381, 386, 394,
-    398, 405, 410, 418, 421, 428, 434, 440, 445, 455, 458, 468, 483, 494, 497, 506, 515, 521, 528,
-    532, 536, 543, 547, 553, 559, 563, 566, 571, 577, 581, 584, 590, 596, 601, 606, 614, 620, 625,
-    630, 634, 639, 644, 651, 655, 662, 666, 674, 680, 684, 687, 695, 701, 704, 715, 722, 729, 736,
-    739, 745, 752, 755, 761, 768, 774, 777, 782, 788, 795, 801, 807, 812, 818, 825, 831, 836, 841,
-    849, 858, 863, 871, 878, 883, 896, 902, 918, 924, 931, 936, 943, 951, 958, 970, 977, 989, 993,
-    998, 1008, 1015, 1020, 1038, 1047, 1055, 1068, 1075, 1077, 1082, 1092, 1121, 1131, 1151, 1156,
-    1162, 1174, 1187, 1202,
+    109, 1, 0, 0, 0, 945, 943, 1, 0, 0, 0, 946, 951, 3, 88, 44, 0, 947, 948, 5, 82, 0, 0, 948, 950,
+    3, 88, 44, 0, 949, 947, 1, 0, 0, 0, 950, 953, 1, 0, 0, 0, 951, 949, 1, 0, 0, 0, 951, 952, 1, 0,
+    0, 0, 952, 111, 1, 0, 0, 0, 953, 951, 1, 0, 0, 0, 954, 959, 3, 146, 73, 0, 955, 956, 5, 82, 0,
+    0, 956, 958, 3, 146, 73, 0, 957, 955, 1, 0, 0, 0, 958, 961, 1, 0, 0, 0, 959, 957, 1, 0, 0, 0,
+    959, 960, 1, 0, 0, 0, 960, 113, 1, 0, 0, 0, 961, 959, 1, 0, 0, 0, 962, 963, 3, 88, 44, 0, 963,
+    964, 5, 74, 0, 0, 964, 965, 3, 128, 64, 0, 965, 115, 1, 0, 0, 0, 966, 971, 3, 114, 57, 0, 967,
+    968, 5, 94, 0, 0, 968, 970, 3, 114, 57, 0, 969, 967, 1, 0, 0, 0, 970, 973, 1, 0, 0, 0, 971, 969,
+    1, 0, 0, 0, 971, 972, 1, 0, 0, 0, 972, 117, 1, 0, 0, 0, 973, 971, 1, 0, 0, 0, 974, 979, 3, 186,
+    93, 0, 975, 979, 3, 100, 50, 0, 976, 979, 3, 182, 91, 0, 977, 979, 3, 184, 92, 0, 978, 974, 1,
+    0, 0, 0, 978, 975, 1, 0, 0, 0, 978, 976, 1, 0, 0, 0, 978, 977, 1, 0, 0, 0, 979, 119, 1, 0, 0, 0,
+    980, 981, 3, 146, 73, 0, 981, 121, 1, 0, 0, 0, 982, 983, 3, 146, 73, 0, 983, 123, 1, 0, 0, 0,
+    984, 991, 3, 126, 63, 0, 985, 991, 3, 128, 64, 0, 986, 991, 3, 130, 65, 0, 987, 991, 3, 132, 66,
+    0, 988, 991, 3, 134, 67, 0, 989, 991, 3, 142, 71, 0, 990, 984, 1, 0, 0, 0, 990, 985, 1, 0, 0, 0,
+    990, 986, 1, 0, 0, 0, 990, 987, 1, 0, 0, 0, 990, 988, 1, 0, 0, 0, 990, 989, 1, 0, 0, 0, 991,
+    125, 1, 0, 0, 0, 992, 995, 5, 59, 0, 0, 993, 995, 5, 60, 0, 0, 994, 992, 1, 0, 0, 0, 994, 993,
+    1, 0, 0, 0, 995, 127, 1, 0, 0, 0, 996, 1000, 5, 100, 0, 0, 997, 1000, 5, 98, 0, 0, 998, 1000, 5,
+    99, 0, 0, 999, 996, 1, 0, 0, 0, 999, 997, 1, 0, 0, 0, 999, 998, 1, 0, 0, 0, 1000, 129, 1, 0, 0,
+    0, 1001, 1002, 5, 101, 0, 0, 1002, 131, 1, 0, 0, 0, 1003, 1004, 5, 103, 0, 0, 1004, 133, 1, 0,
+    0, 0, 1005, 1009, 5, 102, 0, 0, 1006, 1008, 3, 136, 68, 0, 1007, 1006, 1, 0, 0, 0, 1008, 1011,
+    1, 0, 0, 0, 1009, 1007, 1, 0, 0, 0, 1009, 1010, 1, 0, 0, 0, 1010, 1012, 1, 0, 0, 0, 1011, 1009,
+    1, 0, 0, 0, 1012, 1013, 5, 92, 0, 0, 1013, 135, 1, 0, 0, 0, 1014, 1017, 3, 138, 69, 0, 1015,
+    1017, 3, 140, 70, 0, 1016, 1014, 1, 0, 0, 0, 1016, 1015, 1, 0, 0, 0, 1017, 137, 1, 0, 0, 0,
+    1018, 1020, 5, 127, 0, 0, 1019, 1018, 1, 0, 0, 0, 1020, 1021, 1, 0, 0, 0, 1021, 1019, 1, 0, 0,
+    0, 1021, 1022, 1, 0, 0, 0, 1022, 139, 1, 0, 0, 0, 1023, 1024, 5, 75, 0, 0, 1024, 1025, 3, 146,
+    73, 0, 1025, 1026, 5, 76, 0, 0, 1026, 141, 1, 0, 0, 0, 1027, 1028, 3, 100, 50, 0, 1028, 1029, 5,
+    81, 0, 0, 1029, 1030, 3, 90, 45, 0, 1030, 143, 1, 0, 0, 0, 1031, 1032, 5, 77, 0, 0, 1032, 1033,
+    3, 146, 73, 0, 1033, 1034, 5, 78, 0, 0, 1034, 145, 1, 0, 0, 0, 1035, 1036, 6, 73, -1, 0, 1036,
+    1040, 3, 178, 89, 0, 1037, 1040, 3, 148, 74, 0, 1038, 1040, 3, 162, 81, 0, 1039, 1035, 1, 0, 0,
+    0, 1039, 1037, 1, 0, 0, 0, 1039, 1038, 1, 0, 0, 0, 1040, 1056, 1, 0, 0, 0, 1041, 1042, 10, 1, 0,
+    0, 1042, 1043, 5, 5, 0, 0, 1043, 1048, 3, 146, 73, 0, 1044, 1045, 5, 2, 0, 0, 1045, 1047, 3,
+    146, 73, 0, 1046, 1044, 1, 0, 0, 0, 1047, 1050, 1, 0, 0, 0, 1048, 1046, 1, 0, 0, 0, 1048, 1049,
+    1, 0, 0, 0, 1049, 1051, 1, 0, 0, 0, 1050, 1048, 1, 0, 0, 0, 1051, 1052, 5, 3, 0, 0, 1052, 1053,
+    3, 146, 73, 2, 1053, 1055, 1, 0, 0, 0, 1054, 1041, 1, 0, 0, 0, 1055, 1058, 1, 0, 0, 0, 1056,
+    1054, 1, 0, 0, 0, 1056, 1057, 1, 0, 0, 0, 1057, 147, 1, 0, 0, 0, 1058, 1056, 1, 0, 0, 0, 1059,
+    1060, 6, 74, -1, 0, 1060, 1070, 3, 152, 76, 0, 1061, 1070, 3, 154, 77, 0, 1062, 1070, 3, 156,
+    78, 0, 1063, 1070, 3, 124, 62, 0, 1064, 1070, 3, 164, 82, 0, 1065, 1070, 3, 168, 84, 0, 1066,
+    1070, 3, 166, 83, 0, 1067, 1070, 3, 90, 45, 0, 1068, 1070, 3, 174, 87, 0, 1069, 1059, 1, 0, 0,
+    0, 1069, 1061, 1, 0, 0, 0, 1069, 1062, 1, 0, 0, 0, 1069, 1063, 1, 0, 0, 0, 1069, 1064, 1, 0, 0,
+    0, 1069, 1065, 1, 0, 0, 0, 1069, 1066, 1, 0, 0, 0, 1069, 1067, 1, 0, 0, 0, 1069, 1068, 1, 0, 0,
+    0, 1070, 1078, 1, 0, 0, 0, 1071, 1072, 10, 2, 0, 0, 1072, 1077, 3, 144, 72, 0, 1073, 1074, 10,
+    1, 0, 0, 1074, 1075, 5, 81, 0, 0, 1075, 1077, 3, 150, 75, 0, 1076, 1071, 1, 0, 0, 0, 1076, 1073,
+    1, 0, 0, 0, 1077, 1080, 1, 0, 0, 0, 1078, 1076, 1, 0, 0, 0, 1078, 1079, 1, 0, 0, 0, 1079, 149,
+    1, 0, 0, 0, 1080, 1078, 1, 0, 0, 0, 1081, 1084, 3, 90, 45, 0, 1082, 1084, 3, 174, 87, 0, 1083,
+    1081, 1, 0, 0, 0, 1083, 1082, 1, 0, 0, 0, 1084, 151, 1, 0, 0, 0, 1085, 1086, 5, 73, 0, 0, 1086,
+    153, 1, 0, 0, 0, 1087, 1088, 5, 79, 0, 0, 1088, 1089, 3, 146, 73, 0, 1089, 1090, 5, 80, 0, 0,
+    1090, 155, 1, 0, 0, 0, 1091, 1094, 3, 158, 79, 0, 1092, 1094, 3, 160, 80, 0, 1093, 1091, 1, 0,
+    0, 0, 1093, 1092, 1, 0, 0, 0, 1094, 157, 1, 0, 0, 0, 1095, 1096, 5, 85, 0, 0, 1096, 1097, 3,
+    148, 74, 0, 1097, 159, 1, 0, 0, 0, 1098, 1099, 5, 63, 0, 0, 1099, 1100, 3, 148, 74, 0, 1100,
+    161, 1, 0, 0, 0, 1101, 1102, 3, 148, 74, 0, 1102, 1103, 3, 176, 88, 0, 1103, 1104, 3, 146, 73,
+    0, 1104, 163, 1, 0, 0, 0, 1105, 1106, 5, 77, 0, 0, 1106, 1107, 3, 112, 56, 0, 1107, 1108, 5, 78,
+    0, 0, 1108, 165, 1, 0, 0, 0, 1109, 1110, 5, 79, 0, 0, 1110, 1111, 3, 112, 56, 0, 1111, 1112, 5,
+    80, 0, 0, 1112, 167, 1, 0, 0, 0, 1113, 1114, 5, 75, 0, 0, 1114, 1115, 3, 170, 85, 0, 1115, 1116,
+    5, 76, 0, 0, 1116, 169, 1, 0, 0, 0, 1117, 1122, 3, 172, 86, 0, 1118, 1119, 5, 82, 0, 0, 1119,
+    1121, 3, 172, 86, 0, 1120, 1118, 1, 0, 0, 0, 1121, 1124, 1, 0, 0, 0, 1122, 1120, 1, 0, 0, 0,
+    1122, 1123, 1, 0, 0, 0, 1123, 171, 1, 0, 0, 0, 1124, 1122, 1, 0, 0, 0, 1125, 1126, 3, 146, 73,
+    0, 1126, 1127, 5, 83, 0, 0, 1127, 1128, 3, 146, 73, 0, 1128, 173, 1, 0, 0, 0, 1129, 1130, 3, 94,
+    47, 0, 1130, 1132, 5, 79, 0, 0, 1131, 1133, 3, 104, 52, 0, 1132, 1131, 1, 0, 0, 0, 1132, 1133,
+    1, 0, 0, 0, 1133, 1134, 1, 0, 0, 0, 1134, 1135, 5, 80, 0, 0, 1135, 175, 1, 0, 0, 0, 1136, 1153,
+    5, 64, 0, 0, 1137, 1153, 5, 65, 0, 0, 1138, 1153, 5, 66, 0, 0, 1139, 1153, 5, 67, 0, 0, 1140,
+    1153, 5, 89, 0, 0, 1141, 1153, 5, 88, 0, 0, 1142, 1153, 5, 91, 0, 0, 1143, 1153, 5, 90, 0, 0,
+    1144, 1153, 5, 86, 0, 0, 1145, 1153, 5, 87, 0, 0, 1146, 1153, 5, 84, 0, 0, 1147, 1153, 5, 85, 0,
+    0, 1148, 1153, 5, 61, 0, 0, 1149, 1153, 5, 62, 0, 0, 1150, 1153, 5, 68, 0, 0, 1151, 1153, 5, 70,
+    0, 0, 1152, 1136, 1, 0, 0, 0, 1152, 1137, 1, 0, 0, 0, 1152, 1138, 1, 0, 0, 0, 1152, 1139, 1, 0,
+    0, 0, 1152, 1140, 1, 0, 0, 0, 1152, 1141, 1, 0, 0, 0, 1152, 1142, 1, 0, 0, 0, 1152, 1143, 1, 0,
+    0, 0, 1152, 1144, 1, 0, 0, 0, 1152, 1145, 1, 0, 0, 0, 1152, 1146, 1, 0, 0, 0, 1152, 1147, 1, 0,
+    0, 0, 1152, 1148, 1, 0, 0, 0, 1152, 1149, 1, 0, 0, 0, 1152, 1150, 1, 0, 0, 0, 1152, 1151, 1, 0,
+    0, 0, 1153, 177, 1, 0, 0, 0, 1154, 1155, 3, 118, 59, 0, 1155, 1157, 5, 79, 0, 0, 1156, 1158, 3,
+    104, 52, 0, 1157, 1156, 1, 0, 0, 0, 1157, 1158, 1, 0, 0, 0, 1158, 1159, 1, 0, 0, 0, 1159, 1160,
+    5, 80, 0, 0, 1160, 179, 1, 0, 0, 0, 1161, 1164, 3, 88, 44, 0, 1162, 1164, 5, 73, 0, 0, 1163,
+    1161, 1, 0, 0, 0, 1163, 1162, 1, 0, 0, 0, 1164, 1165, 1, 0, 0, 0, 1165, 1166, 5, 83, 0, 0, 1166,
+    1167, 3, 118, 59, 0, 1167, 181, 1, 0, 0, 0, 1168, 1169, 3, 100, 50, 0, 1169, 1170, 5, 77, 0, 0,
+    1170, 1175, 3, 118, 59, 0, 1171, 1172, 5, 82, 0, 0, 1172, 1174, 3, 118, 59, 0, 1173, 1171, 1, 0,
+    0, 0, 1174, 1177, 1, 0, 0, 0, 1175, 1173, 1, 0, 0, 0, 1175, 1176, 1, 0, 0, 0, 1176, 1178, 1, 0,
+    0, 0, 1177, 1175, 1, 0, 0, 0, 1178, 1179, 5, 78, 0, 0, 1179, 183, 1, 0, 0, 0, 1180, 1181, 5, 58,
+    0, 0, 1181, 1182, 5, 77, 0, 0, 1182, 1183, 5, 77, 0, 0, 1183, 1188, 3, 118, 59, 0, 1184, 1185,
+    5, 82, 0, 0, 1185, 1187, 3, 118, 59, 0, 1186, 1184, 1, 0, 0, 0, 1187, 1190, 1, 0, 0, 0, 1188,
+    1186, 1, 0, 0, 0, 1188, 1189, 1, 0, 0, 0, 1189, 1191, 1, 0, 0, 0, 1190, 1188, 1, 0, 0, 0, 1191,
+    1192, 5, 78, 0, 0, 1192, 1193, 5, 82, 0, 0, 1193, 1194, 3, 118, 59, 0, 1194, 1195, 5, 78, 0, 0,
+    1195, 185, 1, 0, 0, 0, 1196, 1197, 5, 51, 0, 0, 1197, 1198, 5, 77, 0, 0, 1198, 1201, 3, 118, 59,
+    0, 1199, 1200, 5, 82, 0, 0, 1200, 1202, 3, 118, 59, 0, 1201, 1199, 1, 0, 0, 0, 1202, 1203, 1, 0,
+    0, 0, 1203, 1201, 1, 0, 0, 0, 1203, 1204, 1, 0, 0, 0, 1204, 1205, 1, 0, 0, 0, 1205, 1206, 5, 78,
+    0, 0, 1206, 187, 1, 0, 0, 0, 1207, 1208, 5, 7, 0, 0, 1208, 1209, 3, 110, 55, 0, 1209, 1210, 5,
+    83, 0, 0, 1210, 1211, 3, 146, 73, 0, 1211, 189, 1, 0, 0, 0, 146, 191, 196, 200, 205, 213, 224,
+    227, 240, 245, 254, 260, 267, 273, 279, 284, 304, 310, 315, 322, 325, 331, 338, 344, 349, 354,
+    360, 365, 374, 381, 386, 394, 398, 405, 410, 418, 421, 428, 434, 440, 445, 455, 458, 468, 483,
+    494, 497, 506, 515, 521, 528, 532, 536, 543, 547, 553, 559, 563, 566, 571, 577, 581, 584, 590,
+    596, 601, 606, 614, 620, 625, 630, 634, 639, 644, 651, 655, 662, 666, 674, 680, 684, 687, 695,
+    701, 704, 715, 722, 729, 736, 739, 745, 752, 755, 761, 768, 774, 777, 782, 788, 795, 801, 807,
+    812, 818, 825, 831, 836, 841, 849, 858, 863, 871, 878, 883, 896, 902, 918, 924, 931, 936, 943,
+    951, 959, 971, 978, 990, 994, 999, 1009, 1016, 1021, 1039, 1048, 1056, 1069, 1076, 1078, 1083,
+    1093, 1122, 1132, 1152, 1157, 1163, 1175, 1188, 1203,
   ];
 
   private static __ATN: antlr.ATN;
@@ -11586,8 +11586,8 @@ export class LambdaContext extends antlr.ParserRuleContext {
   public LAMBDA(): antlr.TerminalNode {
     return this.getToken(PythonParser.LAMBDA, 0)!;
   }
-  public paramList(): ParamListContext {
-    return this.getRuleContext(0, ParamListContext)!;
+  public identifierList(): IdentifierListContext {
+    return this.getRuleContext(0, IdentifierListContext)!;
   }
   public COLON(): antlr.TerminalNode {
     return this.getToken(PythonParser.COLON, 0)!;
