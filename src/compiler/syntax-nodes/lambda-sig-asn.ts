@@ -23,7 +23,7 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
 
   precedingNode: AstNode = EmptyAsn.Instance;
 
-  index = 0;
+  indexInEnclosingMethod = 0;
 
   enclosingMethodName = "";
 
@@ -57,35 +57,37 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
     let argIndex = 0;
     for (const arg of this.parameters) {
       if (id === arg.id) {
-        if (this.enclosingMethodName) {
-          const methodDef = searchScope.resolveSymbol(
-            this.enclosingMethodName,
-            caseSensitive,
-            this.scope,
-          );
+        const enclosingMethodDef = searchScope.resolveSymbol(
+          this.enclosingMethodName,
+          caseSensitive,
+          this.scope,
+        );
 
-          const st = methodDef.symbolType();
+        const enclosingMethodSymbolType = enclosingMethodDef.symbolType();
 
-          if (st instanceof ProcedureType || st instanceof FunctionType) {
-            if (this.index < st.parameterTypes.length) {
-              const matchingType = st.parameterTypes[this.index];
+        if (
+          enclosingMethodSymbolType instanceof ProcedureType ||
+          enclosingMethodSymbolType instanceof FunctionType
+        ) {
+          if (this.indexInEnclosingMethod < enclosingMethodSymbolType.parameterTypes.length) {
+            const matchingFuncType =
+              enclosingMethodSymbolType.parameterTypes[this.indexInEnclosingMethod];
 
-              if (matchingType instanceof FunctionType) {
-                let parameterTypes = matchingType.parameterTypes;
+            if (matchingFuncType instanceof FunctionType) {
+              let parameterTypes = matchingFuncType.parameterTypes;
 
-                if (parameterTypes.some((pt) => containsGenericType(pt)) && this.matches) {
-                  parameterTypes = parameterTypes.map((pt) => generateType(pt, this.matches!));
-                }
-
-                const parameterType = parameterTypes[argIndex];
-
-                return {
-                  symbolId: id,
-                  symbolType: () => parameterType,
-                  symbolScope: SymbolScope.parameter,
-                  symbolIsType: false,
-                };
+              if (parameterTypes.some((pt) => containsGenericType(pt)) && this.matches) {
+                parameterTypes = parameterTypes.map((pt) => generateType(pt, this.matches!));
               }
+
+              const parameterType = parameterTypes[argIndex];
+
+              return {
+                symbolId: id,
+                symbolType: () => parameterType,
+                symbolScope: SymbolScope.parameter,
+                symbolIsType: false,
+              };
             }
           }
         }

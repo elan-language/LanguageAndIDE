@@ -51,20 +51,16 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
     let index = 0;
     for (const param of this.parameters) {
       if (param instanceof LambdaAsn) {
-        const [, st] = this.getSymbolAndType();
+        const [, thisSymbolType] = this.getSymbolAndType();
 
-        if (st instanceof FunctionType || st instanceof ProcedureType) {
-          let parameterTypes = st.parameterTypes;
-
-          if (parameterTypes.some((pt) => containsGenericType(pt))) {
-            const matches = matchGenericTypes(st, this.parameters);
-            parameterTypes = parameterTypes.map((pt) => generateType(pt, matches));
-            param.matches = matches;
+        if (thisSymbolType instanceof FunctionType || thisSymbolType instanceof ProcedureType) {
+          if (thisSymbolType.parameterTypes.some((pt) => containsGenericType(pt))) {
+            param.signature.matches = matchGenericTypes(thisSymbolType, this.parameters);
           }
 
-          param.index = index;
-          param.enclosingmethodName = this.id;
-          param.precedingNode = this.precedingNode;
+          param.signature.indexInEnclosingMethod = index;
+          param.signature.enclosingMethodName = this.id;
+          param.signature.precedingNode = this.precedingNode;
         }
       }
       index++;
