@@ -208,7 +208,7 @@ export class RefLangVisitorHtml extends RefLangVisitor<string> {
   override visitLambda = (ctx: LambdaContext) => {
     const lambda = this.visit(ctx.LAMBDA()) ?? "";
     const arrow = this.visit(ctx.ARROW());
-    const params = ctx.paramList() ? this.visit(ctx.paramList()!) : "";
+    const params = ctx.identifierList() ? this.visit(ctx.identifierList()!) : "";
     return `${kw(lambda)} ${params} ${arrow} ${this.visit(ctx.expression())}`;
   };
 

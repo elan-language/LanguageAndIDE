@@ -20,7 +20,7 @@ suite("Python Lambda", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified(4, lambda x: int: x*3) 
+  printModified(4, lambda x: x*3) 
 # end main
 
 def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
@@ -63,7 +63,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified((4, 5), lambda t: tuple[int, int]: first(t)) 
+  printModified((4, 5), lambda t: first(t)) 
 # end main
 
 def first(t: tuple[int, int]) -> int: # function
@@ -117,7 +117,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified((4, 5), lambda t: tuple[int, int]: t.item_0) 
+  printModified((4, 5), lambda t: t.item_0) 
 # end main
 
 def printModified(i: tuple[int, int], f: Callable[[tuple[int, int]], int]) -> None: # procedure
@@ -393,7 +393,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified(4, lambda x: int: x.toString()) 
+  printModified(4, lambda x: x.toString()) 
 # end main
 
 def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
@@ -424,7 +424,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified("4", lambda x: int: x + 3) 
+  printModified("4", lambda x: x + 3) 
 # end main
 
 def printModified(i: str, f: Callable[[int], int]) -> None: # procedure
@@ -456,11 +456,11 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified("4", lambda x: int: x + 3) 
+  printModified("4", lambda x: x + 3) 
 # end main
 
 def main() -> None:
-  printModified(4, lambda x: int: x) 
+  printModified(4, lambda x: x) 
 # end main
 
 def printModified(i as int, f as Func<of => int>) -> None: # procedure

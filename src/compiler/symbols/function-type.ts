@@ -50,6 +50,10 @@ export class FunctionType implements SymbolType {
 
       const rt = this.returnType.isAssignableFrom(otherType.returnType);
 
+      if (this.isLambda || otherType.isLambda) {
+        return rt;
+      }
+
       return (
         rt &&
         this.parameterTypes

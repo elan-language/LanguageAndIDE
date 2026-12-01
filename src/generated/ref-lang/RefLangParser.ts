@@ -3449,10 +3449,10 @@ export class RefLangParser extends antlr.Parser {
       {
         this.state = 761;
         this.identifierDef();
-        this.state = 764;
+        this.state = 766;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        do {
+        while (_la === 83) {
           {
             {
               this.state = 762;
@@ -3461,10 +3461,10 @@ export class RefLangParser extends antlr.Parser {
               this.identifierDef();
             }
           }
-          this.state = 766;
+          this.state = 768;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
-        } while (_la === 83);
+        }
       }
     } catch (re) {
       if (re instanceof antlr.RecognitionException) {
@@ -3485,21 +3485,21 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 768;
+        this.state = 769;
         this.expression();
-        this.state = 773;
+        this.state = 774;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 83) {
           {
             {
-              this.state = 769;
-              this.match(RefLangParser.COMMA);
               this.state = 770;
+              this.match(RefLangParser.COMMA);
+              this.state = 771;
               this.expression();
             }
           }
-          this.state = 775;
+          this.state = 776;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
@@ -3520,34 +3520,34 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new TypeContext(this.context, this.state);
     this.enterRule(localContext, 110, RefLangParser.RULE_type);
     try {
-      this.state = 780;
+      this.state = 781;
       this.errorHandler.sync(this);
       switch (this.interpreter.adaptivePredict(this.tokenStream, 81, this.context)) {
         case 1:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 776;
+            this.state = 777;
             this.typeTuple();
           }
           break;
         case 2:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 777;
+            this.state = 778;
             this.typeName();
           }
           break;
         case 3:
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 778;
+            this.state = 779;
             this.typeGeneric();
           }
           break;
         case 4:
           this.enterOuterAlt(localContext, 4);
           {
-            this.state = 779;
+            this.state = 780;
             this.typeFunc();
           }
           break;
@@ -3570,7 +3570,7 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 782;
+        this.state = 783;
         this.expression();
       }
     } catch (re) {
@@ -3591,7 +3591,7 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 784;
+        this.state = 785;
         this.expression();
       }
     } catch (re) {
@@ -3610,14 +3610,14 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new LitValueContext(this.context, this.state);
     this.enterRule(localContext, 116, RefLangParser.RULE_litValue);
     try {
-      this.state = 792;
+      this.state = 793;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case RefLangParser.TRUE:
         case RefLangParser.FALSE:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 786;
+            this.state = 787;
             this.litBoolean();
           }
           break;
@@ -3626,28 +3626,28 @@ export class RefLangParser extends antlr.Parser {
         case RefLangParser.LITERAL_INTEGER:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 787;
+            this.state = 788;
             this.litInt();
           }
           break;
         case RefLangParser.LITERAL_FLOAT:
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 788;
+            this.state = 789;
             this.litFloat();
           }
           break;
         case RefLangParser.LITERAL_STRING:
           this.enterOuterAlt(localContext, 4);
           {
-            this.state = 789;
+            this.state = 790;
             this.litString();
           }
           break;
         case RefLangParser.START_INTERPOLATED_STRING:
           this.enterOuterAlt(localContext, 5);
           {
-            this.state = 790;
+            this.state = 791;
             this.interpolatedString();
           }
           break;
@@ -3660,7 +3660,7 @@ export class RefLangParser extends antlr.Parser {
         case RefLangParser.NAME_STARTING_UC:
           this.enterOuterAlt(localContext, 6);
           {
-            this.state = 791;
+            this.state = 792;
             this.enumValue();
           }
           break;
@@ -3683,14 +3683,14 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new LitBooleanContext(this.context, this.state);
     this.enterRule(localContext, 118, RefLangParser.RULE_litBoolean);
     try {
-      this.state = 796;
+      this.state = 797;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case RefLangParser.TRUE:
           localContext = new LitBooleanTrueContext(localContext);
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 794;
+            this.state = 795;
             this.match(RefLangParser.TRUE);
           }
           break;
@@ -3698,7 +3698,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new LitBooleanFalseContext(localContext);
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 795;
+            this.state = 796;
             this.match(RefLangParser.FALSE);
           }
           break;
@@ -3721,14 +3721,14 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new LitIntContext(this.context, this.state);
     this.enterRule(localContext, 120, RefLangParser.RULE_litInt);
     try {
-      this.state = 801;
+      this.state = 802;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case RefLangParser.LITERAL_INTEGER:
           localContext = new LitIntegerContext(localContext);
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 798;
+            this.state = 799;
             this.match(RefLangParser.LITERAL_INTEGER);
           }
           break;
@@ -3736,7 +3736,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new LitBinaryContext(localContext);
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 799;
+            this.state = 800;
             this.match(RefLangParser.LITERAL_BINARY);
           }
           break;
@@ -3744,7 +3744,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new LitHexContext(localContext);
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 800;
+            this.state = 801;
             this.match(RefLangParser.LITERAL_HEX);
           }
           break;
@@ -3769,7 +3769,7 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 803;
+        this.state = 804;
         this.match(RefLangParser.LITERAL_FLOAT);
       }
     } catch (re) {
@@ -3790,7 +3790,7 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 805;
+        this.state = 806;
         this.match(RefLangParser.LITERAL_STRING);
       }
     } catch (re) {
@@ -3812,23 +3812,23 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 807;
+        this.state = 808;
         this.match(RefLangParser.START_INTERPOLATED_STRING);
-        this.state = 811;
+        this.state = 812;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 76 || _la === 124) {
           {
             {
-              this.state = 808;
+              this.state = 809;
               this.segment();
             }
           }
-          this.state = 813;
+          this.state = 814;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
-        this.state = 814;
+        this.state = 815;
         this.match(RefLangParser.DOUBLE_QUOTES);
       }
     } catch (re) {
@@ -3847,20 +3847,20 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new SegmentContext(this.context, this.state);
     this.enterRule(localContext, 128, RefLangParser.RULE_segment);
     try {
-      this.state = 818;
+      this.state = 819;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case RefLangParser.Grapheme:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 816;
+            this.state = 817;
             this.interpolatedStringText();
           }
           break;
         case RefLangParser.OPEN_BRACE:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 817;
+            this.state = 818;
             this.interpolatedStringExpression();
           }
           break;
@@ -3886,7 +3886,7 @@ export class RefLangParser extends antlr.Parser {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 821;
+        this.state = 822;
         this.errorHandler.sync(this);
         alternative = 1;
         do {
@@ -3894,7 +3894,7 @@ export class RefLangParser extends antlr.Parser {
             case 1:
               {
                 {
-                  this.state = 820;
+                  this.state = 821;
                   this.match(RefLangParser.Grapheme);
                 }
               }
@@ -3902,7 +3902,7 @@ export class RefLangParser extends antlr.Parser {
             default:
               throw new antlr.NoViableAltException(this);
           }
-          this.state = 823;
+          this.state = 824;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 87, this.context);
         } while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER);
@@ -3925,11 +3925,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 825;
-        this.match(RefLangParser.OPEN_BRACE);
         this.state = 826;
-        this.expression();
+        this.match(RefLangParser.OPEN_BRACE);
         this.state = 827;
+        this.expression();
+        this.state = 828;
         this.match(RefLangParser.CLOSE_BRACE);
       }
     } catch (re) {
@@ -3950,11 +3950,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 829;
-        this.typeName();
         this.state = 830;
-        this.match(RefLangParser.DOT);
+        this.typeName();
         this.state = 831;
+        this.match(RefLangParser.DOT);
+        this.state = 832;
         this.identifierUse();
       }
     } catch (re) {
@@ -3975,11 +3975,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 833;
-        this.match(RefLangParser.OPEN_SQ_BRACKET);
         this.state = 834;
-        this.expression();
+        this.match(RefLangParser.OPEN_SQ_BRACKET);
         this.state = 835;
+        this.expression();
+        this.state = 836;
         this.match(RefLangParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -3998,14 +3998,14 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new ExpressionContext(this.context, this.state);
     this.enterRule(localContext, 138, RefLangParser.RULE_expression);
     try {
-      this.state = 849;
+      this.state = 850;
       this.errorHandler.sync(this);
       switch (this.interpreter.adaptivePredict(this.tokenStream, 88, this.context)) {
         case 1:
           localContext = new NewInstanceExpressionContext(localContext);
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 837;
+            this.state = 838;
             this.newInstance();
           }
           break;
@@ -4013,7 +4013,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new TermExpressionContext(localContext);
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 838;
+            this.state = 839;
             this.term(0);
           }
           break;
@@ -4021,7 +4021,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new BinaryExpressionLabelContext(localContext);
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 839;
+            this.state = 840;
             this.binaryExpression();
           }
           break;
@@ -4029,21 +4029,21 @@ export class RefLangParser extends antlr.Parser {
           localContext = new IfExpressionContext(localContext);
           this.enterOuterAlt(localContext, 4);
           {
-            this.state = 840;
-            this.match(RefLangParser.IF_);
             this.state = 841;
-            this.match(RefLangParser.OPEN_BRACKET);
+            this.match(RefLangParser.IF_);
             this.state = 842;
-            (localContext as IfExpressionContext)._condition = this.expression();
+            this.match(RefLangParser.OPEN_BRACKET);
             this.state = 843;
-            this.match(RefLangParser.COMMA);
+            (localContext as IfExpressionContext)._condition = this.expression();
             this.state = 844;
-            (localContext as IfExpressionContext)._trueExpr = this.expression();
-            this.state = 845;
             this.match(RefLangParser.COMMA);
+            this.state = 845;
+            (localContext as IfExpressionContext)._trueExpr = this.expression();
             this.state = 846;
-            (localContext as IfExpressionContext)._falseExpr = this.expression();
+            this.match(RefLangParser.COMMA);
             this.state = 847;
+            (localContext as IfExpressionContext)._falseExpr = this.expression();
+            this.state = 848;
             this.match(RefLangParser.CLOSE_BRACKET);
           }
           break;
@@ -4078,7 +4078,7 @@ export class RefLangParser extends antlr.Parser {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 861;
+        this.state = 862;
         this.errorHandler.sync(this);
         switch (this.interpreter.adaptivePredict(this.tokenStream, 89, this.context)) {
           case 1:
@@ -4087,7 +4087,7 @@ export class RefLangParser extends antlr.Parser {
               this.context = localContext;
               previousContext = localContext;
 
-              this.state = 852;
+              this.state = 853;
               this.thisInstance();
             }
             break;
@@ -4096,7 +4096,7 @@ export class RefLangParser extends antlr.Parser {
               localContext = new BracketedExpressionTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 853;
+              this.state = 854;
               this.bracketedExpression();
             }
             break;
@@ -4105,7 +4105,7 @@ export class RefLangParser extends antlr.Parser {
               localContext = new UnaryExpressionTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 854;
+              this.state = 855;
               this.unaryExpression();
             }
             break;
@@ -4114,7 +4114,7 @@ export class RefLangParser extends antlr.Parser {
               localContext = new LitValueTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 855;
+              this.state = 856;
               this.litValue();
             }
             break;
@@ -4123,7 +4123,7 @@ export class RefLangParser extends antlr.Parser {
               localContext = new ListTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 856;
+              this.state = 857;
               this.list();
             }
             break;
@@ -4132,7 +4132,7 @@ export class RefLangParser extends antlr.Parser {
               localContext = new DictionaryTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 857;
+              this.state = 858;
               this.dictionary();
             }
             break;
@@ -4141,7 +4141,7 @@ export class RefLangParser extends antlr.Parser {
               localContext = new TupleTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 858;
+              this.state = 859;
               this.tuple();
             }
             break;
@@ -4150,7 +4150,7 @@ export class RefLangParser extends antlr.Parser {
               localContext = new IdentifierUseTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 859;
+              this.state = 860;
               this.identifierUse();
             }
             break;
@@ -4159,13 +4159,13 @@ export class RefLangParser extends antlr.Parser {
               localContext = new MethodCallTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 860;
+              this.state = 861;
               this.methodCall();
             }
             break;
         }
         this.context!.stop = this.tokenStream.LT(-1);
-        this.state = 870;
+        this.state = 871;
         this.errorHandler.sync(this);
         alternative = this.interpreter.adaptivePredict(this.tokenStream, 91, this.context);
         while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -4175,7 +4175,7 @@ export class RefLangParser extends antlr.Parser {
             }
             previousContext = localContext;
             {
-              this.state = 868;
+              this.state = 869;
               this.errorHandler.sync(this);
               switch (this.interpreter.adaptivePredict(this.tokenStream, 90, this.context)) {
                 case 1:
@@ -4188,11 +4188,11 @@ export class RefLangParser extends antlr.Parser {
                       _startState,
                       RefLangParser.RULE_term,
                     );
-                    this.state = 863;
+                    this.state = 864;
                     if (!this.precpred(this.context, 2)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 2)");
                     }
-                    this.state = 864;
+                    this.state = 865;
                     this.index();
                   }
                   break;
@@ -4206,20 +4206,20 @@ export class RefLangParser extends antlr.Parser {
                       _startState,
                       RefLangParser.RULE_term,
                     );
-                    this.state = 865;
+                    this.state = 866;
                     if (!this.precpred(this.context, 1)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 1)");
                     }
-                    this.state = 866;
-                    this.match(RefLangParser.DOT);
                     this.state = 867;
+                    this.match(RefLangParser.DOT);
+                    this.state = 868;
                     this.chainable();
                   }
                   break;
               }
             }
           }
-          this.state = 872;
+          this.state = 873;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 91, this.context);
         }
@@ -4240,20 +4240,20 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new ChainableContext(this.context, this.state);
     this.enterRule(localContext, 142, RefLangParser.RULE_chainable);
     try {
-      this.state = 875;
+      this.state = 876;
       this.errorHandler.sync(this);
       switch (this.interpreter.adaptivePredict(this.tokenStream, 92, this.context)) {
         case 1:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 873;
+            this.state = 874;
             this.identifierUse();
           }
           break;
         case 2:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 874;
+            this.state = 875;
             this.methodCall();
           }
           break;
@@ -4276,7 +4276,7 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 877;
+        this.state = 878;
         this.match(RefLangParser.THIS_INSTANCE);
       }
     } catch (re) {
@@ -4297,11 +4297,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 879;
-        this.match(RefLangParser.OPEN_BRACKET);
         this.state = 880;
-        this.expression();
+        this.match(RefLangParser.OPEN_BRACKET);
         this.state = 881;
+        this.expression();
+        this.state = 882;
         this.match(RefLangParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -4320,20 +4320,20 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new UnaryExpressionContext(this.context, this.state);
     this.enterRule(localContext, 148, RefLangParser.RULE_unaryExpression);
     try {
-      this.state = 885;
+      this.state = 886;
       this.errorHandler.sync(this);
       switch (this.tokenStream.LA(1)) {
         case RefLangParser.MINUS:
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 883;
+            this.state = 884;
             this.negateNumeric();
           }
           break;
         case RefLangParser.NOT:
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 884;
+            this.state = 885;
             this.negateLogical();
           }
           break;
@@ -4358,9 +4358,9 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 887;
-        this.match(RefLangParser.MINUS);
         this.state = 888;
+        this.match(RefLangParser.MINUS);
+        this.state = 889;
         this.term(0);
       }
     } catch (re) {
@@ -4381,9 +4381,9 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 890;
-        this.match(RefLangParser.NOT);
         this.state = 891;
+        this.match(RefLangParser.NOT);
+        this.state = 892;
         this.term(0);
       }
     } catch (re) {
@@ -4404,11 +4404,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 893;
-        localContext._left = this.term(0);
         this.state = 894;
-        this.binaryOperator();
+        localContext._left = this.term(0);
         this.state = 895;
+        this.binaryOperator();
+        this.state = 896;
         localContext._right = this.expression();
       }
     } catch (re) {
@@ -4429,11 +4429,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 897;
-        this.match(RefLangParser.OPEN_SQ_BRACKET);
         this.state = 898;
-        this.expressionList();
+        this.match(RefLangParser.OPEN_SQ_BRACKET);
         this.state = 899;
+        this.expressionList();
+        this.state = 900;
         this.match(RefLangParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -4454,11 +4454,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 901;
-        this.match(RefLangParser.OPEN_BRACKET);
         this.state = 902;
-        this.expressionList();
+        this.match(RefLangParser.OPEN_BRACKET);
         this.state = 903;
+        this.expressionList();
+        this.state = 904;
         this.match(RefLangParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -4479,11 +4479,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 905;
-        this.match(RefLangParser.OPEN_SQ_BRACKET);
         this.state = 906;
-        this.kvpList();
+        this.match(RefLangParser.OPEN_SQ_BRACKET);
         this.state = 907;
+        this.kvpList();
+        this.state = 908;
         this.match(RefLangParser.CLOSE_SQ_BRACKET);
       }
     } catch (re) {
@@ -4505,21 +4505,21 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 909;
+        this.state = 910;
         this.kvp();
-        this.state = 914;
+        this.state = 915;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 83) {
           {
             {
-              this.state = 910;
-              this.match(RefLangParser.COMMA);
               this.state = 911;
+              this.match(RefLangParser.COMMA);
+              this.state = 912;
               this.kvp();
             }
           }
-          this.state = 916;
+          this.state = 917;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
@@ -4542,11 +4542,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 917;
-        localContext._key = this.expression();
         this.state = 918;
-        this.match(RefLangParser.COLON);
+        localContext._key = this.expression();
         this.state = 919;
+        this.match(RefLangParser.COLON);
+        this.state = 920;
         localContext._value = this.expression();
       }
     } catch (re) {
@@ -4568,11 +4568,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 921;
-        this.methodName();
         this.state = 922;
+        this.methodName();
+        this.state = 923;
         this.match(RefLangParser.OPEN_BRACKET);
-        this.state = 924;
+        this.state = 925;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         if (
@@ -4581,12 +4581,12 @@ export class RefLangParser extends antlr.Parser {
           (((_la - 97) & ~0x1f) === 0 && ((1 << (_la - 97)) & 255) !== 0)
         ) {
           {
-            this.state = 923;
+            this.state = 924;
             this.argList();
           }
         }
 
-        this.state = 926;
+        this.state = 927;
         this.match(RefLangParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -4605,14 +4605,14 @@ export class RefLangParser extends antlr.Parser {
     let localContext = new BinaryOperatorContext(this.context, this.state);
     this.enterRule(localContext, 168, RefLangParser.RULE_binaryOperator);
     try {
-      this.state = 944;
+      this.state = 945;
       this.errorHandler.sync(this);
       switch (this.interpreter.adaptivePredict(this.tokenStream, 96, this.context)) {
         case 1:
           localContext = new OpEQUALContext(localContext);
           this.enterOuterAlt(localContext, 1);
           {
-            this.state = 928;
+            this.state = 929;
             this.match(RefLangParser.EQUAL);
           }
           break;
@@ -4620,7 +4620,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpNOT_EQUALContext(localContext);
           this.enterOuterAlt(localContext, 2);
           {
-            this.state = 929;
+            this.state = 930;
             this.match(RefLangParser.NOT_EQUAL);
           }
           break;
@@ -4628,7 +4628,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpREF_EQUALContext(localContext);
           this.enterOuterAlt(localContext, 3);
           {
-            this.state = 930;
+            this.state = 931;
             this.match(RefLangParser.EQUAL);
           }
           break;
@@ -4636,7 +4636,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpREF_NOT_EQUALContext(localContext);
           this.enterOuterAlt(localContext, 4);
           {
-            this.state = 931;
+            this.state = 932;
             this.match(RefLangParser.NOT_EQUAL);
           }
           break;
@@ -4644,7 +4644,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpGTContext(localContext);
           this.enterOuterAlt(localContext, 5);
           {
-            this.state = 932;
+            this.state = 933;
             this.match(RefLangParser.GT);
           }
           break;
@@ -4652,7 +4652,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpLTContext(localContext);
           this.enterOuterAlt(localContext, 6);
           {
-            this.state = 933;
+            this.state = 934;
             this.match(RefLangParser.LT);
           }
           break;
@@ -4660,7 +4660,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpGEContext(localContext);
           this.enterOuterAlt(localContext, 7);
           {
-            this.state = 934;
+            this.state = 935;
             this.match(RefLangParser.GE);
           }
           break;
@@ -4668,7 +4668,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpLEContext(localContext);
           this.enterOuterAlt(localContext, 8);
           {
-            this.state = 935;
+            this.state = 936;
             this.match(RefLangParser.LE);
           }
           break;
@@ -4676,7 +4676,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpMULTContext(localContext);
           this.enterOuterAlt(localContext, 9);
           {
-            this.state = 936;
+            this.state = 937;
             this.match(RefLangParser.MULT);
           }
           break;
@@ -4684,7 +4684,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpDIVIDEContext(localContext);
           this.enterOuterAlt(localContext, 10);
           {
-            this.state = 937;
+            this.state = 938;
             this.match(RefLangParser.DIVIDE);
           }
           break;
@@ -4692,7 +4692,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpPLUSContext(localContext);
           this.enterOuterAlt(localContext, 11);
           {
-            this.state = 938;
+            this.state = 939;
             this.match(RefLangParser.PLUS);
           }
           break;
@@ -4700,7 +4700,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpMINUSContext(localContext);
           this.enterOuterAlt(localContext, 12);
           {
-            this.state = 939;
+            this.state = 940;
             this.match(RefLangParser.MINUS);
           }
           break;
@@ -4708,7 +4708,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpANDContext(localContext);
           this.enterOuterAlt(localContext, 13);
           {
-            this.state = 940;
+            this.state = 941;
             this.match(RefLangParser.AND);
           }
           break;
@@ -4716,7 +4716,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpORContext(localContext);
           this.enterOuterAlt(localContext, 14);
           {
-            this.state = 941;
+            this.state = 942;
             this.match(RefLangParser.OR);
           }
           break;
@@ -4724,7 +4724,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpMODContext(localContext);
           this.enterOuterAlt(localContext, 15);
           {
-            this.state = 942;
+            this.state = 943;
             this.match(RefLangParser.MOD);
           }
           break;
@@ -4732,7 +4732,7 @@ export class RefLangParser extends antlr.Parser {
           localContext = new OpPOWERContext(localContext);
           this.enterOuterAlt(localContext, 16);
           {
-            this.state = 943;
+            this.state = 944;
             this.match(RefLangParser.POWER);
           }
           break;
@@ -4756,13 +4756,13 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 946;
-        this.match(RefLangParser.NEW);
         this.state = 947;
-        this.type_();
+        this.match(RefLangParser.NEW);
         this.state = 948;
+        this.type_();
+        this.state = 949;
         this.match(RefLangParser.OPEN_BRACKET);
-        this.state = 950;
+        this.state = 951;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         if (
@@ -4771,12 +4771,12 @@ export class RefLangParser extends antlr.Parser {
           (((_la - 97) & ~0x1f) === 0 && ((1 << (_la - 97)) & 255) !== 0)
         ) {
           {
-            this.state = 949;
+            this.state = 950;
             this.argList();
           }
         }
 
-        this.state = 952;
+        this.state = 953;
         this.match(RefLangParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -4797,11 +4797,11 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 954;
-        this.identifierDef();
         this.state = 955;
-        this.match(RefLangParser.AS);
+        this.identifierDef();
         this.state = 956;
+        this.match(RefLangParser.AS);
+        this.state = 957;
         this.type_();
       }
     } catch (re) {
@@ -4823,31 +4823,31 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 958;
-        this.typeName();
         this.state = 959;
-        this.match(RefLangParser.LT);
+        this.typeName();
         this.state = 960;
-        this.match(RefLangParser.OF);
+        this.match(RefLangParser.LT);
         this.state = 961;
+        this.match(RefLangParser.OF);
+        this.state = 962;
         this.type_();
-        this.state = 966;
+        this.state = 967;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 83) {
           {
             {
-              this.state = 962;
-              this.match(RefLangParser.COMMA);
               this.state = 963;
+              this.match(RefLangParser.COMMA);
+              this.state = 964;
               this.type_();
             }
           }
-          this.state = 968;
+          this.state = 969;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
-        this.state = 969;
+        this.state = 970;
         this.match(RefLangParser.GT);
       }
     } catch (re) {
@@ -4869,35 +4869,35 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 971;
-        this.match(RefLangParser.FUNC_NAME);
         this.state = 972;
-        this.match(RefLangParser.LT);
+        this.match(RefLangParser.FUNC_NAME);
         this.state = 973;
-        this.match(RefLangParser.OF);
+        this.match(RefLangParser.LT);
         this.state = 974;
+        this.match(RefLangParser.OF);
+        this.state = 975;
         this.type_();
-        this.state = 979;
+        this.state = 980;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (_la === 83) {
           {
             {
-              this.state = 975;
-              this.match(RefLangParser.COMMA);
               this.state = 976;
+              this.match(RefLangParser.COMMA);
+              this.state = 977;
               this.type_();
             }
           }
-          this.state = 981;
+          this.state = 982;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         }
-        this.state = 982;
-        this.match(RefLangParser.ARROW);
         this.state = 983;
-        this.type_();
+        this.match(RefLangParser.ARROW);
         this.state = 984;
+        this.type_();
+        this.state = 985;
         this.match(RefLangParser.GT);
       }
     } catch (re) {
@@ -4919,27 +4919,27 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 986;
-        this.match(RefLangParser.OPEN_BRACKET);
         this.state = 987;
+        this.match(RefLangParser.OPEN_BRACKET);
+        this.state = 988;
         this.type_();
-        this.state = 990;
+        this.state = 991;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         do {
           {
             {
-              this.state = 988;
-              this.match(RefLangParser.COMMA);
               this.state = 989;
+              this.match(RefLangParser.COMMA);
+              this.state = 990;
               this.type_();
             }
           }
-          this.state = 992;
+          this.state = 993;
           this.errorHandler.sync(this);
           _la = this.tokenStream.LA(1);
         } while (_la === 83);
-        this.state = 994;
+        this.state = 995;
         this.match(RefLangParser.CLOSE_BRACKET);
       }
     } catch (re) {
@@ -4960,13 +4960,13 @@ export class RefLangParser extends antlr.Parser {
     try {
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 996;
-        this.match(RefLangParser.LAMBDA);
         this.state = 997;
-        this.paramList();
+        this.match(RefLangParser.LAMBDA);
         this.state = 998;
-        this.match(RefLangParser.ARROW);
+        this.identifierList();
         this.state = 999;
+        this.match(RefLangParser.ARROW);
+        this.state = 1000;
         this.expression();
       }
     } catch (re) {
@@ -5013,7 +5013,7 @@ export class RefLangParser extends antlr.Parser {
   }
 
   public static readonly _serializedATN: number[] = [
-    4, 1, 126, 1002, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7, 4, 2, 5, 7, 5, 2, 6,
+    4, 1, 126, 1003, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7, 4, 2, 5, 7, 5, 2, 6,
     7, 6, 2, 7, 7, 7, 2, 8, 7, 8, 2, 9, 7, 9, 2, 10, 7, 10, 2, 11, 7, 11, 2, 12, 7, 12, 2, 13, 7,
     13, 2, 14, 7, 14, 2, 15, 7, 15, 2, 16, 7, 16, 2, 17, 7, 17, 2, 18, 7, 18, 2, 19, 7, 19, 2, 20,
     7, 20, 2, 21, 7, 21, 2, 22, 7, 22, 2, 23, 7, 23, 2, 24, 7, 24, 2, 25, 7, 25, 2, 26, 7, 26, 2,
@@ -5074,30 +5074,30 @@ export class RefLangParser extends antlr.Parser {
     48, 1, 48, 1, 48, 1, 48, 1, 48, 3, 48, 734, 8, 48, 1, 49, 1, 49, 1, 49, 1, 49, 3, 49, 740, 8,
     49, 1, 50, 1, 50, 1, 50, 5, 50, 745, 8, 50, 10, 50, 12, 50, 748, 9, 50, 1, 51, 1, 51, 3, 51,
     752, 8, 51, 1, 52, 1, 52, 1, 52, 5, 52, 757, 8, 52, 10, 52, 12, 52, 760, 9, 52, 1, 53, 1, 53, 1,
-    53, 4, 53, 765, 8, 53, 11, 53, 12, 53, 766, 1, 54, 1, 54, 1, 54, 5, 54, 772, 8, 54, 10, 54, 12,
-    54, 775, 9, 54, 1, 55, 1, 55, 1, 55, 1, 55, 3, 55, 781, 8, 55, 1, 56, 1, 56, 1, 57, 1, 57, 1,
-    58, 1, 58, 1, 58, 1, 58, 1, 58, 1, 58, 3, 58, 793, 8, 58, 1, 59, 1, 59, 3, 59, 797, 8, 59, 1,
-    60, 1, 60, 1, 60, 3, 60, 802, 8, 60, 1, 61, 1, 61, 1, 62, 1, 62, 1, 63, 1, 63, 5, 63, 810, 8,
-    63, 10, 63, 12, 63, 813, 9, 63, 1, 63, 1, 63, 1, 64, 1, 64, 3, 64, 819, 8, 64, 1, 65, 4, 65,
-    822, 8, 65, 11, 65, 12, 65, 823, 1, 66, 1, 66, 1, 66, 1, 66, 1, 67, 1, 67, 1, 67, 1, 67, 1, 68,
-    1, 68, 1, 68, 1, 68, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1,
-    69, 1, 69, 3, 69, 850, 8, 69, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1,
-    70, 3, 70, 862, 8, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 5, 70, 869, 8, 70, 10, 70, 12, 70,
-    872, 9, 70, 1, 71, 1, 71, 3, 71, 876, 8, 71, 1, 72, 1, 72, 1, 73, 1, 73, 1, 73, 1, 73, 1, 74, 1,
-    74, 3, 74, 886, 8, 74, 1, 75, 1, 75, 1, 75, 1, 76, 1, 76, 1, 76, 1, 77, 1, 77, 1, 77, 1, 77, 1,
+    53, 5, 53, 765, 8, 53, 10, 53, 12, 53, 768, 9, 53, 1, 54, 1, 54, 1, 54, 5, 54, 773, 8, 54, 10,
+    54, 12, 54, 776, 9, 54, 1, 55, 1, 55, 1, 55, 1, 55, 3, 55, 782, 8, 55, 1, 56, 1, 56, 1, 57, 1,
+    57, 1, 58, 1, 58, 1, 58, 1, 58, 1, 58, 1, 58, 3, 58, 794, 8, 58, 1, 59, 1, 59, 3, 59, 798, 8,
+    59, 1, 60, 1, 60, 1, 60, 3, 60, 803, 8, 60, 1, 61, 1, 61, 1, 62, 1, 62, 1, 63, 1, 63, 5, 63,
+    811, 8, 63, 10, 63, 12, 63, 814, 9, 63, 1, 63, 1, 63, 1, 64, 1, 64, 3, 64, 820, 8, 64, 1, 65, 4,
+    65, 823, 8, 65, 11, 65, 12, 65, 824, 1, 66, 1, 66, 1, 66, 1, 66, 1, 67, 1, 67, 1, 67, 1, 67, 1,
+    68, 1, 68, 1, 68, 1, 68, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69, 1, 69,
+    1, 69, 1, 69, 3, 69, 851, 8, 69, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70,
+    1, 70, 3, 70, 863, 8, 70, 1, 70, 1, 70, 1, 70, 1, 70, 1, 70, 5, 70, 870, 8, 70, 10, 70, 12, 70,
+    873, 9, 70, 1, 71, 1, 71, 3, 71, 877, 8, 71, 1, 72, 1, 72, 1, 73, 1, 73, 1, 73, 1, 73, 1, 74, 1,
+    74, 3, 74, 887, 8, 74, 1, 75, 1, 75, 1, 75, 1, 76, 1, 76, 1, 76, 1, 77, 1, 77, 1, 77, 1, 77, 1,
     78, 1, 78, 1, 78, 1, 78, 1, 79, 1, 79, 1, 79, 1, 79, 1, 80, 1, 80, 1, 80, 1, 80, 1, 81, 1, 81,
-    1, 81, 5, 81, 913, 8, 81, 10, 81, 12, 81, 916, 9, 81, 1, 82, 1, 82, 1, 82, 1, 82, 1, 83, 1, 83,
-    1, 83, 3, 83, 925, 8, 83, 1, 83, 1, 83, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84,
-    1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 3, 84, 945, 8, 84, 1, 85, 1, 85, 1, 85,
-    1, 85, 3, 85, 951, 8, 85, 1, 85, 1, 85, 1, 86, 1, 86, 1, 86, 1, 86, 1, 87, 1, 87, 1, 87, 1, 87,
-    1, 87, 1, 87, 5, 87, 965, 8, 87, 10, 87, 12, 87, 968, 9, 87, 1, 87, 1, 87, 1, 88, 1, 88, 1, 88,
-    1, 88, 1, 88, 1, 88, 5, 88, 978, 8, 88, 10, 88, 12, 88, 981, 9, 88, 1, 88, 1, 88, 1, 88, 1, 88,
-    1, 89, 1, 89, 1, 89, 1, 89, 4, 89, 991, 8, 89, 11, 89, 12, 89, 992, 1, 89, 1, 89, 1, 90, 1, 90,
+    1, 81, 5, 81, 914, 8, 81, 10, 81, 12, 81, 917, 9, 81, 1, 82, 1, 82, 1, 82, 1, 82, 1, 83, 1, 83,
+    1, 83, 3, 83, 926, 8, 83, 1, 83, 1, 83, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84,
+    1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 1, 84, 3, 84, 946, 8, 84, 1, 85, 1, 85, 1, 85,
+    1, 85, 3, 85, 952, 8, 85, 1, 85, 1, 85, 1, 86, 1, 86, 1, 86, 1, 86, 1, 87, 1, 87, 1, 87, 1, 87,
+    1, 87, 1, 87, 5, 87, 966, 8, 87, 10, 87, 12, 87, 969, 9, 87, 1, 87, 1, 87, 1, 88, 1, 88, 1, 88,
+    1, 88, 1, 88, 1, 88, 5, 88, 979, 8, 88, 10, 88, 12, 88, 982, 9, 88, 1, 88, 1, 88, 1, 88, 1, 88,
+    1, 89, 1, 89, 1, 89, 1, 89, 4, 89, 992, 8, 89, 11, 89, 12, 89, 993, 1, 89, 1, 89, 1, 90, 1, 90,
     1, 90, 1, 90, 1, 90, 1, 90, 0, 2, 90, 140, 91, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24,
     26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72,
     74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116,
     118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154,
-    156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 0, 0, 1083, 0, 183, 1, 0, 0, 0,
+    156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 0, 0, 1084, 0, 183, 1, 0, 0, 0,
     2, 200, 1, 0, 0, 0, 4, 213, 1, 0, 0, 0, 6, 216, 1, 0, 0, 0, 8, 231, 1, 0, 0, 0, 10, 255, 1, 0,
     0, 0, 12, 273, 1, 0, 0, 0, 14, 276, 1, 0, 0, 0, 16, 297, 1, 0, 0, 0, 18, 307, 1, 0, 0, 0, 20,
     315, 1, 0, 0, 0, 22, 339, 1, 0, 0, 0, 24, 342, 1, 0, 0, 0, 26, 368, 1, 0, 0, 0, 28, 371, 1, 0,
@@ -5109,16 +5109,16 @@ export class RefLangParser extends antlr.Parser {
     594, 1, 0, 0, 0, 76, 614, 1, 0, 0, 0, 78, 626, 1, 0, 0, 0, 80, 653, 1, 0, 0, 0, 82, 677, 1, 0,
     0, 0, 84, 692, 1, 0, 0, 0, 86, 704, 1, 0, 0, 0, 88, 706, 1, 0, 0, 0, 90, 713, 1, 0, 0, 0, 92,
     722, 1, 0, 0, 0, 94, 724, 1, 0, 0, 0, 96, 733, 1, 0, 0, 0, 98, 739, 1, 0, 0, 0, 100, 741, 1, 0,
-    0, 0, 102, 751, 1, 0, 0, 0, 104, 753, 1, 0, 0, 0, 106, 761, 1, 0, 0, 0, 108, 768, 1, 0, 0, 0,
-    110, 780, 1, 0, 0, 0, 112, 782, 1, 0, 0, 0, 114, 784, 1, 0, 0, 0, 116, 792, 1, 0, 0, 0, 118,
-    796, 1, 0, 0, 0, 120, 801, 1, 0, 0, 0, 122, 803, 1, 0, 0, 0, 124, 805, 1, 0, 0, 0, 126, 807, 1,
-    0, 0, 0, 128, 818, 1, 0, 0, 0, 130, 821, 1, 0, 0, 0, 132, 825, 1, 0, 0, 0, 134, 829, 1, 0, 0, 0,
-    136, 833, 1, 0, 0, 0, 138, 849, 1, 0, 0, 0, 140, 861, 1, 0, 0, 0, 142, 875, 1, 0, 0, 0, 144,
-    877, 1, 0, 0, 0, 146, 879, 1, 0, 0, 0, 148, 885, 1, 0, 0, 0, 150, 887, 1, 0, 0, 0, 152, 890, 1,
-    0, 0, 0, 154, 893, 1, 0, 0, 0, 156, 897, 1, 0, 0, 0, 158, 901, 1, 0, 0, 0, 160, 905, 1, 0, 0, 0,
-    162, 909, 1, 0, 0, 0, 164, 917, 1, 0, 0, 0, 166, 921, 1, 0, 0, 0, 168, 944, 1, 0, 0, 0, 170,
-    946, 1, 0, 0, 0, 172, 954, 1, 0, 0, 0, 174, 958, 1, 0, 0, 0, 176, 971, 1, 0, 0, 0, 178, 986, 1,
-    0, 0, 0, 180, 996, 1, 0, 0, 0, 182, 184, 3, 28, 14, 0, 183, 182, 1, 0, 0, 0, 183, 184, 1, 0, 0,
+    0, 0, 102, 751, 1, 0, 0, 0, 104, 753, 1, 0, 0, 0, 106, 761, 1, 0, 0, 0, 108, 769, 1, 0, 0, 0,
+    110, 781, 1, 0, 0, 0, 112, 783, 1, 0, 0, 0, 114, 785, 1, 0, 0, 0, 116, 793, 1, 0, 0, 0, 118,
+    797, 1, 0, 0, 0, 120, 802, 1, 0, 0, 0, 122, 804, 1, 0, 0, 0, 124, 806, 1, 0, 0, 0, 126, 808, 1,
+    0, 0, 0, 128, 819, 1, 0, 0, 0, 130, 822, 1, 0, 0, 0, 132, 826, 1, 0, 0, 0, 134, 830, 1, 0, 0, 0,
+    136, 834, 1, 0, 0, 0, 138, 850, 1, 0, 0, 0, 140, 862, 1, 0, 0, 0, 142, 876, 1, 0, 0, 0, 144,
+    878, 1, 0, 0, 0, 146, 880, 1, 0, 0, 0, 148, 886, 1, 0, 0, 0, 150, 888, 1, 0, 0, 0, 152, 891, 1,
+    0, 0, 0, 154, 894, 1, 0, 0, 0, 156, 898, 1, 0, 0, 0, 158, 902, 1, 0, 0, 0, 160, 906, 1, 0, 0, 0,
+    162, 910, 1, 0, 0, 0, 164, 918, 1, 0, 0, 0, 166, 922, 1, 0, 0, 0, 168, 945, 1, 0, 0, 0, 170,
+    947, 1, 0, 0, 0, 172, 955, 1, 0, 0, 0, 174, 959, 1, 0, 0, 0, 176, 972, 1, 0, 0, 0, 178, 987, 1,
+    0, 0, 0, 180, 997, 1, 0, 0, 0, 182, 184, 3, 28, 14, 0, 183, 182, 1, 0, 0, 0, 183, 184, 1, 0, 0,
     0, 184, 188, 1, 0, 0, 0, 185, 187, 3, 4, 2, 0, 186, 185, 1, 0, 0, 0, 187, 190, 1, 0, 0, 0, 188,
     186, 1, 0, 0, 0, 188, 189, 1, 0, 0, 0, 189, 194, 1, 0, 0, 0, 190, 188, 1, 0, 0, 0, 191, 193, 5,
     95, 0, 0, 192, 191, 1, 0, 0, 0, 193, 196, 1, 0, 0, 0, 194, 192, 1, 0, 0, 0, 194, 195, 1, 0, 0,
@@ -5284,82 +5284,83 @@ export class RefLangParser extends antlr.Parser {
     3, 138, 69, 0, 751, 749, 1, 0, 0, 0, 751, 750, 1, 0, 0, 0, 752, 103, 1, 0, 0, 0, 753, 758, 3,
     172, 86, 0, 754, 755, 5, 83, 0, 0, 755, 757, 3, 172, 86, 0, 756, 754, 1, 0, 0, 0, 757, 760, 1,
     0, 0, 0, 758, 756, 1, 0, 0, 0, 758, 759, 1, 0, 0, 0, 759, 105, 1, 0, 0, 0, 760, 758, 1, 0, 0, 0,
-    761, 764, 3, 86, 43, 0, 762, 763, 5, 83, 0, 0, 763, 765, 3, 86, 43, 0, 764, 762, 1, 0, 0, 0,
-    765, 766, 1, 0, 0, 0, 766, 764, 1, 0, 0, 0, 766, 767, 1, 0, 0, 0, 767, 107, 1, 0, 0, 0, 768,
-    773, 3, 138, 69, 0, 769, 770, 5, 83, 0, 0, 770, 772, 3, 138, 69, 0, 771, 769, 1, 0, 0, 0, 772,
-    775, 1, 0, 0, 0, 773, 771, 1, 0, 0, 0, 773, 774, 1, 0, 0, 0, 774, 109, 1, 0, 0, 0, 775, 773, 1,
-    0, 0, 0, 776, 781, 3, 178, 89, 0, 777, 781, 3, 96, 48, 0, 778, 781, 3, 174, 87, 0, 779, 781, 3,
-    176, 88, 0, 780, 776, 1, 0, 0, 0, 780, 777, 1, 0, 0, 0, 780, 778, 1, 0, 0, 0, 780, 779, 1, 0, 0,
-    0, 781, 111, 1, 0, 0, 0, 782, 783, 3, 138, 69, 0, 783, 113, 1, 0, 0, 0, 784, 785, 3, 138, 69, 0,
-    785, 115, 1, 0, 0, 0, 786, 793, 3, 118, 59, 0, 787, 793, 3, 120, 60, 0, 788, 793, 3, 122, 61, 0,
-    789, 793, 3, 124, 62, 0, 790, 793, 3, 126, 63, 0, 791, 793, 3, 134, 67, 0, 792, 786, 1, 0, 0, 0,
-    792, 787, 1, 0, 0, 0, 792, 788, 1, 0, 0, 0, 792, 789, 1, 0, 0, 0, 792, 790, 1, 0, 0, 0, 792,
-    791, 1, 0, 0, 0, 793, 117, 1, 0, 0, 0, 794, 797, 5, 62, 0, 0, 795, 797, 5, 63, 0, 0, 796, 794,
-    1, 0, 0, 0, 796, 795, 1, 0, 0, 0, 797, 119, 1, 0, 0, 0, 798, 802, 5, 101, 0, 0, 799, 802, 5, 99,
-    0, 0, 800, 802, 5, 100, 0, 0, 801, 798, 1, 0, 0, 0, 801, 799, 1, 0, 0, 0, 801, 800, 1, 0, 0, 0,
-    802, 121, 1, 0, 0, 0, 803, 804, 5, 102, 0, 0, 804, 123, 1, 0, 0, 0, 805, 806, 5, 104, 0, 0, 806,
-    125, 1, 0, 0, 0, 807, 811, 5, 103, 0, 0, 808, 810, 3, 128, 64, 0, 809, 808, 1, 0, 0, 0, 810,
-    813, 1, 0, 0, 0, 811, 809, 1, 0, 0, 0, 811, 812, 1, 0, 0, 0, 812, 814, 1, 0, 0, 0, 813, 811, 1,
-    0, 0, 0, 814, 815, 5, 93, 0, 0, 815, 127, 1, 0, 0, 0, 816, 819, 3, 130, 65, 0, 817, 819, 3, 132,
-    66, 0, 818, 816, 1, 0, 0, 0, 818, 817, 1, 0, 0, 0, 819, 129, 1, 0, 0, 0, 820, 822, 5, 124, 0, 0,
-    821, 820, 1, 0, 0, 0, 822, 823, 1, 0, 0, 0, 823, 821, 1, 0, 0, 0, 823, 824, 1, 0, 0, 0, 824,
-    131, 1, 0, 0, 0, 825, 826, 5, 76, 0, 0, 826, 827, 3, 138, 69, 0, 827, 828, 5, 77, 0, 0, 828,
-    133, 1, 0, 0, 0, 829, 830, 3, 96, 48, 0, 830, 831, 5, 82, 0, 0, 831, 832, 3, 88, 44, 0, 832,
-    135, 1, 0, 0, 0, 833, 834, 5, 78, 0, 0, 834, 835, 3, 138, 69, 0, 835, 836, 5, 79, 0, 0, 836,
-    137, 1, 0, 0, 0, 837, 850, 3, 170, 85, 0, 838, 850, 3, 140, 70, 0, 839, 850, 3, 154, 77, 0, 840,
-    841, 5, 13, 0, 0, 841, 842, 5, 80, 0, 0, 842, 843, 3, 138, 69, 0, 843, 844, 5, 83, 0, 0, 844,
-    845, 3, 138, 69, 0, 845, 846, 5, 83, 0, 0, 846, 847, 3, 138, 69, 0, 847, 848, 5, 81, 0, 0, 848,
-    850, 1, 0, 0, 0, 849, 837, 1, 0, 0, 0, 849, 838, 1, 0, 0, 0, 849, 839, 1, 0, 0, 0, 849, 840, 1,
-    0, 0, 0, 850, 139, 1, 0, 0, 0, 851, 852, 6, 70, -1, 0, 852, 862, 3, 144, 72, 0, 853, 862, 3,
-    146, 73, 0, 854, 862, 3, 148, 74, 0, 855, 862, 3, 116, 58, 0, 856, 862, 3, 156, 78, 0, 857, 862,
-    3, 160, 80, 0, 858, 862, 3, 158, 79, 0, 859, 862, 3, 88, 44, 0, 860, 862, 3, 166, 83, 0, 861,
-    851, 1, 0, 0, 0, 861, 853, 1, 0, 0, 0, 861, 854, 1, 0, 0, 0, 861, 855, 1, 0, 0, 0, 861, 856, 1,
-    0, 0, 0, 861, 857, 1, 0, 0, 0, 861, 858, 1, 0, 0, 0, 861, 859, 1, 0, 0, 0, 861, 860, 1, 0, 0, 0,
-    862, 870, 1, 0, 0, 0, 863, 864, 10, 2, 0, 0, 864, 869, 3, 136, 68, 0, 865, 866, 10, 1, 0, 0,
-    866, 867, 5, 82, 0, 0, 867, 869, 3, 142, 71, 0, 868, 863, 1, 0, 0, 0, 868, 865, 1, 0, 0, 0, 869,
-    872, 1, 0, 0, 0, 870, 868, 1, 0, 0, 0, 870, 871, 1, 0, 0, 0, 871, 141, 1, 0, 0, 0, 872, 870, 1,
-    0, 0, 0, 873, 876, 3, 88, 44, 0, 874, 876, 3, 166, 83, 0, 875, 873, 1, 0, 0, 0, 875, 874, 1, 0,
-    0, 0, 876, 143, 1, 0, 0, 0, 877, 878, 5, 74, 0, 0, 878, 145, 1, 0, 0, 0, 879, 880, 5, 80, 0, 0,
-    880, 881, 3, 138, 69, 0, 881, 882, 5, 81, 0, 0, 882, 147, 1, 0, 0, 0, 883, 886, 3, 150, 75, 0,
-    884, 886, 3, 152, 76, 0, 885, 883, 1, 0, 0, 0, 885, 884, 1, 0, 0, 0, 886, 149, 1, 0, 0, 0, 887,
-    888, 5, 86, 0, 0, 888, 889, 3, 140, 70, 0, 889, 151, 1, 0, 0, 0, 890, 891, 5, 66, 0, 0, 891,
-    892, 3, 140, 70, 0, 892, 153, 1, 0, 0, 0, 893, 894, 3, 140, 70, 0, 894, 895, 3, 168, 84, 0, 895,
-    896, 3, 138, 69, 0, 896, 155, 1, 0, 0, 0, 897, 898, 5, 78, 0, 0, 898, 899, 3, 108, 54, 0, 899,
-    900, 5, 79, 0, 0, 900, 157, 1, 0, 0, 0, 901, 902, 5, 80, 0, 0, 902, 903, 3, 108, 54, 0, 903,
-    904, 5, 81, 0, 0, 904, 159, 1, 0, 0, 0, 905, 906, 5, 78, 0, 0, 906, 907, 3, 162, 81, 0, 907,
-    908, 5, 79, 0, 0, 908, 161, 1, 0, 0, 0, 909, 914, 3, 164, 82, 0, 910, 911, 5, 83, 0, 0, 911,
-    913, 3, 164, 82, 0, 912, 910, 1, 0, 0, 0, 913, 916, 1, 0, 0, 0, 914, 912, 1, 0, 0, 0, 914, 915,
-    1, 0, 0, 0, 915, 163, 1, 0, 0, 0, 916, 914, 1, 0, 0, 0, 917, 918, 3, 138, 69, 0, 918, 919, 5,
-    84, 0, 0, 919, 920, 3, 138, 69, 0, 920, 165, 1, 0, 0, 0, 921, 922, 3, 92, 46, 0, 922, 924, 5,
-    80, 0, 0, 923, 925, 3, 100, 50, 0, 924, 923, 1, 0, 0, 0, 924, 925, 1, 0, 0, 0, 925, 926, 1, 0,
-    0, 0, 926, 927, 5, 81, 0, 0, 927, 167, 1, 0, 0, 0, 928, 945, 5, 67, 0, 0, 929, 945, 5, 68, 0, 0,
-    930, 945, 5, 67, 0, 0, 931, 945, 5, 68, 0, 0, 932, 945, 5, 90, 0, 0, 933, 945, 5, 89, 0, 0, 934,
-    945, 5, 92, 0, 0, 935, 945, 5, 91, 0, 0, 936, 945, 5, 87, 0, 0, 937, 945, 5, 88, 0, 0, 938, 945,
-    5, 85, 0, 0, 939, 945, 5, 86, 0, 0, 940, 945, 5, 64, 0, 0, 941, 945, 5, 65, 0, 0, 942, 945, 5,
-    69, 0, 0, 943, 945, 5, 71, 0, 0, 944, 928, 1, 0, 0, 0, 944, 929, 1, 0, 0, 0, 944, 930, 1, 0, 0,
-    0, 944, 931, 1, 0, 0, 0, 944, 932, 1, 0, 0, 0, 944, 933, 1, 0, 0, 0, 944, 934, 1, 0, 0, 0, 944,
-    935, 1, 0, 0, 0, 944, 936, 1, 0, 0, 0, 944, 937, 1, 0, 0, 0, 944, 938, 1, 0, 0, 0, 944, 939, 1,
-    0, 0, 0, 944, 940, 1, 0, 0, 0, 944, 941, 1, 0, 0, 0, 944, 942, 1, 0, 0, 0, 944, 943, 1, 0, 0, 0,
-    945, 169, 1, 0, 0, 0, 946, 947, 5, 30, 0, 0, 947, 948, 3, 110, 55, 0, 948, 950, 5, 80, 0, 0,
-    949, 951, 3, 100, 50, 0, 950, 949, 1, 0, 0, 0, 950, 951, 1, 0, 0, 0, 951, 952, 1, 0, 0, 0, 952,
-    953, 5, 81, 0, 0, 953, 171, 1, 0, 0, 0, 954, 955, 3, 86, 43, 0, 955, 956, 5, 45, 0, 0, 956, 957,
-    3, 110, 55, 0, 957, 173, 1, 0, 0, 0, 958, 959, 3, 96, 48, 0, 959, 960, 5, 89, 0, 0, 960, 961, 5,
-    31, 0, 0, 961, 966, 3, 110, 55, 0, 962, 963, 5, 83, 0, 0, 963, 965, 3, 110, 55, 0, 964, 962, 1,
-    0, 0, 0, 965, 968, 1, 0, 0, 0, 966, 964, 1, 0, 0, 0, 966, 967, 1, 0, 0, 0, 967, 969, 1, 0, 0, 0,
-    968, 966, 1, 0, 0, 0, 969, 970, 5, 90, 0, 0, 970, 175, 1, 0, 0, 0, 971, 972, 5, 61, 0, 0, 972,
-    973, 5, 89, 0, 0, 973, 974, 5, 31, 0, 0, 974, 979, 3, 110, 55, 0, 975, 976, 5, 83, 0, 0, 976,
-    978, 3, 110, 55, 0, 977, 975, 1, 0, 0, 0, 978, 981, 1, 0, 0, 0, 979, 977, 1, 0, 0, 0, 979, 980,
-    1, 0, 0, 0, 980, 982, 1, 0, 0, 0, 981, 979, 1, 0, 0, 0, 982, 983, 5, 70, 0, 0, 983, 984, 3, 110,
-    55, 0, 984, 985, 5, 90, 0, 0, 985, 177, 1, 0, 0, 0, 986, 987, 5, 80, 0, 0, 987, 990, 3, 110, 55,
-    0, 988, 989, 5, 83, 0, 0, 989, 991, 3, 110, 55, 0, 990, 988, 1, 0, 0, 0, 991, 992, 1, 0, 0, 0,
-    992, 990, 1, 0, 0, 0, 992, 993, 1, 0, 0, 0, 993, 994, 1, 0, 0, 0, 994, 995, 5, 81, 0, 0, 995,
-    179, 1, 0, 0, 0, 996, 997, 5, 8, 0, 0, 997, 998, 3, 104, 52, 0, 998, 999, 5, 70, 0, 0, 999,
-    1000, 3, 138, 69, 0, 1000, 181, 1, 0, 0, 0, 101, 183, 188, 194, 202, 213, 216, 223, 231, 237,
-    246, 255, 263, 273, 276, 282, 289, 297, 307, 315, 321, 328, 339, 342, 349, 355, 368, 371, 381,
-    396, 407, 410, 420, 429, 439, 443, 452, 456, 465, 469, 476, 480, 488, 496, 506, 514, 521, 529,
-    538, 542, 552, 556, 565, 568, 584, 591, 594, 599, 606, 614, 617, 626, 629, 635, 644, 653, 656,
-    662, 669, 677, 684, 692, 699, 713, 719, 733, 739, 746, 751, 758, 766, 773, 780, 792, 796, 801,
-    811, 818, 823, 849, 861, 868, 870, 875, 885, 914, 924, 944, 950, 966, 979, 992,
+    761, 766, 3, 86, 43, 0, 762, 763, 5, 83, 0, 0, 763, 765, 3, 86, 43, 0, 764, 762, 1, 0, 0, 0,
+    765, 768, 1, 0, 0, 0, 766, 764, 1, 0, 0, 0, 766, 767, 1, 0, 0, 0, 767, 107, 1, 0, 0, 0, 768,
+    766, 1, 0, 0, 0, 769, 774, 3, 138, 69, 0, 770, 771, 5, 83, 0, 0, 771, 773, 3, 138, 69, 0, 772,
+    770, 1, 0, 0, 0, 773, 776, 1, 0, 0, 0, 774, 772, 1, 0, 0, 0, 774, 775, 1, 0, 0, 0, 775, 109, 1,
+    0, 0, 0, 776, 774, 1, 0, 0, 0, 777, 782, 3, 178, 89, 0, 778, 782, 3, 96, 48, 0, 779, 782, 3,
+    174, 87, 0, 780, 782, 3, 176, 88, 0, 781, 777, 1, 0, 0, 0, 781, 778, 1, 0, 0, 0, 781, 779, 1, 0,
+    0, 0, 781, 780, 1, 0, 0, 0, 782, 111, 1, 0, 0, 0, 783, 784, 3, 138, 69, 0, 784, 113, 1, 0, 0, 0,
+    785, 786, 3, 138, 69, 0, 786, 115, 1, 0, 0, 0, 787, 794, 3, 118, 59, 0, 788, 794, 3, 120, 60, 0,
+    789, 794, 3, 122, 61, 0, 790, 794, 3, 124, 62, 0, 791, 794, 3, 126, 63, 0, 792, 794, 3, 134, 67,
+    0, 793, 787, 1, 0, 0, 0, 793, 788, 1, 0, 0, 0, 793, 789, 1, 0, 0, 0, 793, 790, 1, 0, 0, 0, 793,
+    791, 1, 0, 0, 0, 793, 792, 1, 0, 0, 0, 794, 117, 1, 0, 0, 0, 795, 798, 5, 62, 0, 0, 796, 798, 5,
+    63, 0, 0, 797, 795, 1, 0, 0, 0, 797, 796, 1, 0, 0, 0, 798, 119, 1, 0, 0, 0, 799, 803, 5, 101, 0,
+    0, 800, 803, 5, 99, 0, 0, 801, 803, 5, 100, 0, 0, 802, 799, 1, 0, 0, 0, 802, 800, 1, 0, 0, 0,
+    802, 801, 1, 0, 0, 0, 803, 121, 1, 0, 0, 0, 804, 805, 5, 102, 0, 0, 805, 123, 1, 0, 0, 0, 806,
+    807, 5, 104, 0, 0, 807, 125, 1, 0, 0, 0, 808, 812, 5, 103, 0, 0, 809, 811, 3, 128, 64, 0, 810,
+    809, 1, 0, 0, 0, 811, 814, 1, 0, 0, 0, 812, 810, 1, 0, 0, 0, 812, 813, 1, 0, 0, 0, 813, 815, 1,
+    0, 0, 0, 814, 812, 1, 0, 0, 0, 815, 816, 5, 93, 0, 0, 816, 127, 1, 0, 0, 0, 817, 820, 3, 130,
+    65, 0, 818, 820, 3, 132, 66, 0, 819, 817, 1, 0, 0, 0, 819, 818, 1, 0, 0, 0, 820, 129, 1, 0, 0,
+    0, 821, 823, 5, 124, 0, 0, 822, 821, 1, 0, 0, 0, 823, 824, 1, 0, 0, 0, 824, 822, 1, 0, 0, 0,
+    824, 825, 1, 0, 0, 0, 825, 131, 1, 0, 0, 0, 826, 827, 5, 76, 0, 0, 827, 828, 3, 138, 69, 0, 828,
+    829, 5, 77, 0, 0, 829, 133, 1, 0, 0, 0, 830, 831, 3, 96, 48, 0, 831, 832, 5, 82, 0, 0, 832, 833,
+    3, 88, 44, 0, 833, 135, 1, 0, 0, 0, 834, 835, 5, 78, 0, 0, 835, 836, 3, 138, 69, 0, 836, 837, 5,
+    79, 0, 0, 837, 137, 1, 0, 0, 0, 838, 851, 3, 170, 85, 0, 839, 851, 3, 140, 70, 0, 840, 851, 3,
+    154, 77, 0, 841, 842, 5, 13, 0, 0, 842, 843, 5, 80, 0, 0, 843, 844, 3, 138, 69, 0, 844, 845, 5,
+    83, 0, 0, 845, 846, 3, 138, 69, 0, 846, 847, 5, 83, 0, 0, 847, 848, 3, 138, 69, 0, 848, 849, 5,
+    81, 0, 0, 849, 851, 1, 0, 0, 0, 850, 838, 1, 0, 0, 0, 850, 839, 1, 0, 0, 0, 850, 840, 1, 0, 0,
+    0, 850, 841, 1, 0, 0, 0, 851, 139, 1, 0, 0, 0, 852, 853, 6, 70, -1, 0, 853, 863, 3, 144, 72, 0,
+    854, 863, 3, 146, 73, 0, 855, 863, 3, 148, 74, 0, 856, 863, 3, 116, 58, 0, 857, 863, 3, 156, 78,
+    0, 858, 863, 3, 160, 80, 0, 859, 863, 3, 158, 79, 0, 860, 863, 3, 88, 44, 0, 861, 863, 3, 166,
+    83, 0, 862, 852, 1, 0, 0, 0, 862, 854, 1, 0, 0, 0, 862, 855, 1, 0, 0, 0, 862, 856, 1, 0, 0, 0,
+    862, 857, 1, 0, 0, 0, 862, 858, 1, 0, 0, 0, 862, 859, 1, 0, 0, 0, 862, 860, 1, 0, 0, 0, 862,
+    861, 1, 0, 0, 0, 863, 871, 1, 0, 0, 0, 864, 865, 10, 2, 0, 0, 865, 870, 3, 136, 68, 0, 866, 867,
+    10, 1, 0, 0, 867, 868, 5, 82, 0, 0, 868, 870, 3, 142, 71, 0, 869, 864, 1, 0, 0, 0, 869, 866, 1,
+    0, 0, 0, 870, 873, 1, 0, 0, 0, 871, 869, 1, 0, 0, 0, 871, 872, 1, 0, 0, 0, 872, 141, 1, 0, 0, 0,
+    873, 871, 1, 0, 0, 0, 874, 877, 3, 88, 44, 0, 875, 877, 3, 166, 83, 0, 876, 874, 1, 0, 0, 0,
+    876, 875, 1, 0, 0, 0, 877, 143, 1, 0, 0, 0, 878, 879, 5, 74, 0, 0, 879, 145, 1, 0, 0, 0, 880,
+    881, 5, 80, 0, 0, 881, 882, 3, 138, 69, 0, 882, 883, 5, 81, 0, 0, 883, 147, 1, 0, 0, 0, 884,
+    887, 3, 150, 75, 0, 885, 887, 3, 152, 76, 0, 886, 884, 1, 0, 0, 0, 886, 885, 1, 0, 0, 0, 887,
+    149, 1, 0, 0, 0, 888, 889, 5, 86, 0, 0, 889, 890, 3, 140, 70, 0, 890, 151, 1, 0, 0, 0, 891, 892,
+    5, 66, 0, 0, 892, 893, 3, 140, 70, 0, 893, 153, 1, 0, 0, 0, 894, 895, 3, 140, 70, 0, 895, 896,
+    3, 168, 84, 0, 896, 897, 3, 138, 69, 0, 897, 155, 1, 0, 0, 0, 898, 899, 5, 78, 0, 0, 899, 900,
+    3, 108, 54, 0, 900, 901, 5, 79, 0, 0, 901, 157, 1, 0, 0, 0, 902, 903, 5, 80, 0, 0, 903, 904, 3,
+    108, 54, 0, 904, 905, 5, 81, 0, 0, 905, 159, 1, 0, 0, 0, 906, 907, 5, 78, 0, 0, 907, 908, 3,
+    162, 81, 0, 908, 909, 5, 79, 0, 0, 909, 161, 1, 0, 0, 0, 910, 915, 3, 164, 82, 0, 911, 912, 5,
+    83, 0, 0, 912, 914, 3, 164, 82, 0, 913, 911, 1, 0, 0, 0, 914, 917, 1, 0, 0, 0, 915, 913, 1, 0,
+    0, 0, 915, 916, 1, 0, 0, 0, 916, 163, 1, 0, 0, 0, 917, 915, 1, 0, 0, 0, 918, 919, 3, 138, 69, 0,
+    919, 920, 5, 84, 0, 0, 920, 921, 3, 138, 69, 0, 921, 165, 1, 0, 0, 0, 922, 923, 3, 92, 46, 0,
+    923, 925, 5, 80, 0, 0, 924, 926, 3, 100, 50, 0, 925, 924, 1, 0, 0, 0, 925, 926, 1, 0, 0, 0, 926,
+    927, 1, 0, 0, 0, 927, 928, 5, 81, 0, 0, 928, 167, 1, 0, 0, 0, 929, 946, 5, 67, 0, 0, 930, 946,
+    5, 68, 0, 0, 931, 946, 5, 67, 0, 0, 932, 946, 5, 68, 0, 0, 933, 946, 5, 90, 0, 0, 934, 946, 5,
+    89, 0, 0, 935, 946, 5, 92, 0, 0, 936, 946, 5, 91, 0, 0, 937, 946, 5, 87, 0, 0, 938, 946, 5, 88,
+    0, 0, 939, 946, 5, 85, 0, 0, 940, 946, 5, 86, 0, 0, 941, 946, 5, 64, 0, 0, 942, 946, 5, 65, 0,
+    0, 943, 946, 5, 69, 0, 0, 944, 946, 5, 71, 0, 0, 945, 929, 1, 0, 0, 0, 945, 930, 1, 0, 0, 0,
+    945, 931, 1, 0, 0, 0, 945, 932, 1, 0, 0, 0, 945, 933, 1, 0, 0, 0, 945, 934, 1, 0, 0, 0, 945,
+    935, 1, 0, 0, 0, 945, 936, 1, 0, 0, 0, 945, 937, 1, 0, 0, 0, 945, 938, 1, 0, 0, 0, 945, 939, 1,
+    0, 0, 0, 945, 940, 1, 0, 0, 0, 945, 941, 1, 0, 0, 0, 945, 942, 1, 0, 0, 0, 945, 943, 1, 0, 0, 0,
+    945, 944, 1, 0, 0, 0, 946, 169, 1, 0, 0, 0, 947, 948, 5, 30, 0, 0, 948, 949, 3, 110, 55, 0, 949,
+    951, 5, 80, 0, 0, 950, 952, 3, 100, 50, 0, 951, 950, 1, 0, 0, 0, 951, 952, 1, 0, 0, 0, 952, 953,
+    1, 0, 0, 0, 953, 954, 5, 81, 0, 0, 954, 171, 1, 0, 0, 0, 955, 956, 3, 86, 43, 0, 956, 957, 5,
+    45, 0, 0, 957, 958, 3, 110, 55, 0, 958, 173, 1, 0, 0, 0, 959, 960, 3, 96, 48, 0, 960, 961, 5,
+    89, 0, 0, 961, 962, 5, 31, 0, 0, 962, 967, 3, 110, 55, 0, 963, 964, 5, 83, 0, 0, 964, 966, 3,
+    110, 55, 0, 965, 963, 1, 0, 0, 0, 966, 969, 1, 0, 0, 0, 967, 965, 1, 0, 0, 0, 967, 968, 1, 0, 0,
+    0, 968, 970, 1, 0, 0, 0, 969, 967, 1, 0, 0, 0, 970, 971, 5, 90, 0, 0, 971, 175, 1, 0, 0, 0, 972,
+    973, 5, 61, 0, 0, 973, 974, 5, 89, 0, 0, 974, 975, 5, 31, 0, 0, 975, 980, 3, 110, 55, 0, 976,
+    977, 5, 83, 0, 0, 977, 979, 3, 110, 55, 0, 978, 976, 1, 0, 0, 0, 979, 982, 1, 0, 0, 0, 980, 978,
+    1, 0, 0, 0, 980, 981, 1, 0, 0, 0, 981, 983, 1, 0, 0, 0, 982, 980, 1, 0, 0, 0, 983, 984, 5, 70,
+    0, 0, 984, 985, 3, 110, 55, 0, 985, 986, 5, 90, 0, 0, 986, 177, 1, 0, 0, 0, 987, 988, 5, 80, 0,
+    0, 988, 991, 3, 110, 55, 0, 989, 990, 5, 83, 0, 0, 990, 992, 3, 110, 55, 0, 991, 989, 1, 0, 0,
+    0, 992, 993, 1, 0, 0, 0, 993, 991, 1, 0, 0, 0, 993, 994, 1, 0, 0, 0, 994, 995, 1, 0, 0, 0, 995,
+    996, 5, 81, 0, 0, 996, 179, 1, 0, 0, 0, 997, 998, 5, 8, 0, 0, 998, 999, 3, 106, 53, 0, 999,
+    1000, 5, 70, 0, 0, 1000, 1001, 3, 138, 69, 0, 1001, 181, 1, 0, 0, 0, 101, 183, 188, 194, 202,
+    213, 216, 223, 231, 237, 246, 255, 263, 273, 276, 282, 289, 297, 307, 315, 321, 328, 339, 342,
+    349, 355, 368, 371, 381, 396, 407, 410, 420, 429, 439, 443, 452, 456, 465, 469, 476, 480, 488,
+    496, 506, 514, 521, 529, 538, 542, 552, 556, 565, 568, 584, 591, 594, 599, 606, 614, 617, 626,
+    629, 635, 644, 653, 656, 662, 669, 677, 684, 692, 699, 713, 719, 733, 739, 746, 751, 758, 766,
+    774, 781, 793, 797, 802, 812, 819, 824, 850, 862, 869, 871, 876, 886, 915, 925, 945, 951, 967,
+    980, 993,
   ];
 
   private static __ATN: antlr.ATN;
@@ -10424,8 +10425,8 @@ export class LambdaContext extends antlr.ParserRuleContext {
   public LAMBDA(): antlr.TerminalNode {
     return this.getToken(RefLangParser.LAMBDA, 0)!;
   }
-  public paramList(): ParamListContext {
-    return this.getRuleContext(0, ParamListContext)!;
+  public identifierList(): IdentifierListContext {
+    return this.getRuleContext(0, IdentifierListContext)!;
   }
   public ARROW(): antlr.TerminalNode {
     return this.getToken(RefLangParser.ARROW, 0)!;

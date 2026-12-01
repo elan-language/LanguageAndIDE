@@ -34,15 +34,13 @@ mainCall: MAIN OPEN_BRACKET CLOSE_BRACKET;
 function:
     GHOSTED_BLOCK_START? DEF methodName OPEN_BRACKET paramList? CLOSE_BRACKET ARROW type COLON
         commentText? NL ordinaryStatement* /* statements with side-effects prevented by editor and/or compiler */
-        returnStatement 
-    END_FUNCTION GHOSTED_BLOCK_END? NL
+        returnStatement END_FUNCTION GHOSTED_BLOCK_END? NL
 ;
 
 test:
-    GHOSTED_BLOCK_START? CLASS testClassName OPEN_BRACKET TESTCASE CLOSE_BRACKET COLON NL
-     DEF testName OPEN_BRACKET THIS_INSTANCE COLON testClassName CLOSE_BRACKET ARROW NONE COLON commentText? NL 
-      testStatement* 
-    END_TEST GHOSTED_BLOCK_END? NL
+    GHOSTED_BLOCK_START? CLASS testClassName OPEN_BRACKET TESTCASE CLOSE_BRACKET COLON NL DEF
+        testName OPEN_BRACKET THIS_INSTANCE COLON testClassName CLOSE_BRACKET ARROW NONE COLON
+        commentText? NL testStatement* END_TEST GHOSTED_BLOCK_END? NL
 ;
 
 testStatement: assert | variableDefinition | comment;
@@ -250,7 +248,7 @@ constantValue: litBoolean | litInt | litFloat | litString;
 argList: argument (COMMA argument)*;
 argument: lambda | expression;
 paramList: paramDef (COMMA paramDef)*;
-identifierList: identifierDef (COMMA identifierDef)+;
+identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
 enumDefValue: identifierDef SINGLE_EQUALS litInt;
@@ -372,8 +370,6 @@ typeTuple:
     TUPLE OPEN_SQ_BRACKET type (COMMA type)+ CLOSE_SQ_BRACKET
 ;
 
-lambda:
-    LAMBDA paramList COLON expression
-; // TODO should change to identiferList
+lambda: LAMBDA identifierList COLON expression;
 
 // END SubNodes

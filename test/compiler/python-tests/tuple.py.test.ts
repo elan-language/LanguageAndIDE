@@ -164,7 +164,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = [(1, 2)] # variable definition
-  t = a.reduce((1, 1), lambda i: tuple[int, int], j: tuple[int, int]: j) # variable definition
+  t = a.reduce((1, 1), lambda i, j: j) # variable definition
   fst = t.item_0 # variable definition
   printNoLine(fst) 
 # end main
