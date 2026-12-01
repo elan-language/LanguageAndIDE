@@ -281,7 +281,6 @@ term:
     | methodCall          # methodCallTerm
     | term index          # indexedTerm
     | term DOT chainable  # chainableTerm
-
 ;
 
 chainable: identifierUse | methodCall;
@@ -335,7 +334,5 @@ typeFunc: FUNC_NAME LT OF type (COMMA type)* ARROW type GT;
 
 typeTuple: OPEN_BRACKET type (COMMA type)+ CLOSE_BRACKET;
 
-lambda:
-    LAMBDA identifierList ARROW expression
-;
+lambda: LAMBDA identifierList ARROW expression;
 // END SubNodes
