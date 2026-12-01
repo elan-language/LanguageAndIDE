@@ -48,11 +48,11 @@ export class FunctionType implements SymbolType {
         return false;
       }
 
-      if (this.isLambda || otherType.isLambda) {
-        return true;
-      }
-
       const rt = this.returnType.isAssignableFrom(otherType.returnType);
+
+      if (this.isLambda || otherType.isLambda) {
+        return rt;
+      }
 
       return (
         rt &&
