@@ -37,7 +37,7 @@ function setTargetIfGreen(attempt as String, target as String, n as Int) returns
 end function
 
 function evaluateGreens(attempt as String, target as String) returns List<of String>
-  return range(0, 5).reduce([attempt, target], lambda a as List<of String>, x as Int => [setAttemptIfGreen(a[0], a[1], x), setTargetIfGreen(a[0], a[1], x)])
+  return range(0, 5).reduce([attempt, target], lambda a, x => [setAttemptIfGreen(a[0], a[1], x), setTargetIfGreen(a[0], a[1], x)])
 end function
 
 function isYellow(attempt as String, target as String, n as Int) returns Boolean
@@ -57,7 +57,7 @@ function setTargetIfYellow(attempt as String, target as String, n as Int) return
 end function
 
 function evaluateYellows(attempt as String, target as String) returns List<of String>
-  return range(0, 5).reduce([attempt, target], lambda a as List<of String>, x as Int => [setAttemptIfYellow(a[0], a[1], x), setTargetIfYellow(a[0], a[1], x)])
+  return range(0, 5).reduce([attempt, target], lambda a, x => [setAttemptIfYellow(a[0], a[1], x), setTargetIfYellow(a[0], a[1], x)])
 end function
 
 function markAttempt(attempt as String, target as String) returns String
@@ -67,14 +67,14 @@ function markAttempt(attempt as String, target as String) returns String
 end function
 
 function possibleAnswersAfterAttempt(prior as List<of String>, attempt as String, mark as String) returns List<of String>
-  return prior.filter(lambda w as String => markAttempt(attempt, w).equals(mark))
+  return prior.filter(lambda w => markAttempt(attempt, w).equals(mark))
 end function
 
 function maxWordCountRemainingAfterAttempt(possAnswers as List<of String>, attempt as String) returns Int
   variable d set to new Dictionary<of String, Int>()
-  variable d2 set to possAnswers.reduce(d, lambda dd as Dictionary<of String, Int>, answer as String => incrementCount(dd, answer, attempt))
+  variable d2 set to possAnswers.reduce(d, lambda dd, answer => incrementCount(dd, answer, attempt))
   variable keys set to d2.keys()
-  return keys.reduce(0, lambda maxSoFar as Int, mark as String => if_(d2[mark] > maxSoFar, d2[mark], maxSoFar))
+  return keys.reduce(0, lambda maxSoFar, mark => if_(d2[mark] > maxSoFar, d2[mark], maxSoFar))
 end function
 
 function incrementCount(d as Dictionary<of String, Int>, possAnswer as String, attempt as String) returns Dictionary<of String, Int>
@@ -85,7 +85,7 @@ function incrementCount(d as Dictionary<of String, Int>, possAnswer as String, a
 end function
 
 function allRemainingWordCounts(possAnswers as List<of String>) returns List<of WordCount>
-  return possAnswers.map(lambda w as String => new WordCount(w, maxWordCountRemainingAfterAttempt(possAnswers, w)))
+  return possAnswers.map(lambda w => new WordCount(w, maxWordCountRemainingAfterAttempt(possAnswers, w)))
 end function
 
 function betterOf(wc1 as WordCount, wc2 as WordCount, possAnswers as List<of String>) returns WordCount
@@ -96,7 +96,7 @@ end function
 
 function bestAttempt(possAnswers as List<of String>) returns String
   variable wordCounts set to allRemainingWordCounts(possAnswers)
-  variable best set to wordCounts.reduce(wordCounts.head(), lambda bestSoFar as WordCount, newWord as WordCount => betterOf(bestSoFar, newWord, possAnswers))
+  variable best set to wordCounts.reduce(wordCounts.head(), lambda bestSoFar, newWord => betterOf(bestSoFar, newWord, possAnswers))
   return best.word
 end function
 

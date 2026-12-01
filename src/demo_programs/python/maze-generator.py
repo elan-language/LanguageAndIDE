@@ -63,7 +63,7 @@ def addRectangle(b: BlockGraphics, startX: int, startY: int, width: int, depth: 
 # colour: 0 for black, 1 for white
 
 def okToSet(p: Point, colour: int, g: BlockGraphics) -> bool: # function
-  n = p.neighbouringPoints().map(lambda p: Point: getValue(p, g)) # variable definition
+  n = p.neighbouringPoints().map(lambda p: getValue(p, g)) # variable definition
   q1 = isValidQuadrant(n[0] + n[1]*2 + colour*4 + n[3]*8) # variable definition
   q2 = isValidQuadrant(n[1] + n[2]*2 + n[4]*4 + colour*8) # variable definition
   q3 = isValidQuadrant(colour + n[4]*2 + n[7]*4 + n[6]*8) # variable definition
