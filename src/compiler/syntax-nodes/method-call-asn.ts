@@ -45,12 +45,27 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
     public scope: Scope,
   ) {
     super();
+  }
+
+  updateLambda() {
     let index = 0;
     for (const param of this.parameters) {
       if (param instanceof LambdaAsn) {
-        param.index = index;
-        param.enclosingmethodName = this.id;
-        param.precedingNode = this.precedingNode;
+        const [, st] = this.getSymbolAndType();
+
+        if (st instanceof FunctionType) {
+          let parameterTypes = st.parameterTypes;
+
+          if (parameterTypes.some((pt) => containsGenericType(pt))) {
+            const matches = matchGenericTypes(st, this.parameters);
+            parameterTypes = parameterTypes.map((pt) => generateType(pt, matches));
+            param.matches = matches;
+          }
+
+          param.index = index;
+          param.enclosingmethodName = this.id;
+          param.precedingNode = this.precedingNode;
+        }
       }
       index++;
     }
@@ -132,6 +147,7 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
   }
 
   compile(): string {
+    this.updateLambda();
     this.compileErrors = [];
 
     let parameters = [...this.parameters];

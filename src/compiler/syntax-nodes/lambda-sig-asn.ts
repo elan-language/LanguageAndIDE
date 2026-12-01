@@ -5,6 +5,7 @@ import { SymbolType } from "../../compiler/compiler-interfaces/symbol-type";
 import { getGlobalScope, isDefinitionScope } from "../../compiler/symbols/symbol-helpers";
 import { UnknownType } from "../../compiler/symbols/unknown-type";
 import { FunctionType } from "../symbols/function-type";
+import { GenericParameterType } from "../symbols/generic-parameter-type";
 import { ProcedureType } from "../symbols/procedure-type";
 import { SymbolScope } from "../symbols/symbol-scope";
 import { AbstractAstNode } from "./abstract-ast-node";
@@ -26,6 +27,8 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
   index = 0;
 
   enclosingMethodName = "";
+
+  matches: Map<string, SymbolType> | undefined;
 
   getParentScope(): Scope {
     return this.scope;
@@ -69,9 +72,15 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
               const matchingType = st.parameterTypes[this.index];
 
               if (matchingType instanceof FunctionType) {
+                let parameterType = matchingType.parameterTypes[argIndex];
+
+                if (parameterType instanceof GenericParameterType) {
+                  parameterType = this.matches?.get(parameterType.id) ?? parameterType;
+                }
+
                 return {
                   symbolId: id,
-                  symbolType: () => matchingType.parameterTypes[argIndex],
+                  symbolType: () => parameterType,
                   symbolScope: SymbolScope.parameter,
                   symbolIsType: false,
                 };
