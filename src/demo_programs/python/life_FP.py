@@ -1,4 +1,4 @@
-# Python with Elan 3.0.0-alpha
+# ffff Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   rng = Random() # variable definition
@@ -193,7 +193,7 @@ class Test_neighbourCells(unittest.TestCase):
 
 def liveNeighbours(grid: BlockGraphics, cell: int) -> int: # function
   neighbours = neighbourCells(cell) # variable definition
-  return neighbours.filter(lambda c: int: grid.getBlockNo(c) == black).length()
+  return neighbours.filter(lambda c: grid.getBlockNo(c) == black).length()
 # end function
 
 class Test_liveNeighbours(unittest.TestCase):
@@ -247,7 +247,7 @@ class Test_nextCellValue(unittest.TestCase):
 
 def nextGeneration(oldGrid: BlockGraphics) -> BlockGraphics: # function
   emptyGrid = BlockGraphics() # variable definition
-  return range(0, 1199).reduce(emptyGrid, lambda newGrid: BlockGraphics, c: int: updateCellValue(oldGrid, newGrid, c))
+  return range(0, 1199).reduce(emptyGrid, lambda newGrid, c: int: updateCellValue(oldGrid, newGrid, c))
 # end function
 
 main()

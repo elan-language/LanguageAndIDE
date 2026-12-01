@@ -182,7 +182,7 @@ end test
 
 function liveNeighbours(grid as BlockGraphics, cell as Int) returns Int
   variable neighbours set to neighbourCells(cell)
-  return neighbours.filter(lambda c as Int => grid.getBlockNo(c) is black).length()
+  return neighbours.filter(lambda c => grid.getBlockNo(c) is black).length()
 end function
 
 test test_liveNeighbours
@@ -233,5 +233,5 @@ end test
 
 function nextGeneration(oldGrid as BlockGraphics) returns BlockGraphics
   variable emptyGrid set to new BlockGraphics()
-  return range(0, 1199).reduce(emptyGrid, lambda newGrid as BlockGraphics, c as Int => updateCellValue(oldGrid, newGrid, c))
+  return range(0, 1199).reduce(emptyGrid, lambda newGrid, c => updateCellValue(oldGrid, newGrid, c))
 end function
