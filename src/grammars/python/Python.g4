@@ -374,6 +374,6 @@ typeTuple:
 
 lambda:
     LAMBDA identifierList COLON expression
-; // TODO should change to identiferList
+;
 
 // END SubNodes

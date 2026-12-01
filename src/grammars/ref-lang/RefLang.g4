@@ -337,5 +337,5 @@ typeTuple: OPEN_BRACKET type (COMMA type)+ CLOSE_BRACKET;
 
 lambda:
     LAMBDA identifierList ARROW expression
-; // TODO should change to identiferList
+;
 // END SubNodes

@@ -5,11 +5,10 @@ import { SymbolType } from "../../compiler/compiler-interfaces/symbol-type";
 import { getGlobalScope, isDefinitionScope } from "../../compiler/symbols/symbol-helpers";
 import { UnknownType } from "../../compiler/symbols/unknown-type";
 import { FunctionType } from "../symbols/function-type";
-import { GenericParameterType } from "../symbols/generic-parameter-type";
 import { ProcedureType } from "../symbols/procedure-type";
 import { SymbolScope } from "../symbols/symbol-scope";
 import { AbstractAstNode } from "./abstract-ast-node";
-import { getCurrentScope } from "./ast-helpers";
+import { containsGenericType, generateType, getCurrentScope } from "./ast-helpers";
 import { EmptyAsn } from "./empty-asn";
 import { IdentifierDefAsn } from "./identifier-def-asn";
 
@@ -72,11 +71,13 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
               const matchingType = st.parameterTypes[this.index];
 
               if (matchingType instanceof FunctionType) {
-                let parameterType = matchingType.parameterTypes[argIndex];
+                let parameterTypes = matchingType.parameterTypes;
 
-                if (parameterType instanceof GenericParameterType) {
-                  parameterType = this.matches?.get(parameterType.id) ?? parameterType;
+                if (parameterTypes.some((pt) => containsGenericType(pt)) && this.matches) {
+                  parameterTypes = parameterTypes.map((pt) => generateType(pt, this.matches!));
                 }
+
+                const parameterType = parameterTypes[argIndex];
 
                 return {
                   symbolId: id,

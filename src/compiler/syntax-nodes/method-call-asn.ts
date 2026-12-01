@@ -53,7 +53,7 @@ export class MethodCallAsn extends AbstractAstNode implements AstIdNode {
       if (param instanceof LambdaAsn) {
         const [, st] = this.getSymbolAndType();
 
-        if (st instanceof FunctionType) {
+        if (st instanceof FunctionType || st instanceof ProcedureType) {
           let parameterTypes = st.parameterTypes;
 
           if (parameterTypes.some((pt) => containsGenericType(pt))) {
