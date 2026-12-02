@@ -138,7 +138,7 @@ export class RefLangParser extends antlr.Parser {
   public static readonly EscapedLeftBrace = 125;
   public static readonly EscapedDoubleQuotes = 126;
   public static readonly RULE_file = 0;
-  public static readonly RULE_globalBlock = 1;
+  public static readonly RULE_pasteableGlobals = 1;
   public static readonly RULE_global = 2;
   public static readonly RULE_main = 3;
   public static readonly RULE_function = 4;
@@ -153,7 +153,7 @@ export class RefLangParser extends antlr.Parser {
   public static readonly RULE_abstractClassMember = 13;
   public static readonly RULE_comment = 14;
   public static readonly RULE_commentText = 15;
-  public static readonly RULE_statementBlock = 16;
+  public static readonly RULE_pasteableStatements = 16;
   public static readonly RULE_selectableStatement = 17;
   public static readonly RULE_ordinaryStatement = 18;
   public static readonly RULE_variableDefinition = 19;
@@ -172,7 +172,7 @@ export class RefLangParser extends antlr.Parser {
   public static readonly RULE_errorMessage = 32;
   public static readonly RULE_assert = 33;
   public static readonly RULE_returnStatement = 34;
-  public static readonly RULE_memberBlock = 35;
+  public static readonly RULE_pasteableMembers = 35;
   public static readonly RULE_selectableMember = 36;
   public static readonly RULE_constructorMember = 37;
   public static readonly RULE_property = 38;
@@ -490,7 +490,7 @@ export class RefLangParser extends antlr.Parser {
   ];
   public static readonly ruleNames = [
     "file",
-    "globalBlock",
+    "pasteableGlobals",
     "global",
     "main",
     "function",
@@ -505,7 +505,7 @@ export class RefLangParser extends antlr.Parser {
     "abstractClassMember",
     "comment",
     "commentText",
-    "statementBlock",
+    "pasteableStatements",
     "selectableStatement",
     "ordinaryStatement",
     "variableDefinition",
@@ -524,7 +524,7 @@ export class RefLangParser extends antlr.Parser {
     "errorMessage",
     "assert",
     "returnStatement",
-    "memberBlock",
+    "pasteableMembers",
     "selectableMember",
     "constructorMember",
     "property",
@@ -670,9 +670,9 @@ export class RefLangParser extends antlr.Parser {
     }
     return localContext;
   }
-  public globalBlock(): GlobalBlockContext {
-    let localContext = new GlobalBlockContext(this.context, this.state);
-    this.enterRule(localContext, 2, RefLangParser.RULE_globalBlock);
+  public pasteableGlobals(): PasteableGlobalsContext {
+    let localContext = new PasteableGlobalsContext(this.context, this.state);
+    this.enterRule(localContext, 2, RefLangParser.RULE_pasteableGlobals);
     let _la: number;
     try {
       this.enterOuterAlt(localContext, 1);
@@ -1501,9 +1501,9 @@ export class RefLangParser extends antlr.Parser {
     }
     return localContext;
   }
-  public statementBlock(): StatementBlockContext {
-    let localContext = new StatementBlockContext(this.context, this.state);
-    this.enterRule(localContext, 32, RefLangParser.RULE_statementBlock);
+  public pasteableStatements(): PasteableStatementsContext {
+    let localContext = new PasteableStatementsContext(this.context, this.state);
+    this.enterRule(localContext, 32, RefLangParser.RULE_pasteableStatements);
     let _la: number;
     try {
       this.enterOuterAlt(localContext, 1);
@@ -2486,9 +2486,9 @@ export class RefLangParser extends antlr.Parser {
     }
     return localContext;
   }
-  public memberBlock(): MemberBlockContext {
-    let localContext = new MemberBlockContext(this.context, this.state);
-    this.enterRule(localContext, 70, RefLangParser.RULE_memberBlock);
+  public pasteableMembers(): PasteableMembersContext {
+    let localContext = new PasteableMembersContext(this.context, this.state);
+    this.enterRule(localContext, 70, RefLangParser.RULE_pasteableMembers);
     let _la: number;
     try {
       this.enterOuterAlt(localContext, 1);
@@ -5422,7 +5422,7 @@ export class FileContext extends antlr.ParserRuleContext {
   }
 }
 
-export class GlobalBlockContext extends antlr.ParserRuleContext {
+export class PasteableGlobalsContext extends antlr.ParserRuleContext {
   public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
     super(parent, invokingState);
   }
@@ -5436,21 +5436,21 @@ export class GlobalBlockContext extends antlr.ParserRuleContext {
     return this.getRuleContext(i, GlobalContext);
   }
   public override get ruleIndex(): number {
-    return RefLangParser.RULE_globalBlock;
+    return RefLangParser.RULE_pasteableGlobals;
   }
   public override enterRule(listener: RefLangListener): void {
-    if (listener.enterGlobalBlock) {
-      listener.enterGlobalBlock(this);
+    if (listener.enterPasteableGlobals) {
+      listener.enterPasteableGlobals(this);
     }
   }
   public override exitRule(listener: RefLangListener): void {
-    if (listener.exitGlobalBlock) {
-      listener.exitGlobalBlock(this);
+    if (listener.exitPasteableGlobals) {
+      listener.exitPasteableGlobals(this);
     }
   }
   public override accept<Result>(visitor: RefLangVisitor<Result>): Result | null {
-    if (visitor.visitGlobalBlock) {
-      return visitor.visitGlobalBlock(this);
+    if (visitor.visitPasteableGlobals) {
+      return visitor.visitPasteableGlobals(this);
     } else {
       return visitor.visitChildren(this);
     }
@@ -6213,7 +6213,7 @@ export class CommentTextContext extends antlr.ParserRuleContext {
   }
 }
 
-export class StatementBlockContext extends antlr.ParserRuleContext {
+export class PasteableStatementsContext extends antlr.ParserRuleContext {
   public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
     super(parent, invokingState);
   }
@@ -6229,21 +6229,21 @@ export class StatementBlockContext extends antlr.ParserRuleContext {
     return this.getRuleContext(i, SelectableStatementContext);
   }
   public override get ruleIndex(): number {
-    return RefLangParser.RULE_statementBlock;
+    return RefLangParser.RULE_pasteableStatements;
   }
   public override enterRule(listener: RefLangListener): void {
-    if (listener.enterStatementBlock) {
-      listener.enterStatementBlock(this);
+    if (listener.enterPasteableStatements) {
+      listener.enterPasteableStatements(this);
     }
   }
   public override exitRule(listener: RefLangListener): void {
-    if (listener.exitStatementBlock) {
-      listener.exitStatementBlock(this);
+    if (listener.exitPasteableStatements) {
+      listener.exitPasteableStatements(this);
     }
   }
   public override accept<Result>(visitor: RefLangVisitor<Result>): Result | null {
-    if (visitor.visitStatementBlock) {
-      return visitor.visitStatementBlock(this);
+    if (visitor.visitPasteableStatements) {
+      return visitor.visitPasteableStatements(this);
     } else {
       return visitor.visitChildren(this);
     }
@@ -7148,7 +7148,7 @@ export class ReturnStatementContext extends antlr.ParserRuleContext {
   }
 }
 
-export class MemberBlockContext extends antlr.ParserRuleContext {
+export class PasteableMembersContext extends antlr.ParserRuleContext {
   public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
     super(parent, invokingState);
   }
@@ -7162,21 +7162,21 @@ export class MemberBlockContext extends antlr.ParserRuleContext {
     return this.getRuleContext(i, SelectableMemberContext);
   }
   public override get ruleIndex(): number {
-    return RefLangParser.RULE_memberBlock;
+    return RefLangParser.RULE_pasteableMembers;
   }
   public override enterRule(listener: RefLangListener): void {
-    if (listener.enterMemberBlock) {
-      listener.enterMemberBlock(this);
+    if (listener.enterPasteableMembers) {
+      listener.enterPasteableMembers(this);
     }
   }
   public override exitRule(listener: RefLangListener): void {
-    if (listener.exitMemberBlock) {
-      listener.exitMemberBlock(this);
+    if (listener.exitPasteableMembers) {
+      listener.exitPasteableMembers(this);
     }
   }
   public override accept<Result>(visitor: RefLangVisitor<Result>): Result | null {
-    if (visitor.visitMemberBlock) {
-      return visitor.visitMemberBlock(this);
+    if (visitor.visitPasteableMembers) {
+      return visitor.visitPasteableMembers(this);
     } else {
       return visitor.visitChildren(this);
     }

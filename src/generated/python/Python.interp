@@ -264,7 +264,7 @@ EscapedDoubleQuotes
 
 rule names:
 file
-globalBlock
+pasteableGlobals
 global
 main
 mainCall
@@ -280,7 +280,7 @@ abstractClass
 abstractClassMember
 comment
 commentText
-statementBlock
+pasteableStatements
 selectableStatement
 ordinaryStatement
 variableDefinition
@@ -299,7 +299,7 @@ throwStatement
 errorMessage
 assert
 returnStatement
-memberBlock
+pasteableMembers
 selectableMember
 constructorMember
 property

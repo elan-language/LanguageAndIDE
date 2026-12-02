@@ -40,16 +40,16 @@ public class RefLangParser extends Parser {
 		PROCEDURE_METHOD_ANNOTATION=122, COMMENT=123, Grapheme=124, EscapedLeftBrace=125, 
 		EscapedDoubleQuotes=126;
 	public static final int
-		RULE_file = 0, RULE_globalBlock = 1, RULE_global = 2, RULE_main = 3, RULE_function = 4, 
-		RULE_test = 5, RULE_testStatement = 6, RULE_procedure = 7, RULE_constant = 8, 
-		RULE_enum = 9, RULE_concreteClass = 10, RULE_concreteClassMember = 11, 
+		RULE_file = 0, RULE_pasteableGlobals = 1, RULE_global = 2, RULE_main = 3, 
+		RULE_function = 4, RULE_test = 5, RULE_testStatement = 6, RULE_procedure = 7, 
+		RULE_constant = 8, RULE_enum = 9, RULE_concreteClass = 10, RULE_concreteClassMember = 11, 
 		RULE_abstractClass = 12, RULE_abstractClassMember = 13, RULE_comment = 14, 
-		RULE_commentText = 15, RULE_statementBlock = 16, RULE_selectableStatement = 17, 
+		RULE_commentText = 15, RULE_pasteableStatements = 16, RULE_selectableStatement = 17, 
 		RULE_ordinaryStatement = 18, RULE_variableDefinition = 19, RULE_assignment = 20, 
 		RULE_ifStatement = 21, RULE_thenClause = 22, RULE_elseIfClause = 23, RULE_elseClause = 24, 
 		RULE_whileLoop = 25, RULE_forLoop = 26, RULE_procedureCall = 27, RULE_tryStatement = 28, 
 		RULE_tryClause = 29, RULE_catchClause = 30, RULE_throwStatement = 31, 
-		RULE_errorMessage = 32, RULE_assert = 33, RULE_returnStatement = 34, RULE_memberBlock = 35, 
+		RULE_errorMessage = 32, RULE_assert = 33, RULE_returnStatement = 34, RULE_pasteableMembers = 35, 
 		RULE_selectableMember = 36, RULE_constructorMember = 37, RULE_property = 38, 
 		RULE_functionMethod = 39, RULE_procedureMethod = 40, RULE_abstractFunction = 41, 
 		RULE_abstractProcedure = 42, RULE_identifierDef = 43, RULE_identifierUse = 44, 
@@ -68,13 +68,13 @@ public class RefLangParser extends Parser {
 		RULE_typeTuple = 89, RULE_lambda = 90;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"file", "globalBlock", "global", "main", "function", "test", "testStatement", 
+			"file", "pasteableGlobals", "global", "main", "function", "test", "testStatement", 
 			"procedure", "constant", "enum", "concreteClass", "concreteClassMember", 
-			"abstractClass", "abstractClassMember", "comment", "commentText", "statementBlock", 
+			"abstractClass", "abstractClassMember", "comment", "commentText", "pasteableStatements", 
 			"selectableStatement", "ordinaryStatement", "variableDefinition", "assignment", 
 			"ifStatement", "thenClause", "elseIfClause", "elseClause", "whileLoop", 
 			"forLoop", "procedureCall", "tryStatement", "tryClause", "catchClause", 
-			"throwStatement", "errorMessage", "assert", "returnStatement", "memberBlock", 
+			"throwStatement", "errorMessage", "assert", "returnStatement", "pasteableMembers", 
 			"selectableMember", "constructorMember", "property", "functionMethod", 
 			"procedureMethod", "abstractFunction", "abstractProcedure", "identifierDef", 
 			"identifierUse", "assignable", "methodName", "testName", "typeName", 
@@ -260,22 +260,22 @@ public class RefLangParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class GlobalBlockContext extends ParserRuleContext {
+	public static class PasteableGlobalsContext extends ParserRuleContext {
 		public List<GlobalContext> global() {
 			return getRuleContexts(GlobalContext.class);
 		}
 		public GlobalContext global(int i) {
 			return getRuleContext(GlobalContext.class,i);
 		}
-		public GlobalBlockContext(ParserRuleContext parent, int invokingState) {
+		public PasteableGlobalsContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_globalBlock; }
+		@Override public int getRuleIndex() { return RULE_pasteableGlobals; }
 	}
 
-	public final GlobalBlockContext globalBlock() throws RecognitionException {
-		GlobalBlockContext _localctx = new GlobalBlockContext(_ctx, getState());
-		enterRule(_localctx, 2, RULE_globalBlock);
+	public final PasteableGlobalsContext pasteableGlobals() throws RecognitionException {
+		PasteableGlobalsContext _localctx = new PasteableGlobalsContext(_ctx, getState());
+		enterRule(_localctx, 2, RULE_pasteableGlobals);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
@@ -1421,22 +1421,22 @@ public class RefLangParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class StatementBlockContext extends ParserRuleContext {
+	public static class PasteableStatementsContext extends ParserRuleContext {
 		public List<SelectableStatementContext> selectableStatement() {
 			return getRuleContexts(SelectableStatementContext.class);
 		}
 		public SelectableStatementContext selectableStatement(int i) {
 			return getRuleContext(SelectableStatementContext.class,i);
 		}
-		public StatementBlockContext(ParserRuleContext parent, int invokingState) {
+		public PasteableStatementsContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_statementBlock; }
+		@Override public int getRuleIndex() { return RULE_pasteableStatements; }
 	}
 
-	public final StatementBlockContext statementBlock() throws RecognitionException {
-		StatementBlockContext _localctx = new StatementBlockContext(_ctx, getState());
-		enterRule(_localctx, 32, RULE_statementBlock);
+	public final PasteableStatementsContext pasteableStatements() throws RecognitionException {
+		PasteableStatementsContext _localctx = new PasteableStatementsContext(_ctx, getState());
+		enterRule(_localctx, 32, RULE_pasteableStatements);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
@@ -2809,22 +2809,22 @@ public class RefLangParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class MemberBlockContext extends ParserRuleContext {
+	public static class PasteableMembersContext extends ParserRuleContext {
 		public List<SelectableMemberContext> selectableMember() {
 			return getRuleContexts(SelectableMemberContext.class);
 		}
 		public SelectableMemberContext selectableMember(int i) {
 			return getRuleContext(SelectableMemberContext.class,i);
 		}
-		public MemberBlockContext(ParserRuleContext parent, int invokingState) {
+		public PasteableMembersContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_memberBlock; }
+		@Override public int getRuleIndex() { return RULE_pasteableMembers; }
 	}
 
-	public final MemberBlockContext memberBlock() throws RecognitionException {
-		MemberBlockContext _localctx = new MemberBlockContext(_ctx, getState());
-		enterRule(_localctx, 70, RULE_memberBlock);
+	public final PasteableMembersContext pasteableMembers() throws RecognitionException {
+		PasteableMembersContext _localctx = new PasteableMembersContext(_ctx, getState());
+		enterRule(_localctx, 70, RULE_pasteableMembers);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);

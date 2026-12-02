@@ -40,16 +40,16 @@ public class PythonParser extends Parser {
 		ABSTRACT_METHOD=125, COMMENT=126, Grapheme=127, EscapedLeftBrace=128, 
 		EscapedDoubleQuotes=129;
 	public static final int
-		RULE_file = 0, RULE_globalBlock = 1, RULE_global = 2, RULE_main = 3, RULE_mainCall = 4, 
-		RULE_function = 5, RULE_test = 6, RULE_testStatement = 7, RULE_procedure = 8, 
-		RULE_constant = 9, RULE_enum = 10, RULE_concreteClass = 11, RULE_concreteClassMember = 12, 
-		RULE_abstractClass = 13, RULE_abstractClassMember = 14, RULE_comment = 15, 
-		RULE_commentText = 16, RULE_statementBlock = 17, RULE_selectableStatement = 18, 
-		RULE_ordinaryStatement = 19, RULE_variableDefinition = 20, RULE_assignment = 21, 
-		RULE_ifStatement = 22, RULE_thenClause = 23, RULE_elseIfClause = 24, RULE_elseClause = 25, 
-		RULE_whileLoop = 26, RULE_forLoop = 27, RULE_procedureCall = 28, RULE_tryStatement = 29, 
-		RULE_tryClause = 30, RULE_catchClause = 31, RULE_throwStatement = 32, 
-		RULE_errorMessage = 33, RULE_assert = 34, RULE_returnStatement = 35, RULE_memberBlock = 36, 
+		RULE_file = 0, RULE_pasteableGlobals = 1, RULE_global = 2, RULE_main = 3, 
+		RULE_mainCall = 4, RULE_function = 5, RULE_test = 6, RULE_testStatement = 7, 
+		RULE_procedure = 8, RULE_constant = 9, RULE_enum = 10, RULE_concreteClass = 11, 
+		RULE_concreteClassMember = 12, RULE_abstractClass = 13, RULE_abstractClassMember = 14, 
+		RULE_comment = 15, RULE_commentText = 16, RULE_pasteableStatements = 17, 
+		RULE_selectableStatement = 18, RULE_ordinaryStatement = 19, RULE_variableDefinition = 20, 
+		RULE_assignment = 21, RULE_ifStatement = 22, RULE_thenClause = 23, RULE_elseIfClause = 24, 
+		RULE_elseClause = 25, RULE_whileLoop = 26, RULE_forLoop = 27, RULE_procedureCall = 28, 
+		RULE_tryStatement = 29, RULE_tryClause = 30, RULE_catchClause = 31, RULE_throwStatement = 32, 
+		RULE_errorMessage = 33, RULE_assert = 34, RULE_returnStatement = 35, RULE_pasteableMembers = 36, 
 		RULE_selectableMember = 37, RULE_constructorMember = 38, RULE_property = 39, 
 		RULE_functionMethod = 40, RULE_procedureMethod = 41, RULE_abstractFunction = 42, 
 		RULE_abstractProcedure = 43, RULE_identifierDef = 44, RULE_identifierUse = 45, 
@@ -69,20 +69,21 @@ public class PythonParser extends Parser {
 		RULE_typeTuple = 93, RULE_lambda = 94;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"file", "globalBlock", "global", "main", "mainCall", "function", "test", 
-			"testStatement", "procedure", "constant", "enum", "concreteClass", "concreteClassMember", 
-			"abstractClass", "abstractClassMember", "comment", "commentText", "statementBlock", 
-			"selectableStatement", "ordinaryStatement", "variableDefinition", "assignment", 
-			"ifStatement", "thenClause", "elseIfClause", "elseClause", "whileLoop", 
-			"forLoop", "procedureCall", "tryStatement", "tryClause", "catchClause", 
-			"throwStatement", "errorMessage", "assert", "returnStatement", "memberBlock", 
-			"selectableMember", "constructorMember", "property", "functionMethod", 
-			"procedureMethod", "abstractFunction", "abstractProcedure", "identifierDef", 
-			"identifierUse", "assignable", "methodName", "testName", "testClassName", 
-			"typeName", "constantValue", "argList", "argument", "paramList", "identifierList", 
-			"expressionList", "enumDefValue", "enumList", "type", "assertActual", 
-			"assertExpected", "litValue", "litBoolean", "litInt", "litFloat", "litString", 
-			"interpolatedString", "segment", "interpolatedStringText", "interpolatedStringExpression", 
+			"file", "pasteableGlobals", "global", "main", "mainCall", "function", 
+			"test", "testStatement", "procedure", "constant", "enum", "concreteClass", 
+			"concreteClassMember", "abstractClass", "abstractClassMember", "comment", 
+			"commentText", "pasteableStatements", "selectableStatement", "ordinaryStatement", 
+			"variableDefinition", "assignment", "ifStatement", "thenClause", "elseIfClause", 
+			"elseClause", "whileLoop", "forLoop", "procedureCall", "tryStatement", 
+			"tryClause", "catchClause", "throwStatement", "errorMessage", "assert", 
+			"returnStatement", "pasteableMembers", "selectableMember", "constructorMember", 
+			"property", "functionMethod", "procedureMethod", "abstractFunction", 
+			"abstractProcedure", "identifierDef", "identifierUse", "assignable", 
+			"methodName", "testName", "testClassName", "typeName", "constantValue", 
+			"argList", "argument", "paramList", "identifierList", "expressionList", 
+			"enumDefValue", "enumList", "type", "assertActual", "assertExpected", 
+			"litValue", "litBoolean", "litInt", "litFloat", "litString", "interpolatedString", 
+			"segment", "interpolatedStringText", "interpolatedStringExpression", 
 			"enumValue", "index", "expression", "term", "chainable", "thisInstance", 
 			"bracketedExpression", "unaryExpression", "negateNumeric", "negateLogical", 
 			"binaryExpression", "list", "tuple", "dictionary", "kvpList", "kvp", 
@@ -275,22 +276,22 @@ public class PythonParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class GlobalBlockContext extends ParserRuleContext {
+	public static class PasteableGlobalsContext extends ParserRuleContext {
 		public List<GlobalContext> global() {
 			return getRuleContexts(GlobalContext.class);
 		}
 		public GlobalContext global(int i) {
 			return getRuleContext(GlobalContext.class,i);
 		}
-		public GlobalBlockContext(ParserRuleContext parent, int invokingState) {
+		public PasteableGlobalsContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_globalBlock; }
+		@Override public int getRuleIndex() { return RULE_pasteableGlobals; }
 	}
 
-	public final GlobalBlockContext globalBlock() throws RecognitionException {
-		GlobalBlockContext _localctx = new GlobalBlockContext(_ctx, getState());
-		enterRule(_localctx, 2, RULE_globalBlock);
+	public final PasteableGlobalsContext pasteableGlobals() throws RecognitionException {
+		PasteableGlobalsContext _localctx = new PasteableGlobalsContext(_ctx, getState());
+		enterRule(_localctx, 2, RULE_pasteableGlobals);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
@@ -1735,22 +1736,22 @@ public class PythonParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class StatementBlockContext extends ParserRuleContext {
+	public static class PasteableStatementsContext extends ParserRuleContext {
 		public List<SelectableStatementContext> selectableStatement() {
 			return getRuleContexts(SelectableStatementContext.class);
 		}
 		public SelectableStatementContext selectableStatement(int i) {
 			return getRuleContext(SelectableStatementContext.class,i);
 		}
-		public StatementBlockContext(ParserRuleContext parent, int invokingState) {
+		public PasteableStatementsContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_statementBlock; }
+		@Override public int getRuleIndex() { return RULE_pasteableStatements; }
 	}
 
-	public final StatementBlockContext statementBlock() throws RecognitionException {
-		StatementBlockContext _localctx = new StatementBlockContext(_ctx, getState());
-		enterRule(_localctx, 34, RULE_statementBlock);
+	public final PasteableStatementsContext pasteableStatements() throws RecognitionException {
+		PasteableStatementsContext _localctx = new PasteableStatementsContext(_ctx, getState());
+		enterRule(_localctx, 34, RULE_pasteableStatements);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
@@ -3347,22 +3348,22 @@ public class PythonParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class MemberBlockContext extends ParserRuleContext {
+	public static class PasteableMembersContext extends ParserRuleContext {
 		public List<SelectableMemberContext> selectableMember() {
 			return getRuleContexts(SelectableMemberContext.class);
 		}
 		public SelectableMemberContext selectableMember(int i) {
 			return getRuleContext(SelectableMemberContext.class,i);
 		}
-		public MemberBlockContext(ParserRuleContext parent, int invokingState) {
+		public PasteableMembersContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_memberBlock; }
+		@Override public int getRuleIndex() { return RULE_pasteableMembers; }
 	}
 
-	public final MemberBlockContext memberBlock() throws RecognitionException {
-		MemberBlockContext _localctx = new MemberBlockContext(_ctx, getState());
-		enterRule(_localctx, 72, RULE_memberBlock);
+	public final PasteableMembersContext pasteableMembers() throws RecognitionException {
+		PasteableMembersContext _localctx = new PasteableMembersContext(_ctx, getState());
+		enterRule(_localctx, 72, RULE_pasteableMembers);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);

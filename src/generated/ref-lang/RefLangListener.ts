@@ -3,7 +3,7 @@
 import { ErrorNode, ParseTreeListener, ParserRuleContext, TerminalNode } from "antlr4ng";
 
 import { FileContext } from "./RefLangParser.js";
-import { GlobalBlockContext } from "./RefLangParser.js";
+import { PasteableGlobalsContext } from "./RefLangParser.js";
 import { GlobalContext } from "./RefLangParser.js";
 import { MainContext } from "./RefLangParser.js";
 import { FunctionContext } from "./RefLangParser.js";
@@ -18,7 +18,7 @@ import { AbstractClassContext } from "./RefLangParser.js";
 import { AbstractClassMemberContext } from "./RefLangParser.js";
 import { CommentContext } from "./RefLangParser.js";
 import { CommentTextContext } from "./RefLangParser.js";
-import { StatementBlockContext } from "./RefLangParser.js";
+import { PasteableStatementsContext } from "./RefLangParser.js";
 import { SelectableStatementContext } from "./RefLangParser.js";
 import { OrdinaryStatementContext } from "./RefLangParser.js";
 import { VariableDefinitionContext } from "./RefLangParser.js";
@@ -37,7 +37,7 @@ import { ThrowStatementContext } from "./RefLangParser.js";
 import { ErrorMessageContext } from "./RefLangParser.js";
 import { AssertContext } from "./RefLangParser.js";
 import { ReturnStatementContext } from "./RefLangParser.js";
-import { MemberBlockContext } from "./RefLangParser.js";
+import { PasteableMembersContext } from "./RefLangParser.js";
 import { SelectableMemberContext } from "./RefLangParser.js";
 import { ConstructorMemberContext } from "./RefLangParser.js";
 import { PropertyContext } from "./RefLangParser.js";
@@ -149,15 +149,15 @@ export class RefLangListener implements ParseTreeListener {
    */
   exitFile?: (ctx: FileContext) => void;
   /**
-   * Enter a parse tree produced by `RefLangParser.globalBlock`.
+   * Enter a parse tree produced by `RefLangParser.pasteableGlobals`.
    * @param ctx the parse tree
    */
-  enterGlobalBlock?: (ctx: GlobalBlockContext) => void;
+  enterPasteableGlobals?: (ctx: PasteableGlobalsContext) => void;
   /**
-   * Exit a parse tree produced by `RefLangParser.globalBlock`.
+   * Exit a parse tree produced by `RefLangParser.pasteableGlobals`.
    * @param ctx the parse tree
    */
-  exitGlobalBlock?: (ctx: GlobalBlockContext) => void;
+  exitPasteableGlobals?: (ctx: PasteableGlobalsContext) => void;
   /**
    * Enter a parse tree produced by `RefLangParser.global`.
    * @param ctx the parse tree
@@ -299,15 +299,15 @@ export class RefLangListener implements ParseTreeListener {
    */
   exitCommentText?: (ctx: CommentTextContext) => void;
   /**
-   * Enter a parse tree produced by `RefLangParser.statementBlock`.
+   * Enter a parse tree produced by `RefLangParser.pasteableStatements`.
    * @param ctx the parse tree
    */
-  enterStatementBlock?: (ctx: StatementBlockContext) => void;
+  enterPasteableStatements?: (ctx: PasteableStatementsContext) => void;
   /**
-   * Exit a parse tree produced by `RefLangParser.statementBlock`.
+   * Exit a parse tree produced by `RefLangParser.pasteableStatements`.
    * @param ctx the parse tree
    */
-  exitStatementBlock?: (ctx: StatementBlockContext) => void;
+  exitPasteableStatements?: (ctx: PasteableStatementsContext) => void;
   /**
    * Enter a parse tree produced by `RefLangParser.selectableStatement`.
    * @param ctx the parse tree
@@ -489,15 +489,15 @@ export class RefLangListener implements ParseTreeListener {
    */
   exitReturnStatement?: (ctx: ReturnStatementContext) => void;
   /**
-   * Enter a parse tree produced by `RefLangParser.memberBlock`.
+   * Enter a parse tree produced by `RefLangParser.pasteableMembers`.
    * @param ctx the parse tree
    */
-  enterMemberBlock?: (ctx: MemberBlockContext) => void;
+  enterPasteableMembers?: (ctx: PasteableMembersContext) => void;
   /**
-   * Exit a parse tree produced by `RefLangParser.memberBlock`.
+   * Exit a parse tree produced by `RefLangParser.pasteableMembers`.
    * @param ctx the parse tree
    */
-  exitMemberBlock?: (ctx: MemberBlockContext) => void;
+  exitPasteableMembers?: (ctx: PasteableMembersContext) => void;
   /**
    * Enter a parse tree produced by `RefLangParser.selectableMember`.
    * @param ctx the parse tree
