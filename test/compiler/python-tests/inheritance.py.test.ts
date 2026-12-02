@@ -32,11 +32,11 @@ class Foo(ABC): # abstract class
   p1: float = 0
 
   @abstractmethod
-  def setP1(v: float) -> None:
+  def setP1(self: Foo, v: float) -> None:
     pass # abstract procedure
 
   @abstractmethod
-  def product() -> float:
+  def product(self: Foo) -> float:
     pass # abstract function
 
 # end class
@@ -943,7 +943,7 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def setP(a: int) -> None:
+  def setP(self: Foo, a: int) -> None:
     pass # abstract procedure
 
   def setP1(self: Foo, a: int) -> None: # private
@@ -1048,7 +1048,7 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def ff(a: int) -> int:
+  def ff(self: Foo, a: int) -> int:
     pass # abstract function
 
   def setP1(self: Foo, a: int) -> None: # private
@@ -1449,7 +1449,7 @@ def main() -> None:
 class Yon(ABC): # abstract class
 
   @abstractmethod
-  def ff() -> int:
+  def ff(self: Yon) -> int:
     pass # abstract function
 
 # end class
@@ -1544,7 +1544,7 @@ def main() -> None:
 class Yon(ABC): # abstract class
 
   @abstractmethod
-  def ff() -> int:
+  def ff(self: Yon) -> int:
     pass # abstract function
 
 # end class
@@ -1639,7 +1639,7 @@ def main() -> None:
 class Yon(ABC): # abstract class
 
   @abstractmethod
-  def ff() -> int:
+  def ff(self: Yon) -> int:
     pass # abstract function
 
 # end class
@@ -1784,11 +1784,11 @@ class Foo(ABC): # abstract class
   p2: float = 0
 
   @abstractmethod
-  def setP1(v: float) -> None:
+  def setP1(self: Foo, v: float) -> None:
     pass # abstract procedure
 
   @abstractmethod
-  def product() -> float:
+  def product(self: Foo) -> float:
     pass # abstract function
 
 # end class
@@ -1895,11 +1895,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def setP1(v: int) -> None:
+  def setP1(self: Foo, v: int) -> None:
     pass # abstract procedure
 
   @abstractmethod
-  def product() -> int:
+  def product(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -1959,11 +1959,11 @@ class Foo(ABC): # abstract class
   p2: float = 0
 
   @abstractmethod
-  def setP1(v: float) -> None:
+  def setP1(self: Foo, v: float) -> None:
     pass # abstract procedure
 
   @abstractmethod
-  def product() -> int:
+  def product(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -2520,11 +2520,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def ff() -> int:
+  def ff(self: Foo) -> int:
     pass # abstract function
 
   @abstractmethod
-  def ff() -> int:
+  def ff(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -2560,11 +2560,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def ff() -> None:
+  def ff(self: Foo) -> None:
     pass # abstract procedure
 
   @abstractmethod
-  def ff() -> None:
+  def ff(self: Foo) -> None:
     pass # abstract procedure
 
 # end class
@@ -2600,11 +2600,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def ff() -> None:
+  def ff(self: Foo) -> None:
     pass # abstract procedure
 
   @abstractmethod
-  def ff() -> int:
+  def ff(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -2640,11 +2640,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def ff() -> int:
+  def ff(self: Foo) -> int:
     pass # abstract function
 
   @abstractmethod
-  def ff() -> None:
+  def ff(self: Foo) -> None:
     pass # abstract procedure
 
 # end class
@@ -3433,11 +3433,11 @@ class Yon(Foo): # abstract class
   p1: float = 0
 
   @abstractmethod
-  def setP1(v: float) -> None:
+  def setP1(self: Yon, v: float) -> None:
     pass # abstract procedure
 
   @abstractmethod
-  def product() -> float:
+  def product(self: Yon) -> float:
     pass # abstract function
 
 # end class

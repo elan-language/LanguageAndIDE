@@ -422,7 +422,9 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
       ctor.setGhosted(true);
     }
     ctor.params.setFieldToKnownValidText(
-      ctx.paramList() ? this.sourceVisitor.visit(ctx.paramList()!)! : "",
+      ctx.memberParamList().paramList()
+        ? this.sourceVisitor.visit(ctx.memberParamList().paramList()!)!
+        : "",
     );
     const previousParent = this.parent;
     this.parent = ctor;
@@ -466,7 +468,9 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
     }
     func.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
     func.params.setFieldToKnownValidText(
-      ctx.paramList() ? this.sourceVisitor.visit(ctx.paramList()!)! : "",
+      ctx.memberParamList().paramList()
+        ? this.sourceVisitor.visit(ctx.memberParamList().paramList()!)!
+        : "",
     );
     func.returnType.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.type()!)!);
     const previousParent = this.parent;
@@ -497,7 +501,9 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
     }
     proc.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
     proc.params.setFieldToKnownValidText(
-      ctx.paramList() ? this.sourceVisitor.visit(ctx.paramList()!)! : "",
+      ctx.memberParamList().paramList()
+        ? this.sourceVisitor.visit(ctx.memberParamList().paramList()!)!
+        : "",
     );
     const previousParent = this.parent;
     this.parent = proc;
@@ -518,7 +524,9 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
     }
     func.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
     func.params.setFieldToKnownValidText(
-      ctx.paramList() ? this.sourceVisitor.visit(ctx.paramList()!)! : "",
+      ctx.memberParamList().paramList()
+        ? this.sourceVisitor.visit(ctx.memberParamList().paramList()!)!
+        : "",
     );
     func.returnType.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.type()!)!);
     func.updateParseStatus();
@@ -532,7 +540,9 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
     }
     proc.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
     proc.params.setFieldToKnownValidText(
-      ctx.paramList() ? this.sourceVisitor.visit(ctx.paramList()!)! : "",
+      ctx.memberParamList().paramList()
+        ? this.sourceVisitor.visit(ctx.memberParamList().paramList()!)!
+        : "",
     );
     proc.updateParseStatus();
     return proc;

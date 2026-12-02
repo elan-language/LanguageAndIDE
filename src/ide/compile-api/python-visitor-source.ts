@@ -28,6 +28,7 @@ import {
   LitBooleanContext,
   LitFloatContext,
   LitIntContext,
+  MemberParamListContext,
   MethodCallContext,
   MethodNameContext,
   NegateLogicalContext,
@@ -284,4 +285,10 @@ export class PythonVisitorSource extends PythonVisitor<string> {
   override visitTerminal(ctx: TerminalNode) {
     return ctx.getText();
   }
+
+  override visitMemberParamList = (ctx: MemberParamListContext) => {
+    const classType = this.visit(ctx.type());
+    const additionalParams = ctx.paramList() ? `, ${this.visit(ctx.paramList()!)}` : "";
+    return `self: ${classType}${additionalParams}`;
+  };
 }
