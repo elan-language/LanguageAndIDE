@@ -1,5 +1,5 @@
-import { StatementBlockContext as PythonStatementBlockContext } from "../../../generated/python/PythonParser";
-import { StatementBlockContext as RefLangStatementBlockContext } from "../../../generated/ref-lang/RefLangParser";
+import { PasteableStatementsContext as PythonPasteableStatementsContext } from "../../../generated/python/PythonParser";
+import { PasteableStatementsContext as RefLangPasteableStatementsContext } from "../../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../../compile-api/python-visitor-frame";
 import { RefLangVisitorFrame } from "../../compile-api/ref-lang-visitor-frame";
@@ -126,18 +126,18 @@ export class StatementSelector extends AbstractSelector implements Selector {
     return frame;
   }
 
-  visitStatementBlock(
+  visitPasteableStatements(
     visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonStatementBlockContext | RefLangStatementBlockContext,
+    context: PythonPasteableStatementsContext | RefLangPasteableStatementsContext,
   ): Frame[] {
     if (this.language() === LanguagePython.Instance) {
-      return (visitor as PythonVisitorFrame).visitStatementBlock(
-        context as PythonStatementBlockContext,
+      return (visitor as PythonVisitorFrame).visitPasteableStatements(
+        context as PythonPasteableStatementsContext,
       );
     }
     if (this.language() === LanguageRefLang.Instance) {
-      return (visitor as RefLangVisitorFrame).visitStatementBlock(
-        context as RefLangStatementBlockContext,
+      return (visitor as RefLangVisitorFrame).visitPasteableStatements(
+        context as RefLangPasteableStatementsContext,
       );
     }
     return [];
@@ -146,7 +146,7 @@ export class StatementSelector extends AbstractSelector implements Selector {
   parseFrames(code: string): Frame[] {
     const parser = getParserByLanguage(this.language(), code, this.getFile());
     const visitor = getVisitorFrameByLanguage(this.language(), this.getFile())!;
-    const ctx = parser.statementBlock()!;
-    return this.visitStatementBlock(visitor, ctx);
+    const ctx = parser.pasteableStatements()!;
+    return this.visitPasteableStatements(visitor, ctx);
   }
 }
