@@ -29,11 +29,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def func() -> int:
+  def func(self: Foo) -> int:
     pass # abstract function
 
   @abstractmethod
-  def proc() -> None:
+  def proc(self: Foo) -> None:
     pass # abstract procedure
 
 # end class
@@ -314,7 +314,7 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def func() -> int:
+  def func(self: Foo) -> int:
     pass # abstract function
 
   def proc(self: Foo) -> None:
@@ -412,7 +412,7 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def func() -> int:
+  def func(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -420,7 +420,7 @@ class Foo(ABC): # abstract class
 class Foo1(Foo): # abstract class
 
   @abstractmethod
-  def proc() -> None:
+  def proc(self: Foo) -> None:
     pass # abstract procedure
 
 # end class
@@ -540,7 +540,7 @@ def func2(f: Foo2) -> int: # function
 class Foo1(ABC): # abstract class
 
   @abstractmethod
-  def ff1() -> int:
+  def ff1(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -548,7 +548,7 @@ class Foo1(ABC): # abstract class
 class Foo2(Foo1): # abstract class
 
   @abstractmethod
-  def ff2() -> int:
+  def ff2(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -667,7 +667,7 @@ def func2(f: Foo2) -> int: # function
 class Foo1(ABC): # abstract class
 
   @abstractmethod
-  def ff1() -> int:
+  def ff1(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -675,7 +675,7 @@ class Foo1(ABC): # abstract class
 class Foo2(Foo1): # abstract class
 
   @abstractmethod
-  def ff2() -> int:
+  def ff2(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -875,11 +875,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def func() -> int:
+  def func(self: Foo) -> int:
     pass # abstract function
 
   @abstractmethod
-  def proc() -> None:
+  def proc(self: Foo) -> None:
     pass # abstract procedure
 
 # end class
@@ -934,11 +934,11 @@ def main() -> None:
 class Foo(ABC): # abstract class
 
   @abstractmethod
-  def func() -> int:
+  def func(self: Foo) -> int:
     pass # abstract function
 
   @abstractmethod
-  def proc() -> None:
+  def proc(self: Foo) -> None:
     pass # abstract procedure
 
 # end class
@@ -1160,7 +1160,7 @@ def func1(f: Foo1) -> int: # function
 class Foo1(ABC): # abstract class
 
   @abstractmethod
-  def ff1() -> int:
+  def ff1(self: Foo) -> int:
     pass # abstract function
 
 # end class
@@ -1168,7 +1168,7 @@ class Foo1(ABC): # abstract class
 class Foo2(Foo1): # abstract class
 
   @abstractmethod
-  def ff2() -> int:
+  def ff2(self: Foo) -> int:
     pass # abstract function
 
 # end class

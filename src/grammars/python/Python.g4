@@ -190,7 +190,7 @@ selectableMember:
 ; // Does not (currently) include constructor
 
 constructorMember:
-    GHOSTED_BLOCK_START? DEF INIT OPEN_BRACKET paramList? CLOSE_BRACKET ARROW NONE COLON commentText
+    GHOSTED_BLOCK_START? DEF INIT OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE COLON commentText
         ? GHOSTED_BLOCK_END? NL ordinaryStatement* END_CONSTRUCTOR NL
 ;
 
@@ -199,23 +199,23 @@ property:
 ;
 
 functionMethod:
-    GHOSTED_BLOCK_START? DEF methodName OPEN_BRACKET paramList? CLOSE_BRACKET ARROW type COLON
+    GHOSTED_BLOCK_START? DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW type COLON
         PRIVATE_ANNOTATION? NL (ordinaryStatement)* returnStatement END_FUNCTION GHOSTED_BLOCK_END?
         NL
 ;
 
 procedureMethod:
-    GHOSTED_BLOCK_START? DEF methodName OPEN_BRACKET paramList? CLOSE_BRACKET ARROW NONE COLON
+    GHOSTED_BLOCK_START? DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE COLON
         PRIVATE_ANNOTATION? NL ordinaryStatement* END_PROCEDURE GHOSTED_BLOCK_END? NL
 ;
 
 abstractFunction:
-    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET paramList? CLOSE_BRACKET ARROW type
+    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW type
         COLON NL PASS commentText? NL
 ;
 
 abstractProcedure:
-    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET paramList? CLOSE_BRACKET ARROW NONE
+    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE
         COLON PRIVATE_ANNOTATION? NL PASS commentText? NL
 ;
 // END Frames
@@ -248,6 +248,7 @@ constantValue: litBoolean | litInt | litFloat | litString;
 argList: argument (COMMA argument)*;
 argument: lambda | expression;
 paramList: paramDef (COMMA paramDef)*;
+memberParamList: THIS_INSTANCE COLON type (COMMA paramList)?;
 identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 

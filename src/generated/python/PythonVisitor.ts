@@ -65,6 +65,7 @@ import { ConstantValueContext } from "./PythonParser.js";
 import { ArgListContext } from "./PythonParser.js";
 import { ArgumentContext } from "./PythonParser.js";
 import { ParamListContext } from "./PythonParser.js";
+import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
 import { EnumDefValueContext } from "./PythonParser.js";
@@ -533,6 +534,12 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitParamList?: (ctx: ParamListContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.memberParamList`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitMemberParamList?: (ctx: MemberParamListContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.identifierList`.
    * @param ctx the parse tree

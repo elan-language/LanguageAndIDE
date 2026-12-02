@@ -135,7 +135,7 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof ConcreteClass) {
       html = `<el-kw>class </el-kw><el-type>${frame.name.renderAsHtml()}</el-type>${this.inheritsFromTextAsHtml(frame.inheritance)}:`;
     } else if (frame instanceof Constructor) {
-      html = `<el-kw>def</el-kw> <el-method>__init__</el-method>(${this.paramListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:`;
+      html = `<el-kw>def</el-kw> <el-method>__init__</el-method>(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:`;
     } else if (frame instanceof CatchClause) {
       html = `<el-kw>except</el-kw> ${frame.exceptionType.renderAsHtml()} <el-kw>as</el-kw> ${frame.variable.renderAsHtml()}:`;
     } else if (frame instanceof ElseIfClause) {
@@ -153,9 +153,9 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof MainRoutine) {
       html = `<el-kw>def </el-kw><el-method>main</el-method>() -> <el-kw>None</el-kw>:`;
     } else if (frame instanceof FunctionMethod) {
-      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.paramListAsHtml(frame, frame.params)}) -> ${frame.returnType.renderAsHtml()}:${this.privateHtml(frame)}`;
+      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> ${frame.returnType.renderAsHtml()}:${this.privateHtml(frame)}`;
     } else if (frame instanceof ProcedureMethod) {
-      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.paramListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:${this.privateHtml(frame)}`;
+      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:${this.privateHtml(frame)}`;
     } else if (frame instanceof TestFrame) {
       html = `<el-kw>class</el-kw> ${this.testClassNameAsHtml(frame)}(<el-id>unittest</el-id>.<el-type>TestCase</el-type>):<br>&nbsp;<el-kw>def</el-kw> ${this.testMethodNameAsHtml(frame)}(<el-kw>self</el-kw>: ${this.testClassNameAsHtml(frame)}) -> <el-kw>None</el-kw>:`;
     } else if (frame instanceof ThenClause) {
@@ -216,7 +216,7 @@ export class LanguagePython extends LanguageAbstract {
     return frame.isGhostedExplicitly() ? `''' ${this.GHOSTED} ` : ``;
   }
 
-  paramListAsHtml(frame: MemberFrame, field: FieldImpl): string {
+  memberParamListAsHtml(frame: MemberFrame, field: FieldImpl): string {
     const self: string = `<el-kw>self</el-kw>: ${selfTypeAsHtml(frame)}`;
     // if no params, wrap the comma to make it only appear
     // when the line (or parts of it) are selected
