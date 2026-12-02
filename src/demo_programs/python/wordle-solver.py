@@ -45,7 +45,7 @@ def setTargetIfGreen(attempt: str, target: str, n: int) -> str: # function
 # end function
 
 def evaluateGreens(attempt: str, target: str) -> list[str]: # function
-  return range(0, 5).reduce([attempt, target], lambda a: list[str], x: int: [setAttemptIfGreen(a[0], a[1], x), setTargetIfGreen(a[0], a[1], x)])
+  return range(0, 5).reduce([attempt, target], lambda a, x: [setAttemptIfGreen(a[0], a[1], x), setTargetIfGreen(a[0], a[1], x)])
 # end function
 
 def isYellow(attempt: str, target: str, n: int) -> bool: # function
@@ -65,7 +65,7 @@ def setTargetIfYellow(attempt: str, target: str, n: int) -> str: # function
 # end function
 
 def evaluateYellows(attempt: str, target: str) -> list[str]: # function
-  return range(0, 5).reduce([attempt, target], lambda a: list[str], x: int: [setAttemptIfYellow(a[0], a[1], x), setTargetIfYellow(a[0], a[1], x)])
+  return range(0, 5).reduce([attempt, target], lambda a, x: [setAttemptIfYellow(a[0], a[1], x), setTargetIfYellow(a[0], a[1], x)])
 # end function
 
 def markAttempt(attempt: str, target: str) -> str: # function
@@ -75,14 +75,14 @@ def markAttempt(attempt: str, target: str) -> str: # function
 # end function
 
 def possibleAnswersAfterAttempt(prior: list[str], attempt: str, mark: str) -> list[str]: # function
-  return prior.filter(lambda w: str: markAttempt(attempt, w).equals(mark))
+  return prior.filter(lambda w: markAttempt(attempt, w).equals(mark))
 # end function
 
 def maxWordCountRemainingAfterAttempt(possAnswers: list[str], attempt: str) -> int: # function
   d = Dictionary[str, int]() # variable definition
-  d2 = possAnswers.reduce(d, lambda dd: Dictionary[str, int], answer: str: incrementCount(dd, answer, attempt)) # variable definition
+  d2 = possAnswers.reduce(d, lambda dd, answer: incrementCount(dd, answer, attempt)) # variable definition
   keys = d2.keys() # variable definition
-  return keys.reduce(0, lambda maxSoFar: int, mark: str: if_(d2[mark] > maxSoFar, d2[mark], maxSoFar))
+  return keys.reduce(0, lambda maxSoFar, mark: if_(d2[mark] > maxSoFar, d2[mark], maxSoFar))
 # end function
 
 def incrementCount(d: Dictionary[str, int], possAnswer: str, attempt: str) -> Dictionary[str, int]: # function
@@ -93,7 +93,7 @@ def incrementCount(d: Dictionary[str, int], possAnswer: str, attempt: str) -> Di
 # end function
 
 def allRemainingWordCounts(possAnswers: list[str]) -> list[WordCount]: # function
-  return possAnswers.map(lambda w: str: WordCount(w, maxWordCountRemainingAfterAttempt(possAnswers, w)))
+  return possAnswers.map(lambda w: WordCount(w, maxWordCountRemainingAfterAttempt(possAnswers, w)))
 # end function
 
 def betterOf(wc1: WordCount, wc2: WordCount, possAnswers: list[str]) -> WordCount: # function
@@ -104,7 +104,7 @@ def betterOf(wc1: WordCount, wc2: WordCount, possAnswers: list[str]) -> WordCoun
 
 def bestAttempt(possAnswers: list[str]) -> str: # function
   wordCounts = allRemainingWordCounts(possAnswers) # variable definition
-  best = wordCounts.reduce(wordCounts.head(), lambda bestSoFar: WordCount, newWord: WordCount: betterOf(bestSoFar, newWord, possAnswers)) # variable definition
+  best = wordCounts.reduce(wordCounts.head(), lambda bestSoFar, newWord: betterOf(bestSoFar, newWord, possAnswers)) # variable definition
   return best.word
 # end function
 

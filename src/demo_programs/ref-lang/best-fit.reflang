@@ -1,10 +1,10 @@
-# d5877fe4f0a5f919f2467615d29798336bbedfce522e3a715dc5c2bcd3942e4e RefLang with Elan 3.0.0-alpha-alpha valid
+# 873e3c6eefbd5cb6e5207d99757ddaffe3fc6bded938c64e1409a96188180649 RefLang with Elan 3.0.0-alpha valid
 
 function bestFitLine(points as List<of Point>) returns (Float, Float)
-  variable sumX set to points.sumBy(lambda p as Point => p.x)
-  variable sumXsq set to points.sumBy(lambda p as Point => p.x*p.x)
-  variable sumY set to points.sumBy(lambda p as Point => p.y)
-  variable sumXY set to points.sumBy(lambda p as Point => p.x*p.y)
+  variable sumX set to points.sumBy(lambda p => p.x)
+  variable sumXsq set to points.sumBy(lambda p => p.x*p.x)
+  variable sumY set to points.sumBy(lambda p => p.y)
+  variable sumXY set to points.sumBy(lambda p => p.x*p.y)
   variable n set to points.length()
   variable a set to (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX)
   variable b set to (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX)

@@ -80,7 +80,7 @@ class TuringMachine: # concrete class
   # end function method
 
   def findMatchingRule(self: TuringMachine) -> Rule: # function method
-    matches = self.rules.filter(lambda r: Rule: (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
+    matches = self.rules.filter(lambda r: (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
     if matches.length() == 0:
       raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
     # end if

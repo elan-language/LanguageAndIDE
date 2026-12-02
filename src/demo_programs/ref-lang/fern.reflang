@@ -1,4 +1,4 @@
-# 34270d78cf3578592c7f763a2dfcc01d5c86bba7318990b7de90b58087c9692d RefLang with Elan 3.0.0-alpha valid
+# 355d9189d255fe4e6b68710f0f3ef3eaca2dda1b826453c0f25fd70a27d0d5d1 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable vg set to createVectorGraphics()
@@ -112,7 +112,7 @@ function roundtuple1(n as (Float, Float)) returns (Float, Float)
 end function
 
 function roundtuple2(n as (Float, Float)) returns List<of Float>
-  return [n.item_0, n.item_1].map(lambda x as Float => x.round(8))
+  return [n.item_0, n.item_1].map(lambda x => x.round(8))
 end function
 
 constant scale set to 7

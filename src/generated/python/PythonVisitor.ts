@@ -3,7 +3,7 @@
 import { AbstractParseTreeVisitor } from "antlr4ng";
 
 import { FileContext } from "./PythonParser.js";
-import { GlobalBlockContext } from "./PythonParser.js";
+import { PasteableGlobalsContext } from "./PythonParser.js";
 import { GlobalContext } from "./PythonParser.js";
 import { MainContext } from "./PythonParser.js";
 import { MainCallContext } from "./PythonParser.js";
@@ -19,7 +19,7 @@ import { AbstractClassContext } from "./PythonParser.js";
 import { AbstractClassMemberContext } from "./PythonParser.js";
 import { CommentContext } from "./PythonParser.js";
 import { CommentTextContext } from "./PythonParser.js";
-import { StatementBlockContext } from "./PythonParser.js";
+import { PasteableStatementsContext } from "./PythonParser.js";
 import { SelectableStatementContext } from "./PythonParser.js";
 import { OrdinaryStatementContext } from "./PythonParser.js";
 import { VariableDefinitionContext } from "./PythonParser.js";
@@ -38,7 +38,7 @@ import { ThrowStatementContext } from "./PythonParser.js";
 import { ErrorMessageContext } from "./PythonParser.js";
 import { AssertContext } from "./PythonParser.js";
 import { ReturnStatementContext } from "./PythonParser.js";
-import { MemberBlockContext } from "./PythonParser.js";
+import { PasteableMembersContext } from "./PythonParser.js";
 import { SelectableMemberContext } from "./PythonParser.js";
 import { ConstructorMemberContext } from "./PythonParser.js";
 import { PropertyContext } from "./PythonParser.js";
@@ -152,11 +152,11 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitFile?: (ctx: FileContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.globalBlock`.
+   * Visit a parse tree produced by `PythonParser.pasteableGlobals`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitGlobalBlock?: (ctx: GlobalBlockContext) => Result;
+  visitPasteableGlobals?: (ctx: PasteableGlobalsContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.global`.
    * @param ctx the parse tree
@@ -248,11 +248,11 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitCommentText?: (ctx: CommentTextContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.statementBlock`.
+   * Visit a parse tree produced by `PythonParser.pasteableStatements`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitStatementBlock?: (ctx: StatementBlockContext) => Result;
+  visitPasteableStatements?: (ctx: PasteableStatementsContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.selectableStatement`.
    * @param ctx the parse tree
@@ -362,11 +362,11 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitReturnStatement?: (ctx: ReturnStatementContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.memberBlock`.
+   * Visit a parse tree produced by `PythonParser.pasteableMembers`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitMemberBlock?: (ctx: MemberBlockContext) => Result;
+  visitPasteableMembers?: (ctx: PasteableMembersContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.selectableMember`.
    * @param ctx the parse tree

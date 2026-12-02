@@ -73,7 +73,7 @@ end procedure
 # a number is just any string of digit, full stop or minus sign in any order
 # written in a functional style, see if you can work out how it works
 function gettrailingnumber(s as String) returns String
-  return s.subString(range(0, s.length()).reduce(-1, lambda c as Int, n as Int => if_(isnumberchar(s[n]), c, n)) + 1, s.length())
+  return s.subString(range(0, s.length()).reduce(-1, lambda c, n => if_(isnumberchar(s[n]), c, n)) + 1, s.length())
 end function
 
 function isnumberchar(s as String) returns Boolean

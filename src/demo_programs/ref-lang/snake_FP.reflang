@@ -1,4 +1,4 @@
-# 64da5fddabe068dc35485fa1a8857cef3b2b2bb3da6ba9e097f4e952a575353c RefLang with Elan 3.0.0-alpha-alpha valid
+# 64da5fddabe068dc35485fa1a8857cef3b2b2bb3da6ba9e097f4e952a575353c RefLang with Elan 3.0.0-alpha valid
 
 # Use the W,A,S,D keys to change Snake direction
 constant width set to 40
@@ -28,7 +28,7 @@ function clockTick(g as Game, k as String) returns Game
 end function
 
 function updateGraphics(g as Game, bg as BlockGraphics) returns BlockGraphics
-  variable bg2 set to g.body.reduce(bg, lambda b as BlockGraphics, bl as Int => b.withPutBlockNo(bl, green))
+  variable bg2 set to g.body.reduce(bg, lambda b, bl => b.withPutBlockNo(bl, green))
   return bg2.withPutBlockNo(g.apple, red)
 end function
 

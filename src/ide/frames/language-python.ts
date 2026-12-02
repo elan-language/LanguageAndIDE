@@ -9,7 +9,7 @@ import { Property } from "./class-members/property";
 import { CommentFrame } from "./comment-frame";
 import { FieldImpl } from "./fields/field-impl";
 import { FileImpl } from "./file-impl";
-import { selfTypeAsHtml } from "./frame-helpers";
+import { selfTypeAsHtml, selfTypeAsSource } from "./frame-helpers";
 import { Field } from "./frame-interfaces/field";
 import { Frame } from "./frame-interfaces/frame";
 import { Language } from "./frame-interfaces/language";
@@ -226,11 +226,8 @@ export class LanguagePython extends LanguageAbstract {
   }
 
   memberParamListAsSource(frame: MemberFrame, field: FieldImpl): string {
-    const self: string = `self: ${selfTypeAsHtml(frame)}`;
-    // if no params, wrap the comma to make it only appear
-    // when the line (or parts of it) are selected
-    // if there are params, the comma appears unconditionally
-    const comma = field.text === "" ? `, ` : ", ";
+    const self: string = `self: ${selfTypeAsSource(frame)}`;
+    const comma = field.text === "" ? "" : ", ";
     return `${self}${comma}${field.renderAsSource()}`;
   }
 

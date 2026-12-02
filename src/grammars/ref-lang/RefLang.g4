@@ -7,9 +7,9 @@ options {
     tokenVocab = RefLang_Lexer;
 }
 
-file: comment? global* NL* EOF;
+file: global* NL* EOF;
 
-globalBlock: global+;
+pasteableGlobals: global+;
 
 // Globals
 global:
@@ -80,7 +80,7 @@ comment: GHOSTED? commentText NL;
 commentText: COMMENT;
 
 // Statements
-statementBlock: selectableStatement+;
+pasteableStatements: selectableStatement+;
 
 selectableStatement:
     variableDefinition
@@ -154,7 +154,7 @@ assert:
 returnStatement: RETURN expression NL; // not ghostable
 
 // Members
-memberBlock: selectableMember+;
+pasteableMembers: selectableMember+;
 
 selectableMember:
     property

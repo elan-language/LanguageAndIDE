@@ -7,9 +7,9 @@ options {
     tokenVocab = Python_Lexer;
 }
 
-file: comment? global* mainCall? NL* EOF;
+file: global* mainCall? NL* EOF;
 
-globalBlock: global+;
+pasteableGlobals: global+;
 
 // Globals
 global:
@@ -91,7 +91,7 @@ comment: GHOSTED_LINE? commentText NL;
 commentText: COMMENT;
 
 // Statements
-statementBlock: selectableStatement+;
+pasteableStatements: selectableStatement+;
 
 selectableStatement:
     variableDefinition
@@ -179,7 +179,7 @@ returnStatement:
 ; // not ghostable
 
 // Members
-memberBlock: selectableMember+;
+pasteableMembers: selectableMember+;
 
 selectableMember:
     property

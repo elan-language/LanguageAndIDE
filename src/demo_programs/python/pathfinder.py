@@ -162,7 +162,7 @@ class Solver: # concrete class
   # end function method
 
   def getNodeFor(self: Solver, p: Point) -> Node: # function method
-    matches = self.nodes.filter(lambda n: Node: n.point.equals(p)) # variable definition
+    matches = self.nodes.filter(lambda n: n.point.equals(p)) # variable definition
     return if_(matches.length() == 1, matches.head(), emptyNode())
   # end function method
 
@@ -173,7 +173,7 @@ class Solver: # concrete class
   def nextNodeToVisit(self: Solver) -> Node: # function method
     lowestCostSoFar = infinity # variable definition
     lowestCostNode = emptyNode() # variable definition
-    possibilities = self.nodes.filter(lambda nd: Node: (not nd.visited) and (nd.distFromStart < infinity)) # variable definition
+    possibilities = self.nodes.filter(lambda nd: (not nd.visited) and (nd.distFromStart < infinity)) # variable definition
     for nd in possibilities:
       cost = self.calculateCost(nd) # variable definition
       if cost < lowestCostSoFar:

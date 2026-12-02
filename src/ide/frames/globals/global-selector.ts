@@ -1,5 +1,5 @@
-import { GlobalBlockContext as PythonGlobalBlockContext } from "../../../generated/python/PythonParser";
-import { GlobalBlockContext as RefLangGlobalBlockContext } from "../../../generated/ref-lang/RefLangParser";
+import { PasteableGlobalsContext as PythonPasteableGlobalsContext } from "../../../generated/python/PythonParser";
+import { PasteableGlobalsContext as RefLangPasteableGlobalsContext } from "../../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../../compile-api/python-visitor-frame";
 import { RefLangVisitorFrame } from "../../compile-api/ref-lang-visitor-frame";
@@ -67,16 +67,18 @@ export class GlobalSelector extends AbstractSelector implements GlobalFrame {
     return frame;
   }
 
-  visitGlobalBlock(
+  visitPasteableGlobals(
     visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonGlobalBlockContext | RefLangGlobalBlockContext,
+    context: PythonPasteableGlobalsContext | RefLangPasteableGlobalsContext,
   ): Frame[] {
     if (this.language() === LanguagePython.Instance) {
-      return (visitor as PythonVisitorFrame).visitGlobalBlock(context as PythonGlobalBlockContext);
+      return (visitor as PythonVisitorFrame).visitPasteableGlobals(
+        context as PythonPasteableGlobalsContext,
+      );
     }
     if (this.language() === LanguageRefLang.Instance) {
-      return (visitor as RefLangVisitorFrame).visitGlobalBlock(
-        context as RefLangGlobalBlockContext,
+      return (visitor as RefLangVisitorFrame).visitPasteableGlobals(
+        context as RefLangPasteableGlobalsContext,
       );
     }
     return [];
@@ -85,7 +87,7 @@ export class GlobalSelector extends AbstractSelector implements GlobalFrame {
   parseFrames(code: string): Frame[] {
     const parser = getParserByLanguage(this.language(), code, this.getFile());
     const visitor = getVisitorFrameByLanguage(this.language(), this.getFile())!;
-    const ctx = parser.globalBlock()!;
-    return this.visitGlobalBlock(visitor, ctx);
+    const ctx = parser.pasteableGlobals()!;
+    return this.visitPasteableGlobals(visitor, ctx);
   }
 }

@@ -1,5 +1,5 @@
-import { MemberBlockContext as PythonMemberBlockContext } from "../../../generated/python/PythonParser";
-import { MemberBlockContext as RefLangMemberBlockContext } from "../../../generated/ref-lang/RefLangParser";
+import { PasteableMembersContext as PythonPasteableMembersContext } from "../../../generated/python/PythonParser";
+import { PasteableMembersContext as RefLangPasteableMembersContext } from "../../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../../compile-api/python-visitor-frame";
 import { RefLangVisitorFrame } from "../../compile-api/ref-lang-visitor-frame";
@@ -73,16 +73,18 @@ export class MemberSelector extends AbstractSelector implements MemberFrame {
     return frame;
   }
 
-  visitMemberBlock(
+  visitPasteableMembers(
     visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonMemberBlockContext | RefLangMemberBlockContext,
+    context: PythonPasteableMembersContext | RefLangPasteableMembersContext,
   ): Frame[] {
     if (this.language() === LanguagePython.Instance) {
-      return (visitor as PythonVisitorFrame).visitMemberBlock(context as PythonMemberBlockContext);
+      return (visitor as PythonVisitorFrame).visitPasteableMembers(
+        context as PythonPasteableMembersContext,
+      );
     }
     if (this.language() === LanguageRefLang.Instance) {
-      return (visitor as RefLangVisitorFrame).visitMemberBlock(
-        context as RefLangMemberBlockContext,
+      return (visitor as RefLangVisitorFrame).visitPasteableMembers(
+        context as RefLangPasteableMembersContext,
       );
     }
     return [];
@@ -91,7 +93,7 @@ export class MemberSelector extends AbstractSelector implements MemberFrame {
   parseFrames(code: string): Frame[] {
     const parser = getParserByLanguage(this.language(), code, this.getFile());
     const visitor = getVisitorFrameByLanguage(this.language(), this.getFile())!;
-    const ctx = parser.memberBlock()!;
-    return this.visitMemberBlock(visitor, ctx);
+    const ctx = parser.pasteableMembers()!;
+    return this.visitPasteableMembers(visitor, ctx);
   }
 }
