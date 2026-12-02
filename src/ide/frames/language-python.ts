@@ -59,9 +59,9 @@ export class LanguagePython extends LanguageAbstract {
   renderSingleLineAsHtml(frame: Frame): string {
     let html = `Html not specified for ${typeof frame}`;
     if (frame instanceof AbstractFunction) {
-      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${frame.params.renderAsHtml()}) -> ${frame.returnType.renderAsHtml()}:<br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
+      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> ${frame.returnType.renderAsHtml()}:<br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
     } else if (frame instanceof AbstractProcedure) {
-      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${frame.params.renderAsHtml()}) -> <el-kw>None</el-kw><br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
+      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw><br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
     } else if (frame instanceof AssertStatement) {
       html = `<el-kw>self</el-kw>.<el-method>assertEqual</el-method>(${frame.actual.renderAsHtml()}, ${frame.expected.renderAsHtml()})`;
     } else if (frame instanceof ProcedureCall) {
@@ -90,9 +90,9 @@ export class LanguagePython extends LanguageAbstract {
   renderSingleLineAsSource(frame: Frame): string {
     let source = `Source not specified for ${typeof frame}`;
     if (frame instanceof AbstractFunction) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${frame.params.renderAsSource()}) -> ${frame.returnType.renderAsSource()}:\n${frame.indent()}  pass`;
+      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> ${frame.returnType.renderAsSource()}:\n${frame.indent()}  pass`;
     } else if (frame instanceof AbstractProcedure) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${frame.params.renderAsSource()}) -> None\n${frame.indent()}  pass`;
+      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> None\n${frame.indent()}  pass`;
     } else if (frame instanceof AssertStatement) {
       source = `${frame.indent()}${this.ghostSingle(frame)}self.assertEqual(${frame.actual.renderAsSource()}, ${frame.expected.renderAsSource()})`;
     } else if (frame instanceof ProcedureCall) {

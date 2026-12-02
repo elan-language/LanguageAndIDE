@@ -2,15 +2,16 @@ import { FieldImpl } from "../fields/field-impl";
 import { methodNameFieldSpec, paramListFieldSpec, typeFieldSpec } from "../fields/field-spec";
 import { singleIndent } from "../frame-helpers";
 import { Field } from "../frame-interfaces/field";
+import { MemberFrame } from "../frame-interfaces/member-frame";
 import { Parent } from "../frame-interfaces/parent";
 import { FrameType } from "../frame-type";
 import { SingleLineFrame } from "../single-line-frame";
 
-export class AbstractFunction extends SingleLineFrame {
+export class AbstractFunction extends SingleLineFrame implements MemberFrame {
   frameType: FrameType = FrameType.abstractFunction;
   isAbstract = true;
   isMember: boolean = true;
-  private = false;
+  isPrivate = false;
   public name: FieldImpl;
   public params: FieldImpl;
   public returnType: FieldImpl;
@@ -22,6 +23,9 @@ export class AbstractFunction extends SingleLineFrame {
     this.params = new FieldImpl(this, paramListFieldSpec);
     this.returnType = new FieldImpl(this, typeFieldSpec);
     this.canHaveBreakPoint = false;
+  }
+  isOnAbstractClass(): boolean {
+    return this.isAbstract;
   }
 
   override helpDocument(): string {
