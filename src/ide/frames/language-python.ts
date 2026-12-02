@@ -233,11 +233,17 @@ export class LanguagePython extends LanguageAbstract {
 
   inheritsFromTextAsHtml(field: FieldImpl): string {
     let result = "";
-    const frame = field.getHolder() as ClassFrame;
-    if (frame.doesInherit()) {
-      result = `(${field.renderAsHtml()})`;
-    } else if (frame.isAbstract) {
-      result = `(<el-type>ABC</el-type>)`;
+    if (field.isSelected()) {
+      return field.textAsHtml();
+    } else {
+      const frame = field.getHolder() as ClassFrame;
+      if (frame.doesInherit()) {
+        result = `(${field.renderAsHtml()})`;
+      } else if (frame.isAbstract) {
+        result = `(<el-type>ABC</el-type>)`;
+      } else {
+        result = ` ${field.renderAsHtml()}`;
+      }
     }
     return result;
   }

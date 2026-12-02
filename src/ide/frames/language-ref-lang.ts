@@ -210,8 +210,18 @@ export class LanguageRefLang extends LanguageAbstract {
   }
 
   inheritsFromTextAsHtml(field: FieldImpl): string {
-    const frame = field.getHolder() as ClassFrame;
-    return frame.doesInherit() ? ` <el-kw>inherits</el-kw> ${field.renderAsHtml()}` : ``;
+    let result = "";
+    if (field.isSelected()) {
+      return field.textAsHtml();
+    } else {
+      const frame = field.getHolder() as ClassFrame;
+      if (frame.doesInherit()) {
+        result = ` <el-kw>inherits</el-kw> ${field.renderAsHtml()}`;
+      } else {
+        result = ` ${field.renderAsHtml()}`;
+      }
+    }
+    return result;
   }
 
   inheritsFromTextAsSource(field: FieldImpl): string {
