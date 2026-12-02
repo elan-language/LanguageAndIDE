@@ -29,9 +29,9 @@ class Foo
         assign this.p2 to "Apple"
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
-    private property p2 as String
+    private property p2 as String set to ""
 
     function toString() returns String
          return this.p2
@@ -98,7 +98,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   private procedure setP1(a as Int)
     assign this.p1 to a
@@ -247,9 +247,9 @@ class Foo
     return ""
   end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 
-    private property p2 as String
+    private property p2 as String set to ""
 
     function toString() returns String
          return ""
@@ -283,7 +283,7 @@ main
 end main
 
 abstract class Bar
-  private property p2 as String
+  private property p2 as String set to ""
 end class
 
 class Foo inherits Bar
@@ -294,7 +294,7 @@ class Foo inherits Bar
     return ""
   end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -329,7 +329,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   private procedure setP1(a as Int)
     assign this.p1 to a
@@ -369,7 +369,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   private function ff() returns Int
     return p1
@@ -411,9 +411,9 @@ class Foo
     return ""
   end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 
-    private property p2 as String
+    private property p2 as String set to ""
 
     function toString() returns String
          return ""
@@ -453,7 +453,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   private function ff() returns Int
     return p1

@@ -163,7 +163,7 @@ class Player inherits Foo
     return ""
   end function
 
-  property score as Int
+  property score as Int set to 0
 
   procedure foo()
     call printNoLine(1)
@@ -186,9 +186,9 @@ end class
     const code = `${testRefLangHeader}
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 
-  property p2 as Int
+  property p2 as Int set to 0
 
   abstract procedure setP1(v as Int)
 
@@ -215,7 +215,7 @@ class Player inherits Foo
     return ""
   end function
 
-  property score as Int
+  property score as Int set to 0
 
   function with_score(score as Int) returns Player
     return copyWith(this, "score", score)
@@ -272,7 +272,7 @@ end main
     const code = `${testRefLangHeader}
 
 abstract class Card
-  property value as Int
+  property value as Int set to 0
 
 end class
 `;
@@ -330,7 +330,7 @@ class Foo
     return ""
   end function
 
-  private property bar as Int
+  private property bar as Int set to 0
 
 end class
 `;

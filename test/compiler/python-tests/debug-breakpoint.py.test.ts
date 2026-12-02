@@ -189,7 +189,7 @@ class Foo: # concrete class
 
   # end constructor
 
-  f: int
+  f:int = 0
 
   def pp(self: Foo, e: int) -> None:
     a = 1 # variable definition
@@ -248,7 +248,7 @@ class Foo: # concrete class
 
   # end constructor
 
-  f: int
+  f:int = 0
 
   def ff(self: Foo, e: int) -> int:
     a = 1 # variable definition
@@ -314,7 +314,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  f: int
+  f:int = 0
 
 # end class
 
@@ -762,7 +762,7 @@ class Bar: # concrete class
 
   # end constructor
 
-  barA: str
+  barA: str = ""
 
   def toString(self: Bar) -> str:
     return "undefined"
@@ -782,7 +782,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  a: int
+  a:int = 0
 
   b: Bar
 
@@ -835,7 +835,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  a: int
+  a:int = 0
 
   b: Bar
 
@@ -886,7 +886,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  a: int
+  a:int = 0
 
   b: Bar
 

@@ -135,7 +135,7 @@ class Foo {
     return "";
   }
 
-  a = system.initialise(_stdlib.List.emptyInstance());
+  a;
 
 }
 return [main, _tests];}`;
@@ -205,7 +205,7 @@ class Yon: # concrete class
     return ""
   # end function
 
-  z: int
+  z:int = 0
 
 # end class
 
@@ -610,7 +610,7 @@ class Bar {
     return "";
   }
 
-  strArr = system.initialise(_stdlib.List.emptyInstance());
+  strArr;
 
 }
 return [main, _tests];}`;

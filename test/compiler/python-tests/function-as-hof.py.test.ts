@@ -313,7 +313,7 @@ class Foo {
     return "";
   }
 
-  pf = system.emptyFunc(0);
+  pf;
 
 }
 return [main, _tests];}`;
@@ -658,7 +658,7 @@ class Foo {
     return "";
   }
 
-  pf = system.emptyFunc(0);
+  pf;
 
 }
 return [main, _tests];}`;

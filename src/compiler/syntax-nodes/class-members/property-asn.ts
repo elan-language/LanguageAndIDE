@@ -26,6 +26,7 @@ export class PropertyAsn extends BreakpointAsn implements Property, Member {
 
   identifierDef: AstNode = EmptyAsn.Instance;
   type: AstNode = EmptyAsn.Instance;
+  constantValue: AstNode = EmptyAsn.Instance;
 
   getClass(): Class {
     return this.getParentScope() as Class;
@@ -47,11 +48,11 @@ export class PropertyAsn extends BreakpointAsn implements Property, Member {
 
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
 
-    if (this.isGlobalClass(st)) {
+    if (this.isGlobalClass(st) || this.constantValue === EmptyAsn.Instance) {
       return `${this.indent()}${pName};\r\n`;
     }
 
-    return `${this.indent()}${pName} = ${this.type.compile()};\r\n`;
+    return `${this.indent()}${pName} = ${this.constantValue.compile()};\r\n`;
   }
 
   get symbolId() {

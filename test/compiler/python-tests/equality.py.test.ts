@@ -34,9 +34,9 @@ class Foo: # concrete class
     self.p2 = p2 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
-  p2: str
+  p2: str = ""
 
   def setP1(self: Foo, v: float) -> None:
     self.p1 = v # assignment
@@ -122,9 +122,9 @@ class Foo: # concrete class
     self.p2 = p2 # assignment
   # end constructor
 
-  p1: int
+  p1:int = 0
 
-  p2: str
+  p2: str = ""
 
   def setP1(self: Foo, v: int) -> None:
     self.p1 = v # assignment
@@ -262,7 +262,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p: int
+  p:int = 0
 
   def setP(self: Foo, value: int) -> None:
     self.p = value # assignment
@@ -347,7 +347,7 @@ class Foo: # concrete class
     self.p = p # assignment
   # end constructor
 
-  p: int
+  p:int = 0
 
   def toString(self: Foo) -> str:
     return ""

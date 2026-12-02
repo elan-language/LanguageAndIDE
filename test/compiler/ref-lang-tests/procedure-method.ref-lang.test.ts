@@ -30,7 +30,7 @@ class Foo
         assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
     procedure setP1(value as Float)
         assign this.p1 to value
     end procedure
@@ -98,7 +98,7 @@ class Foo
       assign this.p1 to 5
   end constructor
 
-  property p1 as Float
+  property p1 as Float set to 0
 
   procedure display()
       call printNoLine(this.p1)
@@ -168,7 +168,7 @@ class Foo
         assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     procedure times(b as Bar)
         call b.p1PlusOne()
@@ -192,7 +192,7 @@ class Bar
         assign this.p1 to 1
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     procedure p1PlusOne()
         assign this.p1 to this.p1 + 1
@@ -291,7 +291,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Float
+  property p1 as Float set to 0
 
   procedure show()
     call printNoLine(p1)
@@ -333,9 +333,9 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 
-  property p2 as String
+  property p2 as String set to ""
 
   function toString() returns String
     return ""
@@ -546,7 +546,7 @@ class Foo
     assign p1 to 4
   end procedure
 
-  property p1 as Int
+  property p1 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(

@@ -415,6 +415,9 @@ export function transform(
     propertyAsn.identifierDef =
       transform(node.name, node.getHtmlId(), propertyAsn) ?? EmptyAsn.Instance;
     propertyAsn.type = transform(node.type, node.getHtmlId(), propertyAsn) ?? EmptyAsn.Instance;
+
+    propertyAsn.constantValue =
+      transform(node.constantValue, node.getHtmlId(), propertyAsn) ?? EmptyAsn.Instance;
     propertyAsn.private = node.isPrivate;
 
     return propertyAsn;

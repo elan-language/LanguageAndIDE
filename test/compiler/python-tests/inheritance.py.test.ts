@@ -29,7 +29,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: float
+  p1: float = 0
 
   @abstractmethod
   def setP1(v: float) -> None:
@@ -48,7 +48,7 @@ class Bar(Foo): # concrete class
     self.p2 = 4 # assignment
   # end constructor
 
-  p2: float
+  p2: float = 0
 
   def setP1(self: Bar, p1: float) -> None:
     self.p1 = p1 # assignment
@@ -143,13 +143,13 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: float
+  p1: float = 0
 
 # end class
 
 class Bar(Foo): # abstract class
 
-  p2: str
+  p2: str = ""
 
 # end class
 
@@ -247,7 +247,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -329,7 +329,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -411,7 +411,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -492,7 +492,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int # private
+  p1: int = 0 # private
 
   def setP1(self: Foo, a: int) -> None: # private
     self.p1 = a # assignment
@@ -592,7 +592,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int # private
+  p1: int = 0 # private
 
   def setP1(self: Foo, a: int) -> None: # private
     self.p1 = a # assignment
@@ -606,7 +606,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p2: int # private
+  p2: int = 0 # private
 
   def setP2(self: Yon, a: int) -> None: # private
     self.p2 = a # assignment
@@ -725,7 +725,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int # private
+  p1: int = 0 # private
 
   def setP1(self: Foo, a: int) -> None: # private
     self.p1 = a # assignment
@@ -739,7 +739,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p2: int # private
+  p2: int = 0 # private
 
   def setP2(self: Yon, a: int) -> None: # private
     self.p2 = a # assignment
@@ -858,7 +858,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int # private
+  p1: int = 0 # private
 
 # end class
 
@@ -962,7 +962,7 @@ class Bar(Foo): # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def testPrivate(self: Bar, a: int) -> None:
     self.setP1(a) 
@@ -1067,7 +1067,7 @@ class Bar(Foo): # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def testPrivate(self: Bar, a: int) -> None:
     self.setP1(a) 
@@ -1153,7 +1153,7 @@ def main() -> None:
 
 class Yon(ABC): # abstract class
 
-  p1: int # private
+  p1: int = 0 # private
 
 # end class
 
@@ -1460,7 +1460,7 @@ class Foo(Yon): # abstract class
     return self.prop
   # end function
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -1555,7 +1555,7 @@ class Foo(Yon): # abstract class
     return self.prop
   # end function
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -1650,7 +1650,7 @@ class Foo(Yon): # abstract class
     return self.prop
   # end function
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -1744,9 +1744,9 @@ class Foo: # concrete class
 
 class Bar(Foo): # abstract class
 
-  p1: int
+  p1:int = 0
 
-  p2: int
+  p2:int = 0
 
 # end class
 
@@ -1779,9 +1779,9 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: float
+  p1: float = 0
 
-  p2: float
+  p2: float = 0
 
   @abstractmethod
   def setP1(v: float) -> None:
@@ -1847,9 +1847,9 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
-  p2: int
+  p2:int = 0
 
 # end class
 
@@ -1954,9 +1954,9 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: float
+  p1: float = 0
 
-  p2: float
+  p2: float = 0
 
   @abstractmethod
   def setP1(v: float) -> None:
@@ -2050,7 +2050,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -2157,9 +2157,9 @@ def main() -> None:
 
 class Bar(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
-  p2: int
+  p2:int = 0
 
 # end class
 
@@ -2194,7 +2194,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -2250,7 +2250,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -2302,7 +2302,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -2353,7 +2353,7 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -2412,7 +2412,7 @@ class Bar(Foo): # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
 # end class
 
@@ -2443,13 +2443,13 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -2483,9 +2483,9 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
-  p1: str
+  p1: str = ""
 
 # end class
 
@@ -2679,13 +2679,13 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int # private
+  p1: int = 0 # private
 
 # end class
 
 class Yon(Foo): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -2699,7 +2699,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -2741,7 +2741,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -2755,7 +2755,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -2797,7 +2797,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -2811,7 +2811,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -2853,7 +2853,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -2867,7 +2867,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -2901,7 +2901,7 @@ def main() -> None:
 
 class Yon(ABC): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -2915,7 +2915,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -2949,9 +2949,9 @@ def main() -> None:
 
 class Yon(ABC): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
-  p1: str
+  p1: str = ""
 
 # end class
 
@@ -2985,13 +2985,13 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
 class Yon(Foo): # abstract class
 
-  p1: str
+  p1: str = ""
 
 # end class
 
@@ -3005,7 +3005,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -3047,7 +3047,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p1: str
+  p1: str = ""
 
 # end class
 
@@ -3061,7 +3061,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -3103,7 +3103,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -3117,7 +3117,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -3159,7 +3159,7 @@ class Foo(ABC): # abstract class
 
 class Yon(Foo): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -3173,7 +3173,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p3: int
+  p3:int = 0
 
 # end class
 
@@ -3207,7 +3207,7 @@ def main() -> None:
 
 class Yon(ABC): # abstract class
 
-  p1: str # private
+  p1: str = "" # private
 
 # end class
 
@@ -3221,7 +3221,7 @@ class Bar(Yon): # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -3255,9 +3255,9 @@ def main() -> None:
 
 class Yon(ABC): # abstract class
 
-  p1: str
+  p1: str = ""
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -3299,7 +3299,7 @@ class Bar(VectorGraphic): # concrete class
     return ""
   # end function
 
-  p2: int
+  p2:int = 0
 
 # end class
 
@@ -3341,7 +3341,7 @@ class Bar(BaseVg): # concrete class
     return ""
   # end function
 
-  p2: int
+  p2:int = 0
 
 # end class
 
@@ -3373,13 +3373,13 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: float
+  p1: float = 0
 
 # end class
 
 class Bar(ABC): # abstract class
 
-  p2: str
+  p2: str = ""
 
 # end class
 
@@ -3422,15 +3422,15 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: float
+  p1: float = 0
 
-  p2: float
+  p2: float = 0
 
 # end class
 
 class Yon(Foo): # abstract class
 
-  p1: float
+  p1: float = 0
 
   @abstractmethod
   def setP1(v: float) -> None:
@@ -3477,9 +3477,9 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  p1: float
+  p1: float = 0
 
-  p2: float
+  p2: float = 0
 
 # end class
 
@@ -3490,9 +3490,9 @@ class Bar(Foo): # concrete class
     self.p2 = 4 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
-  p2: float
+  p2: float = 0
 
   def setP1(self: Bar, p1: float) -> None:
     self.p1 = p1 # assignment
@@ -3538,13 +3538,13 @@ def main() -> None:
 
 class Yon(ABC): # abstract class
 
-  p1: int
+  p1:int = 0
 
 # end class
 
 class Foo(Yon): # abstract class
 
-  p1: int # private
+  p1: int = 0 # private
 
 # end class
 

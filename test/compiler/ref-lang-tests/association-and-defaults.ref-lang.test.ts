@@ -48,7 +48,7 @@ class Player
         assign this.name to name
     end constructor
 
-    property name as String
+    property name as String set to ""
 
     function toString() returns String
         return this.name
@@ -78,7 +78,7 @@ class Game {
 
   p2;
 
-  previousScores = system.initialise(_stdlib.List.emptyInstance());
+  previousScores;
 
   async toString() {
     return "A game";
@@ -137,8 +137,8 @@ class Foo
     return ""
   end function
 
-    property p1 as Int
-    property p2 as Int
+    property p1 as Int set to 0
+    property p2 as Int set to 0
 end class`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
@@ -207,10 +207,10 @@ class Game
       assign this.t to (0, "", new List<of Int>())
     end constructor
 
-    property i as Int
-    property f as Float
-    property b as Boolean
-    property s as String
+    property i as Int set to 0
+    property f as Float set to 0
+    property b as Boolean set to false
+    property s as String set to ""
     property ds as Dictionary<of String, Int>
     property ai as List<of Int>
     property t as (Int, String, List<of Int>)
@@ -252,11 +252,11 @@ class Game {
 
   s = "";
 
-  ds = system.initialise(_stdlib.Dictionary.emptyInstance());
+  ds;
 
-  ai = system.initialise(_stdlib.List.emptyInstance());
+  ai;
 
-  t = system.emptyTuple([0, "", system.initialise(_stdlib.List.emptyInstance())]);
+  t;
 
   async toString() {
     return "A game";
@@ -318,10 +318,10 @@ class Game
       assign this.t to (0, "", new List<of Int>())
     end constructor
 
-    property i as Int
-    property f as Float
-    property b as Boolean
-    property s as String
+    property i as Int set to 0
+    property f as Float set to 0
+    property b as Boolean set to false
+    property s as String set to ""
     property li as List<of Int>
     property ds as Dictionary<of String, Int>
     property ai as List<of Int>
@@ -381,13 +381,13 @@ class Game {
 
   s = "";
 
-  li = system.initialise(_stdlib.List.emptyInstance());
+  li;
 
-  ds = system.initialise(_stdlib.Dictionary.emptyInstance());
+  ds;
 
-  ai = system.initialise(_stdlib.List.emptyInstance());
+  ai;
 
-  t = system.emptyTuple([0, "", system.initialise(_stdlib.List.emptyInstance())]);
+  t;
 
   async toString() {
     return "A game";
@@ -442,7 +442,7 @@ class Player
     assign this.name to name
   end constructor
 
-  property name as String
+  property name as String set to ""
 
   function toString() returns String
     return this.name
@@ -553,7 +553,7 @@ class Game {
     return "";
   }
 
-  p1 = system.initialise(_stdlib.List.emptyInstance());
+  p1;
 
   async something() {
     let a = 1;
@@ -693,7 +693,7 @@ class Foo
     return ""
   end function
 
-  property if as Int
+  property if as Int set to 0
 
 end class`;
 
@@ -725,7 +725,7 @@ class Foo
     return ""
   end function
 
-  property class as Int
+  property class as Int set to 0
 
 end class`;
 
@@ -758,8 +758,8 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
-  property p2 as Int
+  property p1 as Int set to 0
+  property p2 as Int set to 0
 
 end class`;
 
@@ -796,7 +796,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
   property p2 as List<of Int>
 
 end class`;
@@ -833,7 +833,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
   property p2 as List<of Int>
 
   procedure foo()
@@ -876,7 +876,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
   property p2 as List<of Int>
 
   procedure foo()
@@ -992,7 +992,7 @@ class Bar
   end procedure
 
   property p1 as Foo
-  property p2 as Boolean
+  property p2 as Boolean set to false
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1047,7 +1047,7 @@ class Bar
   end procedure
 
   property p1 as Foo
-  property p2 as Boolean
+  property p2 as Boolean set to false
 end class`;
 
     const fileImpl = new FileImpl(

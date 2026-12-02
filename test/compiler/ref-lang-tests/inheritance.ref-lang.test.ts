@@ -28,7 +28,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Float
+  property p1 as Float set to 0
   abstract procedure setP1(v as Float)
   abstract function product() returns Float
 end class
@@ -39,7 +39,7 @@ class Bar inherits Foo
         assign this.p2 to 4
     end constructor
 
-    property p2 as Float
+    property p2 as Float set to 0
 
     procedure setP1(p1 as Float)
         assign this.p1 to p1
@@ -129,11 +129,11 @@ main
 end main
 
 abstract class Foo
-  property p1 as Float
+  property p1 as Float set to 0
 end class
 
 abstract class Bar inherits Foo
-  property p2 as String
+  property p2 as String set to ""
 end class
 
 class Yon inherits Bar
@@ -223,7 +223,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -297,7 +297,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -371,7 +371,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -444,7 +444,7 @@ main
 end main
 
 abstract class Foo
-  private property p1 as Int
+  private property p1 as Int set to 0
 
   private procedure setP1(a as Int)
     assign this.p1 to a
@@ -536,7 +536,7 @@ main
 end main
 
 abstract class Foo
-  private property p1 as Int
+  private property p1 as Int set to 0
 
   private procedure setP1(a as Int)
     assign this.p1 to a
@@ -548,7 +548,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  private property p2 as Int
+  private property p2 as Int set to 0
 
   private procedure setP2(a as Int)
     assign this.p2 to a
@@ -658,7 +658,7 @@ main
 end main
 
 abstract class Foo
-  private property p1 as Int
+  private property p1 as Int set to 0
 
   private procedure setP1(a as Int)
     assign this.p1 to a
@@ -670,7 +670,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  private property p2 as Int
+  private property p2 as Int set to 0
 
   private procedure setP2(a as Int)
     assign this.p2 to a
@@ -780,7 +780,7 @@ main
 end main
 
 abstract class Foo
-  private property p1 as Int
+  private property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -872,7 +872,7 @@ class Bar inherits Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   procedure testPrivate(a as Int)
     call this.setP1(a)
@@ -968,7 +968,7 @@ class Bar inherits Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   procedure testPrivate(a as Int)
     call this.setP1(a)
@@ -1049,7 +1049,7 @@ main
 end main
 
 abstract class Yon
-  private property p1 as Int
+  private property p1 as Int set to 0
 end class
 
 abstract class Foo inherits Yon
@@ -1325,7 +1325,7 @@ abstract class Foo inherits Yon
     return this.prop
   end function
 
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -1410,7 +1410,7 @@ abstract class Foo inherits Yon
     return this.prop
   end function
 
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -1495,7 +1495,7 @@ abstract class Foo inherits Yon
     return this.prop
   end function
 
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -1578,8 +1578,8 @@ class Foo
 end class
 
 abstract class Bar inherits Foo
-    property p1 as Int
-    property p2 as Int
+    property p1 as Int set to 0
+    property p2 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1607,8 +1607,8 @@ main
 end main
 
 abstract class Foo
-    property p1 as Float
-    property p2 as Float
+    property p1 as Float set to 0
+    property p2 as Float set to 0
 
     abstract procedure setP1(v as Float)
 
@@ -1660,9 +1660,9 @@ class Foo
     return ""
   end function
 
-    property p1 as Int
+    property p1 as Int set to 0
 
-    property p2 as Int
+    property p2 as Int set to 0
 
 end class
 
@@ -1751,8 +1751,8 @@ main
 end main
 
 abstract class Foo
-    property p1 as Float
-    property p2 as Float
+    property p1 as Float set to 0
+    property p2 as Float set to 0
 
     abstract procedure setP1(v as Float)
 
@@ -1835,7 +1835,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
@@ -1924,8 +1924,8 @@ main
 end main
 
 abstract class Bar
-    property p1 as Int
-    property p2 as Int
+    property p1 as Int set to 0
+    property p2 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1955,7 +1955,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -2003,7 +2003,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -2048,7 +2048,7 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -2092,7 +2092,7 @@ main
 end main
 
 abstract class Foo
- property p1 as Int
+ property p1 as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -2142,7 +2142,7 @@ class Bar inherits Foo
     return ""
   end function
 
-  property p1 as Float
+  property p1 as Float set to 0
 
 end class`;
 
@@ -2169,11 +2169,11 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2202,8 +2202,8 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
-  property p1 as String
+  property p1 as Int set to 0
+  property p1 as String set to ""
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2352,11 +2352,11 @@ main
 end main
 
 abstract class Foo
-  private property p1 as Int
+  private property p1 as Int set to 0
 end class
 
 abstract class Yon inherits Foo
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2366,7 +2366,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2400,7 +2400,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2410,7 +2410,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2445,7 +2445,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2455,7 +2455,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2490,7 +2490,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2500,7 +2500,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2529,7 +2529,7 @@ main
 end main
 
 abstract class Yon
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2540,7 +2540,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2569,8 +2569,8 @@ main
 end main
 
 abstract class Yon
-  private property p1 as String
-  property p1 as String
+  private property p1 as String set to ""
+  property p1 as String set to ""
 end class
 `;
 
@@ -2600,11 +2600,11 @@ main
 end main
 
 abstract class Foo
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 abstract class Yon inherits Foo
-  property p1 as String
+  property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2614,7 +2614,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2648,7 +2648,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  property p1 as String
+  property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2658,7 +2658,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2693,7 +2693,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2703,7 +2703,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2738,7 +2738,7 @@ abstract class Foo
 end class
 
 abstract class Yon inherits Foo
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2748,7 +2748,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p3 as Int
+  property p3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2777,7 +2777,7 @@ main
 end main
 
 abstract class Yon
-  private property p1 as String
+  private property p1 as String set to ""
 end class
 
 class Bar inherits Yon
@@ -2788,7 +2788,7 @@ class Bar inherits Yon
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2817,8 +2817,8 @@ main
 end main
 
 abstract class Yon
-  property p1 as String
-  property p1 as Int
+  property p1 as String set to ""
+  property p1 as Int set to 0
 end class
 `;
 
@@ -2850,7 +2850,7 @@ class Bar inherits VectorGraphic
     return ""
   end function
 
-  property p2 as Int
+  property p2 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2881,7 +2881,7 @@ class Bar inherits BaseVg
     return ""
   end function
 
-  property p2 as Int
+  property p2 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -2908,11 +2908,11 @@ main
 end main
 
 abstract class Foo
-  property p1 as Float
+  property p1 as Float set to 0
 end class
 
 abstract class Bar
-  property p2 as String
+  property p2 as String set to ""
 end class
 
 class Yon inherits Foo, Bar
@@ -2947,12 +2947,12 @@ main
 end main
 
 abstract class Foo
-  property p1 as Float
-  property p2 as Float 
+  property p1 as Float set to 0
+  property p2 as Float set to 0 
 end class
 
 abstract class Yon inherits Foo
-  property p1 as Float 
+  property p1 as Float set to 0 
   abstract procedure setP1(v as Float)
   abstract function product() returns Float
 end class
@@ -2989,8 +2989,8 @@ main
 end main
 
 abstract class Foo
-  property p1 as Float
-  property p2 as Float 
+  property p1 as Float set to 0
+  property p2 as Float set to 0 
 end class
 
 class Bar inherits Foo
@@ -2999,8 +2999,8 @@ class Bar inherits Foo
     assign this.p2 to 4
   end constructor
 
-  property p1 as Float
-  property p2 as Float
+  property p1 as Float set to 0
+  property p2 as Float set to 0
 
   procedure setP1(p1 as Float)
     assign this.p1 to p1
@@ -3041,11 +3041,11 @@ main
 end main
 
 abstract class Yon
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 abstract class Foo inherits Yon
-  private property p1 as Int
+  private property p1 as Int set to 0
 end class
 `;
 

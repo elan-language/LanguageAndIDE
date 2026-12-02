@@ -158,7 +158,7 @@ class Foo {
     return "";
   }
 
-  a = system.initialise(_stdlib.List.emptyInstance());
+  a;
 
 }
 return [main, _tests];}`;
@@ -220,7 +220,7 @@ class Yon
     return ""
   end function
 
-  property z as Int
+  property z as Int set to 0
 end class`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
@@ -590,7 +590,7 @@ class Bar {
     return "";
   }
 
-  strArr = system.initialise(_stdlib.List.emptyInstance());
+  strArr;
 
 }
 return [main, _tests];}`;
