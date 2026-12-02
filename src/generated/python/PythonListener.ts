@@ -65,6 +65,7 @@ import { ConstantValueContext } from "./PythonParser.js";
 import { ArgListContext } from "./PythonParser.js";
 import { ArgumentContext } from "./PythonParser.js";
 import { ParamListContext } from "./PythonParser.js";
+import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
 import { EnumDefValueContext } from "./PythonParser.js";
@@ -792,6 +793,16 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitParamList?: (ctx: ParamListContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.memberParamList`.
+   * @param ctx the parse tree
+   */
+  enterMemberParamList?: (ctx: MemberParamListContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.memberParamList`.
+   * @param ctx the parse tree
+   */
+  exitMemberParamList?: (ctx: MemberParamListContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.identifierList`.
    * @param ctx the parse tree
