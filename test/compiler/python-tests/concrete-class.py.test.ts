@@ -2467,7 +2467,7 @@ class Bar: # concrete class
 
   # end constructor
 
-  prop_1: str = ""
+  prop_1: str
 
   def toString(self: Bar) -> str:
     return "undefined"
@@ -2498,7 +2498,7 @@ class Bar: # concrete class
 
 class Foo(ABC): # abstract class
 
-  prop_1: str = ""
+  prop_1: str
 
 # end class
 
@@ -2514,6 +2514,73 @@ class Bar(Foo): # concrete class
 
 # end class
 `;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Property prop_1 must be initialised in constructor.ErrorMessages.html#compile_error",
+    ]);
+  });
+  test("Fail_InitialiseWithWrongType", async () => {
+    const code = `${testPythonHeader}
+
+class Bar: # concrete class
+
+  def __init__(self: Bar) -> None:
+
+  # end constructor
+
+  prop_1: int = ""
+
+  def toString(self: Bar) -> str:
+    return ""
+  # end function
+
+# end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Incompatible types. Expected: int, Provided: str.ErrorMessages.html#TypesCompileError",
+    ]);
+  });
+
+  test("Fail_ValuePropertyNotInitialised", async () => {
+    const code = `${testPythonHeader}
+
+class Bar: # concrete class
+
+  def __init__(self: Bar) -> None:
+
+  # end constructor
+
+  prop_1: int
+
+  def toString(self: Bar) -> str:
+    return ""
+  # end function
+
+# end class`;
 
     const fileImpl = new FileImpl(
       testHash,

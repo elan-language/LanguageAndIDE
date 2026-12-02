@@ -2113,7 +2113,7 @@ class Bar
 
   end constructor
 
-  property prop_1 as String set to ""
+  property prop_1 as String
 
   function toString() returns String
     return ""
@@ -2142,7 +2142,7 @@ end class`;
     const code = `${testRefLangHeader}
 
 abstract class Foo
-  property prop_1 as String set to ""
+  property prop_1 as String
 
 end class
 
@@ -2153,6 +2153,72 @@ class Bar inherits Foo
 
   function toString() returns String
     return this.prop_1
+  end function
+
+end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Property prop_1 must be initialised in constructor.ErrorMessages.html#compile_error",
+    ]);
+  });
+
+  test("Fail_InitialiseWithWrongType", async () => {
+    const code = `${testRefLangHeader}
+
+class Bar
+  constructor()
+
+  end constructor
+
+  property prop_1 as Int set to ""
+
+  function toString() returns String
+    return ""
+  end function
+
+end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Incompatible types. Expected: Int, Provided: String.ErrorMessages.html#TypesCompileError",
+    ]);
+  });
+
+  test("Fail_ValuePropertyNotInitialised", async () => {
+    const code = `${testRefLangHeader}
+
+class Bar
+  constructor()
+
+  end constructor
+
+  property prop_1 as Int
+
+  function toString() returns String
+    return ""
   end function
 
 end class`;

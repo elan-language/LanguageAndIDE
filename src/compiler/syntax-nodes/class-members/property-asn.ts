@@ -5,7 +5,12 @@ import { SymbolType } from "../../../compiler/compiler-interfaces/symbol-type";
 import { ClassType } from "../../../compiler/symbols/class-type";
 import { getClassScope, getGlobalScope } from "../../../compiler/symbols/symbol-helpers";
 import { SymbolScope } from "../../../compiler/symbols/symbol-scope";
-import { getId, mustBeKnownSymbolType, mustBeUniqueNameInScope } from "../../compile-rules";
+import {
+  getId,
+  mustBeCompatibleNode,
+  mustBeKnownSymbolType,
+  mustBeUniqueNameInScope,
+} from "../../compile-rules";
 import { Member } from "../../compiler-interfaces/member";
 import { Property } from "../../compiler-interfaces/property";
 import { BreakpointAsn } from "../breakpoint-asn";
@@ -32,6 +37,10 @@ export class PropertyAsn extends BreakpointAsn implements Property, Member {
     return this.getParentScope() as Class;
   }
 
+  isInitialisedInline() {
+    return this.constantValue !== EmptyAsn.Instance;
+  }
+
   isGlobalClass(st: SymbolType) {
     // todo rework when tests working
     return st instanceof ClassType && !st.typeOptions.isIndexable;
@@ -45,6 +54,14 @@ export class PropertyAsn extends BreakpointAsn implements Property, Member {
     mustBeUniqueNameInScope(pName, getClassScope(this), this.compileErrors, this.fieldId);
 
     mustBeKnownSymbolType(st, getId(this.type), this.compileErrors, this.fieldId);
+
+    mustBeCompatibleNode(
+      this.identifierDef,
+      this.constantValue,
+      this.compileErrors,
+      this.fieldId,
+      this.scope,
+    );
 
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
 
