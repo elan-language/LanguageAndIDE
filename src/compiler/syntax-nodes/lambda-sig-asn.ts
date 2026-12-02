@@ -52,12 +52,12 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
   }
 
   resolveSymbol(id: string, caseSensitive: boolean, _initialScope: Scope): ElanSymbol {
-    const searchScope = getCurrentScope(this.precedingNode, this.scope);
+    const methodScope = getCurrentScope(this.precedingNode, this.scope);
 
     let argIndex = 0;
     for (const arg of this.parameters) {
       if (id === arg.id) {
-        const enclosingMethodDef = searchScope.resolveSymbol(
+        const enclosingMethodDef = methodScope.resolveSymbol(
           this.enclosingMethodName,
           caseSensitive,
           this.scope,
@@ -95,7 +95,7 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
       argIndex++;
     }
 
-    return searchScope.resolveSymbol(id, caseSensitive, this.scope);
+    return this.scope.resolveSymbol(id, caseSensitive, this.scope);
   }
 
   symbolMatches(id: string, all: boolean, scope: Scope): ElanSymbol[] {
