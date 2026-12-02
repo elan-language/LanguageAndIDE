@@ -354,7 +354,7 @@ class Foo {
     return "";
   }
 
-  p = system.initialise(_stdlib.List.emptyInstance());
+  p;
 
 }
 return [main, _tests];}`;

@@ -477,7 +477,7 @@ class Bar: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def length(self: Bar, plus: float) -> None:
     printNoLine(self.p1 + plus) 
@@ -836,7 +836,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  ff: int
+  ff:int = 0
 
 # end class
 

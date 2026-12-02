@@ -73,7 +73,8 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof Enum) {
       html = `<el-kw>class</el-kw> ${frame.name.renderAsHtml()}(<el-type>Enum</el-type>):${frame.values.renderAsHtml()}`;
     } else if (frame instanceof Property) {
-      html = `${frame.name.renderAsHtml()}: ${frame.type.renderAsHtml()}${this.privateHtml(frame)}`;
+      const init = frame.constantValue.renderAsSource();
+      html = `${frame.name.renderAsHtml()}: ${frame.type.renderAsHtml()}${init ? " = " + init + " " : ""}${this.privateHtml(frame)}`;
     } else if (frame instanceof ReturnStatement) {
       html = `<el-kw>return </el-kw>${frame.expr.renderAsHtml()}`;
     } else if (frame instanceof Assignment) {
@@ -103,7 +104,8 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof Enum) {
       source = `${this.ghostSingle(frame)}class ${frame.name.renderAsSource()}(Enum):${frame.values.renderAsSource()}`;
     } else if (frame instanceof Property) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}${frame.name.renderAsSource()}: ${frame.type.renderAsSource()}${this.privateSource(frame)}`;
+      const init = frame.constantValue.renderAsSource();
+      source = `${frame.indent()}${this.ghostSingle(frame)}${frame.name.renderAsSource()}: ${frame.type.renderAsSource()}${init ? " = " + init + " " : ""}${this.privateSource(frame)}`;
     } else if (frame instanceof ReturnStatement) {
       source = `${frame.indent()}${this.ghostSingle(frame)}return ${frame.expr.renderAsSource()}`;
     } else if (frame instanceof Assignment) {

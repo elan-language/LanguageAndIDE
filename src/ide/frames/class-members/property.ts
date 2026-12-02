@@ -1,7 +1,7 @@
 import { SymbolType } from "../../../compiler/compiler-interfaces/symbol-type";
 import { ClassType } from "../../../compiler/symbols/class-type";
 import { FieldImpl } from "../fields/field-impl";
-import { identifierFieldSpec, typeFieldSpec } from "../fields/field-spec";
+import { constantValueFieldSpec, identifierFieldSpec, typeFieldSpec } from "../fields/field-spec";
 import { addPrivateToggleToContextMenu, togglePrivatePublic } from "../frame-helpers";
 import { editorEvent } from "../frame-interfaces/editor-event";
 import { Field } from "../frame-interfaces/field";
@@ -17,11 +17,13 @@ export class Property extends SingleLineFrame implements PossiblyPrivateMember {
   isAbstract = false;
   name: FieldImpl;
   type: FieldImpl;
+  constantValue: FieldImpl;
   public isPrivate: boolean = false;
   constructor(parent: Parent, priv = false) {
     super(parent);
     this.name = new FieldImpl(this, identifierFieldSpec);
     this.type = new FieldImpl(this, typeFieldSpec);
+    this.constantValue = new FieldImpl(this, constantValueFieldSpec);
     this.isPrivate = priv;
     this.canHaveBreakPoint = false;
   }

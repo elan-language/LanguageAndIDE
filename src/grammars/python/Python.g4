@@ -195,7 +195,7 @@ constructorMember:
 ;
 
 property:
-    GHOSTED_LINE? identifierDef COLON type PRIVATE_ANNOTATION? commentText? NL
+    GHOSTED_LINE? identifierDef COLON type (SINGLE_EQUALS constantValue)? PRIVATE_ANNOTATION? commentText? NL
 ;
 
 functionMethod:

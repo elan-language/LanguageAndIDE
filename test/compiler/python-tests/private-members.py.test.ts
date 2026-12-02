@@ -30,9 +30,9 @@ class Foo: # concrete class
     self.p2 = "Apple" # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
-  p2: str # private
+  p2: str = "" # private
 
   def toString(self: Foo) -> str:
     return self.p2
@@ -105,7 +105,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def setP1(self: Foo, a: int) -> None: # private
     self.p1 = a # assignment
@@ -266,7 +266,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   p2: str # private
 
@@ -316,7 +316,7 @@ class Foo(Bar): # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
 # end class
 
@@ -358,7 +358,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def setP1(self: Foo, a: int) -> None: # private
     self.p1 = a # assignment
@@ -404,7 +404,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def ff(self: Foo) -> int: # private
     return p1
@@ -451,7 +451,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   p2: str # private
 
@@ -496,7 +496,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def ff(self: Foo) -> int: # private
     return p1

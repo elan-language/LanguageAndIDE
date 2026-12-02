@@ -51,7 +51,7 @@ class Player: # concrete class
     self.name = name # assignment
   # end constructor
 
-  name: str
+  name: str = ""
 
   def toString(self: Player) -> str:
     return self.name
@@ -84,7 +84,7 @@ class Game {
 
   p2;
 
-  previousScores = system.initialise(_stdlib.List.emptyInstance());
+  previousScores;
 
   async toString() {
     return "A game";
@@ -145,9 +145,9 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
-  p2: int
+  p2:int = 0
 
 # end class
 
@@ -221,13 +221,13 @@ class Game: # concrete class
     self.t = (0, "", list[int]()) # assignment
   # end constructor
 
-  i: int
+  i:int = 0
 
-  f: float
+  f: float = 0
 
-  b: bool
+  b: bool = False
 
-  s: str
+  s: str = ""
 
   ds: Dictionary[str, int]
 
@@ -275,11 +275,11 @@ class Game {
 
   s = "";
 
-  ds = system.initialise(_stdlib.Dictionary.emptyInstance());
+  ds;
 
-  ai = system.initialise(_stdlib.List.emptyInstance());
+  ai;
 
-  t = system.emptyTuple([0, "", system.initialise(_stdlib.List.emptyInstance())]);
+  t;
 
   async toString() {
     return "A game";
@@ -344,13 +344,13 @@ class Game: # concrete class
     self.t = (0, "", list[int]()) # assignment
   # end constructor
 
-  i: int
+  i:int = 0
 
-  f: float
+  f: float = 0
 
-  b: bool
+  b: bool = False
 
-  s: str
+  s: str = ""
 
   li: list[int]
 
@@ -417,13 +417,13 @@ class Game {
 
   s = "";
 
-  li = system.initialise(_stdlib.List.emptyInstance());
+  li;
 
-  ds = system.initialise(_stdlib.Dictionary.emptyInstance());
+  ds;
 
-  ai = system.initialise(_stdlib.List.emptyInstance());
+  ai;
 
-  t = system.emptyTuple([0, "", system.initialise(_stdlib.List.emptyInstance())]);
+  t;
 
   async toString() {
     return "A game";
@@ -481,7 +481,7 @@ class Player: # concrete class
     self.name = name # assignment
   # end constructor
 
-  name: str
+  name: str = ""
 
   def toString(self: Player) -> str:
     return self.name
@@ -600,7 +600,7 @@ class Game {
     return "";
   }
 
-  p1 = system.initialise(_stdlib.List.emptyInstance());
+  p1;
 
   async something() {
     let a = 1;
@@ -791,7 +791,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  self: int
+  self:int = 0
 
 # end class
 
@@ -829,9 +829,9 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
-  p2: int
+  p2:int = 0
 
 # end class
 
@@ -873,7 +873,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   p2: list[int]
 
@@ -916,7 +916,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   p2: list[int]
 
@@ -965,7 +965,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   p2: list[int]
 
@@ -1100,7 +1100,7 @@ class Bar: # concrete class
 
   p1: Foo
 
-  p2: bool
+  p2: bool = False
 
 # end class
 
@@ -1166,7 +1166,7 @@ class Bar: # concrete class
 
   p1: Foo
 
-  p2: bool
+  p2: bool = False
 
 # end class
 

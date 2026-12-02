@@ -200,7 +200,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 

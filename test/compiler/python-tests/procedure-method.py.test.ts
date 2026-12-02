@@ -31,7 +31,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def setP1(self: Foo, value: float) -> None:
     self.p1 = value # assignment
@@ -106,7 +106,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def display(self: Foo) -> None:
     printNoLine(self.p1) 
@@ -180,7 +180,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, b: Bar) -> None:
     b.p1PlusOne() 
@@ -205,7 +205,7 @@ class Bar: # concrete class
     self.p1 = 1 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def p1PlusOne(self: Bar) -> None:
     self.p1 = self.p1 + 1 # assignment
@@ -309,7 +309,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   def show(self: Foo) -> None:
     printNoLine(p1) 
@@ -353,9 +353,9 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
-  p2: str
+  p2: str = ""
 
 # end class
 
@@ -603,7 +603,7 @@ class Foo: # concrete class
     p1 = 4 # assignment
   # end procedure
 
-  p1: int
+  p1:int = 0
 
 # end class
 

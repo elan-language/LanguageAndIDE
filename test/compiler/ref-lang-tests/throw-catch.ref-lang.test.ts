@@ -285,7 +285,7 @@ class Foo
     return ""
   end function
 
-    property p1 as Int
+    property p1 as Int set to 0
 
 end class`;
 

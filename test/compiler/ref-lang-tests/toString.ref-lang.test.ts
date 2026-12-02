@@ -241,9 +241,9 @@ class Foo
         assign this.p2 to "Apple"
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
-    property p2 as String
+    property p2 as String set to ""
 
     function toString() returns String
          return this.p2
@@ -309,9 +309,9 @@ class Foo
         assign this.p2 to "Apple"
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
-    property p2 as String
+    property p2 as String set to ""
 
     function toString() returns String
          return this.p2

@@ -29,7 +29,7 @@ class Foo
     assign this.p1 to p1
   end constructor
 
-  property p1 as Float
+  property p1 as Float set to 0
 
   function toString() returns String
     return ""
@@ -94,7 +94,7 @@ class Foo
         assign this.p1 to 3
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function bar() returns Float
         return doubled(this)
@@ -171,7 +171,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function bar() returns Int
     variable lst set to [1, 2]
@@ -300,7 +300,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function bar() returns Int
     variable lst set to [1, 2]
@@ -339,7 +339,7 @@ class Foo
     return ""
   end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function toString() returns String
         return ""
@@ -378,7 +378,7 @@ class Foo
     return ""
   end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function toString() returns String
         return ""
