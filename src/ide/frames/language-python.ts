@@ -227,7 +227,7 @@ export class LanguagePython extends LanguageAbstract {
 
   memberParamListAsSource(frame: MemberFrame, field: FieldImpl): string {
     const self: string = `self: ${selfTypeAsSource(frame)}`;
-    const comma = field.text === "" ? `, ` : ", ";
+    const comma = field.text === "" ? "" : ", ";
     return `${self}${comma}${field.renderAsSource()}`;
   }
 

@@ -7,7 +7,7 @@ options {
     tokenVocab = Python_Lexer;
 }
 
-file: comment? global* mainCall? NL* EOF;
+file: global* mainCall? NL* EOF;
 
 globalBlock: global+;
 

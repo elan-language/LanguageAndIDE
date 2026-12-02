@@ -7,7 +7,7 @@ options {
     tokenVocab = RefLang_Lexer;
 }
 
-file: comment? global* NL* EOF;
+file: global* NL* EOF;
 
 globalBlock: global+;
 

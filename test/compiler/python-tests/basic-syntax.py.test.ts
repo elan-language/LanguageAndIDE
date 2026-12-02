@@ -30,6 +30,7 @@ main()
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
+
 async function main() {
 
 
@@ -61,6 +62,7 @@ return [main, _tests];}`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
+
 async function main() {
 
 }
