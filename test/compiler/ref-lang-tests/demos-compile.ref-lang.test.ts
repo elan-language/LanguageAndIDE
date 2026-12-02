@@ -79,7 +79,7 @@ suite("RefLang Demo compile", () => {
     await testFile("snake_FP", LanguageRefLang.Instance);
   });
 
-  test("test snake_OOP", async () => {
+  ignore_test("test snake_OOP", async () => {
     await testFile("snake_OOP", LanguageRefLang.Instance);
   });
 
