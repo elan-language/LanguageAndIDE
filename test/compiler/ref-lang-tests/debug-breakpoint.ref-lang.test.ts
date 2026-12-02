@@ -144,7 +144,7 @@ end main
 
 class Foo
 
-  property f as Int
+  property f as Int set to 0
 
   procedure pp(e as Int)
     variable a set to 1
@@ -194,7 +194,7 @@ end main
 
 class Foo
 
-  property f as Int
+  property f as Int set to 0
 
   function ff(e as Int) returns Int
     variable a set to 1
@@ -254,7 +254,7 @@ class Foo
     return ""
   end function
 
-  property f as Int
+  property f as Int set to 0
 
 end class`;
 
@@ -579,7 +579,7 @@ main
 end main
   
 class Bar
-  property barA as String
+  property barA as String set to ""
 end class
 
 class Foo
@@ -592,7 +592,7 @@ class Foo
     return ""
   end function
 
-  property a as Int
+  property a as Int set to 0
   property b as Bar
   property c as List<of Int>
 end class`;

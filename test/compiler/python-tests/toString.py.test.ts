@@ -266,9 +266,9 @@ class Foo: # concrete class
     self.p2 = "Apple" # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
-  p2: str
+  p2: str = ""
 
   def toString(self: Foo) -> str:
     return self.p2
@@ -338,9 +338,9 @@ class Foo: # concrete class
     self.p2 = "Apple" # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
-  p2: str
+  p2: str = ""
 
   def toString(self: Foo) -> str:
     return self.p2

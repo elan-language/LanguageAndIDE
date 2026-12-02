@@ -29,7 +29,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> float:
     return self.p1*value
@@ -104,7 +104,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> float:
     return self.p1*value
@@ -181,7 +181,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> list[float]:
     return [self.p1*value]
@@ -281,7 +281,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> list[float]:
     return [self.p1*value]
@@ -397,7 +397,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> list[Qux]:
     return [Qux()]
@@ -531,7 +531,7 @@ class Bar: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def length(self: Bar) -> float:
     return self.p1
@@ -624,7 +624,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, b: Bar) -> float:
     return self.p1PlusOne()*b.p1PlusOne()
@@ -646,7 +646,7 @@ class Bar: # concrete class
     self.p1 = 1 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def p1PlusOne(self: Bar) -> float:
     return self.p1 + 1
@@ -743,7 +743,7 @@ class Foo: # concrete class
     self.p1 = 5 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def prt(self: Foo) -> None:
     printNoLine(self.toString()) 
@@ -905,7 +905,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> float:
     return p1*value
@@ -989,7 +989,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> float:
     self.p1 = self.p1*value # assignment
@@ -1029,7 +1029,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
   def times(self: Foo, value: float) -> float:
     return 
@@ -1322,9 +1322,9 @@ class Foo: # concrete class
     return self.p1
   # end function
 
-  p1: int
+  p1:int = 0
 
-  p2: bool
+  p2: bool = False
 
 # end class
 
@@ -1378,9 +1378,9 @@ class Foo: # concrete class
     return self.p1
   # end function
 
-  p1: int
+  p1:int = 0
 
-  p2: bool
+  p2: bool = False
 
 # end class
 

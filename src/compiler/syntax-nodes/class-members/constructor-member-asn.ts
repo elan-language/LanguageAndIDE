@@ -5,11 +5,7 @@ import { ElanSymbol } from "../../compiler-interfaces/elan-symbol";
 import { Member } from "../../compiler-interfaces/member";
 import { Scope } from "../../compiler-interfaces/scope";
 import { ProcedureType } from "../../symbols/procedure-type";
-import {
-  getAllAbstractClasses,
-  getGlobalScope,
-  isValueTypeExcludingString,
-} from "../../symbols/symbol-helpers";
+import { getAllAbstractClasses, getGlobalScope } from "../../symbols/symbol-helpers";
 import { SymbolScope } from "../../symbols/symbol-scope";
 import { UnknownSymbol } from "../../symbols/unknown-symbol";
 import { ctorWellKnownId } from "../../well-known-ids";
@@ -52,7 +48,7 @@ export class ConstructorMemberAsn extends CompoundAsn implements ElanSymbol, Mem
       }
     }
 
-    const toInitProperties = properties.filter((p) => !isValueTypeExcludingString(p.symbolType()));
+    const toInitProperties = properties.filter((p) => !p.isInitialisedInline());
     const sets = this.children.filter((c) => c instanceof AssignmentAsn);
 
     const toInitPropertyNames = toInitProperties

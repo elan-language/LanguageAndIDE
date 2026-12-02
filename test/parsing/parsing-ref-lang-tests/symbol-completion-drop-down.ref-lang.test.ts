@@ -232,8 +232,8 @@
 //     assign a to 2
 //   end procedure
 
-//   property aa2 as Int
-//   property aa3 as Int
+//   property aa2 as Int set to 0
+//   property aa3 as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -266,8 +266,8 @@
 //     return ""
 //   end function
 
-//   property aa2 as Int
-//   property aa3 as Int
+//   property aa2 as Int set to 0
+//   property aa3 as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -304,8 +304,8 @@
 //     assign a to 0
 //   end procedure
 
-//   property aa2 as Int
-//   property aa3 as Int
+//   property aa2 as Int set to 0
+//   property aa3 as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -343,8 +343,8 @@
 //     assign a to 0
 //   end procedure
 
-//   property aa2 as Int
-//   property aa3 as Int
+//   property aa2 as Int set to 0
+//   property aa3 as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -498,7 +498,7 @@
 //   procedure pproc3()
 //   end procedure
 
-//   property prop1 as Int
+//   property prop1 as Int set to 0
 
 //   function func1() returns Int
 //     return 0
@@ -584,7 +584,7 @@
 //   procedure pproc3()
 //   end procedure
 
-//   property prop1 as Int
+//   property prop1 as Int set to 0
 
 //   function func1() returns Int
 //     return 0
@@ -788,8 +788,8 @@
 //     assign f to 0
 //   end procedure
 
-//   property foo as Int
-//   property b as Int
+//   property foo as Int set to 0
+//   property b as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -833,8 +833,8 @@
 //     assign f to 0
 //   end procedure
 
-//   property foo as Int
-//   property b as Int
+//   property foo as Int set to 0
+//   property b as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -875,8 +875,8 @@
 //     assign f to 0
 //   end procedure
 
-//   property foo as Int
-//   property b as Int
+//   property foo as Int set to 0
+//   property b as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -921,8 +921,8 @@
 //     assign t to 0
 //   end procedure
 
-//   property foo as Int
-//   property b as Int
+//   property foo as Int set to 0
+//   property b as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -967,8 +967,8 @@
 //     assign f to 0
 //   end procedure
 
-//   property foo as Int
-//   property b as Int
+//   property foo as Int set to 0
+//   property b as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -1008,8 +1008,8 @@
 //     assign f to 0
 //   end procedure
 
-//   property foo as Int
-//   property b as Int
+//   property foo as Int set to 0
+//   property b as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -1053,8 +1053,8 @@
 //     assign b to 0
 //   end procedure
 
-//   property foo as Int
-//   property b as Int
+//   property foo as Int set to 0
+//   property b as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -1427,7 +1427,7 @@
 //     return ""
 //   end function
 
-//   property f3 as Int
+//   property f3 as Int set to 0
 
 // end class`;
 
@@ -1480,7 +1480,7 @@
 //     return ""
 //   end function
 
-//   property f3 as Int
+//   property f3 as Int set to 0
 
 // end class`;
 
@@ -1781,7 +1781,7 @@
 //     return ""
 //   end function
 
-//   property bar1 as Int
+//   property bar1 as Int set to 0
 
 //   procedure bar2()
 //   end procedure
@@ -1916,7 +1916,7 @@
 //     const code = `${testHeader}
 
 // abstract class Bar
-//   property pp1 as Int
+//   property pp1 as Int set to 0
 // end class
 
 // class Foo inherits Bar
@@ -1945,11 +1945,11 @@
 //     const code = `${testHeader}
 
 // abstract class Yon
-//   property pp as Int
+//   property pp as Int set to 0
 // end class
 
 // abstract class Bar inherits Yon
-//   property ppp as Int
+//   property ppp as Int set to 0
 // end class
 
 // class Foo inherits Bar
@@ -1957,7 +1957,7 @@
 //     variable a set to this.pp
 //   end procedure
 
-//   property pppp as Int
+//   property pppp as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -1984,11 +1984,11 @@
 //     const code = `${testHeader}
 
 // abstract class Yon
-//   property pp as Int
+//   property pp as Int set to 0
 // end class
 
 // abstract class Bar inherits Yon
-//   property ppp as Int
+//   property ppp as Int set to 0
 // end class
 
 // class Foo inherits Bar
@@ -1996,7 +1996,7 @@
 //     variable a set to this.pp
 //   end procedure
 
-//   property pppp as Int
+//   property pppp as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -2023,11 +2023,11 @@
 //     const code = `${testHeader}
 
 // abstract class Yon
-//   property pp as Int
+//   property pp as Int set to 0
 // end class
 
 // abstract class Bar inherits Yon
-//   property ppp as Int
+//   property ppp as Int set to 0
 // end class
 
 // class Foo inherits Bar
@@ -2035,7 +2035,7 @@
 //     variable a set to this.pp
 //   end procedure
 
-//   property pppp as Int
+//   property pppp as Int set to 0
 // end class`;
 
 //     const fileImpl = new FileImpl(
@@ -2062,7 +2062,7 @@
 //     const code = `${testHeader}
 
 // abstract class Yon
-//   property pp1 as Int
+//   property pp1 as Int set to 0
 // end class
 
 // abstract class Bar inherits Yon

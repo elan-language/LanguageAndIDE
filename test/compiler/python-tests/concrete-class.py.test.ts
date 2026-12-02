@@ -60,7 +60,7 @@ class Foo {
     return "";
   }
 
-  p = system.initialise(_stdlib.List.emptyInstance());
+  p;
 
 }
 return [main, _tests];}`;
@@ -99,9 +99,9 @@ class Foo: # concrete class
     self.p2 = "" # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
-  p2: str
+  p2: str = ""
 
   def toString(self: Foo) -> str:
     return ""
@@ -173,9 +173,9 @@ class Foo: # concrete class
     self.p2 = p_2 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
-  p2: str
+  p2: str = ""
 
   def toString(self: Foo) -> str:
     return ""
@@ -264,7 +264,7 @@ class Bar: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def printP1(self: Bar) -> None:
     printNoLine(self.p1) 
@@ -373,9 +373,9 @@ class Bar: # concrete class
     self.foo = Maybe[Foo]() # assignment
   # end constructor
 
-  p1: int
+  p1:int = 0
 
-  p2: str
+  p2: str = ""
 
   foo: Maybe[Foo]
 
@@ -501,7 +501,7 @@ class Foo {
     return "";
   }
 
-  strArr = system.initialise(_stdlib.List.emptyInstance());
+  strArr;
 
 }
 return [main, _tests];}`;
@@ -541,7 +541,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -615,7 +615,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def updateP1(self: Foo) -> None:
     self.p1 = 0 # assignment
@@ -684,7 +684,7 @@ return [main, _tests];}`;
 
 class Foo(ABC): # abstract class
 
-  prop_1: str
+  prop_1: str = ""
 
 # end class
 
@@ -756,7 +756,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def updateP1(self: Foo) -> None:
     self.p1 = 0 # assignment
@@ -782,9 +782,9 @@ class Foo: # concrete class
 
   # end constructor
 
-  p1: int
+  p1:int = 0
 
-  p2: str
+  p2: str = ""
 
   def toString(self: Foo) -> str:
     return ""
@@ -825,7 +825,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def ff(self: Foo) -> int:
     return 0
@@ -899,7 +899,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def with_P1(self: Foo, p: int) -> Foo:
     return copyWith(self, "p1", p)
@@ -977,11 +977,11 @@ class Foo: # concrete class
     self.p3 = "" # assignment
   # end constructor
 
-  p1: int
+  p1:int = 0
 
-  p2: str
+  p2: str = ""
 
-  p3: str
+  p3: str = ""
 
   def withP1(self: Foo, p: int) -> Foo:
     return copyWith(self, "p1", p)
@@ -1124,7 +1124,7 @@ class Foo {
     return "";
   }
 
-  p1 = system.initialise(_stdlib.List.emptyInstance());
+  p1;
 
   async append() {
     let p1 = this.p1;
@@ -1279,7 +1279,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1320,7 +1320,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1361,7 +1361,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1428,7 +1428,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1442,7 +1442,7 @@ class Bar: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1489,7 +1489,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1503,7 +1503,7 @@ class Bar: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1593,7 +1593,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1607,7 +1607,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1649,9 +1649,9 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: str
+  p1: str = ""
 
-  p1: int
+  p1:int = 0
 
 # end class
 
@@ -1793,7 +1793,7 @@ class Foo: # concrete class
 
   # end procedure
 
-  ff: int
+  ff:int = 0
 
 # end class
 
@@ -1839,7 +1839,7 @@ class Foo: # concrete class
     return 0
   # end function
 
-  ff: int
+  ff:int = 0
 
 # end class
 
@@ -2135,7 +2135,7 @@ class Foo(Foo): # concrete class
 
   # end constructor
 
-  prop: int
+  prop:int = 0
 
   def toString(self: Foo) -> str:
     return "undefined"
@@ -2176,7 +2176,7 @@ class Yon(Foo): # concrete class
 
   # end constructor
 
-  prop: int
+  prop:int = 0
 
   def toString(self: Yon) -> str:
     return "undefined"
@@ -2190,7 +2190,7 @@ class Bar(Yon): # concrete class
 
   # end constructor
 
-  prop: int
+  prop:int = 0
 
   def toString(self: Bar) -> str:
     return "undefined"
@@ -2204,7 +2204,7 @@ class Foo(Bar): # concrete class
 
   # end constructor
 
-  prop: int
+  prop:int = 0
 
   def toString(self: Foo) -> str:
     return "undefined"
@@ -2241,7 +2241,7 @@ def main() -> None:
 
 class Bar(Bar): # abstract class
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -2321,7 +2321,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def withP1(self: Foo, p: int) -> Foo:
     self.p1 = p # assignment
@@ -2368,7 +2368,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def withP1(self: Foo, p: int) -> Foo:
     self.p1 = p # assignment
@@ -2415,7 +2415,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def setP1(self: Foo, p: int) -> None:
     self.p1 = p # assignment
@@ -2453,7 +2453,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def withP1(self: Foo, p: int) -> None:
 
@@ -2514,6 +2514,73 @@ class Bar(Foo): # concrete class
 
 # end class
 `;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Property prop_1 must be initialised in constructor.ErrorMessages.html#compile_error",
+    ]);
+  });
+  test("Fail_InitialiseWithWrongType", async () => {
+    const code = `${testPythonHeader}
+
+class Bar: # concrete class
+
+  def __init__(self: Bar) -> None:
+
+  # end constructor
+
+  prop_1: int = ""
+
+  def toString(self: Bar) -> str:
+    return ""
+  # end function
+
+# end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Incompatible types. Expected: int, Provided: str.ErrorMessages.html#TypesCompileError",
+    ]);
+  });
+
+  test("Fail_ValuePropertyNotInitialised", async () => {
+    const code = `${testPythonHeader}
+
+class Bar: # concrete class
+
+  def __init__(self: Bar) -> None:
+
+  # end constructor
+
+  prop_1: int
+
+  def toString(self: Bar) -> str:
+    return ""
+  # end function
+
+# end class`;
 
     const fileImpl = new FileImpl(
       testHash,

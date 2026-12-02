@@ -56,7 +56,7 @@ class Bar(Foo): # concrete class
     printNoLine(2) 
   # end procedure
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -143,7 +143,7 @@ class Foo(ABC): # abstract class
     printNoLine(2) 
   # end procedure
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -233,7 +233,7 @@ class Foo(ABC): # abstract class
     printNoLine(self.func()) 
   # end procedure
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -321,7 +321,7 @@ class Foo(ABC): # abstract class
     printNoLine(self.func()) 
   # end procedure
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -427,7 +427,7 @@ class Foo1(Foo): # abstract class
 
 class Foo2(Foo1): # abstract class
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -898,7 +898,7 @@ class Bar(Foo): # concrete class
     printNoLine(2) 
   # end procedure
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -957,7 +957,7 @@ class Bar(Foo): # concrete class
     return 1
   # end function
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -990,7 +990,7 @@ def main() -> None:
 
 class Foo(Foo): # abstract class
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -1023,19 +1023,19 @@ def main() -> None:
 
 class Yon(Foo): # abstract class
 
-  prop1: int
+  prop1:int = 0
 
 # end class
 
 class Bar(Yon): # abstract class
 
-  prop2: int
+  prop2:int = 0
 
 # end class
 
 class Foo(Bar): # abstract class
 
-  prop3: int
+  prop3:int = 0
 
 # end class
 
@@ -1068,13 +1068,13 @@ def main() -> None:
 
 class Foo(ABC): # abstract class
 
-  prop: int
+  prop:int = 0
 
 # end class
 
 class Bar(Foo): # abstract class
 
-  prop: int
+  prop:int = 0
 
 # end class
 
@@ -1115,13 +1115,13 @@ class Foo: # concrete class
     return ""
   # end function
 
-  prop1: int
+  prop1:int = 0
 
 # end class
 
 class Bar(Foo): # abstract class
 
-  prop2: int
+  prop2:int = 0
 
 # end class
 
@@ -1242,7 +1242,7 @@ class Foo1(ABC): # abstract class
 
 class Foo2(ABC): # abstract class
 
-  prop: int
+  prop:int = 0
 
 # end class
 

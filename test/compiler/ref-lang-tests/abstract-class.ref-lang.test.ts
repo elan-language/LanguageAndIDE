@@ -47,7 +47,7 @@ class Bar inherits Foo
     call printNoLine(2)
   end procedure
 
-  property prop as Int
+  property prop as Int set to 0
 end class
 `;
 
@@ -130,7 +130,7 @@ abstract class Foo
     call printNoLine(2)
   end procedure
 
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -213,7 +213,7 @@ abstract class Foo
     call printNoLine(this.func())
   end procedure
 
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -292,7 +292,7 @@ abstract class Foo
     call printNoLine(this.func())
   end procedure
 
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo
@@ -382,7 +382,7 @@ abstract class Foo1 inherits Foo
 end class
 
 abstract class Foo2 inherits Foo1
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo2
@@ -801,7 +801,7 @@ class Bar inherits Foo
     call printNoLine(2)
   end procedure
 
-  property prop as Int
+  property prop as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -847,7 +847,7 @@ class Bar inherits Foo
     return 1
   end function
 
-  property prop as Int
+  property prop as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -875,7 +875,7 @@ main
 end main
 
 abstract class Foo inherits Foo
-  property prop as Int
+  property prop as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -903,15 +903,15 @@ main
 end main
 
 abstract class Yon inherits Foo
-  property prop1 as Int
+  property prop1 as Int set to 0
 end class
 
 abstract class Bar inherits Yon
-  property prop2 as Int
+  property prop2 as Int set to 0
 end class
 
 abstract class Foo inherits Bar
-  property prop3 as Int
+  property prop3 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -939,11 +939,11 @@ main
 end main
 
 abstract class Foo
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 abstract class Bar inherits Foo
-  property prop as Int
+  property prop as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -976,11 +976,11 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property prop1 as Int
+  property prop1 as Int set to 0
 end class
 
 abstract class Bar inherits Foo
-  property prop2 as Int
+  property prop2 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1074,7 +1074,7 @@ abstract class Foo1
 end class
 
 abstract class Foo2
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Foo, Foo1, Foo2

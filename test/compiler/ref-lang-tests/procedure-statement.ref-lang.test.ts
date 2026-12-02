@@ -378,7 +378,7 @@ class Bar
       assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     procedure length(plus as Float)
       call printNoLine(this.p1 + plus)
@@ -676,7 +676,7 @@ class Foo
     return ""
   end function
 
-  property ff as Int
+  property ff as Int set to 0
 end class`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
@@ -1343,7 +1343,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 procedure bar()

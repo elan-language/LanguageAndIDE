@@ -33,8 +33,8 @@ class Foo
         assign this.p2 to p2
     end constructor
 
-    property p1 as Float
-    property p2 as String
+    property p1 as Float set to 0
+    property p2 as String set to ""
 
     procedure setP1(v as Float)
         assign this.p1 to v
@@ -115,8 +115,8 @@ class Foo
     assign this.p2 to p2
   end constructor
 
-  property p1 as Int
-  property p2 as String
+  property p1 as Int set to 0
+  property p2 as String set to ""
 
   procedure setP1(v as Int)
     assign this.p1 to v
@@ -241,7 +241,7 @@ class Foo
     return ""
   end function
 
-  property p as Int
+  property p as Int set to 0
 
   procedure setP(value as Int)
     assign this.p to value
@@ -322,7 +322,7 @@ class Foo
     assign this.p to p
   end constructor
 
-  property p as Int
+  property p as Int set to 0
 
   function toString() returns String
     return ""

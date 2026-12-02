@@ -31,9 +31,9 @@ class Foo
     assign this.p2 to ""
   end constructor
 
-  property p1 as Float
+  property p1 as Float set to 0
 
-  property p2 as String
+  property p2 as String set to ""
 
   function toString() returns String
         return ""
@@ -101,8 +101,8 @@ class Foo
         assign this.p2 to p_2
     end constructor
 
-    property p1 as Float
-    property p2 as String
+    property p1 as Float set to 0
+    property p2 as String set to ""
     function toString() returns String
         return ""
     end function
@@ -183,7 +183,7 @@ class Bar
     return ""
   end function
 
-    property p1 as Int
+    property p1 as Int set to 0
 
     procedure printP1()
       call printNoLine(this.p1)
@@ -286,9 +286,9 @@ class Bar
     assign this.foo to new Maybe<of Foo>()
   end constructor
 
-  property p1 as Int
+  property p1 as Int set to 0
 
-  property p2 as String
+  property p2 as String set to ""
 
   property foo as Maybe<of Foo>
 
@@ -406,7 +406,7 @@ class Foo {
     return "";
   }
 
-  strArr = system.initialise(_stdlib.List.emptyInstance());
+  strArr;
 
 }
 return [main, _tests];}`;
@@ -442,7 +442,7 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 procedure proc(foo as Foo)
@@ -509,7 +509,7 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 
   procedure updateP1()
     assign this.p1 to 0
@@ -574,7 +574,7 @@ return [main, _tests];}`;
     const code = `${testRefLangHeader}
 
 abstract class Foo
-  property prop_1 as String
+  property prop_1 as String set to ""
 
 end class
 
@@ -636,8 +636,8 @@ return [main, _tests];}`;
 
 class Foo
 
-  property p1 as Int
-  property p2 as String
+  property p1 as Int set to 0
+  property p2 as String set to ""
 
   function toString() returns String
       return ""
@@ -675,7 +675,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function ff() returns Int
     return 0
@@ -742,7 +742,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function with_P1(p as Int) returns Foo
     return copyWith(this, "p1", p)
@@ -815,11 +815,11 @@ class Foo
     assign this.p3 to ""
   end constructor
 
-  property p1 as Int
+  property p1 as Int set to 0
 
-  property p2 as String
+  property p2 as String set to ""
 
-  property p3 as String
+  property p3 as String set to ""
 
   function withP1(p as Int) returns Foo
     return copyWith(this, "p1", p)
@@ -953,7 +953,7 @@ class Foo {
     return "";
   }
 
-  p1 = system.initialise(_stdlib.List.emptyInstance());
+  p1;
 
   async append() {
     let p1 = this.p1;
@@ -986,8 +986,8 @@ return [main, _tests];}`;
 
 class Foo
 
-    property p1 as Int set to 3
-    property p2 as String
+    property p1 as Int set to 0 set to 3
+    property p2 as String set to ""
    
     function toString() returns String
         return ""
@@ -1024,7 +1024,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function toString() returns String
       return ""
@@ -1062,7 +1062,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function toString() returns String
       return ""
@@ -1099,7 +1099,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function toString() returns String
       return ""
@@ -1139,7 +1139,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function toString() returns String
       return ""
@@ -1178,7 +1178,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function toString() returns String
       return ""
@@ -1221,9 +1221,9 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
-  property p2 as String
+  property p2 as String set to ""
 
   function toString() returns String
       return ""
@@ -1281,7 +1281,7 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar
@@ -1290,7 +1290,7 @@ class Bar
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 procedure proc(bar as Bar)
@@ -1330,7 +1330,7 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Bar
@@ -1339,7 +1339,7 @@ class Bar
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 function fun(bar as Bar) returns Int
@@ -1411,7 +1411,7 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 end class
 
 class Foo
@@ -1420,7 +1420,7 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1455,8 +1455,8 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as String
-  property p1 as Int
+  property p1 as String set to ""
+  property p1 as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1568,7 +1568,7 @@ class Foo
   end function
   procedure ff()
   end procedure
-  property ff as Int
+  property ff as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1605,7 +1605,7 @@ class Foo
   function ff() returns Int
     return 0
   end function
-  property ff as Int
+  property ff as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1685,7 +1685,7 @@ class Foo
     assign this.b to a
   end procedure
 
-  property b as Int
+  property b as Int set to 0
 
 end class`;
 
@@ -1867,7 +1867,7 @@ class Foo inherits Foo
   constructor()
   end constructor
 
-  property prop as Int
+  property prop as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1897,19 +1897,19 @@ end main
 class Yon inherits Foo
   constructor()
   end constructor
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Bar inherits Yon
   constructor()
   end constructor
-  property prop as Int
+  property prop as Int set to 0
 end class
 
 class Foo inherits Bar
   constructor()
   end constructor
-  property prop as Int
+  property prop as Int set to 0
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1937,7 +1937,7 @@ main
 end main
 
 abstract class Bar inherits Bar
-  property prop as Int
+  property prop as Int set to 0
 end class
 `;
 
@@ -2004,7 +2004,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function withP1(p as Int) returns Foo
     assign this.p1 to p
@@ -2044,7 +2044,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
   function withP1(p as Int) returns Foo
     assign this.p1 to p
@@ -2083,7 +2083,7 @@ class Foo
   function toString() returns String
     return ""
   end function
-  property p1 as Int
+  property p1 as Int set to 0
 
   procedure withP1(p as Int)
     let copyOfThis be copy(this)
@@ -2153,6 +2153,72 @@ class Bar inherits Foo
 
   function toString() returns String
     return this.prop_1
+  end function
+
+end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Property prop_1 must be initialised in constructor.ErrorMessages.html#compile_error",
+    ]);
+  });
+
+  test("Fail_InitialiseWithWrongType", async () => {
+    const code = `${testRefLangHeader}
+
+class Bar
+  constructor()
+
+  end constructor
+
+  property prop_1 as Int set to ""
+
+  function toString() returns String
+    return ""
+  end function
+
+end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Incompatible types. Expected: Int, Provided: String.ErrorMessages.html#TypesCompileError",
+    ]);
+  });
+
+  test("Fail_ValuePropertyNotInitialised", async () => {
+    const code = `${testRefLangHeader}
+
+class Bar
+  constructor()
+
+  end constructor
+
+  property prop_1 as Int
+
+  function toString() returns String
+    return ""
   end function
 
 end class`;

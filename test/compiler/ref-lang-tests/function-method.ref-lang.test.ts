@@ -29,7 +29,7 @@ class Foo
         assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function times(value as Float) returns Float
         return this.p1 * value
@@ -100,7 +100,7 @@ class Foo
         assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function times(value as Float) returns Float
         return this.p1 * value
@@ -173,7 +173,7 @@ class Foo
         assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function times(value as Float) returns List<of Float>
         return [this.p1 * value]
@@ -266,7 +266,7 @@ class Foo
       return ""
     end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function times(value as Float) returns List<of Float>
         return [this.p1 * value]
@@ -375,7 +375,7 @@ class Foo
       return ""
     end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function times(value as Float) returns List<of Qux>
         return [new Qux()]
@@ -500,7 +500,7 @@ class Bar
         assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function length() returns Float
         return this.p1
@@ -589,7 +589,7 @@ class Foo
         assign this.p1 to 5
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function times(b as Bar) returns Float
         return this.p1PlusOne() * b.p1PlusOne()
@@ -610,7 +610,7 @@ class Bar
         assign this.p1 to 1
     end constructor
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function p1PlusOne() returns Float
         return this.p1 + 1
@@ -703,7 +703,7 @@ class Foo
       assign this.p1 to 5
   end constructor
 
-  property p1 as Float
+  property p1 as Float set to 0
 
   procedure prt()
     call printNoLine(this.toString())
@@ -855,7 +855,7 @@ class Foo
     return ""
   end function
 
-    property p1 as Float
+    property p1 as Float set to 0
 
     function times(value as Float) returns Float
         return p1 * value
@@ -933,7 +933,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Float
+  property p1 as Float set to 0
 
   function times(value as Float) returns Float
     assign this.p1 to this.p1 * value
@@ -970,7 +970,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Float
+  property p1 as Float set to 0
 
   function times(value as Float) returns Float
     call setP1(p1 * value)
@@ -1226,8 +1226,8 @@ class Foo
     return this.p1
   end function
 
-  property p1 as Int
-  property p2 as Boolean
+  property p1 as Int set to 0
+  property p2 as Boolean set to false
 end class`;
 
     const fileImpl = new FileImpl(
@@ -1274,8 +1274,8 @@ class Foo
     return this.p1
   end function
 
-  property p1 as Int
-  property p2 as Boolean
+  property p1 as Int set to 0
+  property p2 as Boolean set to false
 end class`;
 
     const fileImpl = new FileImpl(

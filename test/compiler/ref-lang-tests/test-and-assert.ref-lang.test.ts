@@ -231,7 +231,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
 end class`;
 
@@ -300,7 +300,7 @@ class Foo
     return ""
   end function
 
-  property p1 as Int
+  property p1 as Int set to 0
 
 end class`;
 
@@ -581,7 +581,7 @@ class Foo
     return "a Foo"
   end function
 
-  property bar as Int
+  property bar as Int set to 0
 end class
 
 test test_class1
@@ -626,9 +626,9 @@ class Foo {
 
 }
 
-_tests.push(["elan_test59", async (_outcomes) => {
+_tests.push(["elan_test60", async (_outcomes) => {
   let a = system.initialise(await new Foo()._initialise(3));
-  _outcomes.push(await system.assert([async () => a.bar, "Int"], [3, "Int"], "elan_assert65", _stdlib, false));
+  _outcomes.push(await system.assert([async () => a.bar, "Int"], [3, "Int"], "elan_assert66", _stdlib, false));
 }]);
 return [main, _tests];}`;
 
@@ -656,7 +656,7 @@ return [main, _tests];}`;
         [new AssertOutcome(TestStatus.pass, "Hello World", "Hello World", "elan_assert15")],
       ],
       ["elan_test21", [new AssertOutcome(TestStatus.pass, "Hello", "Hello", "elan_assert24")]],
-      ["elan_test59", [new AssertOutcome(TestStatus.pass, "3", "3", "elan_assert65")]],
+      ["elan_test60", [new AssertOutcome(TestStatus.pass, "3", "3", "elan_assert66")]],
     ]);
   });
 

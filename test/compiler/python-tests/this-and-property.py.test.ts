@@ -29,7 +29,7 @@ class Foo: # concrete class
     self.p1 = p1 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def toString(self: Foo) -> str:
     return ""
@@ -98,7 +98,7 @@ class Foo: # concrete class
     self.p1 = 3 # assignment
   # end constructor
 
-  p1: float
+  p1: float = 0
 
   def bar(self: Foo) -> float:
     return doubled(self)
@@ -180,7 +180,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def bar(self: Foo) -> int:
     lst = [1, 2] # variable definition
@@ -324,7 +324,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: int
+  p1:int = 0
 
   def bar(self: Foo) -> int:
     lst = [1, 2] # variable definition
@@ -368,7 +368,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
 # end class
 
@@ -408,7 +408,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  p1: float
+  p1: float = 0
 
 # end class
 

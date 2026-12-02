@@ -447,6 +447,11 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
     }
     prop.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.identifierDef()!)!);
     prop.type.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.type()!)!);
+
+    const initValue = ctx.constantValue();
+    if (initValue) {
+      prop.constantValue.setFieldToKnownValidText(this.sourceVisitor.visit(initValue)!);
+    }
     prop.updateParseStatus();
     return prop;
   };
