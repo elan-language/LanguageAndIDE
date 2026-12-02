@@ -59,6 +59,143 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "12");
   });
 
+  test("Pass_PassClosure", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  a = 3 # variable definition
+  printModified(4, lambda x: x * a)
+# end main
+
+def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
+  printNoLine(f(i))
+# end procedure`;
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let a = 3;
+  await printModified(4, async (x) => x * a);
+}
+
+async function printModified(i, f) {
+  await _stdlib.printNoLine((await f(i)));
+}
+global["printModified"] = printModified;
+return [main, _tests];}`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "12");
+  });
+
+  test("Pass_PassClosure2", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  a = 3 # variable definition
+  foo(a)
+# end main
+
+def foo(a: int) -> None: # procedure
+  printModified(4, lambda x: x * a)
+# end procedure
+
+def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
+  printNoLine(f(i))
+# end procedure`;
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let a = 3;
+  await foo(a);
+}
+
+async function foo(a) {
+  await printModified(4, async (x) => x * a);
+}
+global["foo"] = foo;
+
+async function printModified(i, f) {
+  await _stdlib.printNoLine((await f(i)));
+}
+global["printModified"] = printModified;
+return [main, _tests];}`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "12");
+  });
+
+  test("Pass_Closure3", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  a = BlockGraphics() # variable definition
+  b = liveNeighbours(a, 1) # variable definition
+# end main
+
+def liveNeighbours(grid: BlockGraphics, cell: int) -> int: # function
+  neighbours = [1, 2] # variable definition
+  return neighbours.filter(lambda c: grid.getBlockNo(c) == black).length()
+# end function`;
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let a = system.initialise(await new _stdlib.BlockGraphics()._initialise());
+  let b = (await global.liveNeighbours(a, 1));
+}
+
+async function liveNeighbours(grid, cell) {
+  let neighbours = system.list([1, 2]);
+  return (await neighbours.filter(async (c) => grid.getBlockNo(c) === _stdlib.black)).length();
+}
+global["liveNeighbours"] = liveNeighbours;
+return [main, _tests];}`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "");
+  });
+
   test("Pass_TupleArg", async () => {
     const code = `${testPythonHeader}
 
