@@ -16,16 +16,16 @@ import {
   ForLoopContext,
   FunctionContext,
   FunctionMethodContext,
-  GlobalBlockContext,
   IfStatementContext,
   MainContext,
-  MemberBlockContext,
+  PasteableGlobalsContext,
+  PasteableMembersContext,
+  PasteableStatementsContext,
   ProcedureCallContext,
   ProcedureContext,
   ProcedureMethodContext,
   PropertyContext,
   ReturnStatementContext,
-  StatementBlockContext,
   TestContext,
   ThenClauseContext,
   ThrowStatementContext,
@@ -91,17 +91,17 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
     return this.file!;
   };
 
-  override visitGlobalBlock = (ctx: GlobalBlockContext) => {
+  override visitPasteableGlobals = (ctx: PasteableGlobalsContext) => {
     const globals = ctx.global().map((g) => this.visit(g)) as Frame[];
     return globals;
   };
 
-  override visitStatementBlock = (ctx: StatementBlockContext) => {
+  override visitPasteableStatements = (ctx: PasteableStatementsContext) => {
     const statements = ctx.selectableStatement().map((g) => this.visit(g)) as Frame[];
     return statements;
   };
 
-  override visitMemberBlock = (ctx: MemberBlockContext) => {
+  override visitPasteableMembers = (ctx: PasteableMembersContext) => {
     const members = ctx.selectableMember().map((g) => this.visit(g)) as Frame[];
     return members;
   };

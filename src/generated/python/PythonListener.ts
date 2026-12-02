@@ -3,7 +3,7 @@
 import { ErrorNode, ParseTreeListener, ParserRuleContext, TerminalNode } from "antlr4ng";
 
 import { FileContext } from "./PythonParser.js";
-import { GlobalBlockContext } from "./PythonParser.js";
+import { PasteableGlobalsContext } from "./PythonParser.js";
 import { GlobalContext } from "./PythonParser.js";
 import { MainContext } from "./PythonParser.js";
 import { MainCallContext } from "./PythonParser.js";
@@ -19,7 +19,7 @@ import { AbstractClassContext } from "./PythonParser.js";
 import { AbstractClassMemberContext } from "./PythonParser.js";
 import { CommentContext } from "./PythonParser.js";
 import { CommentTextContext } from "./PythonParser.js";
-import { StatementBlockContext } from "./PythonParser.js";
+import { PasteableStatementsContext } from "./PythonParser.js";
 import { SelectableStatementContext } from "./PythonParser.js";
 import { OrdinaryStatementContext } from "./PythonParser.js";
 import { VariableDefinitionContext } from "./PythonParser.js";
@@ -38,7 +38,7 @@ import { ThrowStatementContext } from "./PythonParser.js";
 import { ErrorMessageContext } from "./PythonParser.js";
 import { AssertContext } from "./PythonParser.js";
 import { ReturnStatementContext } from "./PythonParser.js";
-import { MemberBlockContext } from "./PythonParser.js";
+import { PasteableMembersContext } from "./PythonParser.js";
 import { SelectableMemberContext } from "./PythonParser.js";
 import { ConstructorMemberContext } from "./PythonParser.js";
 import { PropertyContext } from "./PythonParser.js";
@@ -153,15 +153,15 @@ export class PythonListener implements ParseTreeListener {
    */
   exitFile?: (ctx: FileContext) => void;
   /**
-   * Enter a parse tree produced by `PythonParser.globalBlock`.
+   * Enter a parse tree produced by `PythonParser.pasteableGlobals`.
    * @param ctx the parse tree
    */
-  enterGlobalBlock?: (ctx: GlobalBlockContext) => void;
+  enterPasteableGlobals?: (ctx: PasteableGlobalsContext) => void;
   /**
-   * Exit a parse tree produced by `PythonParser.globalBlock`.
+   * Exit a parse tree produced by `PythonParser.pasteableGlobals`.
    * @param ctx the parse tree
    */
-  exitGlobalBlock?: (ctx: GlobalBlockContext) => void;
+  exitPasteableGlobals?: (ctx: PasteableGlobalsContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.global`.
    * @param ctx the parse tree
@@ -313,15 +313,15 @@ export class PythonListener implements ParseTreeListener {
    */
   exitCommentText?: (ctx: CommentTextContext) => void;
   /**
-   * Enter a parse tree produced by `PythonParser.statementBlock`.
+   * Enter a parse tree produced by `PythonParser.pasteableStatements`.
    * @param ctx the parse tree
    */
-  enterStatementBlock?: (ctx: StatementBlockContext) => void;
+  enterPasteableStatements?: (ctx: PasteableStatementsContext) => void;
   /**
-   * Exit a parse tree produced by `PythonParser.statementBlock`.
+   * Exit a parse tree produced by `PythonParser.pasteableStatements`.
    * @param ctx the parse tree
    */
-  exitStatementBlock?: (ctx: StatementBlockContext) => void;
+  exitPasteableStatements?: (ctx: PasteableStatementsContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.selectableStatement`.
    * @param ctx the parse tree
@@ -503,15 +503,15 @@ export class PythonListener implements ParseTreeListener {
    */
   exitReturnStatement?: (ctx: ReturnStatementContext) => void;
   /**
-   * Enter a parse tree produced by `PythonParser.memberBlock`.
+   * Enter a parse tree produced by `PythonParser.pasteableMembers`.
    * @param ctx the parse tree
    */
-  enterMemberBlock?: (ctx: MemberBlockContext) => void;
+  enterPasteableMembers?: (ctx: PasteableMembersContext) => void;
   /**
-   * Exit a parse tree produced by `PythonParser.memberBlock`.
+   * Exit a parse tree produced by `PythonParser.pasteableMembers`.
    * @param ctx the parse tree
    */
-  exitMemberBlock?: (ctx: MemberBlockContext) => void;
+  exitPasteableMembers?: (ctx: PasteableMembersContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.selectableMember`.
    * @param ctx the parse tree
