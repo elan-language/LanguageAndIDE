@@ -83,15 +83,6 @@ export abstract class ClassAsn extends BreakpointAsn implements Class {
     return this.getChildren().filter((c) => c instanceof PropertyAsn);
   }
 
-  protected propertiesToInit() {
-    const pp = this.properties();
-    const ps = pp
-      .map((p) => p.initCode())
-      .filter((s) => s)
-      .join(", ");
-    return `[${ps}]`;
-  }
-
   private mapSymbol(c: ElanSymbol): [SymbolType, string] {
     return [c.symbolType(), c.symbolId];
   }

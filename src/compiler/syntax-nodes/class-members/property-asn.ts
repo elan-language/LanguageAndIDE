@@ -83,12 +83,4 @@ export class PropertyAsn extends BreakpointAsn implements Property, Member {
   get symbolScope(): SymbolScope {
     return SymbolScope.member;
   }
-
-  public initCode() {
-    const tst = this.symbolType();
-    if (!this.isGlobalClass(tst)) {
-      return `["${getId(this.identifierDef)}", ${tst.initialValue}]`;
-    }
-    return "";
-  }
 }
