@@ -17,7 +17,6 @@ import { MemberFrame } from "./frame-interfaces/member-frame";
 import { PossiblyPrivateMember } from "./frame-interfaces/possibly-private-member";
 import { FrameType } from "./frame-type";
 import { AbstractClass } from "./globals/abstract-class";
-import { ClassFrame } from "./globals/class-frame";
 import { ConcreteClass } from "./globals/concrete-class";
 import { ConstantGlobal } from "./globals/constant-global";
 import { Enum } from "./globals/enum";
@@ -133,9 +132,9 @@ export class LanguagePython extends LanguageAbstract {
   renderTopAsHtml(frame: Frame): string {
     let html = `Html not specified for ${typeof frame}`;
     if (frame instanceof AbstractClass) {
-      html = `<el-kw>class </el-kw><el-type>${frame.name.renderAsHtml()}</el-type>${this.inheritsFromTextAsHtml(frame.inheritance)}:`;
+      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}:`;
     } else if (frame instanceof ConcreteClass) {
-      html = `<el-kw>class </el-kw><el-type>${frame.name.renderAsHtml()}</el-type>${this.inheritsFromTextAsHtml(frame.inheritance)}:`;
+      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}:`;
     } else if (frame instanceof Constructor) {
       html = `<el-kw>def</el-kw> <el-method>__init__</el-method>(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:`;
     } else if (frame instanceof CatchClause) {
@@ -175,9 +174,9 @@ export class LanguagePython extends LanguageAbstract {
   renderTopAsSource(frame: Frame): string {
     let source = `Source not specified for ${typeof frame}`;
     if (frame instanceof AbstractClass) {
-      source = `${this.ghostTop(frame)}class ${frame.name.renderAsSource()}${this.inheritsFromTextAsSource(frame.inheritance)}:`;
+      source = `${this.ghostTop(frame)}class ${frame.name.renderAsSource()}${this.inheritanceClauseAsSource(frame.inheritance)}:`;
     } else if (frame instanceof ConcreteClass) {
-      source = `${this.ghostTop(frame)}class ${frame.name.renderAsSource()}${this.inheritsFromTextAsSource(frame.inheritance)}:`;
+      source = `${this.ghostTop(frame)}class ${frame.name.renderAsSource()}${this.inheritanceClauseAsSource(frame.inheritance)}:`;
     } else if (frame instanceof Constructor) {
       source = `${this.ghostTop(frame)}def __init__(${this.memberParamListAsSource(frame, frame.params)}) -> None:`;
     } else if (frame instanceof CatchClause) {
@@ -233,31 +232,27 @@ export class LanguagePython extends LanguageAbstract {
     return `${self}${comma}${field.renderAsSource()}`;
   }
 
-  inheritsFromTextAsHtml(field: FieldImpl): string {
+  inheritanceClauseAsSource(field: FieldImpl): string {
     let result = "";
-    if (field.isSelected()) {
-      return field.textAsHtml();
+    if (field.text === "") {
+      result = ` ${field.renderAsSource()}`;
     } else {
-      const frame = field.getHolder() as ClassFrame;
-      if (frame.doesInherit()) {
-        result = `(${field.renderAsHtml()})`;
-      } else if (frame.isAbstract) {
-        result = `(<el-type>ABC</el-type>)`;
-      } else {
-        result = ` ${field.renderAsHtml()}`;
-      }
-    }
-    return result;
-  }
-
-  inheritsFromTextAsSource(field: FieldImpl): string {
-    let result = "";
-    const frame = field.getHolder() as ClassFrame;
-    if (frame.doesInherit()) {
       result = `(${field.renderAsSource()})`;
     }
     return result;
   }
+
+  inheritanceClauseAsHtml(field: FieldImpl): string {
+    let result = "";
+    if (field.text === "") {
+      result = ` ${field.renderAsHtml()}`;
+    } else {
+      result = `(${field.renderAsHtml()})`;
+    }
+    return result;
+  }
+
+  defaultAbstractSuperclass: string = "ABC";
 
   renderBottomAsHtml(frame: Frame): string {
     const source = this.renderBottomAsSource(frame);

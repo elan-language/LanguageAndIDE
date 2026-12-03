@@ -74,7 +74,7 @@ concreteClassMember:
 
 abstractClass:
     GHOSTED_BLOCK_START? CLASS classTypeName = typeName (
-        OPEN_BRACKET (inheritsTypeName = typeName | ABC) CLOSE_BRACKET
+        OPEN_BRACKET (inheritsTypeName = typeName) CLOSE_BRACKET
     ) COLON commentText? NL abstractClassMember* END_CLASS GHOSTED_BLOCK_END? NL
 ;
 

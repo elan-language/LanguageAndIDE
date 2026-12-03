@@ -113,7 +113,6 @@ INIT: '__init__';
 NONE: 'None';
 PASS: 'pass';
 RAISE: 'raise';
-ABC: 'ABC';
 ENUM: 'Enum';
 TESTCASE: 'unittest.TestCase';
 TUPLE: 'tuple';

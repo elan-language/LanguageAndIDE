@@ -9,6 +9,7 @@ export class AbstractClass extends ClassFrame {
   constructor(parent: File) {
     super(parent);
     this.isAbstract = true;
+    this.inheritance.setFieldToKnownValidText(this.language().defaultAbstractSuperclass);
   }
 
   override helpDocument(): string {

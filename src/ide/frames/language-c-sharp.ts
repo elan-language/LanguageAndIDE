@@ -15,7 +15,6 @@ import { Language } from "./frame-interfaces/language";
 import { MemberFrame } from "./frame-interfaces/member-frame";
 import { FrameType } from "./frame-type";
 import { AbstractClass } from "./globals/abstract-class";
-import { ClassFrame } from "./globals/class-frame";
 import { ConcreteClass } from "./globals/concrete-class";
 import { ConstantGlobal } from "./globals/constant-global";
 import { Enum } from "./globals/enum";
@@ -215,15 +214,27 @@ export class LanguageCSharp extends LanguageAbstract {
     return source;
   }
 
-  inheritsFromTextAsHtml(field: FieldImpl): string {
-    const frame = field.getHolder() as ClassFrame;
-    return frame.doesInherit() ? `: ${field.renderAsHtml()}` : ``;
+  inheritanceClauseAsSource(field: FieldImpl): string {
+    let result = "";
+    if (field.text === "") {
+      result = ` ${field.renderAsSource()}`;
+    } else {
+      result = ` : ${field.renderAsSource()}`;
+    }
+    return result;
   }
 
-  inheritsFromTextAsSource(field: FieldImpl): string {
-    const frame = field.getHolder() as ClassFrame;
-    return frame.doesInherit() ? `: ${field.renderAsSource()}` : ``;
+  inheritanceClauseAsHtml(field: FieldImpl): string {
+    let result = "";
+    if (field.text === "") {
+      result = ` ${field.renderAsHtml()}`;
+    } else {
+      result = ` : ${field.renderAsHtml()}`;
+    }
+    return result;
   }
+
+  defaultAbstractSuperclass: string = "";
 
   renderBottomAsHtml(_frame: Frame): string {
     return `<el-punc>}</el-punc>`;
