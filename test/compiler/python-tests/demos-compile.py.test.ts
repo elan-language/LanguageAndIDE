@@ -51,7 +51,7 @@ suite("Python Demo compile", () => {
     await testFile("life_FP", LanguagePython.Instance);
   });
 
-  ignore_test("test map-filter-reduce", async () => {
+  test("test map-filter-reduce", async () => {
     await testFile("map-filter-reduce", LanguagePython.Instance);
   });
 
