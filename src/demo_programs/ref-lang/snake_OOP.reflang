@@ -1,4 +1,4 @@
-# fd07ce6cee92ad309b23c841d4a0d030fcaf01fb36e9d6dc5f137c4a81c10d82 RefLang with Elan 3.0.0-alpha valid
+# 996b437d8abb39b6da24a8fbd3fdf85a9af830d426c3900685072a124b434389 RefLang with Elan 3.0.0-alpha valid
 
 constant width set to 40
 
@@ -22,6 +22,7 @@ class Game
     assign this.currentDir to "d"
     assign this.newAppleNeeded to true
     assign this.isOn to true
+    assign this.apple to -1
   end constructor
 
   private property snake as Snake
@@ -71,7 +72,7 @@ class Game
   end procedure
 
   function score() returns Int
-    return this.snake.length() - 1
+    return this.snake.length() - 2
   end function
 
   function toString() returns String
@@ -84,6 +85,7 @@ class Snake
   constructor(head as Int)
     assign this.head to head
     assign this.body to [this.head - 1, this.head]
+    assign this.dead to false
   end constructor
 
   property head as Int

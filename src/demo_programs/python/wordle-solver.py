@@ -1,4 +1,4 @@
-# Python with Elan 3.0.0-alpha
+# ffff Python with Elan 3.0.0-alpha valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 

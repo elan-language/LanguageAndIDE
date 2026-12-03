@@ -35,7 +35,7 @@ suite("RefLang Demo compile", () => {
     await testFile("in-place-ripple-sort", LanguageRefLang.Instance);
   });
 
-  ignore_test("test julia-set", async () => {
+  test("test julia-set", async () => {
     await testFile("julia-set", LanguageRefLang.Instance);
   });
 
@@ -51,7 +51,7 @@ suite("RefLang Demo compile", () => {
     await testFile("life_FP", LanguageRefLang.Instance);
   });
 
-  ignore_test("test map-filter-reduce", async () => {
+  test("test map-filter-reduce", async () => {
     await testFile("map-filter-reduce", LanguageRefLang.Instance);
   });
 
@@ -59,7 +59,7 @@ suite("RefLang Demo compile", () => {
     await testFile("maze-generator", LanguageRefLang.Instance);
   });
 
-  ignore_test("test merge-sort", async () => {
+  test("test merge-sort", async () => {
     await testFile("merge-sort", LanguageRefLang.Instance);
   });
 
@@ -67,7 +67,7 @@ suite("RefLang Demo compile", () => {
     await testFile("pathfinder", LanguageRefLang.Instance);
   });
 
-  ignore_test("test recursive-functions", async () => {
+  test("test recursive-functions", async () => {
     await testFile("recursive-functions", LanguageRefLang.Instance);
   });
 
@@ -79,7 +79,7 @@ suite("RefLang Demo compile", () => {
     await testFile("snake_FP", LanguageRefLang.Instance);
   });
 
-  ignore_test("test snake_OOP", async () => {
+  test("test snake_OOP", async () => {
     await testFile("snake_OOP", LanguageRefLang.Instance);
   });
 

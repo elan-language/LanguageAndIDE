@@ -35,7 +35,7 @@ suite("Python Demo compile", () => {
     await testFile("in-place-ripple-sort", LanguagePython.Instance);
   });
 
-  ignore_test("test julia-set", async () => {
+  test("test julia-set", async () => {
     await testFile("julia-set", LanguagePython.Instance);
   });
 
@@ -51,7 +51,7 @@ suite("Python Demo compile", () => {
     await testFile("life_FP", LanguagePython.Instance);
   });
 
-  ignore_test("test map-filter-reduce", async () => {
+  test("test map-filter-reduce", async () => {
     await testFile("map-filter-reduce", LanguagePython.Instance);
   });
 
@@ -59,7 +59,7 @@ suite("Python Demo compile", () => {
     await testFile("maze-generator", LanguagePython.Instance);
   });
 
-  ignore_test("test merge-sort", async () => {
+  test("test merge-sort", async () => {
     await testFile("merge-sort", LanguagePython.Instance);
   });
 
@@ -67,7 +67,7 @@ suite("Python Demo compile", () => {
     await testFile("pathfinder", LanguagePython.Instance);
   });
 
-  ignore_test("test recursive-functions", async () => {
+  test("test recursive-functions", async () => {
     await testFile("recursive-functions", LanguagePython.Instance);
   });
 
@@ -79,7 +79,7 @@ suite("Python Demo compile", () => {
     await testFile("snake_FP", LanguagePython.Instance);
   });
 
-  ignore_test("test snake_OOP", async () => {
+  test("test snake_OOP", async () => {
     await testFile("snake_OOP", LanguagePython.Instance);
   });
 
