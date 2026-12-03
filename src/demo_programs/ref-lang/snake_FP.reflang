@@ -1,6 +1,7 @@
-# 64da5fddabe068dc35485fa1a8857cef3b2b2bb3da6ba9e097f4e952a575353c RefLang with Elan 3.0.0-alpha valid
+# 4c67c0334c24e586c57c70230b60889570d64f80f304a4c79bd3ad64edb04168 RefLang with Elan 3.0.0-alpha valid
 
 # Use the W,A,S,D keys to change Snake direction
+
 constant width set to 40
 
 constant height set to 30
@@ -131,7 +132,7 @@ class Game
 
 end class
 
-[ghosted] test test_clockTick
+ghosted test test_clockTick
   variable g1 set to new Game(new Random())
   variable g2 set to g1.withNewApple()
   variable g3 set to clockTick(g2, "s")
@@ -149,7 +150,7 @@ end class
   assert g7.isOn evaluates to false
 end test
 
-[ghosted] test test_updateGraphics
+ghosted test test_updateGraphics
   variable blocks set to new BlockGraphics()
   variable g1 set to new Game(new Random())
   variable blocks2 set to updateGraphics(g1, blocks)
@@ -163,7 +164,7 @@ end test
   assert blocks3.get(23, 15) evaluates to green
 end test
 
-[ghosted] test test_testnewApple
+ghosted test test_testnewApple
   variable g1 set to new Game(new Random())
   assert g1.apple evaluates to new Square(12, 15)
   variable g2 set to g1.withNewApple()
@@ -177,7 +178,7 @@ end test
   assert g4.apple evaluates to new Square(12, 15)
 end test
 
-[ghosted] test test_score
+ghosted test test_score
   variable g1 set to new Game(new Random())
   assert score(g1) evaluates to 0
   variable g2 set to g1.with_body([new Square(4, 4), new Square(5, 4)])
@@ -188,7 +189,7 @@ end test
   assert score(g4) evaluates to 2
 end test
 
-[ghosted] test test_moveSnake
+ghosted test test_moveSnake
   variable g1 set to new Game(new Random())
   variable g2 set to g1.with_key("a")
   variable g3 set to moveSnake(g2)
@@ -204,7 +205,7 @@ end test
   assert g9.head evaluates to new Square(22, 16)
 end test
 
-[ghosted] test test_eatAppleIfPoss
+ghosted test test_eatAppleIfPoss
   variable g1 set to new Game(new Random())
   assert g1.body.length() evaluates to 2
   # negative case
@@ -221,7 +222,7 @@ end test
   assert g5.priorTail evaluates to g1.priorTail
 end test
 
-[ghosted] test test_overApple
+ghosted test test_overApple
   variable g1 set to new Game(new Random())
   variable g2 set to g1.with_apple(new Square(23, 15))
   assert headOverApple(g2) evaluates to false
@@ -229,7 +230,7 @@ end test
   assert headOverApple(g3) evaluates to true
 end test
 
-[ghosted] test test_gameOver
+ghosted test test_gameOver
   variable g1 set to new Game((new Random()))
   assert gameOver(g1) evaluates to false
   variable g2 set to g1.with_head(new Square(0, 0))
@@ -240,7 +241,7 @@ end test
   assert gameOver(g4) evaluates to true
 end test
 
-[ghosted] test test_headIsAtEdge
+ghosted test test_headIsAtEdge
   variable g1 set to new Game(new Random())
   assert hasHitEdge(g1) evaluates to false
   variable g2 set to g1.with_head(new Square(40, 15))
@@ -253,13 +254,13 @@ end test
   assert hasHitEdge(g5) evaluates to true
 end test
 
-[ghosted] test test_newSquare
+ghosted test test_newSquare
   variable sq set to new Square(3, 4)
   assert sq.x evaluates to 3
   assert sq.y evaluates to 4
 end test
 
-[ghosted] test test_newGame
+ghosted test test_newGame
   variable rnd set to new Random()
   variable game set to new Game(rnd)
   variable totest set to game.rnd.equals(rnd)
