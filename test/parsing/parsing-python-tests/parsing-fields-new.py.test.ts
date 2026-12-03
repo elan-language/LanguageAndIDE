@@ -160,7 +160,7 @@ suite("Parsing Fields (New) Python", () => {
       field,
       "Bar",
       true,
-      '<el-field id="python_text4" class="optional ok" tabindex="-1"><el-txt><el-type>Bar</el-type></el-txt><el-place><i>inheritance</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#InheritsFromField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
+      '<el-field id="python_text4" class="optional ok" tabindex="-1"><el-txt><el-type>Bar</el-type></el-txt><el-place> <i>inheritance</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#InheritsFromField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
       "Bar",
     );
     testFieldParse(field, "inherits Bar", false, "");

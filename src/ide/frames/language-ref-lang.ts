@@ -213,7 +213,7 @@ export class LanguageRefLang extends LanguageAbstract {
   inheritanceClauseAsSource(field: FieldImpl): string {
     let result = "";
     if (field.text === "") {
-      result = ` ${field.renderAsSource()}`;
+      result = `${field.renderAsSource()}`;
     } else {
       result = ` inherits ${field.renderAsSource()}`;
     }
@@ -223,7 +223,7 @@ export class LanguageRefLang extends LanguageAbstract {
   inheritanceClauseAsHtml(field: FieldImpl): string {
     let result = "";
     if (field.text === "") {
-      result = ` ${field.renderAsHtml()}`;
+      result = `${field.renderAsHtml()}`;
     } else {
       result = ` <el-kw>inherits</el-kw> ${field.renderAsHtml()}`;
     }

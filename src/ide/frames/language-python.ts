@@ -132,7 +132,7 @@ export class LanguagePython extends LanguageAbstract {
   renderTopAsHtml(frame: Frame): string {
     let html = `Html not specified for ${typeof frame}`;
     if (frame instanceof AbstractClass) {
-      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}:`;
+      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}(${this.abstractInheritanceClauseAsHtml(frame.inheritance)}):`;
     } else if (frame instanceof ConcreteClass) {
       html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}:`;
     } else if (frame instanceof Constructor) {
@@ -174,7 +174,7 @@ export class LanguagePython extends LanguageAbstract {
   renderTopAsSource(frame: Frame): string {
     let source = `Source not specified for ${typeof frame}`;
     if (frame instanceof AbstractClass) {
-      source = `${this.ghostTop(frame)}class ${frame.name.renderAsSource()}${this.inheritanceClauseAsSource(frame.inheritance)}:`;
+      source = `${this.ghostTop(frame)}class ${frame.name.renderAsSource()}(${this.abstractInheritanceClauseAsSource(frame.inheritance)}):`;
     } else if (frame instanceof ConcreteClass) {
       source = `${this.ghostTop(frame)}class ${frame.name.renderAsSource()}${this.inheritanceClauseAsSource(frame.inheritance)}:`;
     } else if (frame instanceof Constructor) {
@@ -248,6 +248,42 @@ export class LanguagePython extends LanguageAbstract {
       result = ` ${field.renderAsHtml()}`;
     } else {
       result = `(${field.renderAsHtml()})`;
+    }
+    return result;
+  }
+
+  abstractInheritanceClauseAsSource(field: FieldImpl): string {
+    let result = "";
+    if (field.isSelected()) {
+      if (field.text === "") {
+        result = `${field.renderAsSource()}`;
+      } else {
+        result = `${field.renderAsSource()}`;
+      }
+    } else {
+      if (field.text === "") {
+        result = `ABC`;
+      } else {
+        result = `${field.renderAsSource()}`;
+      }
+    }
+    return result;
+  }
+
+  abstractInheritanceClauseAsHtml(field: FieldImpl): string {
+    let result = "";
+    if (field.isSelected()) {
+      if (field.text === "") {
+        result = `${field.renderAsHtml()}`;
+      } else {
+        result = `${field.renderAsHtml()}`;
+      }
+    } else {
+      if (field.text === "") {
+        result = `<el-type>ABC</el-type>`;
+      } else {
+        result = `${field.renderAsHtml()}`;
+      }
     }
     return result;
   }
