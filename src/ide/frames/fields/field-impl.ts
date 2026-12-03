@@ -721,11 +721,7 @@ export class FieldImpl implements Selectable, Field {
   protected getMessage(): string {
     let message = ``;
     if (this._parseStatus === ParseStatus.invalid) {
-      const cls = this.isSelected()
-        ? DisplayColour[DisplayColour.warning]
-        : DisplayColour[DisplayColour.error];
-      const msg = "invalid";
-      message = `<el-msg class="${cls}">${msg}${this.helpAsHtml()}</el-msg>`;
+      message = "";
     } else {
       message = helper_compileMsgAsHtmlNew(this.getFile(), this);
     }

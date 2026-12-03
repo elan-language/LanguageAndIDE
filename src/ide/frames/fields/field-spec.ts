@@ -129,7 +129,7 @@ export const commentFieldSpec: FieldSpec = new FieldSpec(
 
 export const inheritsFromFieldSpec: FieldSpec = new FieldSpec(
   FieldType.inheritsFrom,
-  "<i>inheritance</i>",
+  " <i>inheritance</i>",
   "InheritsFromField",
   "_text",
   true,
