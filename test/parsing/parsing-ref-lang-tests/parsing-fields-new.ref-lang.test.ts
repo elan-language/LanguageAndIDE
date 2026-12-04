@@ -87,6 +87,7 @@ suite("Parsing Fields (New) RefLang", () => {
       '<el-field id="elan_ident4" class="ok" tabindex="-1"><el-txt><el-method>test_a</el-method></el-txt><el-place>test_name</el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
     testFieldParse(field, "a", false, "mismatched input 'a' expecting NAME_STARTING_TEST_");
+    testFieldParse(field, "test_", false, "mismatched input 'test_' expecting NAME_STARTING_TEST_");
   });
   test("ExceptionType", () => {
     const field = new FieldImpl(new CatchClause(fileImplFor(refLang)), exceptionTypeFieldSpec);
