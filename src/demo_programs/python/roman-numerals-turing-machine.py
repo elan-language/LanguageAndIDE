@@ -46,9 +46,9 @@ class TuringMachine: # concrete class
     self.headPosition = 0 # assignment
   # end constructor
 
-  def toString(self: TuringMachine) -> str: # function method
+  def toString(self: TuringMachine) -> str:
     return "a TuringMachine"
-  # end function method
+  # end function
 
   initialState: str # property
 
@@ -64,33 +64,33 @@ class TuringMachine: # concrete class
 
   def setTape(self: TuringMachine, tape: str) -> None: # procedure method
     self.tape = tape # assignment
-  # end procedure method
+  # end procedure
 
   def append(self: TuringMachine, rule: Rule) -> None: # procedure method
     self.rules = self.rules.withAppend(rule) # assignment
-  # end procedure method
+  # end procedure
 
   def singleStep(self: TuringMachine) -> None: # procedure method
     rule = self.findMatchingRule() # variable definition
     self.execute(rule) # procedure call
-  # end procedure method
+  # end procedure
 
-  def isHalted(self: TuringMachine) -> bool: # function method
+  def isHalted(self: TuringMachine) -> bool:
     return self.currentState.equals(self.haltState)
-  # end function method
+  # end function
 
-  def findMatchingRule(self: TuringMachine) -> Rule: # function method
+  def findMatchingRule(self: TuringMachine) -> Rule:
     matches = self.rules.filter(lambda r: (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
     if matches.length() == 0:
       raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
     # end if
     return matches.head()
-  # end function method
+  # end function
 
   def write(self: TuringMachine, newSymbol: str) -> None: # procedure method
     hp = self.headPosition # variable definition
     self.tape = self.tape.subString(0, hp) + newSymbol + self.tape.subString(hp + 1, self.tape.length()) # assignment
-  # end procedure method
+  # end procedure
 
   def execute(self: TuringMachine, rule: Rule) -> None: # procedure method
     self.currentState = rule.nextState # assignment
@@ -107,7 +107,7 @@ class TuringMachine: # concrete class
         self.headPosition = 0 # assignment
       # end if
     # end if
-  # end procedure method
+  # end procedure
 
 # end class
 
@@ -131,9 +131,9 @@ class Rule: # concrete class
 
   move: Dir # property
 
-  def toString(self: Rule) -> str: # function method
+  def toString(self: Rule) -> str:
     return f"{self.currentState},{self.currentSymbol},{self.nextState},{self.writeSymbol},{enumToString(self.move)}"
-  # end function method
+  # end function
 
 # end class
 

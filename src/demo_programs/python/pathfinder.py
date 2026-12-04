@@ -96,9 +96,9 @@ class Solver: # concrete class
     self.current = Node(emptyPoint(), 0, 0) # assignment
   # end constructor
 
-  def toString(self: Solver) -> str: # function method
+  def toString(self: Solver) -> str:
     return "A Solver"
-  # end function method
+  # end function
 
   nodes: list[Node] # property
 
@@ -122,7 +122,7 @@ class Solver: # concrete class
       node.setVia(emptyPoint()) # procedure call
       node.setVisited(False) # procedure call
     # end for
-  # end procedure method
+  # end procedure
 
   def visitNextPoint(self: Solver) -> None: # procedure method
     self.updateNeighbours() # procedure call
@@ -133,7 +133,7 @@ class Solver: # concrete class
       current = self.current # variable definition
       current.setVisited(True) # procedure call
     # end if
-  # end procedure method
+  # end procedure
 
   def updateNeighbours(self: Solver) -> None: # procedure method
     distToCurrent = self.current.distFromStart # variable definition
@@ -145,9 +145,9 @@ class Solver: # concrete class
         neighbour.setDistanceFromStart(distViaCurrent) # procedure call
       # end if
     # end for
-  # end procedure method
+  # end procedure
 
-  def currentNeighbours(self: Solver) -> list[Node]: # function method
+  def currentNeighbours(self: Solver) -> list[Node]:
     currentNode = self.current # variable definition
     currentPoint = currentNode.point # variable definition
     neighbours = list[Node]() # variable definition
@@ -159,18 +159,18 @@ class Solver: # concrete class
       # end if
     # end for
     return neighbours
-  # end function method
+  # end function
 
-  def getNodeFor(self: Solver, p: Point) -> Node: # function method
+  def getNodeFor(self: Solver, p: Point) -> Node:
     matches = self.nodes.filter(lambda n: n.point.equals(p)) # variable definition
-    return if_(matches.length() == 1, matches.head(), emptyNode())
-  # end function method
+    return matches.head() if matches.length() == 1 else emptyNode())
+  # end function
 
-  def getLastVisited(self: Solver) -> Point: # function method
+  def getLastVisited(self: Solver) -> Point:
     return self.current.point
-  # end function method
+  # end function
 
-  def nextNodeToVisit(self: Solver) -> Node: # function method
+  def nextNodeToVisit(self: Solver) -> Node:
     lowestCostSoFar = infinity # variable definition
     lowestCostNode = emptyNode() # variable definition
     possibilities = self.nodes.filter(lambda nd: (not nd.visited) and (nd.distFromStart < infinity)) # variable definition
@@ -182,9 +182,9 @@ class Solver: # concrete class
       # end if
     # end for
     return lowestCostNode
-  # end function method
+  # end function
 
-  def calculateCost(self: Solver, node: Node) -> float: # function method
+  def calculateCost(self: Solver, node: Node) -> float:
     cost = 0.0 # variable definition
     fromStart = node.distFromStart # variable definition
     estToDest = node.estDistToDest # variable definition
@@ -196,9 +196,9 @@ class Solver: # concrete class
       cost = estToDest # assignment
     # end if
     return cost
-  # end function method
+  # end function
 
-  def getRouteAndLength(self: Solver) -> tuple[list[Point], float]: # function method
+  def getRouteAndLength(self: Solver) -> tuple[list[Point], float]:
     route = [self.destination] # variable definition
     length = 0.0 # variable definition
     node = self.getNodeFor(self.destination) # variable definition
@@ -210,7 +210,7 @@ class Solver: # concrete class
       node = self.getNodeFor(previous) # assignment
     # end while
     return (route, length)
-  # end function method
+  # end function
 
 # end class
 
@@ -245,19 +245,19 @@ class Node: # concrete class
 
   def setVisited(self: Node, value: bool) -> None: # procedure method
     self.visited = value # assignment
-  # end procedure method
+  # end procedure
 
   def setDistanceFromStart(self: Node, d: float) -> None: # procedure method
     self.distFromStart = d # assignment
-  # end procedure method
+  # end procedure
 
   def setVia(self: Node, p: Point) -> None: # procedure method
     self.via = p # assignment
-  # end procedure method
+  # end procedure
 
-  def toString(self: Node) -> str: # function method
+  def toString(self: Node) -> str:
     return f"[{self.point.toString()} {self.visited} {self.distFromStart}]"
-  # end function method
+  # end function
 
 # end class
 
@@ -276,18 +276,18 @@ class Point: # concrete class
     # end if
   # end constructor
 
-  def minDistTo(self: Point, p: Point) -> float: # function method
+  def minDistTo(self: Point, p: Point) -> float:
     return sqrt(pow((p.x - self.x), 2) + pow((p.y - self.y), 2))
-  # end function method
+  # end function
 
-  def isAdjacentTo(self: Point, p: Point) -> bool: # function method
+  def isAdjacentTo(self: Point, p: Point) -> bool:
     return (self.minDistTo(p) == 1) or (self.minDistTo(p).round(4) == sqrt(2).round(4))
-  # end function method
+  # end function
 
   # Returns the 8 theoretically-neighbouring points, whether or not within bounds
-  def neighbouringPoints(self: Point) -> list[Point]: # function method
+  def neighbouringPoints(self: Point) -> list[Point]:
     return [Point(self.x - 1, self.y - 1), Point(self.x, self.y - 1), Point(self.x + 1, self.y - 1), Point(self.x - 1, self.y), Point(self.x + 1, self.y), Point(self.x - 1, self.y + 1), Point(self.x, self.y + 1), Point(self.x + 1, self.y + 1)]
-  # end function method
+  # end function
 
   x: int # property
 
@@ -295,9 +295,9 @@ class Point: # concrete class
 
   isEmpty: bool # property
 
-  def toString(self: Point) -> str: # function method
+  def toString(self: Point) -> str:
     return f"{self.x},{self.y}"
-  # end function method
+  # end function
 
 # end class
 
@@ -327,14 +327,14 @@ def getAlgFromLetter(letter: str) -> Algorithm: # function
 # end function
 
 class Test_getAlgFromLetter(unittest.TestCase):
- def test_getAlgFromLetter(self) -> None:
+ def test_getAlgFromLetter(self: Test_getAlgFromLetter) -> None:
   self.assertEqual(getAlgFromLetter("a"), Algorithm.aStar)
   self.assertEqual(getAlgFromLetter("h"), Algorithm.heuristic)
   self.assertEqual(getAlgFromLetter("d"), Algorithm.dijkstra)
 # end test
 
 class Test_point(unittest.TestCase):
- def test_point(self) -> None:
+ def test_point(self: Test_point) -> None:
   p = Point(0, 0) # variable definition
   n = p.neighbouringPoints() # variable definition
   expected = [Point(-1, -1), Point(0, -1), Point(1, -1), Point(-1, 0), Point(1, 0), Point(-1, 1), Point(0, 1), Point(1, 1)] # variable definition

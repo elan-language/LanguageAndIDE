@@ -346,7 +346,7 @@ export class PythonParser extends antlr.Parser {
     null,
     "'#[ghosted] '",
     "''''[ghosted] '",
-    "'''''",
+    null,
     "'# end main'",
     "'# end function'",
     "'# end test'",

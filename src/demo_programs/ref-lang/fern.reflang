@@ -1,11 +1,9 @@
-# 355d9189d255fe4e6b68710f0f3ef3eaca2dda1b826453c0f25fd70a27d0d5d1 RefLang with Elan 3.0.0-alpha valid
+# 72bac90dee09f3287f417b0cffa0c0ecd3b598266b0e4089af139d928fba98fe RefLang with Elan 3.0.0-alpha valid
 
 main
   variable vg set to createVectorGraphics()
   variable s set to new State(new RectangleVG(), 0.0, 0.16, new Random())
-  # can't call s.r.initialiseFromClock() directly
-  variable t set to s.r
-  call t.initialiseFromClock()
+  call s.r.initialiseFromClock()
   # don't set the count limit too high
   # or the browser will run out of memory
   for count in range(0, 1000)
