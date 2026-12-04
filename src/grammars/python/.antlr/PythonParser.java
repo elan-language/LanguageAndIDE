@@ -109,7 +109,7 @@ public class PythonParser extends Parser {
 			"']'", "'('", "')'", "'.'", "','", "':'", "'+'", "'-'", "'*'", "'/'", 
 			"'<'", "'>'", "'<='", "'>='", null, null, null, null, null, null, null, 
 			null, null, null, "'f\"'", null, null, null, "'#[ghosted] '", "''''[ghosted] '", 
-			"'''''", "'# end main'", "'# end function'", "'# end test'", "'# end procedure'", 
+			null, "'# end main'", "'# end function'", "'# end test'", "'# end procedure'", 
 			"'# end enum'", "'# end class'", "'# end if'", "'# end while'", "'# end for'", 
 			"'# end try'", "'# end constructor'", "'# end function method'", "'# end procedure method'", 
 			"'# assignment'", "'# variable definition'", "'# private'", "'@abstractmethod'", 

@@ -20,7 +20,11 @@ export class CatchClause extends Clause {
     this.exceptionType.setFieldToKnownValidText("ElanRuntimeError");
   }
 
-  isDeletable(): boolean {
+  override isGhostable(): boolean {
+    return false;
+  }
+
+  override isDeletable(): boolean {
     const allClauses = this.getParent().getChildren();
     return allClauses.filter((c) => c instanceof CatchClause).length > 1; // always leave at least one catch clause
   }
