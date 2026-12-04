@@ -1,4 +1,4 @@
-# 38e7bd10d0f460535fcd8cf515506f398aa845d2e1ef74ab565784e93aa856fb RefLang with Elan 3.0.0-alpha valid
+# df2e348c51207097b80a4697b906ce58f5178ebe0342aa56aba26c61cbd096e9 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable start set to new Point(5, 5)
@@ -93,6 +93,8 @@ class Solver
     assign this.start to start
     assign this.destination to destination
     assign this.current to new Node(emptyPoint(), 0, 0)
+    assign this.alg to Algorithm.dijkstra
+    assign this.running to false
   end constructor
 
   function toString() returns String
@@ -161,7 +163,7 @@ class Solver
   end function
 
   function getNodeFor(p as Point) returns Node
-    variable matches set to this.nodes.filter(lambda n=> n.point.equals(p))
+    variable matches set to this.nodes.filter(lambda n => n.point.equals(p))
     return if_(matches.length() is 1, matches.head(), emptyNode())
   end function
 
@@ -219,9 +221,7 @@ end function
 
 class Node
   constructor(p as Point, distFromStart as Float, estDistToDest as Float)
-    if p.isEmpty then
-      assign this.isEmpty to true
-    end if
+    assign this.isEmpty to p.isEmpty
     assign this.point to p
     assign this.visited to false
     assign this.distFromStart to distFromStart
@@ -265,11 +265,11 @@ end function
 
 class Point
   constructor(x as Int, y as Int)
+    assign this.isEmpty to false
+    assign this.x to x
+    assign this.y to y
     if (x < 0) or (y < 0) then
       assign this.isEmpty to true
-    else
-      assign this.x to x
-      assign this.y to y
     end if
   end constructor
 
@@ -301,6 +301,7 @@ end class
 enum Algorithm dijkstra, aStar, heuristic
 
 # 'infinity' need only be larger than longest possible route
+
 constant infinity set to 2000.0
 
 constant algPrompt set to "Enter 'a' for A-star, 'd' for Dijkstra, 'h' for Heuristic"

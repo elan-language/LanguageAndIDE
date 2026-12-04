@@ -1,9 +1,8 @@
 import { LanguageRefLang } from "../../../src/ide/frames/language-ref-lang";
 import { testFile } from "../../testHelpers";
-import { ignore_test } from "../compiler-test-helpers";
 
 suite("RefLang Demo compile", () => {
-  ignore_test("test best-fit", async () => {
+  test("test best-fit", async () => {
     await testFile("best-fit", LanguageRefLang.Instance);
   });
 
@@ -11,7 +10,7 @@ suite("RefLang Demo compile", () => {
     await testFile("binary-search", LanguageRefLang.Instance);
   });
 
-  ignore_test("test blackjack", async () => {
+  test("test blackjack", async () => {
     await testFile("blackjack", LanguageRefLang.Instance);
   });
 
@@ -27,7 +26,7 @@ suite("RefLang Demo compile", () => {
     await testFile("collatz", LanguageRefLang.Instance);
   });
 
-  ignore_test("test fern", async () => {
+  test("test fern", async () => {
     await testFile("fern", LanguageRefLang.Instance);
   });
 
@@ -47,7 +46,7 @@ suite("RefLang Demo compile", () => {
     await testFile("life", LanguageRefLang.Instance);
   });
 
-  ignore_test("test life_FP", async () => {
+  test("test life_FP", async () => {
     await testFile("life_FP", LanguageRefLang.Instance);
   });
 
@@ -55,7 +54,7 @@ suite("RefLang Demo compile", () => {
     await testFile("map-filter-reduce", LanguageRefLang.Instance);
   });
 
-  ignore_test("test maze-generator", async () => {
+  test("test maze-generator", async () => {
     await testFile("maze-generator", LanguageRefLang.Instance);
   });
 
@@ -63,7 +62,7 @@ suite("RefLang Demo compile", () => {
     await testFile("merge-sort", LanguageRefLang.Instance);
   });
 
-  ignore_test("test pathfinder", async () => {
+  test("test pathfinder", async () => {
     await testFile("pathfinder", LanguageRefLang.Instance);
   });
 
@@ -71,11 +70,11 @@ suite("RefLang Demo compile", () => {
     await testFile("recursive-functions", LanguageRefLang.Instance);
   });
 
-  ignore_test("test roman-numerals-turing-machine.elan", async () => {
+  test("test roman-numerals-turing-machine.elan", async () => {
     await testFile("roman-numerals-turing-machine", LanguageRefLang.Instance);
   });
 
-  ignore_test("test snake_FP", async () => {
+  test("test snake_FP", async () => {
     await testFile("snake_FP", LanguageRefLang.Instance);
   });
 
@@ -104,11 +103,11 @@ suite("RefLang Demo compile", () => {
   });
 
   // Ignored just becasuse these are very slow tests
-  ignore_test("test wordle-solver", async () => {
+  test("test wordle-solver", async () => {
     await testFile("wordle-solver", LanguageRefLang.Instance);
   });
 
-  ignore_test("test hodgepodge", async () => {
+  test("test hodgepodge", async () => {
     await testFile("hodgepodge", LanguageRefLang.Instance);
   });
 
@@ -116,7 +115,7 @@ suite("RefLang Demo compile", () => {
     await testFile("turtle_dragon", LanguageRefLang.Instance);
   });
 
-  ignore_test("test date-time", async () => {
+  test("test date-time", async () => {
     await testFile("date-time", LanguageRefLang.Instance);
   });
 

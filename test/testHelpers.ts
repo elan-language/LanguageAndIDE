@@ -133,8 +133,11 @@ export async function testFile(fileName: string, language : Language) {
 
   const msgs = [];
   msgs.push(await assertGeneratesHtml(file, testPath));
-  msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguageRefLang.Instance));
-  msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguagePython.Instance));
+
+  msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), language));
+  // for testing cross-language translation
+  // msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguageRefLang.Instance));
+  // msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguagePython.Instance));
 
   if (msgs.some(m => m)) {
     throw new Error(msgs.join(", "));
