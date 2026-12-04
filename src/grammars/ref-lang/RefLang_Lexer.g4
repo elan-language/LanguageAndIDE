@@ -123,7 +123,7 @@ DOUBLE_QUOTES: '"';
 WS: [ \t]+ -> skip;
 NL: [\r\n\f]+;
 
-NAME_STARTING_TEST_: 'test_' IdentifierPartCharacter*;
+NAME_STARTING_TEST_: 'test_' IdentifierPartCharacter+;
 NAME_STARTING_LC: UnicodeClassLL IdentifierPartCharacter*;
 NAME_STARTING_UC: UnicodeClassLU IdentifierPartCharacter*;
 

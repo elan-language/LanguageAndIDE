@@ -27,7 +27,8 @@ export class TestFrame extends FrameWithStatements implements GlobalFrame {
     super(parent);
     this.file = parent;
     this.testName = new FieldImpl(this, testNameFieldSpec);
-    this.testName.setFieldToKnownValidText("test_");
+    this.testName.setFieldToKnownValidText("test_"); // Not actually valid (incomplete), hence ...
+    this.testName.parseCurrentText();
     this._testStatus = TestStatus.default;
   }
 

@@ -91,6 +91,7 @@ suite("Parsing Fields (New) Python", () => {
       '<el-field id="python_ident4" class="ok" tabindex="-1"><el-txt><el-method>test_a</el-method></el-txt><el-place>test_name</el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
     testFieldParse(field, "a", false, "");
+    testFieldParse(field, "test_", false, "mismatched input 'test_' expecting NAME_STARTING_TEST_");
   });
   ignore_test("ExceptionType", () => {
     const field = new FieldImpl(new CatchClause(fileImplFor(python)), exceptionTypeFieldSpec);
