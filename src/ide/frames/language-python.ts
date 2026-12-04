@@ -208,13 +208,13 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof TryStatement) {
       source = `${this.ghostTop(frame)}try:`;
     } else if (frame instanceof WhileLoop) {
-      source = `${this.ghostTop(frame)}${this.ghostTop(frame)}while ${frame.condition.renderAsSource()}:`;
+      source = `${this.ghostTop(frame)}while ${frame.condition.renderAsSource()}:`;
     }
     return source;
   }
 
   ghostTop(frame: Frame) {
-    return frame.isGhostedExplicitly() ? `''' ${this.GHOSTED} ` : ``;
+    return frame.isGhostedExplicitly() ? `'''${this.GHOSTED} ` : ``;
   }
 
   memberParamListAsHtml(frame: MemberFrame, field: FieldImpl): string {
