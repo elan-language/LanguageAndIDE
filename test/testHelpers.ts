@@ -126,7 +126,7 @@ export async function assertRendersAs(file: FileImpl, sourcePath: string, langua
   return msg;
 }
 
-export async function testFile(fileName: string, language : Language) {
+export async function testFile(fileName: string, language : Language, testTranslation = false) {
   const [file, sourcePath, testPath] = await getFile(fileName, language);
   await assertParsesAndCompilesAndTests(file);
 
@@ -134,10 +134,13 @@ export async function testFile(fileName: string, language : Language) {
   msgs.push(await assertGeneratesHtml(file, testPath));
 
   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), language));
-  // for testing cross-language translation
-  // msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguageRefLang.Instance));
-  // msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguagePython.Instance));
 
+  if (testTranslation) {
+    const python = LanguagePython.Instance;
+    const refLang = LanguageRefLang.Instance
+    const otherLang = language === refLang ? python : refLang; 
+    msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
+  }
   if (msgs.some(m => m)) {
     throw new Error(msgs.join(", "));
   }
