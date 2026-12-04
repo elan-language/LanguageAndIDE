@@ -123,7 +123,7 @@ export class LanguageRefLang extends LanguageAbstract {
   }
 
   ghost(frame: Frame) {
-    return frame.isGhostedExplicitly() ? `ghosted ` : ``;
+    return frame.isGhostedExplicitly() ? `${this.GHOSTED} ` : ``;
   }
 
   renderTopAsHtml(frame: Frame): string {
@@ -261,8 +261,6 @@ export class LanguageRefLang extends LanguageAbstract {
   postProcessHtml(html: string): string {
     return html;
   }
-
-  GHOSTED = "[ghosted]";
 
   OVERRIDES = "";
   IMPLEMENTS = "";

@@ -167,7 +167,7 @@ catchClause:
 throwStatement:
     GHOSTED_LINE? RAISE typeName OPEN_BRACKET errorMessage CLOSE_BRACKET commentText? NL
 ;
-errorMessage: litString | identifierUse;
+errorMessage: litString | interpolatedString | identifierUse;
 
 assert:
     GHOSTED_LINE? THIS_INSTANCE DOT ASSERT_EQUAL OPEN_BRACKET assertActual COMMA assertExpected
