@@ -193,7 +193,7 @@ TEXT: CommonCharacter+;
 
 GHOSTED_LINE: '#[ghosted] ';
 GHOSTED_BLOCK_START: '\'\'\'[ghosted] ';
-GHOSTED_BLOCK_END: '\'\'\'';
+GHOSTED_BLOCK_END: NL '\'\'\'';
 
 //comments & annotations
 END_MAIN: '# end main';

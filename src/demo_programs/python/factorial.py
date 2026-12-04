@@ -5,9 +5,9 @@ def main() -> None:
     print(f"{n}! is {factorial(n)}")
 
 def factorial(n: int) -> int: # function
-  return if_(n < 2, 1, n*factorial(n - 1))
+  return 1 if n < 2 else n*factorial(n - 1))
 
-def test_factorial(self) -> None:
+def test_factorial(self: Test_factorial) -> None:
   self.assertEqual(factorial(2), 2)
   self.assertEqual(factorial(3), 6)
   self.assertEqual(factorial(7), 5040)

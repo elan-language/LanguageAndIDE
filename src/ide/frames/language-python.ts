@@ -304,7 +304,7 @@ export class LanguagePython extends LanguageAbstract {
   }
 
   ghostBottom(frame: Frame) {
-    return frame.isGhostedExplicitly() ? ` '''` : ``;
+    return frame.isGhostedExplicitly() ? `\n'''` : ``;
   }
 
   renderFileImportsAsHtml(): string {

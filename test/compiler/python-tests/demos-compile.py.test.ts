@@ -3,7 +3,7 @@ import { testFile } from "../../testHelpers";
 import { ignore_test } from "../compiler-test-helpers";
 
 suite("Python Demo compile", () => {
-  ignore_test("test best-fit", async () => {
+  test("test best-fit", async () => {
     await testFile("best-fit", LanguagePython.Instance);
   });
 
@@ -47,7 +47,7 @@ suite("Python Demo compile", () => {
     await testFile("life", LanguagePython.Instance);
   });
 
-  ignore_test("test life_FP", async () => {
+  test("test life_FP", async () => {
     await testFile("life_FP", LanguagePython.Instance);
   });
 
@@ -55,7 +55,7 @@ suite("Python Demo compile", () => {
     await testFile("map-filter-reduce", LanguagePython.Instance);
   });
 
-  ignore_test("test maze-generator", async () => {
+  test("test maze-generator", async () => {
     await testFile("maze-generator", LanguagePython.Instance);
   });
 
@@ -75,7 +75,7 @@ suite("Python Demo compile", () => {
     await testFile("roman-numerals-turing-machine", LanguagePython.Instance);
   });
 
-  ignore_test("test snake_FP", async () => {
+  test("test snake_FP", async () => {
     await testFile("snake_FP", LanguagePython.Instance);
   });
 
@@ -108,7 +108,7 @@ suite("Python Demo compile", () => {
     await testFile("wordle-solver", LanguagePython.Instance);
   });
 
-  ignore_test("test hodgepodge", async () => {
+  test("test hodgepodge", async () => {
     await testFile("hodgepodge", LanguagePython.Instance);
   });
 

@@ -1,4 +1,4 @@
-# 5cfbef1337935f965d5a0455c064dddc30ccdc463b0342e387af87ae6182cfd5 Python with Elan 3.0.0-alpha valid
+# 499cb558c8df83c22c8eece4e04d7dc19d0e8ac267d17c83ec55c96444a51f66 Python with Elan 3.0.0-alpha valid
 
 # gW, gH : grid width, height
 
@@ -30,7 +30,7 @@ def getColours() -> list[int]: # function
   return [healthy, 0xffe6ff, 0xffccff, 0xffb3ff, 0xff99ff, 0xff80ff, 0xff66ff, 0xff4dff, 0xff33ff, 0xff1aff, 0xff00ff, 0xe600e6, 0xcc00cc, 0xb300b3, 0x990099, 0x800080, 0x660066, 0x4d004d, 0x330033, 0x1a001a, ill]
 # end function
 
-  # vN : neighbourhood: von Neumann (4) true, Moore (8) false
+# vN : neighbourhood: von Neumann (4) true, Moore (8) false
 
 vN = False
 
