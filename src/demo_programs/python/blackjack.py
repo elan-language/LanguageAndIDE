@@ -548,13 +548,32 @@ class HumanPlayer(Player):
 
 # end class
 
-class Choice(Enum):stand, draw
+class Choice(Enum):
+  stand = 1
+  draw = 2
+# end enum
 
-class Outcome(Enum):undecided, lose, draw, win, winDouble
+class Outcome(Enum):
+  undecided = 1 
+  lose = 2
+  draw = 3
+  win = 4
+  winDouble = 5
+# end enum
 
-class Status(Enum):active, standing, blackjack, bust
+class Status(Enum):
+  active = 1
+  standing = 2
+  blackjack = 3
+  bust = 4
+# end enum
 
-class Suit(Enum):clubs, diamonds, hearts, spades
+class Suit(Enum):
+  clubs = 1
+  diamonds = 2
+  hearts = 3
+  spades = 4
+# end enum
 
 def symbolForSuit(suit: Suit) -> str: # function
   suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable definition

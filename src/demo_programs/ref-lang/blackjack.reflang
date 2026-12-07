@@ -535,13 +535,32 @@ class HumanPlayer inherits Player
 
 end class
 
-enum Choice stand, draw
+enum Choice
+  stand
+  draw
+end emum
 
-enum Outcome undecided, lose, draw, win, winDouble
+enum Outcom
+  undecided
+  lose
+  draw
+  win
+  winDouble
+end emum
 
-enum Status active, standing, blackjack, bust
+enum Status
+  active
+  standing
+  blackjack
+  bust
+end emum
 
-enum Suit clubs, diamonds, hearts, spades
+enum Suit
+  clubs
+  diamonds
+  hearts
+  spades
+end emum
 
 function symbolForSuit(suit as Suit) returns String
   variable suits set to [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades]

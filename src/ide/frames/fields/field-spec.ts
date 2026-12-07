@@ -157,18 +157,6 @@ export const procRefFieldSpec: FieldSpec = new FieldSpec(
   (parser: PythonParser | RefLangParser) => parser.term(),
 );
 
-export const enumValuesFieldSpec: FieldSpec = new FieldSpec(
-  FieldType.enumValues,
-  "<i>values</i>",
-  "AbstractField",
-  "_enumVals",
-  false,
-  false,
-  (parser: PythonParser | RefLangParser) => {
-    return parser instanceof PythonParser ? parser.enumList() : parser.identifierList();
-  },
-);
-
 export const expressionFieldSpec: FieldSpec = new FieldSpec(
   FieldType.expression,
   "<i>value or expression</i>",

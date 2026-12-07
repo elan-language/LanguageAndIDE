@@ -12,6 +12,7 @@ import {
   ElseClauseContext,
   ElseIfClauseContext,
   EnumContext,
+  EnumMemberDefContext,
   FileContext,
   ForLoopContext,
   FunctionContext,
@@ -58,6 +59,7 @@ import { Assignment } from "../frames/statements/assignment";
 import { CatchClause } from "../frames/statements/catch-clause";
 import { ElseClause } from "../frames/statements/else-clause";
 import { ElseIfClause } from "../frames/statements/elseIf-clause";
+import { EnumMemberDefinition } from "../frames/statements/enum-member-definition";
 import { ForLoop } from "../frames/statements/forLoop";
 import { IfStatement } from "../frames/statements/if-statement";
 import { ProcedureCall } from "../frames/statements/procedureCall";
@@ -218,9 +220,24 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
       enum_.setGhosted(true);
     }
     enum_.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.typeName()!)!);
-    enum_.values.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.identifierList()!)!);
+    const previousParent = this.parent;
+    this.parent = enum_;
+    const enumMembers = ctx.enumMemberDef().map((m) => this.visit(m)) as Frame[];
+    for (const s of enumMembers) {
+      enum_.getChildren().push(s);
+    }
+    this.parent = previousParent;
     enum_.updateParseStatus();
     return enum_;
+  };
+
+  override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
+    const member = new EnumMemberDefinition(this.parent);
+    if (ctx.GHOSTED()) {
+      member.setGhosted(true);
+    }
+    member.memberName.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.standardName()!)!);
+    return member;
   };
 
   override visitConcreteClass = (ctx: ConcreteClassContext) => {

@@ -16,6 +16,7 @@ import { AbstractClassAsn } from "../../compiler/syntax-nodes/globals/abstract-c
 import { ConcreteClassAsn } from "../../compiler/syntax-nodes/globals/concrete-class-asn";
 import { ConstantAsn } from "../../compiler/syntax-nodes/globals/constant-asn";
 import { EnumAsn } from "../../compiler/syntax-nodes/globals/enum-asn";
+import { EnumMemberDefAsn } from "../../compiler/syntax-nodes/globals/enum-member-def-asn";
 import { FunctionAsn } from "../../compiler/syntax-nodes/globals/function-asn";
 import { MainAsn } from "../../compiler/syntax-nodes/globals/main-asn";
 import { ProcedureAsn } from "../../compiler/syntax-nodes/globals/procedure-asn";
@@ -63,6 +64,7 @@ import { Assignment } from "../frames/statements/assignment";
 import { CatchClause } from "../frames/statements/catch-clause";
 import { ElseClause } from "../frames/statements/else-clause";
 import { ElseIfClause } from "../frames/statements/elseIf-clause";
+import { EnumMemberDefinition } from "../frames/statements/enum-member-definition";
 import { ForLoop } from "../frames/statements/forLoop";
 import { IfStatement } from "../frames/statements/if-statement";
 import { ProcedureCall } from "../frames/statements/procedureCall";
@@ -178,9 +180,21 @@ export function transform(
     enumAsn.breakpointStatus = node.breakpointStatus;
 
     enumAsn.typeName = transform(node.name, node.getHtmlId(), enumAsn) ?? EmptyAsn.Instance;
-    enumAsn.identifierList = transform(node.values, node.getHtmlId(), enumAsn) ?? EmptyAsn.Instance;
+
+    // RP: I don't know how to get from the list of identifierDef nodes to the expected single astNode representing the list of identifiers
+    // enumAsn.identifierList = node
+    //   .getChildren()
+    //   .filter((f) => !isSelector(f))
+    //   .map((mbr) => (transform(mbr, mbr.getHtmlId(), enumAsn) as EnumMemberAsn)
 
     return enumAsn;
+  }
+
+  if (node instanceof EnumMemberDefinition) {
+    const enumMemberDefAsn = new EnumMemberDefAsn(node.getHtmlId(), scope);
+
+    // TODO
+    return enumMemberDefAsn;
   }
 
   if (node instanceof ConcreteClass) {

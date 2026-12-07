@@ -1,23 +1,21 @@
 import { FieldImpl } from "../fields/field-impl";
-import { typeNameFieldSpec, enumValuesFieldSpec } from "../fields/field-spec";
+import { typeNameFieldSpec } from "../fields/field-spec";
 import { Field } from "../frame-interfaces/field";
 import { File } from "../frame-interfaces/file";
 import { GlobalFrame } from "../frame-interfaces/global-frame";
 import { FrameType } from "../frame-type";
-import { SingleLineFrame } from "../single-line-frame";
+import { FrameWithStatements } from "../frame-with-statements";
 
-export class Enum extends SingleLineFrame implements GlobalFrame {
+export class Enum extends FrameWithStatements implements GlobalFrame {
   frameType: FrameType = FrameType.enum;
   isGlobal = true;
   name: FieldImpl;
-  values: FieldImpl;
   file: File;
   constructor(parent: File) {
     super(parent);
     this.file = parent;
     this.name = new FieldImpl(this, typeNameFieldSpec);
     this.name.setPlaceholder("<i>Name</i>");
-    this.values = new FieldImpl(this, enumValuesFieldSpec);
     this.canHaveBreakPoint = false;
   }
 
@@ -31,7 +29,7 @@ export class Enum extends SingleLineFrame implements GlobalFrame {
   }
 
   getFields(): Field[] {
-    return [this.name, this.values];
+    return [this.name];
   }
   getIdPrefix(): string {
     return `${this.language().languageHtmlClass}_enum`;

@@ -62,8 +62,6 @@ export class LanguageCSharp extends LanguageAbstract {
       html = `} <el-kw>else if </el-kw>(${frame.condition.renderAsHtml()}) {`;
     } else if (frame instanceof ElseClause) {
       html = `} <el-kw>else {`;
-    } else if (frame instanceof Enum) {
-      html = `<el-kw>enum </el-kw>${frame.name.renderAsHtml()} {${frame.values.renderAsHtml()}}`;
     } else if (frame instanceof ReturnStatement) {
       html = `<el-kw>return </el-kw>${frame.expr.renderAsHtml()};`;
     } else if (frame instanceof Assignment) {
@@ -108,8 +106,6 @@ export class LanguageCSharp extends LanguageAbstract {
       source = `} else if (${frame.condition.renderAsSource()}) {`;
     } else if (frame instanceof ElseClause) {
       source = `} else {`;
-    } else if (frame instanceof Enum) {
-      source = `enum ${frame.name.renderAsSource()} {${frame.values.renderAsSource()}}`;
     } else if (frame instanceof ReturnStatement) {
       source = `return ${frame.expr.renderAsSource()};`;
     } else if (frame instanceof Assignment) {
@@ -150,6 +146,8 @@ export class LanguageCSharp extends LanguageAbstract {
       html = `<el-kw>public ${selfTypeAsHtml(frame)}(${frame.params.renderAsHtml()}) {`;
     } else if (frame instanceof CatchClause) {
       html = `} <el-kw>catch</el-kw> (${frame.exceptionType.renderAsHtml()} ${frame.variable.renderAsHtml()}) {`;
+    } else if (frame instanceof Enum) {
+      html = `<el-kw>enum </el-kw>${frame.name.renderAsHtml()} {`;
     } else if (frame instanceof FunctionMethod) {
       html = `${this.modifierAsHtml(frame)}${this.overrides(frame)}<el-kw></el-kw>${frame.returnType.renderAsHtml()} ${frame.name.renderAsHtml()}(${frame.params.renderAsHtml()}) {`;
     } else if (frame instanceof ProcedureMethod) {
@@ -188,6 +186,8 @@ export class LanguageCSharp extends LanguageAbstract {
       source = `public ${selfTypeAsSource(frame)}(${frame.params.renderAsSource()}) {`;
     } else if (frame instanceof CatchClause) {
       source = `} catch (${frame.exceptionType.renderAsSource()} ${frame.variable.renderAsSource()}) {`;
+    } else if (frame instanceof Enum) {
+      source = `enum ${frame.name.renderAsSource()} {`;
     } else if (frame instanceof FunctionMethod) {
       source = `${this.modifierAsSource(frame)}${this.overrides(frame)}${frame.returnType.renderAsSource()} ${frame.name.renderAsSource()}(${frame.params.renderAsSource()}) {`;
     } else if (frame instanceof ProcedureMethod) {

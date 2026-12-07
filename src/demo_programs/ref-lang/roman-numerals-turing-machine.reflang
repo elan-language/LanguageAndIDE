@@ -135,7 +135,10 @@ class Rule
 
 end class
 
-enum Dir left, right
+enum Dir
+  left
+  right
+end enum
 
 # rename this method and define new transition rules to solve a different problem
 

@@ -39,6 +39,7 @@ export class StatementSelector extends AbstractSelector implements Selector {
       [FrameType.procedureCall, "c", "procedure <b>c</b>all", true],
       [FrameType.tryStatement, "y", "tr<b>y</b> statement", true],
       [FrameType.throwStatement, "t", "<b>t</b>hrow statement", true],
+      [FrameType.enumMemberDefinition, "m", "<b>m</b>ember", true],
       [
         FrameType.commentFrame,
         this.getCommentMarker(),
@@ -80,6 +81,8 @@ export class StatementSelector extends AbstractSelector implements Selector {
         type === FrameType.assertStatement ||
         type === FrameType.variableDefinition ||
         type === FrameType.commentFrame;
+    } else if (this.isWithinAnEnum()) {
+      result = type === FrameType.enumMemberDefinition;
     }
     // Then apply paradigm rules
     if (this.getParadigm().isFunctional() && userEntry) {
@@ -111,6 +114,10 @@ export class StatementSelector extends AbstractSelector implements Selector {
 
   private isWithinATest(): boolean {
     return this.getParent().frameType === FrameType.test;
+  }
+
+  private isWithinAnEnum(): boolean {
+    return this.getParent().frameType === FrameType.enum;
   }
 
   private isWithinAConstructor(): boolean {

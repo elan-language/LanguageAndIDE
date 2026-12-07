@@ -298,8 +298,12 @@ class Point
 
 end class
 
-enum Algorithm dijkstra, aStar, heuristic
-
+enum Algorithm
+  dijkstra
+  aStar
+  heuristic
+end enum
+ 
 # 'infinity' need only be larger than longest possible route
 
 constant infinity set to 2000.0

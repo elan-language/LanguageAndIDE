@@ -56,7 +56,8 @@ constant:
 
 enum:
     GHOSTED_BLOCK_START? CLASS typeName OPEN_BRACKET ENUM CLOSE_BRACKET COLON commentText? NL
-        enumList NL END_ENUM GHOSTED_BLOCK_END? NL
+        enumMemberDef* 
+    END_ENUM GHOSTED_BLOCK_END? NL
 ;
 
 concreteClass:
@@ -253,8 +254,7 @@ memberParamList: THIS_INSTANCE COLON type (COMMA paramList)?;
 identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
-enumDefValue: identifierDef SINGLE_EQUALS litInt;
-enumList: enumDefValue (NL enumDefValue)*;
+enumMemberDef: GHOSTED_LINE? standardName SINGLE_EQUALS litInt NL;
 
 type: typeTuple | typeName | typeGeneric | typeFunc;
 
@@ -269,7 +269,7 @@ litValue:
     | litFloat
     | litString
     | interpolatedString
-    | enumValue
+    | enumMemberUse
 ;
 
 litBoolean: TRUE # litBooleanTrue | FALSE # litBooleanFalse;
@@ -291,7 +291,7 @@ segment: interpolatedStringText | interpolatedStringExpression;
 interpolatedStringText: Grapheme+;
 
 interpolatedStringExpression: OPEN_BRACE expression CLOSE_BRACE;
-enumValue: typeName DOT identifierUse;
+enumMemberUse: typeName DOT identifierUse;
 
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 

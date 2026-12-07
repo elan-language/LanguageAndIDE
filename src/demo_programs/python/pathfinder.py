@@ -305,6 +305,7 @@ class Algorithm(Enum):
   dijkstra = 1
   aStar = 2
   heuristic = 3
+# end enum
 
 # 'infinity' need only be larger than longest possible route
 
