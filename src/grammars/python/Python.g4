@@ -221,20 +221,21 @@ abstractProcedure:
 // END Frames
 
 // START Fields
-identifierDef: NAME_STARTING_LC;
-identifierUse: NAME_STARTING_LC;
+standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
+identifierDef: standardName;
+identifierUse: standardName;
+
+
 assignable:
     identifierUse                     # simpleAssignable
     | THIS_INSTANCE DOT identifierUse # thisAssignable
     | assignable index                # indexedAssignable
 ;
 
-methodName: NAME_STARTING_LC;
+methodName: standardName;
 testName: NAME_STARTING_TEST_;
 testClassName: NAME_STARTING_UC;
-
-typeName:
-    INT_NAME           # intTypeName
+typeName:     INT_NAME           # intTypeName
     | FLOAT_NAME       # floatTypeName
     | BOOL_NAME        # boolTypeName
     | STRING_NAME      # stringTypeName

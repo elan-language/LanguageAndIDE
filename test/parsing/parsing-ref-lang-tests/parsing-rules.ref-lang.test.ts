@@ -141,7 +141,7 @@ suite("Parsing Rules RefLang", () => {
       "global",
     );
     testAntlrParse(identifier, `x as`, true, `x`, "x", "<el-id>x</el-id>", "x", "x");
-    testAntlrParse(identifier, `_a`, false);
+    testAntlrParse(identifier, `_a`, true, `_a`);
     testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `()_a`, false);
   });

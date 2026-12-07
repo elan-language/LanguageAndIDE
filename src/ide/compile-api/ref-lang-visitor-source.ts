@@ -91,11 +91,11 @@ export class RefLangVisitorSource extends RefLangVisitor<string> {
   override visitParamList = (ctx: ParamListContext) =>
     `${getParamDefs<string>(this, ctx).join(", ")}`;
 
-  override visitIdentifierDef = (ctx: IdentifierDefContext) => ctx.NAME_STARTING_LC().getText();
+  override visitIdentifierDef = (ctx: IdentifierDefContext) => ctx.standardName().getText();
 
-  override visitIdentifierUse = (ctx: IdentifierUseContext) => ctx.NAME_STARTING_LC().getText();
+  override visitIdentifierUse = (ctx: IdentifierUseContext) => ctx.standardName().getText();
 
-  override visitMethodName = (ctx: MethodNameContext) => ctx.NAME_STARTING_LC().getText();
+  override visitMethodName = (ctx: MethodNameContext) => ctx.standardName().getText();
 
   override visitParamDef = (ctx: ParamDefContext) =>
     `${this.visit(ctx.identifierDef())} as ${this.visit(ctx.type())}`;
