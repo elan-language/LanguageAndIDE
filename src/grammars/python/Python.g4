@@ -190,12 +190,14 @@ selectableMember:
 ; // Does not (currently) include constructor
 
 constructorMember:
-    GHOSTED_BLOCK_START? DEF INIT OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE COLON commentText
-        ? GHOSTED_BLOCK_END? NL ordinaryStatement* END_CONSTRUCTOR NL
+    GHOSTED_BLOCK_START? DEF INIT OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE COLON
+        commentText? GHOSTED_BLOCK_END? NL ordinaryStatement* END_CONSTRUCTOR NL
 ;
 
 property:
-    GHOSTED_LINE? identifierDef COLON type (SINGLE_EQUALS constantValue)? PRIVATE_ANNOTATION? commentText? NL
+    GHOSTED_LINE? identifierDef COLON type (
+        SINGLE_EQUALS constantValue
+    )? PRIVATE_ANNOTATION? commentText? NL
 ;
 
 functionMethod:
@@ -210,13 +212,13 @@ procedureMethod:
 ;
 
 abstractFunction:
-    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW type
-        COLON NL PASS commentText? NL
+    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW
+        type COLON NL PASS commentText? NL
 ;
 
 abstractProcedure:
-    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE
-        COLON PRIVATE_ANNOTATION? NL PASS commentText? NL
+    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW
+        NONE COLON PRIVATE_ANNOTATION? NL PASS commentText? NL
 ;
 // END Frames
 
@@ -374,3 +376,17 @@ typeTuple:
 lambda: LAMBDA identifierList COLON expression;
 
 // END SubNodes
+
+keyWords:
+    AS
+    | DEF
+    | EXCEPT
+    | INIT
+    | NONE
+    | PASS
+    | RAISE
+    | ABC
+    | ENUM
+    | TESTCASE
+    | TUPLE
+;

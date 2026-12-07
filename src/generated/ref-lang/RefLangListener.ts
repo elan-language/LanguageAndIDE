@@ -132,6 +132,7 @@ import { TypeGenericContext } from "./RefLangParser.js";
 import { TypeFuncContext } from "./RefLangParser.js";
 import { TypeTupleContext } from "./RefLangParser.js";
 import { LambdaContext } from "./RefLangParser.js";
+import { KeyWordsContext } from "./RefLangParser.js";
 
 /**
  * This interface defines a complete listener for a parse tree produced by
@@ -1530,6 +1531,16 @@ export class RefLangListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitLambda?: (ctx: LambdaContext) => void;
+  /**
+   * Enter a parse tree produced by `RefLangParser.keyWords`.
+   * @param ctx the parse tree
+   */
+  enterKeyWords?: (ctx: KeyWordsContext) => void;
+  /**
+   * Exit a parse tree produced by `RefLangParser.keyWords`.
+   * @param ctx the parse tree
+   */
+  exitKeyWords?: (ctx: KeyWordsContext) => void;
 
   visitTerminal(node: TerminalNode): void {}
   visitErrorNode(node: ErrorNode): void {}

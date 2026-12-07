@@ -141,7 +141,8 @@ LITERAL_STRING: '"' (~["\u0085] | CommonCharacter)* '"';
 WHITESPACES: (Whitespace)+ -> skip;
 TEXT: CommonCharacter+;
 
-GHOSTED: '[ghosted]';
+GHOSTED_LINE: '[ghosted]';
+GHOSTED_BLOCK_START: '[ghosted]';
 
 //comments & annotations
 FUNCTION_ANNOTATION: '# function';
