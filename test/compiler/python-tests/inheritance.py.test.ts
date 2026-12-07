@@ -81,12 +81,7 @@ async function main() {
 class Foo {
   p1 = 0;
 
-  setP1(v) {
-  }
 
-  async product() {
-    return 0;
-  }
 
 }
 
@@ -986,8 +981,6 @@ async function main() {
 }
 
 class Foo {
-  setP(a) {
-  }
 
   async setP1(a) {
     await this.setP(a);
@@ -1091,9 +1084,6 @@ async function main() {
 }
 
 class Foo {
-  async ff(a) {
-    return 0;
-  }
 
   async setP1(a) {
     await _stdlib.printNoLine((await this.ff(a)));
@@ -1487,9 +1477,6 @@ async function main() {
 }
 
 class Yon {
-  async ff() {
-    return 0;
-  }
 
 }
 
@@ -1582,9 +1569,6 @@ async function main() {
 }
 
 class Yon {
-  async ff() {
-    return 0;
-  }
 
 }
 
@@ -1677,9 +1661,6 @@ async function main() {
 }
 
 class Yon {
-  async ff() {
-    return 0;
-  }
 
 }
 

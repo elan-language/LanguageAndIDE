@@ -3,7 +3,6 @@ import { AstIdNode } from "../../compiler/compiler-interfaces/ast-id-node";
 import { AstIndexableNode } from "../../compiler/compiler-interfaces/ast-indexable-node";
 import { AstNode } from "../../compiler/compiler-interfaces/ast-node";
 import { AstQualifiedNode } from "../../compiler/compiler-interfaces/ast-qualified-node";
-import { AstTypeNode } from "../../compiler/compiler-interfaces/ast-type-node";
 import { Scope } from "../../compiler/compiler-interfaces/scope";
 import { SymbolType } from "../../compiler/compiler-interfaces/symbol-type";
 import { noTypeOptions } from "../../compiler/compiler-interfaces/type-options";
@@ -62,10 +61,6 @@ export function isAstIdNode(n: AstNode | undefined): n is AstIdNode {
 
 export function isRootNode(n?: Scope | AstNode): n is RootAstNode {
   return !!n && "isRoot" in n;
-}
-
-export function isAstTypeNode(n?: AstNode): n is AstTypeNode {
-  return !!n && "compileToEmptyObjectCode" in n;
 }
 
 // type type-guards
