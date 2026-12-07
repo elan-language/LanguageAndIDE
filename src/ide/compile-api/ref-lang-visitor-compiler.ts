@@ -102,11 +102,11 @@ export class RefLangVisitorCompiler extends RefLangVisitor<AstNode> {
   precedingNode: AstNode = EmptyAsn.Instance;
 
   override visitIdentifierDef = (ctx: IdentifierDefContext) =>
-    new IdentifierDefAsn(ctx.NAME_STARTING_LC().getText(), this.fieldId, this.scope);
+    new IdentifierDefAsn(ctx.standardName().getText(), this.fieldId, this.scope);
 
   override visitIdentifierUse = (ctx: IdentifierUseContext) =>
     new IdentifierUseAsn(
-      ctx.NAME_STARTING_LC().getText(),
+      ctx.standardName().getText(),
       this.precedingNode,
       this.fieldId,
       this.scope,
@@ -137,7 +137,7 @@ export class RefLangVisitorCompiler extends RefLangVisitor<AstNode> {
   };
 
   override visitMethodName = (ctx: MethodNameContext) =>
-    new IdentifierDefAsn(ctx.NAME_STARTING_LC().getText(), this.fieldId, this.scope);
+    new IdentifierDefAsn(ctx.standardName().getText(), this.fieldId, this.scope);
 
   override visitTestName = (ctx: TestNameContext) =>
     new IdentifierDefAsn(ctx.NAME_STARTING_TEST_().getText(), this.fieldId, this.scope);

@@ -123,9 +123,12 @@ DOUBLE_QUOTES: '"';
 WS: [ \t]+ -> skip;
 NL: [\r\n\f]+;
 
+NAME_STARTING_UNDERSCORE: '_' IdentifierPartCharacter+;
 NAME_STARTING_TEST_: 'test_' IdentifierPartCharacter+;
 NAME_STARTING_LC: UnicodeClassLL IdentifierPartCharacter*;
+NAME_ALL_CAPS: UnicodeClassLU+;
 NAME_STARTING_UC: UnicodeClassLU IdentifierPartCharacter*;
+
 
 LITERAL_BINARY: BINARY_PREFIX [01]+;
 LITERAL_HEX: HEX_PREFIX [0-9A-Fa-f]+;
