@@ -1,4 +1,4 @@
-# 4002cba96b53741b36f63a6d0918a05a9e51ccccd6a7120da29946d356161357 Python with Elan 3.0.0-alpha valid
+# 02499d52a91d874197e479b8c7cfb7709f51599dfbb4ae18dcc2c8fca4ab0d03 Python with Elan 3.0.0-alpha valid
 
 width = 40
 
@@ -18,27 +18,27 @@ def main() -> None:
 
 class Game :
   def __init__(self: Game) -> None:
-    self.snake = Snake(620) # assignment
-    self.currentDir = "d" # assignment
-    self.newAppleNeeded = True # assignment
+    self._snake = Snake(620) # assignment
+    self._currentDir = "d" # assignment
+    self._apple = -1 # assignment
+    self._newAppleNeeded = True # assignment
     self.isOn = True # assignment
-    self.apple = -1 # assignment
   # end constructor
 
-  snake: Snake # private
+  _snake: Snake # private
 
-  currentDir: str # private
+  _currentDir: str # private
 
-  apple: int # private
+  _apple: int # private
 
-  newAppleNeeded: bool # private
+  _newAppleNeeded: bool # private
 
   isOn: bool
 
   def newAppleIfNeeded(self: Game) -> None:
-    while self.newAppleNeeded or self.snake.bodyCovers(self.apple):
-      self.apple = randint(0, width*height - 1) # assignment
-      self.newAppleNeeded = False # assignment
+    while self._newAppleNeeded or self._snake.bodyCovers(self._apple):
+      self._apple = randint(0, width*height - 1) # assignment
+      self._newAppleNeeded = False # assignment
     # end while
   # end procedure
 
@@ -46,10 +46,10 @@ class Game :
     self.newAppleIfNeeded()
     self.setDirectionIfKeyPress(key)
     #  TODO 3502
-    snake = self.snake # variable definition
-    snake.moveHead(self.currentDir)
-    if snake.bodyCovers(self.apple):
-      self.newAppleNeeded = True # assignment
+    snake = self._snake # variable definition
+    snake.moveHead(self._currentDir)
+    if snake.bodyCovers(self._apple):
+      self._newAppleNeeded = True # assignment
     elif not snake.dead:
       snake.moveTail()
     # end if
@@ -60,19 +60,19 @@ class Game :
 
   def updateBlocks(self: Game, blocks: BlockGraphics) -> None:
     #  TODO 3502
-    snake = self.snake # variable definition
+    snake = self._snake # variable definition
     snake.addToBlocks(blocks)
-    blocks.putBlockNo(self.apple, red)
+    blocks.putBlockNo(self._apple, red)
   # end procedure
 
   def setDirectionIfKeyPress(self: Game, key: str) -> None:
     if not key.equals("") and "wasd".contains(key):
-      self.currentDir = key # assignment
+      self._currentDir = key # assignment
     # end if
   # end procedure
 
   def score(self: Game) -> int:
-    return self.snake.length() - 2
+    return self._snake.length() - 2
   # end function
 
   def toString(self: Game) -> str:
@@ -84,13 +84,13 @@ class Game :
 class Snake :
   def __init__(self: Snake, head: int) -> None:
     self.head = head # assignment
-    self.body = [self.head - 1, self.head] # assignment
+    self._body = [self.head - 1, self.head] # assignment
     self.dead = False # assignment
   # end constructor
 
   head: int
 
-  body: list[int] # private
+  _body: list[int] # private
 
   dead: bool
 
@@ -110,33 +110,33 @@ class Snake :
     if (newCol >= 0) and (newCol < width) and (newRow >= 0) and (newRow < height):
       self.head = newRow*width + newCol # assignment
     # end if
-    if (self.head == -1) or self.body.contains(self.head):
+    if (self.head == -1) or self._body.contains(self.head):
       self.dead = True # assignment
     else:
       #  3502
-      body = self.body # variable definition
+      body = self._body # variable definition
       body.append(self.head)
     # end if
   # end procedure
 
   def moveTail(self: Snake) -> None:
     # 3502
-    body = self.body # variable definition
+    body = self._body # variable definition
     body.removeAt(0)
   # end procedure
 
   def addToBlocks(self: Snake, blocks: BlockGraphics) -> None:
-    for block in self.body:
+    for block in self._body:
       blocks.putBlockNo(block, green)
     # end for
   # end procedure
 
   def bodyCovers(self: Snake, sq: int) -> bool:
-    return self.body.contains(sq)
+    return self._body.contains(sq)
   # end function
 
   def length(self: Snake) -> int:
-    return self.body.length()
+    return self._body.length()
   # end function
 
   def toString(self: Snake) -> str:

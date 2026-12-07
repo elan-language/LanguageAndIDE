@@ -1,4 +1,4 @@
-# Python with Elan 3.0.0-alpha
+# ffff Python with Elan 3.0.0-alpha valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -140,6 +140,7 @@ class Rule: # concrete class
 class Dir(Enum):
   left = 1
   right = 2
+# end enum
 
 # rename this method and define new transition rules to solve a different problem
 
