@@ -41,9 +41,7 @@ export class AbstractMemberProcedureAsn extends BreakpointAsn implements Member,
 
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
 
-    return `${this.indent()}${name}(${this.paramList.compile()}) {\r
-${this.indent()}}\r
-`;
+    return "";
   }
 
   get symbolId() {
