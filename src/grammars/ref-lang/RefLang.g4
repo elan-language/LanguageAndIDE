@@ -191,7 +191,7 @@ abstractProcedure:
 // END Frames
 
 // START Fields
-standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
+standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE | NAME_STARTING_UC | NAME_ALL_CAPS;
 identifierDef: standardName;
 identifierUse: standardName;
 assignable:

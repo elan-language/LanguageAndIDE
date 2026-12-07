@@ -76,7 +76,11 @@ suite("Parsing Fields (New) RefLang", () => {
       true,
       '<el-field id="elan_ident4" class="ok" tabindex="-1"><el-txt><el-id>a</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
-    testFieldParse(field, "A", false);
+    testFieldParse(field, "A", true);
+    testFieldParse(field, "ABC", true);
+    testFieldParse(field, "_ABC", true);
+    testFieldParse(field, "_a", true);
+    testFieldParse(field, "_", false);
   });
   test("TestName", () => {
     const field = new FieldImpl(new TestFrame(fileImplFor(refLang)), testNameFieldSpec);
@@ -207,7 +211,10 @@ suite("Parsing Fields (New) RefLang", () => {
       '<el-field id="elan_enumVals4" class="ok" tabindex="-1"><el-txt><el-id>foo</el-id>, <el-id>bar</el-id></el-txt><el-place><i>values</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#AbstractField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
     testFieldParse(field, "foo", true);
-    testFieldParse(field, "Foo", false);
+    testFieldParse(field, "Foo", true);
+    testFieldParse(field, "FOO", true);
+    testFieldParse(field, "_f", true);
+    testFieldParse(field, "_", false);
     testFieldParse(field, "foo bar", false);
     testFieldParse(field, "foo, ", false);
   });

@@ -654,7 +654,7 @@ export class PythonParser extends antlr.Parser {
         while (
           _la === 1 ||
           _la === 42 ||
-          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24581) !== 0) ||
+          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24605) !== 0) ||
           _la === 128
         ) {
           {
@@ -729,7 +729,7 @@ export class PythonParser extends antlr.Parser {
         } while (
           _la === 1 ||
           _la === 42 ||
-          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24581) !== 0) ||
+          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24605) !== 0) ||
           _la === 128
         );
       }
@@ -867,7 +867,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -958,7 +958,7 @@ export class PythonParser extends antlr.Parser {
         this.state = 261;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (((_la - 73) & ~0x1f) === 0 && ((1 << (_la - 73)) & 20971521) !== 0) {
+        if (((_la - 73) & ~0x1f) === 0 && ((1 << (_la - 73)) & 121634817) !== 0) {
           {
             this.state = 260;
             this.paramList();
@@ -991,7 +991,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -1100,7 +1100,7 @@ export class PythonParser extends antlr.Parser {
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
         while (
-          (((_la - 73) & ~0x1f) === 0 && ((1 << (_la - 73)) & 20971521) !== 0) ||
+          (((_la - 73) & ~0x1f) === 0 && ((1 << (_la - 73)) & 121634817) !== 0) ||
           _la === 108 ||
           _la === 128
         ) {
@@ -1208,7 +1208,7 @@ export class PythonParser extends antlr.Parser {
         this.state = 332;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (((_la - 73) & ~0x1f) === 0 && ((1 << (_la - 73)) & 20971521) !== 0) {
+        if (((_la - 73) & ~0x1f) === 0 && ((1 << (_la - 73)) & 121634817) !== 0) {
           {
             this.state = 331;
             this.paramList();
@@ -1241,7 +1241,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -1457,7 +1457,7 @@ export class PythonParser extends antlr.Parser {
         _la = this.tokenStream.LA(1);
         while (
           _la === 42 ||
-          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24581) !== 0) ||
+          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24605) !== 0) ||
           _la === 128
         ) {
           {
@@ -1615,7 +1615,7 @@ export class PythonParser extends antlr.Parser {
         _la = this.tokenStream.LA(1);
         while (
           _la === 42 ||
-          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24581) !== 0) ||
+          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24605) !== 0) ||
           _la === 127 ||
           _la === 128
         ) {
@@ -1796,7 +1796,7 @@ export class PythonParser extends antlr.Parser {
         } while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3132) !== 0) ||
           (((_la - 43) & ~0x1f) === 0 && ((1 << (_la - 43)) & 1075019281) !== 0) ||
-          (((_la - 75) & ~0x1f) === 0 && ((1 << (_la - 75)) & 2135950357) !== 0) ||
+          (((_la - 75) & ~0x1f) === 0 && ((1 << (_la - 75)) & 2144338965) !== 0) ||
           (((_la - 108) & ~0x1f) === 0 && ((1 << (_la - 108)) & 1048579) !== 0)
         );
       }
@@ -2400,7 +2400,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -2485,7 +2485,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -2834,6 +2834,8 @@ export class PythonParser extends antlr.Parser {
           break;
         case PythonParser.NAME_STARTING_UNDERSCORE:
         case PythonParser.NAME_STARTING_LC:
+        case PythonParser.NAME_ALL_CAPS:
+        case PythonParser.NAME_STARTING_UC:
           this.enterOuterAlt(localContext, 3);
           {
             this.state = 702;
@@ -2971,7 +2973,7 @@ export class PythonParser extends antlr.Parser {
           _la = this.tokenStream.LA(1);
         } while (
           _la === 42 ||
-          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24581) !== 0) ||
+          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 24605) !== 0) ||
           _la === 127
         );
       }
@@ -3103,7 +3105,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -3254,7 +3256,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -3347,7 +3349,7 @@ export class PythonParser extends antlr.Parser {
         while (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 3120) !== 0) ||
           (((_la - 47) & ~0x1f) === 0 && ((1 << (_la - 47)) & 1409365985) !== 0) ||
-          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744109633) !== 0) ||
+          (((_la - 79) & ~0x1f) === 0 && ((1 << (_la - 79)) & 1744633921) !== 0) ||
           _la === 128
         ) {
           {
@@ -3538,7 +3540,7 @@ export class PythonParser extends antlr.Parser {
       {
         this.state = 883;
         _la = this.tokenStream.LA(1);
-        if (!(_la === 95 || _la === 97)) {
+        if (!(((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0)) {
           this.errorHandler.recoverInline(this);
         } else {
           this.errorHandler.reportMatch(this);
@@ -3622,6 +3624,8 @@ export class PythonParser extends antlr.Parser {
         switch (this.tokenStream.LA(1)) {
           case PythonParser.NAME_STARTING_UNDERSCORE:
           case PythonParser.NAME_STARTING_LC:
+          case PythonParser.NAME_ALL_CAPS:
+          case PythonParser.NAME_STARTING_UC:
             {
               localContext = new SimpleAssignableContext(localContext);
               this.context = localContext;
@@ -3957,6 +3961,7 @@ export class PythonParser extends antlr.Parser {
         case PythonParser.MINUS:
         case PythonParser.NAME_STARTING_UNDERSCORE:
         case PythonParser.NAME_STARTING_LC:
+        case PythonParser.NAME_ALL_CAPS:
         case PythonParser.NAME_STARTING_UC:
         case PythonParser.LITERAL_BINARY:
         case PythonParser.LITERAL_HEX:
@@ -4143,7 +4148,7 @@ export class PythonParser extends antlr.Parser {
       this.enterOuterAlt(localContext, 1);
       {
         this.state = 967;
-        this.identifierDef();
+        this.standardName();
         this.state = 968;
         this.match(PythonParser.SINGLE_EQUALS);
         this.state = 969;
@@ -5309,7 +5314,7 @@ export class PythonParser extends antlr.Parser {
         if (
           _la === 7 ||
           (((_la - 51) & ~0x1f) === 0 && ((1 << (_la - 51)) & 356520959) !== 0) ||
-          (((_la - 85) & ~0x1f) === 0 && ((1 << (_la - 85)) & 2085889) !== 0)
+          (((_la - 85) & ~0x1f) === 0 && ((1 << (_la - 85)) & 2094081) !== 0)
         ) {
           {
             this.state = 1136;
@@ -5499,7 +5504,7 @@ export class PythonParser extends antlr.Parser {
         if (
           _la === 7 ||
           (((_la - 51) & ~0x1f) === 0 && ((1 << (_la - 51)) & 356520959) !== 0) ||
-          (((_la - 85) & ~0x1f) === 0 && ((1 << (_la - 85)) & 2085889) !== 0)
+          (((_la - 85) & ~0x1f) === 0 && ((1 << (_la - 85)) & 2094081) !== 0)
         ) {
           {
             this.state = 1161;
@@ -5533,6 +5538,8 @@ export class PythonParser extends antlr.Parser {
         switch (this.tokenStream.LA(1)) {
           case PythonParser.NAME_STARTING_UNDERSCORE:
           case PythonParser.NAME_STARTING_LC:
+          case PythonParser.NAME_ALL_CAPS:
+          case PythonParser.NAME_STARTING_UC:
             {
               this.state = 1166;
               this.identifierDef();
@@ -5875,7 +5882,7 @@ export class PythonParser extends antlr.Parser {
     64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108,
     110, 112, 114, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146,
     148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184,
-    186, 188, 190, 192, 0, 1, 2, 0, 95, 95, 97, 97, 1334, 0, 197, 1, 0, 0, 0, 2, 212, 1, 0, 0, 0, 4,
+    186, 188, 190, 192, 0, 1, 2, 0, 95, 95, 97, 99, 1334, 0, 197, 1, 0, 0, 0, 2, 212, 1, 0, 0, 0, 4,
     225, 1, 0, 0, 0, 6, 228, 1, 0, 0, 0, 8, 250, 1, 0, 0, 0, 10, 255, 1, 0, 0, 0, 12, 285, 1, 0, 0,
     0, 14, 323, 1, 0, 0, 0, 16, 326, 1, 0, 0, 0, 18, 355, 1, 0, 0, 0, 20, 366, 1, 0, 0, 0, 22, 387,
     1, 0, 0, 0, 24, 419, 1, 0, 0, 0, 26, 422, 1, 0, 0, 0, 28, 456, 1, 0, 0, 0, 30, 459, 1, 0, 0, 0,
@@ -6119,7 +6126,7 @@ export class PythonParser extends antlr.Parser {
     0, 0, 0, 956, 954, 1, 0, 0, 0, 956, 957, 1, 0, 0, 0, 957, 115, 1, 0, 0, 0, 958, 956, 1, 0, 0, 0,
     959, 964, 3, 150, 75, 0, 960, 961, 5, 82, 0, 0, 961, 963, 3, 150, 75, 0, 962, 960, 1, 0, 0, 0,
     963, 966, 1, 0, 0, 0, 964, 962, 1, 0, 0, 0, 964, 965, 1, 0, 0, 0, 965, 117, 1, 0, 0, 0, 966,
-    964, 1, 0, 0, 0, 967, 968, 3, 90, 45, 0, 968, 969, 5, 74, 0, 0, 969, 970, 3, 132, 66, 0, 970,
+    964, 1, 0, 0, 0, 967, 968, 3, 88, 44, 0, 968, 969, 5, 74, 0, 0, 969, 970, 3, 132, 66, 0, 970,
     119, 1, 0, 0, 0, 971, 976, 3, 118, 59, 0, 972, 973, 5, 94, 0, 0, 973, 975, 3, 118, 59, 0, 974,
     972, 1, 0, 0, 0, 975, 978, 1, 0, 0, 0, 976, 974, 1, 0, 0, 0, 976, 977, 1, 0, 0, 0, 977, 121, 1,
     0, 0, 0, 978, 976, 1, 0, 0, 0, 979, 984, 3, 190, 95, 0, 980, 984, 3, 102, 51, 0, 981, 984, 3,
@@ -8746,6 +8753,12 @@ export class StandardNameContext extends antlr.ParserRuleContext {
   public NAME_STARTING_UNDERSCORE(): antlr.TerminalNode | null {
     return this.getToken(PythonParser.NAME_STARTING_UNDERSCORE, 0);
   }
+  public NAME_STARTING_UC(): antlr.TerminalNode | null {
+    return this.getToken(PythonParser.NAME_STARTING_UC, 0);
+  }
+  public NAME_ALL_CAPS(): antlr.TerminalNode | null {
+    return this.getToken(PythonParser.NAME_ALL_CAPS, 0);
+  }
   public override get ruleIndex(): number {
     return PythonParser.RULE_standardName;
   }
@@ -9497,8 +9510,8 @@ export class EnumDefValueContext extends antlr.ParserRuleContext {
   public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
     super(parent, invokingState);
   }
-  public identifierDef(): IdentifierDefContext {
-    return this.getRuleContext(0, IdentifierDefContext)!;
+  public standardName(): StandardNameContext {
+    return this.getRuleContext(0, StandardNameContext)!;
   }
   public SINGLE_EQUALS(): antlr.TerminalNode {
     return this.getToken(PythonParser.SINGLE_EQUALS, 0)!;

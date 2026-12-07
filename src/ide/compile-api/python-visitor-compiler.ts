@@ -197,7 +197,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
   };
 
   override visitEnumDefValue = (ctx: EnumDefValueContext) => {
-    return this.visit(ctx.identifierDef()!)!;
+    return this.visit(ctx.standardName()!)!;
   };
 
   override visitEnumList = (ctx: EnumListContext) => {

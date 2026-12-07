@@ -237,7 +237,7 @@ export class PythonVisitorSource extends PythonVisitor<string> {
   };
 
   override visitEnumDefValue = (ctx: EnumDefValueContext) => {
-    const id = this.visit(ctx.identifierDef());
+    const id = this.visit(ctx.standardName());
     const val = this.visit(ctx.litInt());
     return `${id} = ${val}`;
   };

@@ -1242,7 +1242,10 @@ end class`;
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    assertDoesNotParse(fileImpl);
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Cannot invoke identifier 'Foo' as a method.ErrorMessages.html#compile_error",
+    ]);
   });
 
   test("Fail_MissingClassOnInstantiation", async () => {

@@ -106,7 +106,12 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(identifier, `a`, true, `a`, "a", "<el-id>a</el-id>", "a", "a");
     testAntlrParse(identifier, `aB_d`, true, `aB_d`, "aB_d", "<el-id>aB_d</el-id>", "aB_d", "aB_d");
     testAntlrParse(identifier, `abc `, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
-    testAntlrParse(identifier, `Abc`, false);
+    testAntlrParse(identifier, `Abc`, true);
+    testAntlrParse(identifier, `ABC`, false); // reserved for constants & enums
+    testAntlrParse(identifier, `_Abc`, true);
+    testAntlrParse(identifier, `_abc`, true);
+    testAntlrParse(identifier, `_abc_def`, true);
+    testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `abc-de`, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
     // Can be a keyword - because that will be RefLangParser | PythonParserompile stage, not parse stage
     testAntlrParse(identifier, `new`, false);
@@ -121,7 +126,7 @@ suite("Parsing Rules Python", () => {
       "global",
     );
     testAntlrParse(identifier, `x as`, true, `x`, "x", "<el-id>x</el-id>", "x", "x");
-    testAntlrParse(identifier, `_a`, true, `_a`);
+    testAntlrParse(identifier, `_a`, true);
     testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `()_a`, false);
   });
@@ -324,8 +329,11 @@ suite("Parsing Rules Python", () => {
       ``,
       "Foo.bar",
     );
+    testAntlrParse(enumValue, `Foo.Bar`, true);
+    testAntlrParse(enumValue, `Foo.BAR`, true);
+    testAntlrParse(enumValue, `Foo._BAR`, true);
+    testAntlrParse(enumValue, `Foo._`, false);
     testAntlrParse(enumValue, `foo.bar`, false);
-    testAntlrParse(enumValue, `Foo.Bar`, false);
   });
 
   test("Method Call", () => {
@@ -360,7 +368,11 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(methodCall, `yon(`, false);
     testAntlrParse(methodCall, `yon(a`, false);
     testAntlrParse(methodCall, `yon(a,`, false);
-    testAntlrParse(methodCall, `Foo()`, false);
+    testAntlrParse(methodCall, `Foo()`, true);
+    testAntlrParse(methodCall, `FOO()`, true);
+    testAntlrParse(methodCall, `_Foo()`, true);
+    testAntlrParse(methodCall, `_f()`, true);
+    testAntlrParse(methodCall, `_`, false);
     testAntlrParse(methodCall, `foo[]`, false);
     testAntlrParse(
       methodCall,
@@ -763,7 +775,12 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(paramList, `a: str,`, false);
     testAntlrParse(paramList, `a : str, bb: `, false);
     testAntlrParse(paramList, `a`, false, "");
-    testAntlrParse(paramList, `A: str`, false);
+    testAntlrParse(paramList, `A: str`, true);
+    testAntlrParse(paramList, `Abc: str`, true);
+    testAntlrParse(paramList, `ABC: str`, false);
+    testAntlrParse(paramList, `_ABC: str`, true);
+    testAntlrParse(paramList, `_a: str`, true);
+    testAntlrParse(paramList, `_: str`, false);
     testAntlrParse(paramList, ``, false);
   });
 

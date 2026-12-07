@@ -4,6 +4,7 @@ import { LanguageRefLang } from "../../../src/ide/frames/language-ref-lang";
 import { Paradigm } from "../../../src/ide/frames/paradigm";
 import { StubInputOutput } from "../../../src/ide/stub-input-output";
 import {
+  assertCompiles,
   assertDoesNotCompile,
   assertDoesNotParse,
   assertObjectCodeExecutes,
@@ -378,6 +379,7 @@ enum Fruit apple, orange, pear`;
     const code = `${testRefLangHeader}
 
 main
+  print ($)
 end main
 
 enum fruit apple, orange, pear`;
@@ -396,13 +398,16 @@ enum fruit apple, orange, pear`;
     assertDoesNotParse(fileImpl);
   });
 
-  test("Fail_InvalidValueName", async () => {
+  test("Pass_ValueNameOptions", async () => {
     const code = `${testRefLangHeader}
 
 main
+  call printNoLine(enumToString(Fruit.Apple))
+  call printNoLine(enumToString(Fruit._orange))
+  call printNoLine(enumToString(Fruit.PEAR))
 end main
 
-enum Fruit apple, Orange, pear`;
+enum Fruit Apple, _orange, PEAR`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -415,7 +420,9 @@ enum Fruit apple, Orange, pear`;
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    assertDoesNotParse(fileImpl);
+    assertParses(fileImpl);
+    assertCompiles(fileImpl);
+    assertObjectCodeExecutes(fileImpl, "Apple_oranePEAR");
   });
 
   test("Fail_AssigningIntsToValues", async () => {

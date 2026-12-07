@@ -66,7 +66,7 @@ suite("Parsing Fields (Old) RefLang", () => {
     );
     id.setFieldToKnownValidText("Ab_1");
     id.parseCurrentText();
-    assert.equal(id.readParseStatus(), ParseStatus.invalid);
+    assert.equal(id.readParseStatus(), ParseStatus.valid);
     id.setFieldToKnownValidText("new");
     id.parseCurrentText();
     assert.equal(id.readParseStatus(), ParseStatus.invalid);
@@ -87,7 +87,7 @@ suite("Parsing Fields (Old) RefLang", () => {
     );
     id.setFieldToKnownValidText("Ab_1");
     id.parseCurrentText();
-    assert.equal(id.readParseStatus(), ParseStatus.invalid);
+    assert.equal(id.readParseStatus(), ParseStatus.valid);
     id.setFieldToKnownValidText("new");
     id.parseCurrentText();
     assert.equal(id.readParseStatus(), ParseStatus.invalid);

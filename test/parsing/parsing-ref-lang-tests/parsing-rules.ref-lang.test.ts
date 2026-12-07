@@ -126,7 +126,10 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(identifier, `a`, true, `a`, "a", "<el-id>a</el-id>", "a", "a");
     testAntlrParse(identifier, `aB_d`, true, `aB_d`, "aB_d", "<el-id>aB_d</el-id>", "aB_d", "aB_d");
     testAntlrParse(identifier, `abc `, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
-    testAntlrParse(identifier, `Abc`, false);
+    testAntlrParse(identifier, `Abc`, true);
+    testAntlrParse(identifier, `ABC`, true);
+    testAntlrParse(identifier, `_Abc`, true);
+    testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `abc-de`, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
     // Can be a keyword - because that will be RefLangParser | PythonParserompile stage, not parse stage
     testAntlrParse(identifier, `new`, false);
@@ -357,7 +360,11 @@ suite("Parsing Rules RefLang", () => {
       "Foo.bar",
     );
     testAntlrParse(enumValue, `foo.bar`, false);
-    testAntlrParse(enumValue, `Foo.Bar`, false);
+    testAntlrParse(enumValue, `Foo.Bar`, true);
+    testAntlrParse(enumValue, `Foo.BAR`, true);
+    testAntlrParse(enumValue, `Foo._B`, true);
+    testAntlrParse(enumValue, `Foo._b`, true);
+    testAntlrParse(enumValue, `_`, false);
   });
 
   test("Method Call", () => {
@@ -392,7 +399,11 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(methodCall, `yon(`, false);
     testAntlrParse(methodCall, `yon(a`, false);
     testAntlrParse(methodCall, `yon(a,`, false);
-    testAntlrParse(methodCall, `Foo()`, false);
+    testAntlrParse(methodCall, `Foo()`, true);
+    testAntlrParse(methodCall, `FOO()`, true);
+    testAntlrParse(methodCall, `_Foo()`, true);
+    testAntlrParse(methodCall, `_f()`, true);
+    testAntlrParse(methodCall, `_()`, false);
     testAntlrParse(methodCall, `foo[]`, false);
     testAntlrParse(
       methodCall,

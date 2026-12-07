@@ -227,7 +227,7 @@ public class PythonParser extends Parser {
 			setState(197);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==CLASS || _la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 8589959173L) != 0)) {
+			while (_la==CLASS || _la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 8589959197L) != 0)) {
 				{
 				{
 				setState(194);
@@ -311,7 +311,7 @@ public class PythonParser extends Parser {
 				setState(214); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-			} while ( _la==CLASS || _la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 8589959173L) != 0) );
+			} while ( _la==CLASS || _la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 8589959197L) != 0) );
 			}
 		}
 		catch (RecognitionException re) {
@@ -507,7 +507,7 @@ public class PythonParser extends Parser {
 			setState(241);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(238);
@@ -648,7 +648,7 @@ public class PythonParser extends Parser {
 			setState(261);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 20971521L) != 0)) {
+			if (((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 121634817L) != 0)) {
 				{
 				setState(260);
 				paramList();
@@ -678,7 +678,7 @@ public class PythonParser extends Parser {
 			setState(274);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(271);
@@ -835,7 +835,7 @@ public class PythonParser extends Parser {
 			setState(311);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028831399673857L) != 0)) {
+			while (((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028831500337153L) != 0)) {
 				{
 				{
 				setState(308);
@@ -993,7 +993,7 @@ public class PythonParser extends Parser {
 			setState(332);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 20971521L) != 0)) {
+			if (((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 121634817L) != 0)) {
 				{
 				setState(331);
 				paramList();
@@ -1023,7 +1023,7 @@ public class PythonParser extends Parser {
 			setState(345);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(342);
@@ -1323,7 +1323,7 @@ public class PythonParser extends Parser {
 			setState(406);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 8589959173L) != 0)) {
+			while (_la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 8589959197L) != 0)) {
 				{
 				{
 				setState(403);
@@ -1534,7 +1534,7 @@ public class PythonParser extends Parser {
 			setState(441);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while (_la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 12884926469L) != 0)) {
+			while (_la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 12884926493L) != 0)) {
 				{
 				{
 				setState(438);
@@ -1771,7 +1771,7 @@ public class PythonParser extends Parser {
 				setState(469); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & -7210113469838783428L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0) );
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & -7210113469838783428L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0) );
 			}
 		}
 		catch (RecognitionException re) {
@@ -2616,7 +2616,7 @@ public class PythonParser extends Parser {
 			setState(597);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(594);
@@ -2729,7 +2729,7 @@ public class PythonParser extends Parser {
 			setState(621);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(618);
@@ -3204,6 +3204,8 @@ public class PythonParser extends Parser {
 				break;
 			case NAME_STARTING_UNDERSCORE:
 			case NAME_STARTING_LC:
+			case NAME_ALL_CAPS:
+			case NAME_STARTING_UC:
 				enterOuterAlt(_localctx, 3);
 				{
 				setState(702);
@@ -3394,7 +3396,7 @@ public class PythonParser extends Parser {
 				setState(731); 
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-			} while ( _la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 4294991877L) != 0) );
+			} while ( _la==DEF || ((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 4294991901L) != 0) );
 			}
 		}
 		catch (RecognitionException re) {
@@ -3578,7 +3580,7 @@ public class PythonParser extends Parser {
 			setState(761);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(758);
@@ -3788,7 +3790,7 @@ public class PythonParser extends Parser {
 			setState(803);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(800);
@@ -3910,7 +3912,7 @@ public class PythonParser extends Parser {
 			setState(831);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908641980501L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & -7210122265931805648L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 36028908675534933L) != 0)) {
 				{
 				{
 				setState(828);
@@ -4157,6 +4159,8 @@ public class PythonParser extends Parser {
 	public static class StandardNameContext extends ParserRuleContext {
 		public TerminalNode NAME_STARTING_LC() { return getToken(PythonParser.NAME_STARTING_LC, 0); }
 		public TerminalNode NAME_STARTING_UNDERSCORE() { return getToken(PythonParser.NAME_STARTING_UNDERSCORE, 0); }
+		public TerminalNode NAME_STARTING_UC() { return getToken(PythonParser.NAME_STARTING_UC, 0); }
+		public TerminalNode NAME_ALL_CAPS() { return getToken(PythonParser.NAME_ALL_CAPS, 0); }
 		public StandardNameContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -4172,7 +4176,7 @@ public class PythonParser extends Parser {
 			{
 			setState(883);
 			_la = _input.LA(1);
-			if ( !(_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) ) {
+			if ( !(((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -4316,6 +4320,8 @@ public class PythonParser extends Parser {
 			switch (_input.LA(1)) {
 			case NAME_STARTING_UNDERSCORE:
 			case NAME_STARTING_LC:
+			case NAME_ALL_CAPS:
+			case NAME_STARTING_UC:
 				{
 				_localctx = new SimpleAssignableContext(_localctx);
 				_ctx = _localctx;
@@ -4770,6 +4776,7 @@ public class PythonParser extends Parser {
 			case MINUS:
 			case NAME_STARTING_UNDERSCORE:
 			case NAME_STARTING_LC:
+			case NAME_ALL_CAPS:
 			case NAME_STARTING_UC:
 			case LITERAL_BINARY:
 			case LITERAL_HEX:
@@ -5023,8 +5030,8 @@ public class PythonParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class EnumDefValueContext extends ParserRuleContext {
-		public IdentifierDefContext identifierDef() {
-			return getRuleContext(IdentifierDefContext.class,0);
+		public StandardNameContext standardName() {
+			return getRuleContext(StandardNameContext.class,0);
 		}
 		public TerminalNode SINGLE_EQUALS() { return getToken(PythonParser.SINGLE_EQUALS, 0); }
 		public LitIntContext litInt() {
@@ -5043,7 +5050,7 @@ public class PythonParser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(967);
-			identifierDef();
+			standardName();
 			setState(968);
 			match(SINGLE_EQUALS);
 			setState(969);
@@ -6752,7 +6759,7 @@ public class PythonParser extends Parser {
 			setState(1137);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & -6919780827454766976L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 8543801429L) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & -6919780827454766976L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 8577355861L) != 0)) {
 				{
 				setState(1136);
 				argList();
@@ -7047,7 +7054,7 @@ public class PythonParser extends Parser {
 			setState(1162);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & -6919780827454766976L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 8543801429L) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & -6919780827454766976L) != 0) || ((((_la - 73)) & ~0x3f) == 0 && ((1L << (_la - 73)) & 8577355861L) != 0)) {
 				{
 				setState(1161);
 				argList();
@@ -7096,6 +7103,8 @@ public class PythonParser extends Parser {
 			switch (_input.LA(1)) {
 			case NAME_STARTING_UNDERSCORE:
 			case NAME_STARTING_LC:
+			case NAME_ALL_CAPS:
+			case NAME_STARTING_UC:
 				{
 				setState(1166);
 				identifierDef();
@@ -7576,7 +7585,7 @@ public class PythonParser extends Parser {
 		"8:<>@BDFHJLNPRTVXZ\\^`bdfhjlnprtvxz|~\u0080\u0082\u0084\u0086\u0088\u008a"+
 		"\u008c\u008e\u0090\u0092\u0094\u0096\u0098\u009a\u009c\u009e\u00a0\u00a2"+
 		"\u00a4\u00a6\u00a8\u00aa\u00ac\u00ae\u00b0\u00b2\u00b4\u00b6\u00b8\u00ba"+
-		"\u00bc\u00be\u00c0\u0000\u0001\u0002\u0000__aa\u0536\u0000\u00c5\u0001"+
+		"\u00bc\u00be\u00c0\u0000\u0001\u0002\u0000__ac\u0536\u0000\u00c5\u0001"+
 		"\u0000\u0000\u0000\u0002\u00d4\u0001\u0000\u0000\u0000\u0004\u00e1\u0001"+
 		"\u0000\u0000\u0000\u0006\u00e4\u0001\u0000\u0000\u0000\b\u00fa\u0001\u0000"+
 		"\u0000\u0000\n\u00ff\u0001\u0000\u0000\u0000\f\u011d\u0001\u0000\u0000"+
@@ -8053,7 +8062,7 @@ public class PythonParser extends Parser {
 		"\u03c2\u03c0\u0001\u0000\u0000\u0000\u03c3\u03c6\u0001\u0000\u0000\u0000"+
 		"\u03c4\u03c2\u0001\u0000\u0000\u0000\u03c4\u03c5\u0001\u0000\u0000\u0000"+
 		"\u03c5u\u0001\u0000\u0000\u0000\u03c6\u03c4\u0001\u0000\u0000\u0000\u03c7"+
-		"\u03c8\u0003Z-\u0000\u03c8\u03c9\u0005J\u0000\u0000\u03c9\u03ca\u0003"+
+		"\u03c8\u0003X,\u0000\u03c8\u03c9\u0005J\u0000\u0000\u03c9\u03ca\u0003"+
 		"\u0084B\u0000\u03caw\u0001\u0000\u0000\u0000\u03cb\u03d0\u0003v;\u0000"+
 		"\u03cc\u03cd\u0005^\u0000\u0000\u03cd\u03cf\u0003v;\u0000\u03ce\u03cc"+
 		"\u0001\u0000\u0000\u0000\u03cf\u03d2\u0001\u0000\u0000\u0000\u03d0\u03ce"+

@@ -569,7 +569,7 @@ public class RefLangParser extends Parser {
 			setState(236);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) {
+			if (((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) {
 				{
 				setState(235);
 				paramList();
@@ -818,7 +818,7 @@ public class RefLangParser extends Parser {
 			setState(281);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) {
+			if (((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) {
 				{
 				setState(280);
 				paramList();
@@ -2700,6 +2700,8 @@ public class RefLangParser extends Parser {
 				break;
 			case NAME_STARTING_UNDERSCORE:
 			case NAME_STARTING_LC:
+			case NAME_ALL_CAPS:
+			case NAME_STARTING_UC:
 				enterOuterAlt(_localctx, 3);
 				{
 				setState(564);
@@ -2999,7 +3001,7 @@ public class RefLangParser extends Parser {
 			setState(599);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) {
+			if (((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) {
 				{
 				setState(598);
 				paramList();
@@ -3207,7 +3209,7 @@ public class RefLangParser extends Parser {
 			setState(640);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) {
+			if (((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) {
 				{
 				setState(639);
 				paramList();
@@ -3326,7 +3328,7 @@ public class RefLangParser extends Parser {
 			setState(667);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) {
+			if (((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) {
 				{
 				setState(666);
 				paramList();
@@ -3422,7 +3424,7 @@ public class RefLangParser extends Parser {
 			setState(689);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) {
+			if (((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) {
 				{
 				setState(688);
 				paramList();
@@ -3498,7 +3500,7 @@ public class RefLangParser extends Parser {
 			setState(704);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if (_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) {
+			if (((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) {
 				{
 				setState(703);
 				paramList();
@@ -3526,6 +3528,8 @@ public class RefLangParser extends Parser {
 	public static class StandardNameContext extends ParserRuleContext {
 		public TerminalNode NAME_STARTING_LC() { return getToken(RefLangParser.NAME_STARTING_LC, 0); }
 		public TerminalNode NAME_STARTING_UNDERSCORE() { return getToken(RefLangParser.NAME_STARTING_UNDERSCORE, 0); }
+		public TerminalNode NAME_STARTING_UC() { return getToken(RefLangParser.NAME_STARTING_UC, 0); }
+		public TerminalNode NAME_ALL_CAPS() { return getToken(RefLangParser.NAME_ALL_CAPS, 0); }
 		public StandardNameContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -3541,7 +3545,7 @@ public class RefLangParser extends Parser {
 			{
 			setState(709);
 			_la = _input.LA(1);
-			if ( !(_la==NAME_STARTING_UNDERSCORE || _la==NAME_STARTING_LC) ) {
+			if ( !(((((_la - 95)) & ~0x3f) == 0 && ((1L << (_la - 95)) & 29L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -3685,6 +3689,8 @@ public class RefLangParser extends Parser {
 			switch (_input.LA(1)) {
 			case NAME_STARTING_UNDERSCORE:
 			case NAME_STARTING_LC:
+			case NAME_ALL_CAPS:
+			case NAME_STARTING_UC:
 				{
 				_localctx = new SimpleAssignableContext(_localctx);
 				_ctx = _localctx;
@@ -4108,6 +4114,7 @@ public class RefLangParser extends Parser {
 			case MINUS:
 			case NAME_STARTING_UNDERSCORE:
 			case NAME_STARTING_LC:
+			case NAME_ALL_CAPS:
 			case NAME_STARTING_UC:
 			case LITERAL_BINARY:
 			case LITERAL_HEX:
@@ -5896,7 +5903,7 @@ public class RefLangParser extends Parser {
 			setState(932);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8052436134812197120L) != 0) || ((((_la - 65)) & ~0x3f) == 0 && ((1L << (_la - 65)) & 2187213164801L) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8052436134812197120L) != 0) || ((((_la - 65)) & ~0x3f) == 0 && ((1L << (_la - 65)) & 2195803099393L) != 0)) {
 				{
 				setState(931);
 				argList();
@@ -6192,7 +6199,7 @@ public class RefLangParser extends Parser {
 			setState(958);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8052436134812197120L) != 0) || ((((_la - 65)) & ~0x3f) == 0 && ((1L << (_la - 65)) & 2187213164801L) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8052436134812197120L) != 0) || ((((_la - 65)) & ~0x3f) == 0 && ((1L << (_la - 65)) & 2195803099393L) != 0)) {
 				{
 				setState(957);
 				argList();
@@ -6659,7 +6666,7 @@ public class RefLangParser extends Parser {
 		"\u0018\u001a\u001c\u001e \"$&(*,.02468:<>@BDFHJLNPRTVXZ\\^`bdfhjlnprt"+
 		"vxz|~\u0080\u0082\u0084\u0086\u0088\u008a\u008c\u008e\u0090\u0092\u0094"+
 		"\u0096\u0098\u009a\u009c\u009e\u00a0\u00a2\u00a4\u00a6\u00a8\u00aa\u00ac"+
-		"\u00ae\u00b0\u00b2\u00b4\u00b6\u0000\u0001\u0002\u0000__aa\u0443\u0000"+
+		"\u00ae\u00b0\u00b2\u00b4\u00b6\u0000\u0001\u0002\u0000__ac\u0443\u0000"+
 		"\u00bb\u0001\u0000\u0000\u0000\u0002\u00c7\u0001\u0000\u0000\u0000\u0004"+
 		"\u00d4\u0001\u0000\u0000\u0000\u0006\u00d7\u0001\u0000\u0000\u0000\b\u00e6"+
 		"\u0001\u0000\u0000\u0000\n\u00fe\u0001\u0000\u0000\u0000\f\u0110\u0001"+

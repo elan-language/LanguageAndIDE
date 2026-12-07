@@ -884,7 +884,7 @@ export class RefLangParser extends antlr.Parser {
         this.state = 236;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (_la === 95 || _la === 97) {
+        if (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0) {
           {
             this.state = 235;
             this.paramList();
@@ -1063,7 +1063,7 @@ export class RefLangParser extends antlr.Parser {
         this.state = 281;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (_la === 95 || _la === 97) {
+        if (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0) {
           {
             this.state = 280;
             this.paramList();
@@ -2411,6 +2411,8 @@ export class RefLangParser extends antlr.Parser {
           break;
         case RefLangParser.NAME_STARTING_UNDERSCORE:
         case RefLangParser.NAME_STARTING_LC:
+        case RefLangParser.NAME_ALL_CAPS:
+        case RefLangParser.NAME_STARTING_UC:
           this.enterOuterAlt(localContext, 3);
           {
             this.state = 564;
@@ -2615,7 +2617,7 @@ export class RefLangParser extends antlr.Parser {
         this.state = 599;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (_la === 95 || _la === 97) {
+        if (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0) {
           {
             this.state = 598;
             this.paramList();
@@ -2765,7 +2767,7 @@ export class RefLangParser extends antlr.Parser {
         this.state = 640;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (_la === 95 || _la === 97) {
+        if (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0) {
           {
             this.state = 639;
             this.paramList();
@@ -2857,7 +2859,7 @@ export class RefLangParser extends antlr.Parser {
         this.state = 667;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (_la === 95 || _la === 97) {
+        if (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0) {
           {
             this.state = 666;
             this.paramList();
@@ -2935,7 +2937,7 @@ export class RefLangParser extends antlr.Parser {
         this.state = 689;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (_la === 95 || _la === 97) {
+        if (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0) {
           {
             this.state = 688;
             this.paramList();
@@ -2991,7 +2993,7 @@ export class RefLangParser extends antlr.Parser {
         this.state = 704;
         this.errorHandler.sync(this);
         _la = this.tokenStream.LA(1);
-        if (_la === 95 || _la === 97) {
+        if (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0) {
           {
             this.state = 703;
             this.paramList();
@@ -3024,7 +3026,7 @@ export class RefLangParser extends antlr.Parser {
       {
         this.state = 709;
         _la = this.tokenStream.LA(1);
-        if (!(_la === 95 || _la === 97)) {
+        if (!(((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 29) !== 0)) {
           this.errorHandler.recoverInline(this);
         } else {
           this.errorHandler.reportMatch(this);
@@ -3108,6 +3110,8 @@ export class RefLangParser extends antlr.Parser {
         switch (this.tokenStream.LA(1)) {
           case RefLangParser.NAME_STARTING_UNDERSCORE:
           case RefLangParser.NAME_STARTING_LC:
+          case RefLangParser.NAME_ALL_CAPS:
+          case RefLangParser.NAME_STARTING_UC:
             {
               localContext = new SimpleAssignableContext(localContext);
               this.context = localContext;
@@ -3421,6 +3425,7 @@ export class RefLangParser extends antlr.Parser {
         case RefLangParser.MINUS:
         case RefLangParser.NAME_STARTING_UNDERSCORE:
         case RefLangParser.NAME_STARTING_LC:
+        case RefLangParser.NAME_ALL_CAPS:
         case RefLangParser.NAME_STARTING_UC:
         case RefLangParser.LITERAL_BINARY:
         case RefLangParser.LITERAL_HEX:
@@ -4625,7 +4630,7 @@ export class RefLangParser extends antlr.Parser {
         if (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 1073750272) !== 0) ||
           (((_la - 54) & ~0x1f) === 0 && ((1 << (_la - 54)) & 2189953471) !== 0) ||
-          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 2037) !== 0)
+          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 2045) !== 0)
         ) {
           {
             this.state = 931;
@@ -4815,7 +4820,7 @@ export class RefLangParser extends antlr.Parser {
         if (
           ((_la & ~0x1f) === 0 && ((1 << _la) & 1073750272) !== 0) ||
           (((_la - 54) & ~0x1f) === 0 && ((1 << (_la - 54)) & 2189953471) !== 0) ||
-          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 2037) !== 0)
+          (((_la - 95) & ~0x1f) === 0 && ((1 << (_la - 95)) & 2045) !== 0)
         ) {
           {
             this.state = 957;
@@ -5145,7 +5150,7 @@ export class RefLangParser extends antlr.Parser {
     54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100,
     102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138,
     140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176,
-    178, 180, 182, 0, 1, 2, 0, 95, 95, 97, 97, 1091, 0, 187, 1, 0, 0, 0, 2, 199, 1, 0, 0, 0, 4, 212,
+    178, 180, 182, 0, 1, 2, 0, 95, 95, 97, 99, 1091, 0, 187, 1, 0, 0, 0, 2, 199, 1, 0, 0, 0, 4, 212,
     1, 0, 0, 0, 6, 215, 1, 0, 0, 0, 8, 230, 1, 0, 0, 0, 10, 254, 1, 0, 0, 0, 12, 272, 1, 0, 0, 0,
     14, 275, 1, 0, 0, 0, 16, 296, 1, 0, 0, 0, 18, 306, 1, 0, 0, 0, 20, 314, 1, 0, 0, 0, 22, 338, 1,
     0, 0, 0, 24, 341, 1, 0, 0, 0, 26, 367, 1, 0, 0, 0, 28, 370, 1, 0, 0, 0, 30, 375, 1, 0, 0, 0, 32,
@@ -7690,6 +7695,12 @@ export class StandardNameContext extends antlr.ParserRuleContext {
   }
   public NAME_STARTING_UNDERSCORE(): antlr.TerminalNode | null {
     return this.getToken(RefLangParser.NAME_STARTING_UNDERSCORE, 0);
+  }
+  public NAME_STARTING_UC(): antlr.TerminalNode | null {
+    return this.getToken(RefLangParser.NAME_STARTING_UC, 0);
+  }
+  public NAME_ALL_CAPS(): antlr.TerminalNode | null {
+    return this.getToken(RefLangParser.NAME_ALL_CAPS, 0);
   }
   public override get ruleIndex(): number {
     return RefLangParser.RULE_standardName;

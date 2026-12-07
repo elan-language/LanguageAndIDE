@@ -221,10 +221,9 @@ abstractProcedure:
 // END Frames
 
 // START Fields
-standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
+standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE  | NAME_STARTING_UC | NAME_ALL_CAPS;
 identifierDef: standardName;
 identifierUse: standardName;
-
 
 assignable:
     identifierUse                     # simpleAssignable
@@ -253,7 +252,7 @@ memberParamList: THIS_INSTANCE COLON type (COMMA paramList)?;
 identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
-enumDefValue: identifierDef SINGLE_EQUALS litInt;
+enumDefValue: standardName SINGLE_EQUALS litInt;
 enumList: enumDefValue (NL enumDefValue)*;
 
 type: typeTuple | typeName | typeGeneric | typeFunc;
