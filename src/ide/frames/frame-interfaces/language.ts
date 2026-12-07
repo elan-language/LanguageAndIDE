@@ -43,4 +43,6 @@ export interface Language {
   mapTerminal(term: string): TerminalSymbol;
 
   mapTerminalSymbol(termSymbol: TerminalSymbol): string;
+
+  defaultAbstractSuperclass: string;
 }

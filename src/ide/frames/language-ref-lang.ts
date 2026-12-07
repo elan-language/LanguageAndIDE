@@ -15,7 +15,6 @@ import { Language } from "./frame-interfaces/language";
 import { MemberFrame } from "./frame-interfaces/member-frame";
 import { FrameType } from "./frame-type";
 import { AbstractClass } from "./globals/abstract-class";
-import { ClassFrame } from "./globals/class-frame";
 import { ConcreteClass } from "./globals/concrete-class";
 import { ConstantGlobal } from "./globals/constant-global";
 import { Enum } from "./globals/enum";
@@ -124,15 +123,15 @@ export class LanguageRefLang extends LanguageAbstract {
   }
 
   ghost(frame: Frame) {
-    return frame.isGhostedExplicitly() ? `ghosted ` : ``;
+    return frame.isGhostedExplicitly() ? `${this.GHOSTED} ` : ``;
   }
 
   renderTopAsHtml(frame: Frame): string {
     let html = `Html not specified for this frame`;
     if (frame instanceof AbstractClass) {
-      html = `<el-kw>abstract class </el-kw>${frame.name.renderAsHtml()}${this.inheritsFromTextAsHtml(frame.inheritance)}`;
+      html = `<el-kw>abstract class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}`;
     } else if (frame instanceof ConcreteClass) {
-      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritsFromTextAsHtml(frame.inheritance)}`;
+      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}`;
     } else if (frame instanceof Constructor) {
       html = `<el-kw>constructor</el-kw>(${frame.params.renderAsHtml()})`;
     } else if (frame instanceof CatchClause) {
@@ -172,9 +171,9 @@ export class LanguageRefLang extends LanguageAbstract {
   renderTopAsSource(frame: Frame): string {
     let source = `Source not specified for this frame`;
     if (frame instanceof AbstractClass) {
-      source = `${this.ghost(frame)}abstract class ${frame.name.renderAsSource()}${this.inheritsFromTextAsSource(frame.inheritance)}`;
+      source = `${this.ghost(frame)}abstract class ${frame.name.renderAsSource()}${this.inheritanceClauseAsSource(frame.inheritance)}`;
     } else if (frame instanceof ConcreteClass) {
-      source = `${this.ghost(frame)}class ${frame.name.renderAsSource()}${this.inheritsFromTextAsSource(frame.inheritance)}`;
+      source = `${this.ghost(frame)}class ${frame.name.renderAsSource()}${this.inheritanceClauseAsSource(frame.inheritance)}`;
     } else if (frame instanceof Constructor) {
       source = `${this.ghost(frame)}constructor(${frame.params.renderAsSource()})`;
     } else if (frame instanceof CatchClause) {
@@ -211,15 +210,27 @@ export class LanguageRefLang extends LanguageAbstract {
     return source;
   }
 
-  inheritsFromTextAsHtml(field: FieldImpl): string {
-    const frame = field.getHolder() as ClassFrame;
-    return frame.doesInherit() ? ` <el-kw>inherits</el-kw> ${field.renderAsHtml()}` : ``;
+  inheritanceClauseAsSource(field: FieldImpl): string {
+    let result = "";
+    if (field.text === "") {
+      result = `${field.renderAsSource()}`;
+    } else {
+      result = ` inherits ${field.renderAsSource()}`;
+    }
+    return result;
   }
 
-  inheritsFromTextAsSource(field: FieldImpl): string {
-    const frame = field.getHolder() as ClassFrame;
-    return frame.doesInherit() ? ` inherits ${field.renderAsSource()}` : ``;
+  inheritanceClauseAsHtml(field: FieldImpl): string {
+    let result = "";
+    if (field.text === "") {
+      result = `${field.renderAsHtml()}`;
+    } else {
+      result = ` <el-kw>inherits</el-kw> ${field.renderAsHtml()}`;
+    }
+    return result;
   }
+
+  defaultAbstractSuperclass: string = "";
 
   renderBottomAsHtml(frame: Frame): string {
     const source = this.renderBottomAsSource(frame);
@@ -250,8 +261,6 @@ export class LanguageRefLang extends LanguageAbstract {
   postProcessHtml(html: string): string {
     return html;
   }
-
-  GHOSTED = "[ghosted]";
 
   OVERRIDES = "";
   IMPLEMENTS = "";

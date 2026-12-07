@@ -17,6 +17,10 @@ export class ElseIfClause extends Clause {
     this.condition.setPlaceholder("<i>condition</i>");
   }
 
+  override isGhostable(): boolean {
+    return false;
+  }
+
   insertPeerSelector(before: boolean): void {
     //Not strictly a peer selector - inserts either a child of itself or child of predecessor
     const parent = this.getParent();

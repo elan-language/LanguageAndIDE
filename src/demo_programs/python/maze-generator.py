@@ -1,8 +1,8 @@
-# ffff Python with Elan 3.0.0-alpha valid
+# 1be888a2e8babe8630ad85d4b6aa3088c06a818ee84ff65cc5b56fefb52deb13 Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   blocks = BlockGraphics() # variable definition
-  blocks.colourAll(black) # procedure call
+  blocks.colourAll(black)
   blocks = createStart(blocks) # assignment
   for i in range(0, displayWidth + 1):
     x = randint(0, 39) # variable definition
@@ -11,18 +11,18 @@ def main() -> None:
     existing = getValue(p, blocks) # variable definition
     setTo = (random() + 0.7).floor() # variable definition
     if okToSet(p, setTo, blocks):
-      colour = if_(setTo == 1, white, black) # variable definition
-      blocks.put(p.x, p.y, colour) # procedure call
+      colour = white if setTo == 1 else black # variable definition
+      blocks.put(p.x, p.y, colour)
     # end if
   # end for
-  displayBlockGraphics(blocks) # procedure call
-  name = input("File name to save: ") # input statement
+  displayBlockGraphics(blocks)
+  name = input("File name to save: ") # variable definition
   if not name.equals("x"):
-    saveAsFile(name, blocks) # procedure call
+    saveAsFile(name, blocks)
   # end if
 # end main
 
-displayWidth = 150 # constant
+displayWidth = 150
 
 def saveAsFile(name: str, b: BlockGraphics) -> None: # procedure
   file = createFileForWriting(name) # variable definition
@@ -30,12 +30,12 @@ def saveAsFile(name: str, b: BlockGraphics) -> None: # procedure
     line = "" # variable definition
     for col in range(0, 40):
       colour = b.get(col, row) # variable definition
-      symbol = if_(colour == white, " ", "X") # variable definition
+      symbol = " " if colour == white else "X" # variable definition
       line = line + symbol # assignment
     # end for
-    file.writeLine(line) # procedure call
+    file.writeLine(line)
   # end for
-  file.saveAndClose() # procedure call
+  file.saveAndClose()
 # end procedure
 
 def createStart(b: BlockGraphics) -> BlockGraphics: # function
@@ -63,7 +63,7 @@ def addRectangle(b: BlockGraphics, startX: int, startY: int, width: int, depth: 
 # colour: 0 for black, 1 for white
 
 def okToSet(p: Point, colour: int, g: BlockGraphics) -> bool: # function
-  n = p.neighbouringPoints().map(lambda p: getValue(p, g)) # variable definition
+  n = p.neighbouringPoints().map(lambda p : getValue(p, g)) # variable definition
   q1 = isValidQuadrant(n[0] + n[1]*2 + colour*4 + n[3]*8) # variable definition
   q2 = isValidQuadrant(n[1] + n[2]*2 + n[4]*4 + colour*8) # variable definition
   q3 = isValidQuadrant(colour + n[4]*2 + n[7]*4 + n[6]*8) # variable definition
@@ -75,17 +75,17 @@ def getValue(p: Point, b: BlockGraphics) -> int: # function
   result = 0 # variable definition
   if (p.x > -1) and (p.x < 40) and (p.y > -1) and (p.y < 30):
     colour = b.get(p.x, p.y) # variable definition
-    result = if_(colour == black, 0, 1) # assignment
+    result = 0 if colour == black else 1 # assignment
   # end if
   return result
 # end function
 
 def flip01(v: int) -> int: # function
-  return if_(v == 0, 1, 0)
+  return 1 if v == 0 else 0
 # end function
 
 class Test_flip01(unittest.TestCase):
- def test_flip01(self) -> None:
+ def test_flip01(self: Test_flip01) -> None:
   self.assertEqual(flip01(0), 1)
   self.assertEqual(flip01(1), 0)
 # end test
@@ -95,7 +95,7 @@ def isValidQuadrant(q: int) -> bool: # function
 # end function
 
 class Test_isValidQuadrant(unittest.TestCase):
- def test_isValidQuadrant(self) -> None:
+ def test_isValidQuadrant(self: Test_isValidQuadrant) -> None:
   self.assertEqual(isValidQuadrant(0), False)
   self.assertEqual(isValidQuadrant(1), True)
   self.assertEqual(isValidQuadrant(2), True)
@@ -114,32 +114,31 @@ class Test_isValidQuadrant(unittest.TestCase):
   self.assertEqual(isValidQuadrant(15), False)
 # end test
 
-class Point: # concrete class
-
+class Point :
   def __init__(self: Point, x: int, y: int) -> None:
     self.x = x # assignment
     self.y = y # assignment
   # end constructor
 
-  x: int # property
+  x: int
 
-  y: int # property
+  y: int
 
-  def toString(self: Point) -> str: # function method
+  def toString(self: Point) -> str:
     return f"Point at {self.x}, {self.y}"
-  # end function method
+  # end function
 
   # Returns the 8 theoretically-neighbouring points, whether or not within bounds
-  def neighbouringPoints(self: Point) -> list[Point]: # function method
+  def neighbouringPoints(self: Point) -> list[Point]:
     x = self.x # variable definition
     y = self.y # variable definition
     return [Point(x - 1, y - 1), Point(x, y - 1), Point(x + 1, y - 1), Point(x - 1, y), Point(x + 1, y), Point(x - 1, y + 1), Point(x, y + 1), Point(x + 1, y + 1)]
-  # end function method
+  # end function
 
 # end class
 
 class Test_neighbouringPoints(unittest.TestCase):
- def test_neighbouringPoints(self) -> None:
+ def test_neighbouringPoints(self: Test_neighbouringPoints) -> None:
   p = Point(0, 0) # variable definition
   n = p.neighbouringPoints() # variable definition
   expected = [Point(-1, -1), Point(0, -1), Point(1, -1), Point(-1, 0), Point(1, 0), Point(-1, 1), Point(0, 1), Point(1, 1)] # variable definition

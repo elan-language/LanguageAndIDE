@@ -1,4 +1,4 @@
-# 76e3a0271024c7ca6b8bd64d8f9018f2b50948fdbecdf51b057471aaca4395d3 Python with Elan 3.0.0-alpha valid
+# 1be781f4ff7921b4f654abb3880a197d80924163c5afe5f4536a9270175a9029 Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   game = Game(1000) # variable definition
@@ -233,8 +233,8 @@ class Test_htmlForSpot(unittest.TestCase):
   self.assertEqual(htmlForSpot("u", "10"), "<div class='u'>10</div>")
 # end test
 
-class Game:
-  def __init__(self: <el-type>Game</el-type>, dealerStartPoints: int) -> None:
+class Game :
+  def __init__(self: Game, dealerStartPoints: int) -> None:
     self.dealer = Dealer(dealerStartPoints) # assignment
     self.players = list[Player]() # assignment
     self.message = "" # assignment
@@ -246,11 +246,11 @@ class Game:
 
   message: str
 
-  def with_players(self: <el-type>Game</el-type>, players: list[Player]) -> Game:
+  def with_players(self: Game, players: list[Player]) -> Game:
     return copyWith(self, "players", players)
   # end function
 
-  def newRound(self: <el-type>Game</el-type>, ) -> None:
+  def newRound(self: Game) -> None:
     dealer = self.dealer # variable definition
     dealer.newHand()
     for player in self.players:
@@ -258,39 +258,39 @@ class Game:
     # end for
   # end procedure
 
-  def updatePoints(self: <el-type>Game</el-type>, ) -> None:
+  def updatePoints(self: Game) -> None:
     for player in self.players:
       player.determineOutcomeAndUpdatePoints(self.dealer)
     # end for
   # end procedure
 
-  def addPlayer(self: <el-type>Game</el-type>, player: Player) -> None:
+  def addPlayer(self: Game, player: Player) -> None:
     players = self.players # variable definition
     players.append(player)
   # end procedure
 
-  def setMessage(self: <el-type>Game</el-type>, message: str) -> None:
+  def setMessage(self: Game, message: str) -> None:
     self.message = message # assignment
   # end procedure
 
-  def toString(self: <el-type>Game</el-type>, ) -> str:
+  def toString(self: Game) -> str:
     return "a Game"
   # end function
 
 # end class
 
-class Card:
-  def __init__(self: <el-type>Card</el-type>, rank: str, suit: Suit, facedown: bool) -> None:
+class Card :
+  def __init__(self: Card, rank: str, suit: Suit, facedown: bool) -> None:
     self.rank = rank # assignment
     self.suit = suit # assignment
     self.faceDown = facedown # assignment
   # end constructor
 
-  def turnFaceUp(self: <el-type>Card</el-type>, ) -> None:
+  def turnFaceUp(self: Card) -> None:
     self.faceDown = False # assignment
   # end procedure
 
-  def turnFaceDown(self: <el-type>Card</el-type>, ) -> None:
+  def turnFaceDown(self: Card) -> None:
     self.faceDown = True # assignment
   # end procedure
 
@@ -300,13 +300,13 @@ class Card:
 
   faceDown: bool
 
-  def toString(self: <el-type>Card</el-type>, ) -> str:
+  def toString(self: Card) -> str:
     return f"{self.rank}{symbolForSuit(self.suit)}"
   # end function
 
 # end class
 
-class Player:
+class Player(ABC):
   name: str
 
   points: int
@@ -321,13 +321,13 @@ class Player:
 
   hasTurn: bool
 
-  def startTurn(self: <el-type>Player</el-type>, ) -> None:
+  def startTurn(self: Player) -> None:
     if self.status == Status.active:
       self.hasTurn = True # assignment
     # end if
   # end procedure
 
-  def determineOutcomeAndUpdatePoints(self: <el-type>Player</el-type>, dealer: Dealer) -> None:
+  def determineOutcomeAndUpdatePoints(self: Player, dealer: Dealer) -> None:
     playerOutcome = determinePlayerOutcome(dealer, self) # variable definition
     if playerOutcome == Outcome.winDouble:
       self.changePointsBy(2)
@@ -341,7 +341,7 @@ class Player:
     # end if
   # end procedure
 
-  def evaluateStatus(self: <el-type>Player</el-type>, newCard: Card) -> None:
+  def evaluateStatus(self: Player, newCard: Card) -> None:
     if (self.cardCount() == 2) and (self.handTotal == 21):
       self.status = Status.blackjack # assignment
     elif (self.handTotal > 21) and (self.softAce):
@@ -357,12 +357,12 @@ class Player:
     # end if
   # end procedure
 
-  def stand(self: <el-type>Player</el-type>, ) -> None:
+  def stand(self: Player) -> None:
     self.status = Status.standing # assignment
     self.hasTurn = False # assignment
   # end procedure
 
-  def draw(self: <el-type>Player</el-type>, ) -> None:
+  def draw(self: Player) -> None:
     newCard = dealCard(random()) # variable definition
     cards = self.cards # variable definition
     cards.append(newCard)
@@ -374,7 +374,7 @@ class Player:
     self.evaluateStatus(newCard)
   # end procedure
 
-  def addAce(self: <el-type>Player</el-type>, ) -> None:
+  def addAce(self: Player) -> None:
     if self.softAce:
       self.handTotal = self.handTotal + 1 # assignment
     else:
@@ -383,19 +383,19 @@ class Player:
     # end if
   # end procedure
 
-  def cardCount(self: <el-type>Player</el-type>, ) -> int:
+  def cardCount(self: Player) -> int:
     return self.cards.length()
   # end function
 
-  def changePointsBy(self: <el-type>Player</el-type>, amount: int) -> None:
+  def changePointsBy(self: Player, amount: int) -> None:
     self.points = self.points + amount # assignment
   # end procedure
 
   @abstractmethod
-  def newHand() -> None
+  def newHand(self: Player) -> None
     pass
 
-  def newHandHelper(self: <el-type>Player</el-type>, ) -> None:
+  def newHandHelper(self: Player) -> None:
     self.hasTurn = False # assignment
     self.softAce = False # assignment
     self.cards = list[Card]() # assignment
@@ -406,10 +406,10 @@ class Player:
   # end procedure
 
   @abstractmethod
-  def getMessage() -> str:
+  def getMessage(self: Player) -> str:
     pass
 
-  def getMessageHelper(self: <el-type>Player</el-type>, ) -> str:
+  def getMessageHelper(self: Player) -> str:
     msg = "" # variable definition
     status = self.status # variable definition
     if self.hasTurn:
@@ -425,39 +425,44 @@ class Player:
   # end function
 
   @abstractmethod
-  def nextAction(dealerFaceCard: Card) -> None
+  def nextAction(self: Player, dealerFaceCard: Card) -> None
     pass
 
 # end class
 
 class Dealer(Player):
-  def __init__(self: <el-type>Dealer</el-type>, startingPoints: int) -> None:
+  def __init__(self: Dealer, startingPoints: int) -> None:
     self.name = "Dealer" # assignment
     self.points = startingPoints # assignment
     self.cards = list[Card]() # assignment
     self.faceCard = Card("2", Suit.clubs, True) # assignment
+    self.hasPlayed = False # assignment
+    self.handTotal = 0 # assignment
+    self.softAce = False # assignment
+    self.status = Status.active # assignment
+    self.hasTurn = False # assignment
   # end constructor
 
   faceCard: Card
 
   hasPlayed: bool
 
-  def with_status(self: <el-type>Dealer</el-type>, status: Status) -> Dealer:
+  def with_status(self: Dealer, status: Status) -> Dealer:
     return copyWith(self, "status", status)
   # end function
 
-  def with_handTotal(self: <el-type>Dealer</el-type>, handTotal: int) -> Dealer:
+  def with_handTotal(self: Dealer, handTotal: int) -> Dealer:
     return copyWith(self, "handTotal", handTotal)
   # end function
 
-  def play(self: <el-type>Dealer</el-type>, ) -> None:
+  def play(self: Dealer) -> None:
     self.startTurn()
     hiddenCard = self.cards[1] # variable definition
     hiddenCard.turnFaceUp()
     self.hasPlayed = True # assignment
   # end procedure
 
-  def newHand(self: <el-type>Dealer</el-type>, ) -> None:
+  def newHand(self: Dealer) -> None:
     self.hasPlayed = False # assignment
     self.newHandHelper()
     self.faceCard = self.cards[0] # assignment
@@ -465,7 +470,7 @@ class Dealer(Player):
     hiddenCard.turnFaceDown()
   # end procedure
 
-  def nextAction(self: <el-type>Dealer</el-type>, faceCard: Card) -> None:
+  def nextAction(self: Dealer, faceCard: Card) -> None:
     if self.handTotal < 17:
       self.draw()
     else:
@@ -473,7 +478,7 @@ class Dealer(Player):
     # end if
   # end procedure
 
-  def getMessage(self: <el-type>Dealer</el-type>, ) -> str:
+  def getMessage(self: Dealer) -> str:
     msg = "" # variable definition
     if self.hasPlayed:
       msg = self.getMessageHelper() + f" - hand total: {self.handTotal}" # assignment
@@ -481,36 +486,40 @@ class Dealer(Player):
     return msg
   # end function
 
-  def toString(self: <el-type>Dealer</el-type>, ) -> str:
+  def toString(self: Dealer) -> str:
     return "the Dealer"
   # end function
 
 # end class
 
 class HumanPlayer(Player):
-  def __init__(self: <el-type>HumanPlayer</el-type>, name: str, startingPoints: int) -> None:
+  def __init__(self: HumanPlayer, name: str, startingPoints: int) -> None:
     self.name = name # assignment
     self.points = startingPoints # assignment
     self.cards = list[Card]() # assignment
+    self.handTotal = 0 # assignment
+    self.softAce = False # assignment
+    self.status = Status.active # assignment
+    self.hasTurn = False # assignment
   # end constructor
 
-  def with_status(self: <el-type>HumanPlayer</el-type>, status: Status) -> HumanPlayer:
+  def with_status(self: HumanPlayer, status: Status) -> HumanPlayer:
     return copyWith(self, "status", status)
   # end function
 
-  def with_handTotal(self: <el-type>HumanPlayer</el-type>, handTotal: int) -> HumanPlayer:
+  def with_handTotal(self: HumanPlayer, handTotal: int) -> HumanPlayer:
     return copyWith(self, "handTotal", handTotal)
   # end function
 
-  def with_cards(self: <el-type>HumanPlayer</el-type>, cards: list[Card]) -> HumanPlayer:
+  def with_cards(self: HumanPlayer, cards: list[Card]) -> HumanPlayer:
     return copyWith(self, "cards", cards)
   # end function
 
-  def newHand(self: <el-type>HumanPlayer</el-type>, ) -> None:
+  def newHand(self: HumanPlayer) -> None:
     self.newHandHelper()
   # end procedure
 
-  def nextAction(self: <el-type>HumanPlayer</el-type>, dealerFaceCard: Card) -> None:
+  def nextAction(self: HumanPlayer, dealerFaceCard: Card) -> None:
     key = "" # variable definition
     clearKeyBuffer()
     while key.equals(""):
@@ -525,7 +534,7 @@ class HumanPlayer(Player):
     # end while
   # end procedure
 
-  def getMessage(self: <el-type>HumanPlayer</el-type>, ) -> str:
+  def getMessage(self: HumanPlayer) -> str:
     msg = self.getMessageHelper() + f"- hand total: {self.handTotal}" # variable definition
     if self.hasTurn:
       msg = msg + " - press 'd' to draw, 's' to stand" # assignment
@@ -533,7 +542,7 @@ class HumanPlayer(Player):
     return msg
   # end function
 
-  def toString(self: <el-type>HumanPlayer</el-type>, ) -> str:
+  def toString(self: HumanPlayer) -> str:
     return f"Player: {self.name}"
   # end function
 

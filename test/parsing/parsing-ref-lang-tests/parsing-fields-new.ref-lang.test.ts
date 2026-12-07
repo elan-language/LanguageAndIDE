@@ -29,11 +29,10 @@ import { ProcedureCall } from "../../../src/ide/frames/statements/procedureCall"
 import { ThrowStatement } from "../../../src/ide/frames/statements/throw-statement";
 
 import { fileImplFor, testFieldParse } from "../../testHelpers";
-import { AssertStatement } from "../../../src/ide/frames/statements/assert-statement";
 
 const refLang: Language = LanguageRefLang.Instance;
 
-suite("Parsing Field Fields (New) RefLang", () => {
+suite("Parsing Fields (New) RefLang", () => {
   test("ArgList", () => {
     const field = new FieldImpl(new Assignment(fileImplFor(refLang)), argListFieldSpec);
     testFieldParse(
@@ -88,6 +87,7 @@ suite("Parsing Field Fields (New) RefLang", () => {
       '<el-field id="elan_ident4" class="ok" tabindex="-1"><el-txt><el-method>test_a</el-method></el-txt><el-place>test_name</el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
     testFieldParse(field, "a", false, "mismatched input 'a' expecting NAME_STARTING_TEST_");
+    testFieldParse(field, "test_", false, "mismatched input 'test_' expecting NAME_STARTING_TEST_");
   });
   test("ExceptionType", () => {
     const field = new FieldImpl(new CatchClause(fileImplFor(refLang)), exceptionTypeFieldSpec);
@@ -160,7 +160,7 @@ suite("Parsing Field Fields (New) RefLang", () => {
       field,
       "Bar",
       true,
-      '<el-field id="elan_text4" class="optional ok" tabindex="-1"><el-txt><el-type>Bar</el-type></el-txt><el-place><i>inheritance</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#InheritsFromField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
+      '<el-field id="elan_text4" class="optional ok" tabindex="-1"><el-txt><el-type>Bar</el-type></el-txt><el-place> <i>inheritance</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#InheritsFromField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
       "Bar",
     );
     testFieldParse(field, "inherits Bar", false, "");

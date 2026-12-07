@@ -1,4 +1,4 @@
-# c65daf398999bc3434bee71e263b1772fa536fab5a99135dd0eaf23e88fbc868 Python with Elan 3.0.0-alpha valid
+# 4002cba96b53741b36f63a6d0918a05a9e51ccccd6a7120da29946d356161357 Python with Elan 3.0.0-alpha valid
 
 width = 40
 
@@ -16,12 +16,13 @@ def main() -> None:
   print(f"Game Over! Score: {game.score()}")
 # end main
 
-class Game:
-  def __init__(self: <el-type>Game</el-type>, ) -> None:
+class Game :
+  def __init__(self: Game) -> None:
     self.snake = Snake(620) # assignment
     self.currentDir = "d" # assignment
     self.newAppleNeeded = True # assignment
     self.isOn = True # assignment
+    self.apple = -1 # assignment
   # end constructor
 
   snake: Snake # private
@@ -34,14 +35,14 @@ class Game:
 
   isOn: bool
 
-  def newAppleIfNeeded(self: <el-type>Game</el-type>, ) -> None:
+  def newAppleIfNeeded(self: Game) -> None:
     while self.newAppleNeeded or self.snake.bodyCovers(self.apple):
       self.apple = randint(0, width*height - 1) # assignment
       self.newAppleNeeded = False # assignment
     # end while
   # end procedure
 
-  def clockTick(self: <el-type>Game</el-type>, key: str) -> None:
+  def clockTick(self: Game, key: str) -> None:
     self.newAppleIfNeeded()
     self.setDirectionIfKeyPress(key)
     #  TODO 3502
@@ -57,33 +58,34 @@ class Game:
     # end if
   # end procedure
 
-  def updateBlocks(self: <el-type>Game</el-type>, blocks: BlockGraphics) -> None:
+  def updateBlocks(self: Game, blocks: BlockGraphics) -> None:
     #  TODO 3502
     snake = self.snake # variable definition
     snake.addToBlocks(blocks)
     blocks.putBlockNo(self.apple, red)
   # end procedure
 
-  def setDirectionIfKeyPress(self: <el-type>Game</el-type>, key: str) -> None:
+  def setDirectionIfKeyPress(self: Game, key: str) -> None:
     if not key.equals("") and "wasd".contains(key):
       self.currentDir = key # assignment
     # end if
   # end procedure
 
-  def score(self: <el-type>Game</el-type>, ) -> int:
-    return self.snake.length() - 1
+  def score(self: Game) -> int:
+    return self.snake.length() - 2
   # end function
 
-  def toString(self: <el-type>Game</el-type>, ) -> str:
+  def toString(self: Game) -> str:
     return "undefined"
   # end function
 
 # end class
 
-class Snake:
-  def __init__(self: <el-type>Snake</el-type>, head: int) -> None:
+class Snake :
+  def __init__(self: Snake, head: int) -> None:
     self.head = head # assignment
     self.body = [self.head - 1, self.head] # assignment
+    self.dead = False # assignment
   # end constructor
 
   head: int
@@ -92,7 +94,7 @@ class Snake:
 
   dead: bool
 
-  def moveHead(self: <el-type>Snake</el-type>, dir: str) -> None:
+  def moveHead(self: Snake, dir: str) -> None:
     newCol = self.head % width # variable definition
     newRow = divAsInt(self.head, width) # variable definition
     if dir.equals("w"):
@@ -117,27 +119,27 @@ class Snake:
     # end if
   # end procedure
 
-  def moveTail(self: <el-type>Snake</el-type>, ) -> None:
+  def moveTail(self: Snake) -> None:
     # 3502
     body = self.body # variable definition
     body.removeAt(0)
   # end procedure
 
-  def addToBlocks(self: <el-type>Snake</el-type>, blocks: BlockGraphics) -> None:
+  def addToBlocks(self: Snake, blocks: BlockGraphics) -> None:
     for block in self.body:
       blocks.putBlockNo(block, green)
     # end for
   # end procedure
 
-  def bodyCovers(self: <el-type>Snake</el-type>, sq: int) -> bool:
+  def bodyCovers(self: Snake, sq: int) -> bool:
     return self.body.contains(sq)
   # end function
 
-  def length(self: <el-type>Snake</el-type>, ) -> int:
+  def length(self: Snake) -> int:
     return self.body.length()
   # end function
 
-  def toString(self: <el-type>Snake</el-type>, ) -> str:
+  def toString(self: Snake) -> str:
     return f"a Snake"
   # end function
 

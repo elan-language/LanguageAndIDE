@@ -145,7 +145,7 @@ catchClause:
 
 throwStatement: GHOSTED? THROW typeName errorMessage NL;
 
-errorMessage: litString | identifierUse;
+errorMessage: litString | interpolatedString | identifierUse;
 
 assert:
     GHOSTED? ASSERT assertActual EVALUATES TO assertExpected NL

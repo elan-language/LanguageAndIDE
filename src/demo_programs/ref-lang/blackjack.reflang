@@ -1,4 +1,4 @@
-# 96d06aa7b1fa55dbd1f6c8462fffd1d403773b60f8ed32f9b29cd5f0297b4169 RefLang with Elan 3.0.0-alpha valid
+# 0246d18c452eea862a3220e3b6d2b9c2105b211401e8e618160f45b8d8b06fa1 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable game set to new Game(1000)
@@ -423,6 +423,11 @@ class Dealer inherits Player
     assign this.points to startingPoints
     assign this.cards to new List<of Card>()
     assign this.faceCard to new Card("2", Suit.clubs, true)
+    assign this.hasPlayed to false
+    assign this.handTotal to 0
+    assign this.softAce to false
+    assign this.status to Status.active
+    assign this.hasTurn to false
   end constructor
 
   property faceCard as Card
@@ -479,6 +484,10 @@ class HumanPlayer inherits Player
     assign this.name to name
     assign this.points to startingPoints
     assign this.cards to new List<of Card>()
+    assign this.handTotal to 0
+    assign this.softAce to false
+    assign this.status to Status.active
+    assign this.hasTurn to false
   end constructor
 
   function with_status(status as Status) returns HumanPlayer

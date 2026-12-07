@@ -7,6 +7,9 @@ import { FrameWithStatements } from "../frame-with-statements";
 export class ElseClause extends Clause {
   frameType: FrameType = FrameType.elseClause;
 
+  override isGhostable(): boolean {
+    return false;
+  }
   override isMovable(): boolean {
     return false;
   }

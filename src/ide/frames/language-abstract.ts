@@ -165,4 +165,6 @@ export abstract class LanguageAbstract implements Language {
   }
 
   GHOSTED = "[ghosted]";
+
+  abstract defaultAbstractSuperclass: string;
 }

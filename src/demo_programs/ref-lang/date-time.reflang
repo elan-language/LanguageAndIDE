@@ -1,9 +1,9 @@
-# 4fc7e6b4d66041147c18952f9f4179c6562bfb6553367552cfe2b2f419d4ac2f RefLang with Elan 3.0.0-alpha valid
+# 9436a356e57ae786c58c2a22dd6ce36fe4aee210540e0b7c7b74ca3e0f9eebc4 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable quit set to false
   while not quit
-    variable reply set to inputString("t - for time now, q - to quit, or an integer value to convert")
+    variable reply set to input("t - for time now, q - to quit, or an integer value to convert")
     if reply.upperCase().equals("Q") then
       assign quit to true
     elif reply.upperCase().equals("T") then
@@ -17,6 +17,7 @@ main
           call print(getDate(td))
         end if
       catch e as ElanRuntimeError
+
       end try
     end if
   end while
@@ -130,6 +131,7 @@ function startDaysList(year as Int, startDays as List<of Int>) returns List<of I
 end function
 
 # Unix epoch is 1970.01.01 00:00:00 Thursday
+
 constant unixYear set to 1970
 
 constant unixWeekday set to 4
@@ -137,6 +139,7 @@ constant unixWeekday set to 4
 constant daySecs set to 86400
 
 # day and month names, and day numbers
+
 function getWeekdayName(weekDay as Int) returns String
   variable names set to ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
   return names[weekDay]

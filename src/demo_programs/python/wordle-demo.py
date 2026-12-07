@@ -168,7 +168,7 @@ def isUCLetter(k: str) -> bool: # function
   unicode = k.asUnicode() # constant
   return (k.length() == 1) and (unicode > 64) and (unicode < 91)
 
-def test_isUCLetter(self) -> None:
+def test_isUCLetter(self: Test_isUCLetter) -> None:
   self.assertEqual(isUCLetter("A"), True)
   self.assertEqual(isUCLetter("Z"), True)
   self.assertEqual(isUCLetter("a"), False)
@@ -184,7 +184,7 @@ def getWord(attemptNo: int, grid: list[list[str]]) -> str: # function
 def setChar(word: str, n: int, newChar: str) -> str: # function
   return word.subString(0, n) + newChar + word.subString(n + 1, word.length())
 
-def test_setChar(self) -> None:
+def test_setChar(self: Test_setChar) -> None:
   self.assertEqual(setChar("ABCDE", 0, "_"), "_BCDE")
   self.assertEqual(setChar("ABCDE", 4, "_"), "ABCD_")
 
@@ -201,7 +201,7 @@ def markAttempt(attempt: str, target: str) -> str: # function
       unused = setChar(unused, unused.indexOf(attempt[n]), " ") # reassign variable
   return mark
 
-def test_markAttempt(self) -> None:
+def test_markAttempt(self: Test_markAttempt) -> None:
   self.assertEqual(markAttempt("ABCDE", "XXXXX"), "00000")
   self.assertEqual(markAttempt("ABCDE", "BCDEA"), "11111")
   self.assertEqual(markAttempt("ABCDE", "ABCDE"), "22222")
@@ -221,7 +221,7 @@ def possibleAnswersAfterAttempt(possible: list[str], attempt: str, mark: str) ->
       newPossible = newPossible.withAppend(word) # reassign variable
   return newPossible
 
-def test_possibleAnswersAfterAttempt(self) -> None:
+def test_possibleAnswersAfterAttempt(self: Test_possibleAnswersAfterAttempt) -> None:
   prior = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable definition
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AAAAA", "20000"), ["ABCDE"])
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AXXXX", "10000"), ["BCDEA", "CDEAB", "DEABC", "EABCD"])
@@ -235,8 +235,8 @@ def drawGrid(grid: list[list[str]]) -> str: # function
     html = html + "<word>" # reassign variable
     for col in range(0, 5):
       entry = grid[col][row] # constant
-      ch = if_(entry.length() > 0, entry[0], "") # constant
-      mark = if_(entry.length() > 1, entry.subString(1, entry.length()), "") # constant
+      ch = entry[0] if entry.length() > 0 else "") # constant
+      mark = entry.subString(1 if entry.length() > 1 else entry.length()), "") # constant
       html = html + f"<ch class='_{mark}'>{ch}</ch>" # reassign variable
     html = html + "</word>" # reassign variable
   return html + "</grid>"

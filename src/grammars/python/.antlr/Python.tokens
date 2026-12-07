@@ -220,7 +220,6 @@ EscapedDoubleQuotes=129
 'f"'=102
 '#[ghosted] '=106
 '\'\'\'[ghosted] '=107
-'\'\'\''=108
 '# end main'=109
 '# end function'=110
 '# end test'=111

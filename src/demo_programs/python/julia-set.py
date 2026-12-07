@@ -1,4 +1,4 @@
-# 1550fe7048a755e01d349f76fbb0a347834d639c682f22428b2700e91167aeef Python with Elan 3.0.0-alpha valid
+# 0a96daf295ef3bc1f8300af541d56910d2455f4cb808ce9fb471efd15f07faa3 Python with Elan 3.0.0-alpha valid
 
 # Acknowledgements:
 
@@ -48,8 +48,8 @@ def onepoint(x: float, y: float, maxnum: int, p: Coords) -> int: # function
   return i
 # end function
 
-class Coords:
-  def __init__(self: <el-type>Coords</el-type>, ) -> None:
+class Coords :
+  def __init__(self: Coords) -> None:
     # number of cells per unit distance on complex plane
     self.scale = 100 # assignment
     # centered on the screen to start
@@ -60,7 +60,7 @@ class Coords:
     self.jy = 0.521 # assignment
   # end constructor
 
-  def toString(self: <el-type>Coords</el-type>, ) -> str:
+  def toString(self: Coords) -> str:
     return "a Coords"
   # end function
 
@@ -76,7 +76,7 @@ class Coords:
 
   # Arrow keys move the virtual camera
   # eg Arrow Up moves the image down
-  def checkkeys(self: <el-type>Coords</el-type>, ) -> None:
+  def checkkeys(self: Coords) -> None:
     panstep = 10/self.scale # variable definition
     jstep = 0.001 # variable definition
     # save some CPU by not recalculating until a parameter has been changed

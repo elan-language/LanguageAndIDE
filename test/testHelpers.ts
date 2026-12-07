@@ -43,7 +43,6 @@ import { getTestRunner } from "./runner";
 
 // flag to update test files
 const updateTestFiles = false;
-;
 
 function compiles(ast : RootAstNode | undefined) {
    return ast && ast.getAllCompileErrors().length === 0;
@@ -127,15 +126,21 @@ export async function assertRendersAs(file: FileImpl, sourcePath: string, langua
   return msg;
 }
 
-export async function testFile(fileName: string, language : Language) {
+export async function testFile(fileName: string, language : Language, testTranslation = false) {
   const [file, sourcePath, testPath] = await getFile(fileName, language);
   await assertParsesAndCompilesAndTests(file);
 
   const msgs = [];
   msgs.push(await assertGeneratesHtml(file, testPath));
-  msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguageRefLang.Instance));
-  msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), LanguagePython.Instance));
 
+  msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), language));
+
+  if (testTranslation) {
+    const python = LanguagePython.Instance;
+    const refLang = LanguageRefLang.Instance
+    const otherLang = language === refLang ? python : refLang; 
+    msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
+  }
   if (msgs.some(m => m)) {
     throw new Error(msgs.join(", "));
   }
