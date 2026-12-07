@@ -45,6 +45,7 @@ import { FunctionMethodContext } from "./RefLangParser.js";
 import { ProcedureMethodContext } from "./RefLangParser.js";
 import { AbstractFunctionContext } from "./RefLangParser.js";
 import { AbstractProcedureContext } from "./RefLangParser.js";
+import { StandardNameContext } from "./RefLangParser.js";
 import { IdentifierDefContext } from "./RefLangParser.js";
 import { IdentifierUseContext } from "./RefLangParser.js";
 import { SimpleAssignableContext } from "./RefLangParser.js";
@@ -569,6 +570,16 @@ export class RefLangListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitAbstractProcedure?: (ctx: AbstractProcedureContext) => void;
+  /**
+   * Enter a parse tree produced by `RefLangParser.standardName`.
+   * @param ctx the parse tree
+   */
+  enterStandardName?: (ctx: StandardNameContext) => void;
+  /**
+   * Exit a parse tree produced by `RefLangParser.standardName`.
+   * @param ctx the parse tree
+   */
+  exitStandardName?: (ctx: StandardNameContext) => void;
   /**
    * Enter a parse tree produced by `RefLangParser.identifierDef`.
    * @param ctx the parse tree

@@ -45,6 +45,7 @@ import { FunctionMethodContext } from "./RefLangParser.js";
 import { ProcedureMethodContext } from "./RefLangParser.js";
 import { AbstractFunctionContext } from "./RefLangParser.js";
 import { AbstractProcedureContext } from "./RefLangParser.js";
+import { StandardNameContext } from "./RefLangParser.js";
 import { IdentifierDefContext } from "./RefLangParser.js";
 import { IdentifierUseContext } from "./RefLangParser.js";
 import { SimpleAssignableContext } from "./RefLangParser.js";
@@ -400,6 +401,12 @@ export class RefLangVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitAbstractProcedure?: (ctx: AbstractProcedureContext) => Result;
+  /**
+   * Visit a parse tree produced by `RefLangParser.standardName`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitStandardName?: (ctx: StandardNameContext) => Result;
   /**
    * Visit a parse tree produced by `RefLangParser.identifierDef`.
    * @param ctx the parse tree

@@ -46,6 +46,7 @@ import { FunctionMethodContext } from "./PythonParser.js";
 import { ProcedureMethodContext } from "./PythonParser.js";
 import { AbstractFunctionContext } from "./PythonParser.js";
 import { AbstractProcedureContext } from "./PythonParser.js";
+import { StandardNameContext } from "./PythonParser.js";
 import { IdentifierDefContext } from "./PythonParser.js";
 import { IdentifierUseContext } from "./PythonParser.js";
 import { SimpleAssignableContext } from "./PythonParser.js";
@@ -584,6 +585,16 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitAbstractProcedure?: (ctx: AbstractProcedureContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.standardName`.
+   * @param ctx the parse tree
+   */
+  enterStandardName?: (ctx: StandardNameContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.standardName`.
+   * @param ctx the parse tree
+   */
+  exitStandardName?: (ctx: StandardNameContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.identifierDef`.
    * @param ctx the parse tree

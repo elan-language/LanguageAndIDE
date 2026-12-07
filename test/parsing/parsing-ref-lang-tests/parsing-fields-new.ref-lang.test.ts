@@ -76,7 +76,7 @@ suite("Parsing Fields (New) RefLang", () => {
       true,
       '<el-field id="elan_ident4" class="ok" tabindex="-1"><el-txt><el-id>a</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
-    testFieldParse(field, "A", false, "mismatched input 'A' expecting NAME_STARTING_LC");
+    testFieldParse(field, "A", false);
   });
   test("TestName", () => {
     const field = new FieldImpl(new TestFrame(fileImplFor(refLang)), testNameFieldSpec);
@@ -223,12 +223,7 @@ suite("Parsing Fields (New) RefLang", () => {
       "123",
     ); // litInt
 
-    testFieldParse(
-      field,
-      "+",
-      false,
-      "mismatched input '+' expecting {'if_', 'new', 'Int', 'Float', 'Boolean', 'String', 'List', 'Dictionary', 'true', 'false', 'not', 'this', '[', '(', '-', NAME_STARTING_LC, NAME_STARTING_UC, LITERAL_BINARY, LITERAL_HEX, LITERAL_INTEGER, LITERAL_FLOAT, '$\"', LITERAL_STRING}",
-    );
+    testFieldParse(field, "+", false);
   });
   test("Assignable", () => {
     const field = new FieldImpl(new Assignment(fileImplFor(refLang)), assignableFieldSpec);

@@ -46,6 +46,7 @@ import { FunctionMethodContext } from "./PythonParser.js";
 import { ProcedureMethodContext } from "./PythonParser.js";
 import { AbstractFunctionContext } from "./PythonParser.js";
 import { AbstractProcedureContext } from "./PythonParser.js";
+import { StandardNameContext } from "./PythonParser.js";
 import { IdentifierDefContext } from "./PythonParser.js";
 import { IdentifierUseContext } from "./PythonParser.js";
 import { SimpleAssignableContext } from "./PythonParser.js";
@@ -411,6 +412,12 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitAbstractProcedure?: (ctx: AbstractProcedureContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.standardName`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitStandardName?: (ctx: StandardNameContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.identifierDef`.
    * @param ctx the parse tree
