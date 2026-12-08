@@ -103,7 +103,7 @@ export class LanguageRefLang extends LanguageAbstract {
     } else if (frame instanceof ConstantGlobal) {
       source = `${this.ghost(frame)}constant ${frame.name.renderAsSource()} set to ${frame.value.renderAsSource()}`;
     } else if (frame instanceof EnumMemberDefinition) {
-      source = frame.memberName.renderAsSource();
+      source = `${frame.indent()}${frame.memberName.renderAsSource()}`;
     } else if (frame instanceof Property) {
       const init = frame.constantValue.renderAsSource();
       source = `${frame.indent()}${this.ghost(frame)}${this.modifierAsSource(frame)}property ${frame.name.renderAsSource()} as ${frame.type.renderAsSource()}${init ? " set to " + init : ""}`;

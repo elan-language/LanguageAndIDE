@@ -72,6 +72,8 @@ export class StatementSelector extends AbstractSelector implements Selector {
         this.isWithinATest() ||
         this.isWithinAConstructor()
       );
+    } else if (type === FrameType.enumMemberDefinition) {
+      result = this.isWithinAnEnum();
     } else if (type === FrameType.assertStatement) {
       result = this.isWithinATest();
     }

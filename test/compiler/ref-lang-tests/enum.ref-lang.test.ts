@@ -351,7 +351,7 @@ enum Fruit
   orange
   pear
 end enum
-r`;
+`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const Fruit = {
@@ -446,9 +446,8 @@ end main
 
 enum Fruit
   apple
-  Orange
-  PEAR
-  _plum
+  _orange
+  pear
 end enum`;
 
     const fileImpl = new FileImpl(
