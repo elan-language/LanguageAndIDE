@@ -58,6 +58,7 @@ import { ProcedureType } from "./symbols/procedure-type";
 import {
   getGlobalScope,
   isClass,
+  isComparableType,
   isDoubleIndexableType,
   isEnum,
   isFunction,
@@ -71,7 +72,6 @@ import {
   isProcedure,
   isSymbol,
   isValueType,
-  isValueTypeExcludingString,
   symbolScopeToFriendlyName,
 } from "./symbols/symbol-helpers";
 import { SymbolScope } from "./symbols/symbol-scope";
@@ -741,14 +741,14 @@ export function mustBeCoercibleType(
   mustBeAssignableType(lhs, rhs, compileErrors, location, scope);
 }
 
-export function mustBeValueType(
+export function mustBeComparableType(
   lhs: SymbolType,
   rhs: SymbolType,
   compileErrors: CompileError[],
   location: string,
 ) {
   // for compare allow int and floats
-  if (!isValueTypeExcludingString(lhs) || !isValueTypeExcludingString(rhs)) {
+  if (!isComparableType(lhs) || !isComparableType(rhs)) {
     compileErrors.push(
       new SyntaxCompileError(
         `Can only compare value types with an operator. To compare reference types use '.equals'`,

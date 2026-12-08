@@ -376,4 +376,127 @@ return [main, _tests];}`;
     assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "truefalsetrue");
   });
+
+  test("Pass_ValueEqualityString", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable s1 set to "str"
+  variable s2 set to "str2"
+  variable s3 set to "str"
+  call printNoLine(s1 is s2)
+  call printNoLine(s1 is s1)
+  call printNoLine(s1 is s3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let s1 = "str";
+  let s2 = "str2";
+  let s3 = "str";
+  await _stdlib.printNoLine(s1 === s2);
+  await _stdlib.printNoLine(s1 === s1);
+  await _stdlib.printNoLine(s1 === s3);
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetrue");
+  });
+
+  test("Pass_ValueEqualityList", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable l1 set to [1, 2, 3]
+  variable l2 set to [4, 5]
+  variable l3 set to [1, 2, 3]
+  call printNoLine(l1 is l2)
+  call printNoLine(l1 is l1)
+  call printNoLine(l1 is l3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let l1 = system.list([1, 2, 3]);
+  let l2 = system.list([4, 5]);
+  let l3 = system.list([1, 2, 3]);
+  await _stdlib.printNoLine(system.objectEquals(l1, l2));
+  await _stdlib.printNoLine(system.objectEquals(l1, l1));
+  await _stdlib.printNoLine(system.objectEquals(l1, l3));
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetrue");
+  });
+
+  test("Pass_ValueEqualityDictionary", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable d1 set to ["a":1, "b":2, "c":3]
+  variable d2 set to ["a":4, "b":5]
+  variable d3 set to ["a":1, "b":2, "c":3]
+  call printNoLine(d1 is d2)
+  call printNoLine(d1 is d1)
+  call printNoLine(d1 is d3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let d1 = system.dictionary([["a", 1], ["b", 2], ["c", 3]]);
+  let d2 = system.dictionary([["a", 4], ["b", 5]]);
+  let d3 = system.dictionary([["a", 1], ["b", 2], ["c", 3]]);
+  await _stdlib.printNoLine(system.objectEquals(d1, d2));
+  await _stdlib.printNoLine(system.objectEquals(d1, d1));
+  await _stdlib.printNoLine(system.objectEquals(d1, d3));
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetrue");
+  });
 });

@@ -3,10 +3,10 @@ import {
   adviseAgainstDiv,
   mustBeBooleanTypes,
   mustBeCoercibleType,
+  mustBeComparableType,
   mustBeIntegerType,
   mustBeKnownOperation,
   mustBeNumberTypes,
-  mustBeValueType,
   mustNotBeIntegerTypesToDivide,
 } from "../compile-rules";
 import { AstNode } from "../compiler-interfaces/ast-node";
@@ -16,11 +16,7 @@ import { BooleanType } from "../symbols/boolean-type";
 import { FloatType } from "../symbols/float-type";
 import { IntType } from "../symbols/int-type";
 import { StringType } from "../symbols/string-type";
-import {
-  getGlobalScope,
-  isValueTypeExcludingString,
-  mostPreciseSymbol,
-} from "../symbols/symbol-helpers";
+import { getGlobalScope, isValueType, mostPreciseSymbol } from "../symbols/symbol-helpers";
 import { AbstractAstNode } from "./abstract-ast-node";
 import { OperationSymbol } from "./operation-symbol";
 
@@ -146,7 +142,7 @@ export class BinaryExpressionAsn extends AbstractAstNode implements AstNode {
     }
 
     if (this.isEqualityOp(opSymbol)) {
-      mustBeValueType(lst, rst, this.compileErrors, this.fieldId);
+      mustBeComparableType(lst, rst, this.compileErrors, this.fieldId);
       mustBeCoercibleType(lst, rst, this.compileErrors, this.fieldId, this.scope);
     }
 
@@ -172,10 +168,7 @@ export class BinaryExpressionAsn extends AbstractAstNode implements AstNode {
 
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
 
-    if (
-      opSymbol === OperationSymbol.Equals &&
-      (isValueTypeExcludingString(lst) || isValueTypeExcludingString(rst))
-    ) {
+    if (opSymbol === OperationSymbol.Equals && (isValueType(lst) || isValueType(rst))) {
       return `${lhsCode} ${this.opToJs(opSymbol)} ${rhsCode}`;
     }
 

@@ -178,6 +178,18 @@ export function isValueTypeExcludingString(type: SymbolType): boolean {
   );
 }
 
+export function isComparableType(type: SymbolType): boolean {
+  return (
+    type instanceof IntType ||
+    type instanceof FloatType ||
+    type instanceof BooleanType ||
+    type instanceof EnumType ||
+    type instanceof StringType ||
+    (type instanceof ClassType && type.className === "List") ||
+    (type instanceof ClassType && type.className === "Dictionary")
+  );
+}
+
 export function isProcedure(s: ElanSymbol): boolean {
   return s.symbolType() instanceof ProcedureType;
 }
