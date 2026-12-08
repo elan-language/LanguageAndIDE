@@ -9,6 +9,7 @@ import { ProcedureMethodAsn } from "../../compiler/syntax-nodes/class-members/pr
 import { PropertyAsn } from "../../compiler/syntax-nodes/class-members/property-asn";
 import { CsvAsn } from "../../compiler/syntax-nodes/csv-asn";
 import { EmptyAsn } from "../../compiler/syntax-nodes/empty-asn";
+import { IdentifierListAsn } from "../../compiler/syntax-nodes/fields/identifier-list-asn";
 import { InheritsFromAsn } from "../../compiler/syntax-nodes/fields/inherits-from-asn";
 import { TypeFieldAsn } from "../../compiler/syntax-nodes/fields/type-field-asn";
 import { FileAsn } from "../../compiler/syntax-nodes/file-asn";
@@ -16,7 +17,6 @@ import { AbstractClassAsn } from "../../compiler/syntax-nodes/globals/abstract-c
 import { ConcreteClassAsn } from "../../compiler/syntax-nodes/globals/concrete-class-asn";
 import { ConstantAsn } from "../../compiler/syntax-nodes/globals/constant-asn";
 import { EnumAsn } from "../../compiler/syntax-nodes/globals/enum-asn";
-import { EnumMemberDefAsn } from "../../compiler/syntax-nodes/globals/enum-member-def-asn";
 import { FunctionAsn } from "../../compiler/syntax-nodes/globals/function-asn";
 import { MainAsn } from "../../compiler/syntax-nodes/globals/main-asn";
 import { ProcedureAsn } from "../../compiler/syntax-nodes/globals/procedure-asn";
@@ -181,20 +181,18 @@ export function transform(
 
     enumAsn.typeName = transform(node.name, node.getHtmlId(), enumAsn) ?? EmptyAsn.Instance;
 
-    // RP: I don't know how to get from the list of identifierDef nodes to the expected single astNode representing the list of identifiers
-    // enumAsn.identifierList = node
-    //   .getChildren()
-    //   .filter((f) => !isSelector(f))
-    //   .map((mbr) => (transform(mbr, mbr.getHtmlId(), enumAsn) as EnumMemberAsn)
+    const ids = node
+      .getChildren()
+      .filter((f) => !isSelector(f))
+      .map((mbr) => transform(mbr, mbr.getHtmlId(), enumAsn)!);
+
+    enumAsn.identifierList = new IdentifierListAsn(ids, node.getHtmlId(), scope);
 
     return enumAsn;
   }
 
   if (node instanceof EnumMemberDefinition) {
-    const enumMemberDefAsn = new EnumMemberDefAsn(node.getHtmlId(), scope);
-
-    // TODO
-    return enumMemberDefAsn;
+    return transform(node.memberName, node.getHtmlId(), scope) ?? EmptyAsn.Instance;
   }
 
   if (node instanceof ConcreteClass) {

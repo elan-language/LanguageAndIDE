@@ -476,7 +476,7 @@ enum Fruit
   orange = 2
   pear = 3
 end enum;
-`
+`;
 
     const fileImpl = new FileImpl(
       testHash,
