@@ -707,4 +707,45 @@ main()
       "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
     ]);
   });
+
+  test("Fail_CompareListOfUDT", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  x = Foo() # variable definition
+  y = Foo() # variable definition
+  l1 = [x, y] # variable definition
+  l2 = [x, y] # variable definition
+  printNoLine(x == y) 
+# end main
+
+class Foo: # concrete class
+
+  def __init__(self: Foo) -> None:
+
+  # end constructor
+
+  p1: int = 0 # property
+
+# end class
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
+    ]);
+  });
 });
