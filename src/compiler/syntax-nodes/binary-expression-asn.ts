@@ -168,12 +168,19 @@ export class BinaryExpressionAsn extends AbstractAstNode implements AstNode {
 
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
 
-    if (opSymbol === OperationSymbol.Equals && (isValueType(lst) || isValueType(rst))) {
+    if (
+      (opSymbol === OperationSymbol.Equals || opSymbol === OperationSymbol.NotEquals) &&
+      (isValueType(lst) || isValueType(rst))
+    ) {
       return `${lhsCode} ${this.opToJs(opSymbol)} ${rhsCode}`;
     }
 
     if (opSymbol === OperationSymbol.Equals) {
       return `system.objectEquals(${lhsCode}, ${rhsCode})`;
+    }
+
+    if (opSymbol === OperationSymbol.NotEquals) {
+      return `!system.objectEquals(${lhsCode}, ${rhsCode})`;
     }
 
     let code = `${lhsCode} ${this.opToJs(opSymbol)} ${rhsCode}`;
