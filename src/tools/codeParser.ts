@@ -14,7 +14,6 @@ import { FileImpl } from "../ide/frames/file-impl";
 import { CodeSource } from "../ide/frames/frame-interfaces/code-source";
 import { Language } from "../ide/frames/frame-interfaces/language";
 import { ParseErrorHolder } from "../ide/frames/frame-interfaces/parser-error-holder";
-import { LanguagePython } from "../ide/frames/language-python";
 import { LanguageRefLang } from "../ide/frames/language-ref-lang";
 import { Paradigm } from "../ide/frames/paradigm";
 import { StubInputOutput } from "../ide/stub-input-output";
@@ -88,7 +87,7 @@ function newFileImpl(): FileImpl {
 
 const languages = [
   LanguageRefLang.Instance,
-  LanguagePython.Instance,
+  //LanguagePython.Instance,
   // LanguageCS.Instance,
   // LanguageVB.Instance,
   // LanguageJava.Instance,
@@ -344,16 +343,17 @@ export async function processInnerCode(code: string): Promise<TransformedCode> {
   code = (code.startsWith("#") ? code : code.trim()) + "\n";
   code = code.replaceAll("&lt;", "<").replaceAll("&gt;", ">");
   const _hasHeader = code.includes("guest default_profile valid");
+  const keyword = code.trim().split(" ").length === 1;
   //throw new Error("Needs re-writing to use ANTLR");
   return (
-    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.keyWords())) ||
+    (keyword && (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.keyWords()))) ||
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.global())) ||
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.selectableStatement())) ||
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.returnStatement())) ||
-    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.expression())) ||
-    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.constructorMember())) ||
-    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.selectableMember())) ||
+    (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.constructorMember())) ||
+    (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.selectableMember())) ||
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.file())) ||
+    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.expression())) ||
     //(await parseAs("Statement", StatementParserAndRender, code, true)) ||
     //(await parseAs("Function", FunctionParserAndRender, code, true)) ||
     //(await parseAs("FunctionStatement", FunctionStatementParserAndRender, code, true)) ||
