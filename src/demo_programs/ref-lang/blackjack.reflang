@@ -1,4 +1,4 @@
-# 0246d18c452eea862a3220e3b6d2b9c2105b211401e8e618160f45b8d8b06fa1 RefLang with Elan 3.0.0-alpha valid
+# ad988e3fc3a3d85bb8926b797172dc6c783cb99d90ec034a43618ff44776c305 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable game set to new Game(1000)
@@ -535,13 +535,32 @@ class HumanPlayer inherits Player
 
 end class
 
-enum Choice stand, draw
+enum Choice
+  stand
+  draw
+end enum
 
-enum Outcome undecided, lose, draw, win, winDouble
+enum Outcome
+  undecided
+  lose
+  draw
+  win
+  winDouble
+end enum
 
-enum Status active, standing, blackjack, bust
+enum Status
+  active
+  standing
+  blackjack
+  bust
+end enum
 
-enum Suit clubs, diamonds, hearts, spades
+enum Suit
+  clubs
+  diamonds
+  hearts
+  spades
+end enum
 
 function symbolForSuit(suit as Suit) returns String
   variable suits set to [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades]

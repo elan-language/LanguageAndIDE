@@ -47,9 +47,8 @@ import {
   BracketedExpressionContext,
   ChainableTermContext,
   DictionaryContext,
-  EnumDefValueContext,
-  EnumListContext,
-  EnumValueContext,
+  EnumMemberDefContext,
+  EnumMemberUseContext,
   ExpressionContext,
   IdentifierDefContext,
   IdentifierListContext,
@@ -196,13 +195,8 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     return new IdentifierListAsn(identifierDefs, this.fieldId, this.scope);
   };
 
-  override visitEnumDefValue = (ctx: EnumDefValueContext) => {
-    return this.visit(ctx.identifierDef()!)!;
-  };
-
-  override visitEnumList = (ctx: EnumListContext) => {
-    const identifierDefs = ctx.enumDefValue().map((id) => this.visit(id)!);
-    return new IdentifierListAsn(identifierDefs, this.fieldId, this.scope);
+  override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
+    return this.visit(ctx.standardName()!)!;
   };
 
   // type: typeTuple | typeName | typeGeneric | typeFunc;
@@ -226,7 +220,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       this.scope,
     );
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     new EnumValueAsn(
       this.visit(ctx.identifierUse())!,
       new EnumType(ctx.typeName().getText()),

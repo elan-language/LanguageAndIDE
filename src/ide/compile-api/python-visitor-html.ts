@@ -9,7 +9,7 @@ import {
   ChainableTermContext,
   CommentTextContext,
   DictionaryContext,
-  EnumValueContext,
+  EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
   IdentifierUseContext,
@@ -149,7 +149,7 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
       ? `"${lit(escapeHtmlChars(this.visitChildren(ctx)!.slice(1, -1)))}"`
       : "";
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
 
   handleKeyword(op: string): string {

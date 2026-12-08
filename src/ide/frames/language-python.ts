@@ -33,6 +33,7 @@ import { Assignment } from "./statements/assignment";
 import { CatchClause } from "./statements/catch-clause";
 import { ElseClause } from "./statements/else-clause";
 import { ElseIfClause } from "./statements/elseIf-clause";
+import { EnumMemberDefinition } from "./statements/enum-member-definition";
 import { ForLoop } from "./statements/forLoop";
 import { IfStatement } from "./statements/if-statement";
 import { ProcedureCall } from "./statements/procedureCall";
@@ -60,7 +61,7 @@ export class LanguagePython extends LanguageAbstract {
     if (frame instanceof AbstractFunction) {
       html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> ${frame.returnType.renderAsHtml()}:<br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
     } else if (frame instanceof AbstractProcedure) {
-      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw><br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
+      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:<br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
     } else if (frame instanceof AssertStatement) {
       html = `<el-kw>self</el-kw>.<el-method>assertEqual</el-method>(${frame.actual.renderAsHtml()}, ${frame.expected.renderAsHtml()})`;
     } else if (frame instanceof ProcedureCall) {
@@ -69,8 +70,10 @@ export class LanguagePython extends LanguageAbstract {
       html = `${frame.text.renderAsHtml()}`;
     } else if (frame instanceof ConstantGlobal) {
       html = `${frame.name.renderAsHtml()}</el-top><el-punc> = </el-punc>${frame.value.renderAsHtml()}`;
-    } else if (frame instanceof Enum) {
-      html = `<el-kw>class</el-kw> ${frame.name.renderAsHtml()}(<el-type>Enum</el-type>):${frame.values.renderAsHtml()}`;
+    } else if (frame instanceof EnumMemberDefinition) {
+      const peers = frame.getParent().getChildren();
+      const index = peers.indexOf(frame);
+      html = `${frame.memberName.renderAsHtml()} = <el-lit>${index + 1}</el-lit>`;
     } else if (frame instanceof Property) {
       const init = frame.constantValue.renderAsSource();
       html = `${frame.name.renderAsHtml()}: ${frame.type.renderAsHtml()}${init ? " = " + init + " " : ""}${this.privateHtml(frame)}`;
@@ -91,7 +94,7 @@ export class LanguagePython extends LanguageAbstract {
     if (frame instanceof AbstractFunction) {
       source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> ${frame.returnType.renderAsSource()}:\n${frame.indent()}  pass`;
     } else if (frame instanceof AbstractProcedure) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> None\n${frame.indent()}  pass`;
+      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> None:\n${frame.indent()}  pass`;
     } else if (frame instanceof AssertStatement) {
       source = `${frame.indent()}${this.ghostSingle(frame)}self.assertEqual(${frame.actual.renderAsSource()}, ${frame.expected.renderAsSource()})`;
     } else if (frame instanceof ProcedureCall) {
@@ -100,8 +103,10 @@ export class LanguagePython extends LanguageAbstract {
       source = `${frame.indent()}${this.ghostSingle(frame)}${frame.text.renderAsSource()}`;
     } else if (frame instanceof ConstantGlobal) {
       source = `${this.ghostSingle(frame)}${frame.name.renderAsSource()} = ${frame.value.renderAsSource()}`;
-    } else if (frame instanceof Enum) {
-      source = `${this.ghostSingle(frame)}class ${frame.name.renderAsSource()}(Enum):${frame.values.renderAsSource()}`;
+    } else if (frame instanceof EnumMemberDefinition) {
+      const peers = frame.getParent().getChildren();
+      const index = peers.indexOf(frame);
+      source = `${frame.memberName.renderAsSource()} = ${index + 1}`;
     } else if (frame instanceof Property) {
       const init = frame.constantValue.renderAsSource();
       source = `${frame.indent()}${this.ghostSingle(frame)}${frame.name.renderAsSource()}: ${frame.type.renderAsSource()}${init ? " = " + init + " " : ""}${this.privateSource(frame)}`;
@@ -143,6 +148,8 @@ export class LanguagePython extends LanguageAbstract {
       html = `<el-kw>elif</el-kw> ${frame.condition.renderAsHtml()}:`;
     } else if (frame instanceof ElseClause) {
       html = `<el-kw>else</el-kw>:`;
+    } else if (frame instanceof Enum) {
+      html = `<el-kw>class</el-kw> ${frame.name.renderAsHtml()}(<el-type>Enum</el-type>):`;
     } else if (frame instanceof ForLoop) {
       html = `<el-kw>for </el-kw>${frame.variable.renderAsHtml()}<el-kw> in </el-kw>${frame.iter.renderAsHtml()}:`;
     } else if (frame instanceof GlobalFunction) {
@@ -185,6 +192,8 @@ export class LanguagePython extends LanguageAbstract {
       source = `${this.ghostTop(frame)}elif ${frame.condition.renderAsSource()}:`;
     } else if (frame instanceof ElseClause) {
       source = `${this.ghostTop(frame)}else:`;
+    } else if (frame instanceof Enum) {
+      source = `${this.ghostSingle(frame)}class ${frame.name.renderAsSource()}(Enum):`;
     } else if (frame instanceof ForLoop) {
       source = `${this.ghostTop(frame)}for ${frame.variable.renderAsSource()} in ${frame.iter.renderAsSource()}:`;
     } else if (frame instanceof GlobalFunction) {

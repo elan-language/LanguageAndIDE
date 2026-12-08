@@ -9,7 +9,8 @@ import {
   ChainableTermContext,
   CommentTextContext,
   DictionaryContext,
-  EnumValueContext,
+  EnumMemberDefContext,
+  EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
   IdentifierUseContext,
@@ -131,7 +132,7 @@ export class RefLangVisitorSource extends RefLangVisitor<string> {
     return `[${expr}]`;
   };
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
 
   override visitOpEQUAL = (_ctx: BinaryOperatorContext) =>
@@ -252,4 +253,8 @@ export class RefLangVisitorSource extends RefLangVisitor<string> {
   override visitTerminal(ctx: TerminalNode) {
     return ctx.getText();
   }
+
+  override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
+    return `${this.visit(ctx.standardName())}`;
+  };
 }

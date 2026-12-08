@@ -1,4 +1,4 @@
-# 9f6c28d17f580501847ce4cd7615e1cf3152036fdcb11d05b739166893b960b3 RefLang with Elan 3.0.0-alpha valid
+# 7c51045937088cad052deecff376e38a95a278157b3f487a970ad2ce11a2b84c RefLang with Elan 3.0.0-alpha valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -135,7 +135,10 @@ class Rule
 
 end class
 
-enum Dir left, right
+enum Dir
+  left
+  right
+end enum
 
 # rename this method and define new transition rules to solve a different problem
 

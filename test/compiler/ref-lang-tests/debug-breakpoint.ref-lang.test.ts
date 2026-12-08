@@ -627,7 +627,11 @@ main
   call printNoLine(x)
 end main
   
-enum Fruit apple, pear`;
+enum Fruit
+  apple
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,

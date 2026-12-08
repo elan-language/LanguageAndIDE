@@ -260,7 +260,12 @@ main
   call printNoLine(a)
 end main
 
-enum Fruit apple, orange, pear
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+
 `;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {

@@ -11,7 +11,7 @@ suite("Python Demo compile", () => {
     await testFile("binary-search", LanguagePython.Instance, true);
   });
 
-  ignore_test("test blackjack", async () => {
+  test("test blackjack", async () => {
     await testFile("blackjack", LanguagePython.Instance, false);
   });
 
@@ -63,7 +63,7 @@ suite("Python Demo compile", () => {
     await testFile("merge-sort", LanguagePython.Instance, true);
   });
 
-  ignore_test("test pathfinder", async () => {
+  test("test pathfinder", async () => {
     await testFile("pathfinder", LanguagePython.Instance, false);
   });
 
@@ -71,7 +71,7 @@ suite("Python Demo compile", () => {
     await testFile("recursive-functions", LanguagePython.Instance, true);
   });
 
-  ignore_test("test roman-numerals-turing-machine.elan", async () => {
+  test("test roman-numerals-turing-machine.elan", async () => {
     await testFile("roman-numerals-turing-machine", LanguagePython.Instance, false);
   });
 
@@ -104,7 +104,7 @@ suite("Python Demo compile", () => {
   });
 
   // Ignored just becasuse these are very slow tests
-  ignore_test("test wordle-solver", async () => {
+  test("test wordle-solver", async () => {
     await testFile("wordle-solver", LanguagePython.Instance, false);
   });
 

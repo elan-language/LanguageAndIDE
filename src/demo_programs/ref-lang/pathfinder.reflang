@@ -1,4 +1,4 @@
-# df2e348c51207097b80a4697b906ce58f5178ebe0342aa56aba26c61cbd096e9 RefLang with Elan 3.0.0-alpha valid
+# 39c60c905361d45eea11f333bcbc8f6f66a996bfe63ecbc21faabd41b6ea907b RefLang with Elan 3.0.0-alpha valid
 
 main
   variable start set to new Point(5, 5)
@@ -298,7 +298,11 @@ class Point
 
 end class
 
-enum Algorithm dijkstra, aStar, heuristic
+enum Algorithm
+  dijkstra
+  aStar
+  heuristic
+end enum
 
 # 'infinity' need only be larger than longest possible route
 

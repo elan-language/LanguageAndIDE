@@ -9,9 +9,8 @@ import {
   ChainableTermContext,
   CommentTextContext,
   DictionaryContext,
-  EnumDefValueContext,
-  EnumListContext,
-  EnumValueContext,
+  EnumContext,
+  EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
   IdentifierUseContext,
@@ -118,7 +117,7 @@ export class PythonVisitorSource extends PythonVisitor<string> {
   override visitLitBooleanFalse = (_ctx: LitBooleanContext) =>
     this.language.mapTerminalSymbol(TerminalSymbol.False);
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
 
   override visitArgList = (ctx: ArgListContext) => `${getArgs<string>(this, ctx).join(", ")}`;
@@ -235,15 +234,9 @@ export class PythonVisitorSource extends PythonVisitor<string> {
     return ids.join(", ");
   };
 
-  override visitEnumDefValue = (ctx: EnumDefValueContext) => {
-    const id = this.visit(ctx.identifierDef());
-    const val = this.visit(ctx.litInt());
-    return `${id} = ${val}`;
-  };
-
-  override visitEnumList = (ctx: EnumListContext) => {
-    const ids = ctx.enumDefValue().map((id) => this.visit(id)!);
-    return ids.join("\n");
+  override visitEnum = (ctx: EnumContext) => {
+    const members = ctx.enumMemberDef().map((m, index) => `${this.visit(m)!} = ${index + 1}`);
+    return members.join("\n");
   };
 
   override visitIndexedTerm = (ctx: IndexedTermContext) =>

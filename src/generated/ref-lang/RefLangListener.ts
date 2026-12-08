@@ -51,6 +51,7 @@ import { IdentifierUseContext } from "./RefLangParser.js";
 import { SimpleAssignableContext } from "./RefLangParser.js";
 import { IndexedAssignableContext } from "./RefLangParser.js";
 import { ThisAssignableContext } from "./RefLangParser.js";
+import { EnumMemberDefContext } from "./RefLangParser.js";
 import { MethodNameContext } from "./RefLangParser.js";
 import { TestNameContext } from "./RefLangParser.js";
 import { IntTypeNameContext } from "./RefLangParser.js";
@@ -81,7 +82,7 @@ import { InterpolatedStringContext } from "./RefLangParser.js";
 import { SegmentContext } from "./RefLangParser.js";
 import { InterpolatedStringTextContext } from "./RefLangParser.js";
 import { InterpolatedStringExpressionContext } from "./RefLangParser.js";
-import { EnumValueContext } from "./RefLangParser.js";
+import { EnumMemberUseContext } from "./RefLangParser.js";
 import { IndexContext } from "./RefLangParser.js";
 import { NewInstanceExpressionContext } from "./RefLangParser.js";
 import { TermExpressionContext } from "./RefLangParser.js";
@@ -637,6 +638,16 @@ export class RefLangListener implements ParseTreeListener {
    */
   exitThisAssignable?: (ctx: ThisAssignableContext) => void;
   /**
+   * Enter a parse tree produced by `RefLangParser.enumMemberDef`.
+   * @param ctx the parse tree
+   */
+  enterEnumMemberDef?: (ctx: EnumMemberDefContext) => void;
+  /**
+   * Exit a parse tree produced by `RefLangParser.enumMemberDef`.
+   * @param ctx the parse tree
+   */
+  exitEnumMemberDef?: (ctx: EnumMemberDefContext) => void;
+  /**
    * Enter a parse tree produced by `RefLangParser.methodName`.
    * @param ctx the parse tree
    */
@@ -961,15 +972,15 @@ export class RefLangListener implements ParseTreeListener {
    */
   exitInterpolatedStringExpression?: (ctx: InterpolatedStringExpressionContext) => void;
   /**
-   * Enter a parse tree produced by `RefLangParser.enumValue`.
+   * Enter a parse tree produced by `RefLangParser.enumMemberUse`.
    * @param ctx the parse tree
    */
-  enterEnumValue?: (ctx: EnumValueContext) => void;
+  enterEnumMemberUse?: (ctx: EnumMemberUseContext) => void;
   /**
-   * Exit a parse tree produced by `RefLangParser.enumValue`.
+   * Exit a parse tree produced by `RefLangParser.enumMemberUse`.
    * @param ctx the parse tree
    */
-  exitEnumValue?: (ctx: EnumValueContext) => void;
+  exitEnumMemberUse?: (ctx: EnumMemberUseContext) => void;
   /**
    * Enter a parse tree produced by `RefLangParser.index`.
    * @param ctx the parse tree

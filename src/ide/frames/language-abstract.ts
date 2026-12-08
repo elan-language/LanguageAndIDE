@@ -12,6 +12,7 @@ import { FrameType } from "./frame-type";
 import { AbstractClass } from "./globals/abstract-class";
 import { ClassFrame } from "./globals/class-frame";
 import { ConcreteClass } from "./globals/concrete-class";
+import { Enum } from "./globals/enum";
 import { FunctionFrame } from "./globals/function-frame";
 import { GlobalFunction } from "./globals/global-function";
 import { GlobalProcedure } from "./globals/global-procedure";
@@ -126,6 +127,8 @@ export abstract class LanguageAbstract implements Language {
       source += "end function";
     } else if (frame instanceof ProcedureMethod) {
       source += "end procedure";
+    } else if (frame instanceof Enum) {
+      source += "end enum";
     } else if (frame instanceof ForLoop) {
       source += "end for";
     } else if (frame instanceof GlobalFunction) {

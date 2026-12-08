@@ -45,7 +45,9 @@ procedure:
 constant:
     GHOSTED? CONSTANT identifierDef SET TO constantValue NL
 ;
-enum: GHOSTED? ENUM typeName identifierList NL;
+enum: GHOSTED? ENUM typeName NL
+        enumMemberDef*  
+      END ENUM NL;
 
 concreteClass:
     GHOSTED? CLASS classTypeName = typeName (
@@ -203,6 +205,7 @@ assignable:
     | THIS_INSTANCE DOT identifierUse # thisAssignable
     | assignable index                # indexedAssignable
 ;
+enumMemberDef: GHOSTED? standardName NL;
 
 methodName: standardName;
 testName: NAME_STARTING_TEST_;
@@ -238,7 +241,7 @@ litValue:
     | litFloat
     | litString
     | interpolatedString
-    | enumValue
+    | enumMemberUse
 ;
 
 litBoolean: TRUE # litBooleanTrue | FALSE # litBooleanFalse;
@@ -262,7 +265,7 @@ interpolatedStringText: Grapheme+;
 
 interpolatedStringExpression: OPEN_BRACE expression CLOSE_BRACE;
 
-enumValue: typeName DOT identifierUse;
+enumMemberUse: typeName DOT identifierUse;
 
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 
