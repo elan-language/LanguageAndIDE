@@ -171,7 +171,11 @@ constructorMember:
         NL
 ;
 
-property: GHOSTED? PRIVATE? PROPERTY identifierDef AS type (SET TO constantValue)? NL;
+property:
+    GHOSTED? PRIVATE? PROPERTY identifierDef AS type (
+        SET TO constantValue
+    )? NL
+;
 
 functionMethod:
     GHOSTED? PRIVATE? FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS type NL (
@@ -193,7 +197,7 @@ abstractProcedure:
 // END Frames
 
 // START Fields
-standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
+standardName: NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
 identifierDef: standardName;
 identifierUse: standardName;
 assignable:
@@ -205,7 +209,8 @@ enumMemberDef: GHOSTED? standardName NL;
 
 methodName: standardName;
 testName: NAME_STARTING_TEST_;
-typeName:     INT_NAME           # intTypeName
+typeName:
+    INT_NAME           # intTypeName
     | FLOAT_NAME       # floatTypeName
     | BOOL_NAME        # boolTypeName
     | STRING_NAME      # stringTypeName
@@ -339,3 +344,35 @@ typeTuple: OPEN_BRACKET type (COMMA type)+ CLOSE_BRACKET;
 
 lambda: LAMBDA identifierList ARROW expression;
 // END SubNodes
+
+keyWords:
+    ABSTRACT
+    | ASSERT
+    | ASSIGN
+    | BE
+    | CALL
+    | CATCH
+    | CONSTANT
+    | CONSTRUCTOR
+    | COPY
+    | DIV
+    | END
+    | EVALUATES
+    | FROM
+    | FUNCTION
+    | INHERITS
+    | LET
+    | NEW
+    | OF
+    | PRIVATE
+    | PROCEDURE
+    | PROPERTY
+    | RETURNS
+    | SET
+    | STEP
+    | TEST
+    | THEN
+    | THROW
+    | TO
+    | VARIABLE
+;

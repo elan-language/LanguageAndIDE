@@ -137,6 +137,7 @@ import { TypeGenericContext } from "./PythonParser.js";
 import { TypeFuncContext } from "./PythonParser.js";
 import { TypeTupleContext } from "./PythonParser.js";
 import { LambdaContext } from "./PythonParser.js";
+import { KeyWordsContext } from "./PythonParser.js";
 
 /**
  * This interface defines a complete listener for a parse tree produced by
@@ -1585,6 +1586,16 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitLambda?: (ctx: LambdaContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.keyWords`.
+   * @param ctx the parse tree
+   */
+  enterKeyWords?: (ctx: KeyWordsContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.keyWords`.
+   * @param ctx the parse tree
+   */
+  exitKeyWords?: (ctx: KeyWordsContext) => void;
 
   visitTerminal(node: TerminalNode): void {}
   visitErrorNode(node: ErrorNode): void {}

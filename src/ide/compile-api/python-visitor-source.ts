@@ -186,9 +186,8 @@ export class PythonVisitorSource extends PythonVisitor<string> {
 
   override visitLambda = (ctx: LambdaContext) => {
     const lambda = this.visit(ctx.LAMBDA()) ?? "";
-    const colon = this.visit(ctx.COLON());
     const params = ctx.identifierList() ? this.visit(ctx.identifierList()!) : "";
-    return `${lambda} ${params} ${colon} ${this.visit(ctx.expression())}`;
+    return `${lambda} ${params} : ${this.visit(ctx.expression())}`;
   };
 
   override visitIfExpression = (ctx: IfExpressionContext) => {

@@ -137,6 +137,7 @@ import { TypeGenericContext } from "./PythonParser.js";
 import { TypeFuncContext } from "./PythonParser.js";
 import { TypeTupleContext } from "./PythonParser.js";
 import { LambdaContext } from "./PythonParser.js";
+import { KeyWordsContext } from "./PythonParser.js";
 
 /**
  * This interface defines a complete generic visitor for a parse tree produced
@@ -1002,4 +1003,10 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitLambda?: (ctx: LambdaContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.keyWords`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitKeyWords?: (ctx: KeyWordsContext) => Result;
 }

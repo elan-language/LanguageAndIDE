@@ -134,6 +134,7 @@ import { TypeGenericContext } from "./RefLangParser.js";
 import { TypeFuncContext } from "./RefLangParser.js";
 import { TypeTupleContext } from "./RefLangParser.js";
 import { LambdaContext } from "./RefLangParser.js";
+import { KeyWordsContext } from "./RefLangParser.js";
 
 /**
  * This interface defines a complete generic visitor for a parse tree produced
@@ -981,4 +982,10 @@ export class RefLangVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitLambda?: (ctx: LambdaContext) => Result;
+  /**
+   * Visit a parse tree produced by `RefLangParser.keyWords`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitKeyWords?: (ctx: KeyWordsContext) => Result;
 }
