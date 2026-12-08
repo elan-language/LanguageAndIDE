@@ -1,6 +1,5 @@
 import { LanguagePython } from "../../../src/ide/frames/language-python";
 import { testFile } from "../../testHelpers";
-import { ignore_test } from "../compiler-test-helpers";
 
 suite("Python Demo compile", () => {
   test("test best-fit", async () => {
@@ -27,7 +26,7 @@ suite("Python Demo compile", () => {
     await testFile("collatz", LanguagePython.Instance, true);
   });
 
-  ignore_test("test fern", async () => {
+  test("test fern", async () => {
     await testFile("fern", LanguagePython.Instance, false);
   });
 
@@ -103,7 +102,6 @@ suite("Python Demo compile", () => {
     await testFile("turtle-spiral", LanguagePython.Instance, true);
   });
 
-  // Ignored just becasuse these are very slow tests
   test("test wordle-solver", async () => {
     await testFile("wordle-solver", LanguagePython.Instance, false);
   });
@@ -116,7 +114,7 @@ suite("Python Demo compile", () => {
     await testFile("turtle_dragon", LanguagePython.Instance, true);
   });
 
-  ignore_test("test date-time", async () => {
+  test("test date-time", async () => {
     await testFile("date-time", LanguagePython.Instance, false);
   });
 
