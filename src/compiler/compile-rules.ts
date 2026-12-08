@@ -751,7 +751,7 @@ export function mustBeComparableType(
   if (!isComparableType(lhs) || !isComparableType(rhs)) {
     compileErrors.push(
       new SyntaxCompileError(
-        `Can only compare value types with an operator. To compare reference types use '.equals'`,
+        `Can only compare value types with an operator. To compare reference types define your own method`,
         location,
         "",
         DisplayPriority.fourth,

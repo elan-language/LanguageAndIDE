@@ -668,4 +668,43 @@ return [main, _tests];}`;
     assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "truefalsefalse");
   });
+
+  test("Fail_CompareUDT", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  x = Foo() # variable definition
+  y = Foo() # variable definition
+  printNoLine(x == y) 
+# end main
+
+class Foo: # concrete class
+
+  def __init__(self: Foo) -> None:
+
+  # end constructor
+
+  p1: int = 0 # property
+
+# end class
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
+    ]);
+  });
 });

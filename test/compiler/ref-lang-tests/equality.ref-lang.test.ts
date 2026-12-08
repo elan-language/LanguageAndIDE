@@ -622,4 +622,40 @@ return [main, _tests];}`;
     assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "truefalsefalse");
   });
+
+  test("Fail_CompareUDT", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable x set to new Foo()
+  variable y set to new Foo()
+  call printNoLine(x is y)
+end main
+
+class Foo
+  constructor()
+  end constructor
+  function toString() returns String
+    return ""
+  end function
+
+  property p1 as Int set to 0
+end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
+    ]);
+  });
 });
