@@ -312,7 +312,7 @@ suite("Parsing Rules Python", () => {
   test("Enum Value", () => {
     const enumValue: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.enumValue(),
+      (p: Parser) => p.enumMemberUse(),
     ];
     testAntlrParse(
       enumValue,

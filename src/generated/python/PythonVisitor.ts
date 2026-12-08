@@ -69,8 +69,7 @@ import { ParamListContext } from "./PythonParser.js";
 import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
-import { EnumDefValueContext } from "./PythonParser.js";
-import { EnumListContext } from "./PythonParser.js";
+import { EnumMemberDefContext } from "./PythonParser.js";
 import { TypeContext } from "./PythonParser.js";
 import { AssertActualContext } from "./PythonParser.js";
 import { AssertExpectedContext } from "./PythonParser.js";
@@ -86,7 +85,7 @@ import { InterpolatedStringContext } from "./PythonParser.js";
 import { SegmentContext } from "./PythonParser.js";
 import { InterpolatedStringTextContext } from "./PythonParser.js";
 import { InterpolatedStringExpressionContext } from "./PythonParser.js";
-import { EnumValueContext } from "./PythonParser.js";
+import { EnumMemberUseContext } from "./PythonParser.js";
 import { IndexContext } from "./PythonParser.js";
 import { BinaryExpressionLabelContext } from "./PythonParser.js";
 import { NewInstanceExpressionContext } from "./PythonParser.js";
@@ -561,17 +560,11 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitExpressionList?: (ctx: ExpressionListContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.enumDefValue`.
+   * Visit a parse tree produced by `PythonParser.enumMemberDef`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitEnumDefValue?: (ctx: EnumDefValueContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.enumList`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitEnumList?: (ctx: EnumListContext) => Result;
+  visitEnumMemberDef?: (ctx: EnumMemberDefContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.type`.
    * @param ctx the parse tree
@@ -668,11 +661,11 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitInterpolatedStringExpression?: (ctx: InterpolatedStringExpressionContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.enumValue`.
+   * Visit a parse tree produced by `PythonParser.enumMemberUse`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitEnumValue?: (ctx: EnumValueContext) => Result;
+  visitEnumMemberUse?: (ctx: EnumMemberUseContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.index`.
    * @param ctx the parse tree

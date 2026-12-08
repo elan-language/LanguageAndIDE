@@ -48,7 +48,7 @@ import {
   BracketedExpressionContext,
   ChainableTermContext,
   DictionaryContext,
-  EnumValueContext,
+  EnumMemberUseContext,
   ExpressionContext,
   IdentifierDefContext,
   IdentifierListContext,
@@ -215,7 +215,7 @@ export class RefLangVisitorCompiler extends RefLangVisitor<AstNode> {
       this.scope,
     );
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     new EnumValueAsn(
       this.visit(ctx.identifierUse())!,
       new EnumType(ctx.typeName().getText()),

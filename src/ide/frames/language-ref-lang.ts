@@ -29,6 +29,7 @@ import { Assignment } from "./statements/assignment";
 import { CatchClause } from "./statements/catch-clause";
 import { ElseClause } from "./statements/else-clause";
 import { ElseIfClause } from "./statements/elseIf-clause";
+import { EnumMemberDefinition } from "./statements/enum-member-definition";
 import { ForLoop } from "./statements/forLoop";
 import { IfStatement } from "./statements/if-statement";
 import { ProcedureCall } from "./statements/procedureCall";
@@ -70,8 +71,8 @@ export class LanguageRefLang extends LanguageAbstract {
     } else if (frame instanceof ConstantGlobal) {
       // special case because the </el-top> needs to be placed part way through the line
       html = `<el-kw>constant </el-kw>${frame.name.renderAsHtml()}</el-top><el-kw> set to </el-kw>${frame.value.renderAsHtml()}`;
-    } else if (frame instanceof Enum) {
-      html = `<el-kw>enum </el-kw>${frame.name.renderAsHtml()} ${frame.values.renderAsHtml()}`;
+    } else if (frame instanceof EnumMemberDefinition) {
+      html = frame.memberName.renderAsHtml();
     } else if (frame instanceof Property) {
       const init = frame.constantValue.renderAsSource();
       html = `${this.modifierAsHtml(frame)}<el-kw>property </el-kw>${frame.name.renderAsHtml()}<el-kw> as </el-kw>${frame.type.renderAsHtml()}${init ? "<el-kw> set to </el-kw>" + init : ""}`;
@@ -101,8 +102,8 @@ export class LanguageRefLang extends LanguageAbstract {
       source = `${frame.indent()}${this.ghost(frame)}${frame.text.renderAsSource()}`;
     } else if (frame instanceof ConstantGlobal) {
       source = `${this.ghost(frame)}constant ${frame.name.renderAsSource()} set to ${frame.value.renderAsSource()}`;
-    } else if (frame instanceof Enum) {
-      source = `${this.ghost(frame)}enum ${frame.name.renderAsSource()} ${frame.values.renderAsSource()}`;
+    } else if (frame instanceof EnumMemberDefinition) {
+      source = `${frame.indent()}${frame.memberName.renderAsSource()}`;
     } else if (frame instanceof Property) {
       const init = frame.constantValue.renderAsSource();
       source = `${frame.indent()}${this.ghost(frame)}${this.modifierAsSource(frame)}property ${frame.name.renderAsSource()} as ${frame.type.renderAsSource()}${init ? " set to " + init : ""}`;
@@ -140,6 +141,8 @@ export class LanguageRefLang extends LanguageAbstract {
       html = `<el-kw>elif </el-kw>${frame.condition.renderAsHtml()}<el-kw> then`;
     } else if (frame instanceof ElseClause) {
       html = `<el-kw>else`;
+    } else if (frame instanceof Enum) {
+      html = `<el-kw>enum </el-kw>${frame.name.renderAsHtml()}`;
     } else if (frame instanceof ForLoop) {
       html = `<el-kw>for </el-kw>${frame.variable.renderAsHtml()}<el-kw> in </el-kw>${frame.iter.renderAsHtml()}`;
     } else if (frame instanceof FunctionMethod) {
@@ -182,6 +185,8 @@ export class LanguageRefLang extends LanguageAbstract {
       source = `${this.ghost(frame)}elif ${frame.condition.renderAsSource()} then`;
     } else if (frame instanceof ElseClause) {
       source = `${this.ghost(frame)}else`;
+    } else if (frame instanceof Enum) {
+      source = `${this.ghost(frame)}enum ${frame.name.renderAsSource()}`;
     } else if (frame instanceof ForLoop) {
       source = `${this.ghost(frame)}for ${frame.variable.renderAsSource()} in ${frame.iter.renderAsSource()}`;
     } else if (frame instanceof FunctionMethod) {

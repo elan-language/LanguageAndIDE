@@ -5,7 +5,6 @@ import {
   assignableFieldSpec,
   commentFieldSpec,
   constantValueFieldSpec,
-  enumValuesFieldSpec,
   exceptionMessageFieldSpec,
   exceptionTypeFieldSpec,
   expressionFieldSpec,
@@ -25,6 +24,7 @@ import { TestFrame } from "../../../src/ide/frames/globals/test-frame";
 import { LanguageRefLang } from "../../../src/ide/frames/language-ref-lang";
 import { Assignment } from "../../../src/ide/frames/statements/assignment";
 import { CatchClause } from "../../../src/ide/frames/statements/catch-clause";
+import { EnumMemberDefinition } from "../../../src/ide/frames/statements/enum-member-definition";
 import { ProcedureCall } from "../../../src/ide/frames/statements/procedureCall";
 import { ThrowStatement } from "../../../src/ide/frames/statements/throw-statement";
 
@@ -197,19 +197,6 @@ suite("Parsing Fields (New) RefLang", () => {
       '<el-field id="elan_ident3" class="ok" tabindex="-1"><el-txt><el-id>bg</el-id>.<el-method>put</el-method>()</el-txt><el-place><i>procedureCall</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ProcRefField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
     testFieldParse(field, "sleep()", true, "");
-  });
-  test("EnumValues", () => {
-    const field = new FieldImpl(new Enum(fileImplFor(refLang)), enumValuesFieldSpec);
-    testFieldParse(
-      field,
-      "foo, bar",
-      true,
-      '<el-field id="elan_enumVals4" class="ok" tabindex="-1"><el-txt><el-id>foo</el-id>, <el-id>bar</el-id></el-txt><el-place><i>values</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#AbstractField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
-    );
-    testFieldParse(field, "foo", true);
-    testFieldParse(field, "Foo", false);
-    testFieldParse(field, "foo bar", false);
-    testFieldParse(field, "foo, ", false);
   });
   test("Expression", () => {
     const field = new FieldImpl(new Assignment(fileImplFor(refLang)), expressionFieldSpec);

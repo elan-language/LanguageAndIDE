@@ -86,7 +86,11 @@ return [main, _tests];}`;
   test("Pass_LiteralEnumKey", async () => {
     const code = `${testRefLangHeader}
 
-enum Fruit apple, orange, pear
+enum Fruit
+  apple
+  orange
+  pear
+end enum
 
 main
   variable a set to [Fruit.apple:1, Fruit.orange:3, Fruit.pear:10]
@@ -573,7 +577,11 @@ return [main, _tests];}`;
   ignore_test("Pass_EnumKey", async () => {
     const code = `${testRefLangHeader}
 
-    enum Fruit apple, orange, pear  
+enum Fruit
+  apple
+  orange
+  pear
+end enum 
 
 main
   variable a set to new Dictionary<of Fruit, Int>()

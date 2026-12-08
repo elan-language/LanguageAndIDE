@@ -9,6 +9,7 @@ import { ProcedureMethodAsn } from "../../compiler/syntax-nodes/class-members/pr
 import { PropertyAsn } from "../../compiler/syntax-nodes/class-members/property-asn";
 import { CsvAsn } from "../../compiler/syntax-nodes/csv-asn";
 import { EmptyAsn } from "../../compiler/syntax-nodes/empty-asn";
+import { IdentifierListAsn } from "../../compiler/syntax-nodes/fields/identifier-list-asn";
 import { InheritsFromAsn } from "../../compiler/syntax-nodes/fields/inherits-from-asn";
 import { TypeFieldAsn } from "../../compiler/syntax-nodes/fields/type-field-asn";
 import { FileAsn } from "../../compiler/syntax-nodes/file-asn";
@@ -63,6 +64,7 @@ import { Assignment } from "../frames/statements/assignment";
 import { CatchClause } from "../frames/statements/catch-clause";
 import { ElseClause } from "../frames/statements/else-clause";
 import { ElseIfClause } from "../frames/statements/elseIf-clause";
+import { EnumMemberDefinition } from "../frames/statements/enum-member-definition";
 import { ForLoop } from "../frames/statements/forLoop";
 import { IfStatement } from "../frames/statements/if-statement";
 import { ProcedureCall } from "../frames/statements/procedureCall";
@@ -178,9 +180,19 @@ export function transform(
     enumAsn.breakpointStatus = node.breakpointStatus;
 
     enumAsn.typeName = transform(node.name, node.getHtmlId(), enumAsn) ?? EmptyAsn.Instance;
-    enumAsn.identifierList = transform(node.values, node.getHtmlId(), enumAsn) ?? EmptyAsn.Instance;
+
+    const ids = node
+      .getChildren()
+      .filter((f) => !isSelector(f))
+      .map((mbr) => transform(mbr, mbr.getHtmlId(), enumAsn)!);
+
+    enumAsn.identifierList = new IdentifierListAsn(ids, node.getHtmlId(), scope);
 
     return enumAsn;
+  }
+
+  if (node instanceof EnumMemberDefinition) {
+    return transform(node.memberName, node.getHtmlId(), scope) ?? EmptyAsn.Instance;
   }
 
   if (node instanceof ConcreteClass) {

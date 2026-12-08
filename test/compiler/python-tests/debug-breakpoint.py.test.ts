@@ -851,6 +851,7 @@ def main() -> None:
 class Fruit(Enum):
   apple = 1
   pear = 2
+# end enum
 
 main()
 `;
@@ -897,6 +898,7 @@ class Foo: # concrete class
 class Fruit(Enum):
   apple = 1
   pear = 2
+# end enum
 
 def main() -> None:
   x = (1, "fred") # variable definition
@@ -934,6 +936,7 @@ main()
 class Fruit(Enum):
   apple = 1
   pear = 2
+# end enum
 
 def foo(f: Foo) -> int: # function
   return 1
