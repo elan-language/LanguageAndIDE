@@ -58,30 +58,31 @@ export class LanguagePython extends LanguageAbstract {
   renderSingleLineAsHtml(frame: Frame): string {
     let html = `Html not specified for ${typeof frame}`;
     if (frame instanceof AbstractFunction) {
-      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> ${frame.returnType.renderAsHtml()}:<br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
+      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}<span>(</span>${this.memberParamListAsHtml(frame, frame.params)}<span>) -> </span>${frame.returnType.renderAsHtml()}<span>:</span><br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
     } else if (frame instanceof AbstractProcedure) {
-      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw><br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
+      html = `<el-comment>@abstractmethod</el-comment><br><el-kw>def </el-kw>${frame.name.renderAsHtml()}<span>(</span>${this.memberParamListAsHtml(frame, frame.params)}<span>) -> </span><el-kw>None</el-kw>:<br>${frame.indent()}&nbsp;&nbsp;<el-kw>pass</el-kw>`;
     } else if (frame instanceof AssertStatement) {
-      html = `<el-kw>self</el-kw>.<el-method>assertEqual</el-method>(${frame.actual.renderAsHtml()}, ${frame.expected.renderAsHtml()})`;
+      html = `<el-kw>self</el-kw><span>.</span><el-method>assertEqual</el-method><span>(</span>${frame.actual.renderAsHtml()}<span>, </span>${frame.expected.renderAsHtml()}<span>)</span>`;
     } else if (frame instanceof ProcedureCall) {
       html = `${frame.procRef.renderAsHtml()}`;
     } else if (frame instanceof CommentFrame) {
       html = `${frame.text.renderAsHtml()}`;
     } else if (frame instanceof ConstantGlobal) {
-      html = `${frame.name.renderAsHtml()}</el-top><el-punc> = </el-punc>${frame.value.renderAsHtml()}`;
+      html = `${frame.name.renderAsHtml()}</el-top><span> = </span>${frame.value.renderAsHtml()}`;
     } else if (frame instanceof Enum) {
-      html = `<el-kw>class</el-kw> ${frame.name.renderAsHtml()}(<el-type>Enum</el-type>):${frame.values.renderAsHtml()}`;
+      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}<span>(</span><el-type>Enum</el-type><span>):</span>${frame.values.renderAsHtml()}`;
     } else if (frame instanceof Property) {
       const init = frame.constantValue.renderAsSource();
-      html = `${frame.name.renderAsHtml()}: ${frame.type.renderAsHtml()}${init ? " = " + init + " " : ""}${this.privateHtml(frame)}`;
+      const initHtml = init ? `<span> = </span>${init}<span> </span>` : "";
+      html = `${frame.name.renderAsHtml()}<span>: </span>${frame.type.renderAsHtml()}${initHtml}${this.privateHtml(frame)}`;
     } else if (frame instanceof ReturnStatement) {
       html = `<el-kw>return </el-kw>${frame.expr.renderAsHtml()}`;
     } else if (frame instanceof Assignment) {
-      html = `${frame.assignable.renderAsHtml()} = ${frame.expr.renderAsHtml()} <el-comment># assignment</el-comment>`;
+      html = `${frame.assignable.renderAsHtml()}<span> = </span>${frame.expr.renderAsHtml()}<el-comment> # assignment</el-comment>`;
     } else if (frame instanceof ThrowStatement) {
-      html = `<el-kw>raise</el-kw> ${frame.type.renderAsHtml()}(${frame.text.renderAsHtml()})`;
+      html = `<el-kw>raise </el-kw>${frame.type.renderAsHtml()}<span>(</span>${frame.text.renderAsHtml()}<span>)</span>`;
     } else if (frame instanceof VariableDefinition) {
-      html = `${frame.name.renderAsHtml()} = ${frame.expr.renderAsHtml()} <el-comment># variable definition</el-comment>`;
+      html = `${frame.name.renderAsHtml()}<span> = </span>${frame.expr.renderAsHtml()}<el-comment> # variable definition</el-comment>`;
     }
     return html;
   }
@@ -118,7 +119,7 @@ export class LanguagePython extends LanguageAbstract {
   }
 
   private privateHtml(frame: PossiblyPrivateMember) {
-    return frame.isPrivate ? " <el-comment># private</el-comment>" : "";
+    return frame.isPrivate ? "<el-comment> # private</el-comment>" : "";
   }
 
   private privateSource(frame: PossiblyPrivateMember) {
@@ -132,33 +133,33 @@ export class LanguagePython extends LanguageAbstract {
   renderTopAsHtml(frame: Frame): string {
     let html = `Html not specified for ${typeof frame}`;
     if (frame instanceof AbstractClass) {
-      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}(${this.abstractInheritanceClauseAsHtml(frame.inheritance)}):`;
+      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}<span>(</span>${this.abstractInheritanceClauseAsHtml(frame.inheritance)}<span>):</span>`;
     } else if (frame instanceof ConcreteClass) {
-      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}:`;
+      html = `<el-kw>class </el-kw>${frame.name.renderAsHtml()}${this.inheritanceClauseAsHtml(frame.inheritance)}<span>:</span>`;
     } else if (frame instanceof Constructor) {
-      html = `<el-kw>def</el-kw> <el-method>__init__</el-method>(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:`;
+      html = `<el-kw>def </el-kw><el-method>__init__</el-method><span>(</span>${this.memberParamListAsHtml(frame, frame.params)}<span>) -> </span><el-kw>None</el-kw><span>:</span>`;
     } else if (frame instanceof CatchClause) {
-      html = `<el-kw>except</el-kw> ${frame.exceptionType.renderAsHtml()} <el-kw>as</el-kw> ${frame.variable.renderAsHtml()}:`;
+      html = `<el-kw>except </el-kw>${frame.exceptionType.renderAsHtml()}<el-kw> as </el-kw>${frame.variable.renderAsHtml()}<span>:</span>`;
     } else if (frame instanceof ElseIfClause) {
-      html = `<el-kw>elif</el-kw> ${frame.condition.renderAsHtml()}:`;
+      html = `<el-kw>elif </el-kw>${frame.condition.renderAsHtml()}<span>:</span>`;
     } else if (frame instanceof ElseClause) {
-      html = `<el-kw>else</el-kw>:`;
+      html = `<el-kw>else</el-kw><span>:</span>`;
     } else if (frame instanceof ForLoop) {
-      html = `<el-kw>for </el-kw>${frame.variable.renderAsHtml()}<el-kw> in </el-kw>${frame.iter.renderAsHtml()}:`;
+      html = `<el-kw>for </el-kw>${frame.variable.renderAsHtml()}<el-kw> in </el-kw>${frame.iter.renderAsHtml()}<span>:</span>`;
     } else if (frame instanceof GlobalFunction) {
-      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${frame.params.renderAsHtml()}) -> ${frame.returnType.renderAsHtml()}:`;
+      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}<span>(</span>${frame.params.renderAsHtml()}<span>) -> </span>${frame.returnType.renderAsHtml()}<span>:</span>`;
     } else if (frame instanceof GlobalProcedure) {
-      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${frame.params.renderAsHtml()}) -> <el-kw>None</el-kw>:`;
+      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}<span>(</span>${frame.params.renderAsHtml()}<span>) -> </span><el-kw>None</el-kw><span>:</span>`;
     } else if (frame instanceof IfStatement) {
-      html = `<el-kw>if </el-kw>${frame.condition.renderAsHtml()}:`;
+      html = `<el-kw>if </el-kw>${frame.condition.renderAsHtml()}<span>:</span>`;
     } else if (frame instanceof MainRoutine) {
-      html = `<el-kw>def </el-kw><el-method>main</el-method>() -> <el-kw>None</el-kw>:`;
+      html = `<el-kw>def </el-kw><el-method>main</el-method>() -> <el-kw>None</el-kw><span>:</span>`;
     } else if (frame instanceof FunctionMethod) {
-      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> ${frame.returnType.renderAsHtml()}:${this.privateHtml(frame)}`;
+      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}<span>(</span>${this.memberParamListAsHtml(frame, frame.params)}<span>) -> </span>${frame.returnType.renderAsHtml()}<span>:</span>${this.privateHtml(frame)}`;
     } else if (frame instanceof ProcedureMethod) {
-      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}(${this.memberParamListAsHtml(frame, frame.params)}) -> <el-kw>None</el-kw>:${this.privateHtml(frame)}`;
+      html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}<span>(</span>${this.memberParamListAsHtml(frame, frame.params)}<span>) -> </span><el-kw>None</el-kw><span>:</span>${this.privateHtml(frame)}`;
     } else if (frame instanceof TestFrame) {
-      html = `<el-kw>class</el-kw> ${this.testClassNameAsHtml(frame)}(<el-id>unittest</el-id>.<el-type>TestCase</el-type>):<br>&nbsp;<el-kw>def</el-kw> ${this.testMethodNameAsHtml(frame)}(<el-kw>self</el-kw>: ${this.testClassNameAsHtml(frame)}) -> <el-kw>None</el-kw>:`;
+      html = `<el-kw>class </el-kw>${this.testClassNameAsHtml(frame)}<span>(</span><el-id>unittest</el-id><span>.</span><el-type>TestCase</el-type><span>):</span><br>&nbsp;<el-kw>def</el-kw> ${this.testMethodNameAsHtml(frame)}<span>(</span><el-kw>self</el-kw><span>: </span>${this.testClassNameAsHtml(frame)}<span>) -> </span><el-kw>None</el-kw><span>:</span>`;
     } else if (frame instanceof ThenClause) {
       html = ``; // no top to ThenClause
     } else if (frame instanceof TryClause) {
@@ -166,7 +167,7 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof TryStatement) {
       html = `<el-kw>try</el-kw>:`;
     } else if (frame instanceof WhileLoop) {
-      html = `<el-kw>while </el-kw>${frame.condition.renderAsHtml()}:`;
+      html = `<el-kw>while </el-kw>${frame.condition.renderAsHtml()}<span>:</span>`;
     }
     return html;
   }
@@ -245,9 +246,9 @@ export class LanguagePython extends LanguageAbstract {
   inheritanceClauseAsHtml(field: FieldImpl): string {
     let result = "";
     if (field.text === "") {
-      result = ` ${field.renderAsHtml()}`;
+      result = `<span> </span>${field.renderAsHtml()}`;
     } else {
-      result = `(${field.renderAsHtml()})`;
+      result = `<span>(</span>${field.renderAsHtml()}<span>)</span>`;
     }
     return result;
   }
