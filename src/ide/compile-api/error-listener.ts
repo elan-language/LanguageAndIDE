@@ -1,19 +1,18 @@
 import {
   ANTLRErrorListener,
-  Token,
-  ATNSimulator,
-  Recognizer,
-  RecognitionException,
-  Parser,
-  DFA,
-  BitSet,
   ATNConfigSet,
+  ATNSimulator,
+  BitSet,
+  DFA,
+  Parser,
+  RecognitionException,
+  Recognizer,
+  Token,
 } from "antlr4ng";
-import { FieldImpl } from "../frames/fields/field-impl";
-import { File } from "../frames/frame-interfaces/file";
+import { ParseErrorHolder } from "../frames/frame-interfaces/parser-error-holder";
 
 export class ErrorListener implements ANTLRErrorListener {
-  constructor(private readonly field: FieldImpl | File) {}
+  constructor(private readonly errorHolder: ParseErrorHolder) {}
 
   syntaxError<S extends Token, T extends ATNSimulator>(
     _recognizer: Recognizer<T>,
@@ -23,8 +22,7 @@ export class ErrorListener implements ANTLRErrorListener {
     msg: string,
     _e: RecognitionException | null,
   ): void {
-    this.field.addParseError(msg);
-    this.field.getFile().addParseError(msg);
+    this.errorHolder.addParseError(msg);
   }
   reportAmbiguity(
     _recognizer: Parser,

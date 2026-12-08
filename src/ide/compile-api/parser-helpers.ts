@@ -21,10 +21,10 @@ import {
   RefLangParser,
   TypeContext as RefLangTypeContext,
 } from "../../generated/ref-lang/RefLangParser";
-import { FieldImpl } from "../frames/fields/field-impl";
 import { File } from "../frames/frame-interfaces/file";
 import { Frame } from "../frames/frame-interfaces/frame";
 import { Language } from "../frames/frame-interfaces/language";
+import { ParseErrorHolder } from "../frames/frame-interfaces/parser-error-holder";
 import { ErrorListener } from "./error-listener";
 import { PythonVisitorCompiler } from "./python-visitor-compiler";
 import { PythonVisitorFrame } from "./python-visitor-frame";
@@ -35,7 +35,7 @@ import { RefLangVisitorFrame } from "./ref-lang-visitor-frame";
 import { RefLangVisitorHtml } from "./ref-lang-visitor-html";
 import { RefLangVisitorSource } from "./ref-lang-visitor-source";
 
-export function getPythonParser(input: string, field?: FieldImpl | File) {
+export function getPythonParser(input: string, errorHolder?: ParseErrorHolder) {
   input = input + "\n";
 
   const chars = CharStream.fromString(input);
@@ -44,13 +44,13 @@ export function getPythonParser(input: string, field?: FieldImpl | File) {
   const parser = new PythonParser(tokens);
   parser.removeParseListeners();
   parser.removeErrorListeners();
-  if (field) {
-    parser.addErrorListener(new ErrorListener(field));
+  if (errorHolder) {
+    parser.addErrorListener(new ErrorListener(errorHolder));
   }
   return parser;
 }
 
-export function getRefLangParser(input: string, field?: FieldImpl | File) {
+export function getRefLangParser(input: string, errorHolder?: ParseErrorHolder) {
   input = input + "\n";
 
   const chars = CharStream.fromString(input);
@@ -59,18 +59,18 @@ export function getRefLangParser(input: string, field?: FieldImpl | File) {
   const parser = new RefLangParser(tokens);
   parser.removeParseListeners();
   parser.removeErrorListeners();
-  if (field) {
-    parser.addErrorListener(new ErrorListener(field));
+  if (errorHolder) {
+    parser.addErrorListener(new ErrorListener(errorHolder));
   }
   return parser;
 }
 
-export function getParserByLanguage(l: Language, input: string, field?: FieldImpl | File) {
+export function getParserByLanguage(l: Language, input: string, errorHolder?: ParseErrorHolder) {
   switch (l.languageFullName) {
     case "Python":
-      return getPythonParser(input, field);
+      return getPythonParser(input, errorHolder);
     case "RefLang":
-      return getRefLangParser(input, field);
+      return getRefLangParser(input, errorHolder);
     default:
       throw Error("Unsupported language " + l.languageFullName);
   }

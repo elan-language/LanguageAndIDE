@@ -129,7 +129,6 @@ NAME_STARTING_LC: UnicodeClassLL IdentifierPartCharacter*;
 NAME_ALL_CAPS: UnicodeClassLU+;
 NAME_STARTING_UC: UnicodeClassLU IdentifierPartCharacter*;
 
-
 LITERAL_BINARY: BINARY_PREFIX [01]+;
 LITERAL_HEX: HEX_PREFIX [0-9A-Fa-f]+;
 LITERAL_INTEGER: [0-9][0-9]*;

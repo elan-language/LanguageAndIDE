@@ -20,6 +20,7 @@ import {
   InterpolatedStringContext,
   InterpolatedStringExpressionContext,
   InterpolatedStringTextContext,
+  KeyWordsContext,
   KvpContext,
   LambdaContext,
   ListContext,
@@ -211,9 +212,8 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
 
   override visitLambda = (ctx: LambdaContext) => {
     const lambda = this.visit(ctx.LAMBDA()) ?? "";
-    const arrow = this.visit(ctx.COLON());
     const params = ctx.identifierList() ? this.visit(ctx.identifierList()!) : "";
-    return `${kw(lambda)} ${params} ${arrow} ${this.visit(ctx.expression())}`;
+    return `${kw(lambda)} ${params} : ${this.visit(ctx.expression())}`;
   };
 
   override visitIfExpression = (ctx: IfExpressionContext) => {
@@ -286,5 +286,9 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
     const classType = this.visit(ctx.type());
     const additionalParams = ctx.paramList() ? `, ${this.visit(ctx.paramList()!)}` : "";
     return `${kw("self")}: ${classType}${additionalParams}`;
+  };
+
+  override visitKeyWords = (ctx: KeyWordsContext) => {
+    return kw(ctx.getText());
   };
 }
