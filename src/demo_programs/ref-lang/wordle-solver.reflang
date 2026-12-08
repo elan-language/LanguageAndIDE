@@ -23,7 +23,7 @@ main
   while not mark.equals("*****")
     assign mark to input("" + attempt)
     assign possible to possibleAnswersAfterAttempt(possible, attempt, mark)
-    assign attempt to bestAttempt(possible) 
+    assign attempt to bestAttempt(possible)
   end while
 end main
 

@@ -1,6 +1,5 @@
 import { LanguageRefLang } from "../../../src/ide/frames/language-ref-lang";
 import { testFile } from "../../testHelpers";
-import { ignore_test } from "../compiler-test-helpers";
 
 suite("RefLang Demo compile", () => {
   test("test best-fit", async () => {
@@ -103,8 +102,7 @@ suite("RefLang Demo compile", () => {
     await testFile("turtle-spiral", LanguageRefLang.Instance, true);
   });
 
-  // Ignored just becasuse these are very slow tests
-  ignore_test("test wordle-solver", async () => {
+  test("test wordle-solver", async () => {
     await testFile("wordle-solver", LanguageRefLang.Instance, false);
   });
 
