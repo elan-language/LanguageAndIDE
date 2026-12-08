@@ -1,4 +1,4 @@
-# Python with Elan 3.0.0-alpha
+# ffff Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   start = Point(5, 5) # variable definition
@@ -305,6 +305,7 @@ class Algorithm(Enum):
   dijkstra = 1
   aStar = 2
   heuristic = 3
+# end enum
 
 # 'infinity' need only be larger than longest possible route
 
