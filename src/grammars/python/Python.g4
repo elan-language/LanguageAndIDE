@@ -223,10 +223,9 @@ abstractProcedure:
 // END Frames
 
 // START Fields
-standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
+standardName: NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
 identifierDef: standardName;
 identifierUse: standardName;
-
 
 assignable:
     identifierUse                     # simpleAssignable
@@ -237,7 +236,8 @@ assignable:
 methodName: standardName;
 testName: NAME_STARTING_TEST_;
 testClassName: NAME_STARTING_UC;
-typeName:     INT_NAME           # intTypeName
+typeName:
+    INT_NAME           # intTypeName
     | FLOAT_NAME       # floatTypeName
     | BOOL_NAME        # boolTypeName
     | STRING_NAME      # stringTypeName

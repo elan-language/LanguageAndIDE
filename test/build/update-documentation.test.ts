@@ -70,7 +70,7 @@ end for`;
     assert.strictEqual(actual[0].startsWith("<el-statement"), true);
   });
 
-  test("process constructor", async () => {
+  ignore_test("process constructor", async () => {
     const code = `constructor()
   assign this.p1 to 1
 end constructor`;

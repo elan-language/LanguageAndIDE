@@ -24,35 +24,31 @@ global:
     | comment
 ;
 
-main:
-    GHOSTED_BLOCK_START? MAIN NL ordinaryStatement* END MAIN NL
-;
+main: GHOSTED? MAIN NL ordinaryStatement* END MAIN NL;
 
 function:
-    GHOSTED_BLOCK_START? FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS type NL (
+    GHOSTED? FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS type NL (
         ordinaryStatement
     )* /* statements with side-effects prevented by editor and/or compiler */ returnStatement END
         FUNCTION NL
 ;
 
-test:
-    GHOSTED_BLOCK_START? TEST testName NL testStatement* END TEST NL
-;
+test: GHOSTED? TEST testName NL testStatement* END TEST NL;
 
 testStatement: assert | variableDefinition | comment;
 
 procedure:
-    GHOSTED_BLOCK_START? PROCEDURE methodName OPEN_BRACKET paramList? CLOSE_BRACKET NL
-        ordinaryStatement* END PROCEDURE NL
+    GHOSTED? PROCEDURE methodName OPEN_BRACKET paramList? CLOSE_BRACKET NL ordinaryStatement* END
+        PROCEDURE NL
 ;
 
 constant:
-    GHOSTED_LINE? CONSTANT identifierDef SET TO constantValue NL
+    GHOSTED? CONSTANT identifierDef SET TO constantValue NL
 ;
-enum: GHOSTED_BLOCK_START? ENUM typeName identifierList NL;
+enum: GHOSTED? ENUM typeName identifierList NL;
 
 concreteClass:
-    GHOSTED_BLOCK_START? CLASS classTypeName = typeName (
+    GHOSTED? CLASS classTypeName = typeName (
         INHERITS inheritsTypeName = typeName
     )? NL constructorMember concreteClassMember* END CLASS NL
 ;
@@ -65,7 +61,7 @@ concreteClassMember:
 ;
 
 abstractClass:
-    GHOSTED_BLOCK_START? ABSTRACT CLASS classTypeName = typeName (
+    GHOSTED? ABSTRACT CLASS classTypeName = typeName (
         INHERITS inheritsTypeName = typeName
     )? NL abstractClassMember* END CLASS NL
 ;
@@ -79,7 +75,7 @@ abstractClassMember:
     | comment
 ;
 
-comment: GHOSTED_LINE? commentText NL;
+comment: GHOSTED? commentText NL;
 
 commentText: COMMENT;
 
@@ -116,46 +112,43 @@ ordinaryStatement:
 ;
 
 variableDefinition:
-    GHOSTED_LINE? VARIABLE identifierDef SET TO expression NL
+    GHOSTED? VARIABLE identifierDef SET TO expression NL
 ;
-assignment: GHOSTED_LINE? ASSIGN assignable TO expression NL;
+assignment: GHOSTED? ASSIGN assignable TO expression NL;
 
 ifStatement:
-    GHOSTED_BLOCK_START? IF condition = expression THEN NL thenClause elseIfClause* elseClause? END
-        IF NL
+    GHOSTED? IF condition = expression THEN NL thenClause elseIfClause* elseClause? END IF NL
 ;
 thenClause: ordinaryStatement*;
 
 elseIfClause:
-    GHOSTED_BLOCK_START? ELIF expression THEN NL ordinaryStatement*
+    GHOSTED? ELIF expression THEN NL ordinaryStatement*
 ;
 
-elseClause: GHOSTED_BLOCK_START? ELSE NL ordinaryStatement*;
+elseClause: GHOSTED? ELSE NL ordinaryStatement*;
 
 whileLoop:
-    GHOSTED_BLOCK_START? WHILE condition = expression NL ordinaryStatement* END WHILE NL
+    GHOSTED? WHILE condition = expression NL ordinaryStatement* END WHILE NL
 ;
 
 forLoop:
-    GHOSTED_BLOCK_START? FOR identifierDef IN expression NL ordinaryStatement* END FOR NL
+    GHOSTED? FOR identifierDef IN expression NL ordinaryStatement* END FOR NL
 ;
 
-procedureCall: GHOSTED_LINE? CALL term NL;
+procedureCall: GHOSTED? CALL term NL;
 
-tryStatement:
-    GHOSTED_BLOCK_START? TRY NL tryClause catchClause+ END TRY NL
-;
+tryStatement: GHOSTED? TRY NL tryClause catchClause+ END TRY NL;
 tryClause: ordinaryStatement*;
 catchClause:
-    GHOSTED_BLOCK_START? CATCH identifierDef AS typeName NL ordinaryStatement*
+    GHOSTED? CATCH identifierDef AS typeName NL ordinaryStatement*
 ;
 
-throwStatement: GHOSTED_LINE? THROW typeName errorMessage NL;
+throwStatement: GHOSTED? THROW typeName errorMessage NL;
 
 errorMessage: litString | interpolatedString | identifierUse;
 
 assert:
-    GHOSTED_LINE? ASSERT assertActual EVALUATES TO assertExpected NL
+    GHOSTED? ASSERT assertActual EVALUATES TO assertExpected NL
 ;
 
 returnStatement: RETURN expression NL; // not ghostable
@@ -172,37 +165,37 @@ selectableMember:
 ; // Does not (currently) include constructor
 
 constructorMember:
-    GHOSTED_BLOCK_START? CONSTRUCTOR OPEN_BRACKET paramList? CLOSE_BRACKET NL ordinaryStatement* END
-        CONSTRUCTOR NL
+    GHOSTED? CONSTRUCTOR OPEN_BRACKET paramList? CLOSE_BRACKET NL ordinaryStatement* END CONSTRUCTOR
+        NL
 ;
 
 property:
-    GHOSTED_LINE? PRIVATE? PROPERTY identifierDef AS type (
+    GHOSTED? PRIVATE? PROPERTY identifierDef AS type (
         SET TO constantValue
     )? NL
 ;
 
 functionMethod:
-    GHOSTED_BLOCK_START? PRIVATE? FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS
-        type NL (ordinaryStatement)* returnStatement END FUNCTION NL
+    GHOSTED? PRIVATE? FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS type NL (
+        ordinaryStatement
+    )* returnStatement END FUNCTION NL
 ;
 
 procedureMethod:
-    GHOSTED_BLOCK_START? PRIVATE? PROCEDURE methodName OPEN_BRACKET paramList? CLOSE_BRACKET NL
+    GHOSTED? PRIVATE? PROCEDURE methodName OPEN_BRACKET paramList? CLOSE_BRACKET NL
         ordinaryStatement* END PROCEDURE NL
 ;
 
 abstractFunction:
-    GHOSTED_BLOCK_START? ABSTRACT FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS
-        type NL
+    GHOSTED? ABSTRACT FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS type NL
 ;
 abstractProcedure:
-    GHOSTED_BLOCK_START? ABSTRACT PROCEDURE methodName OPEN_BRACKET paramList? CLOSE_BRACKET NL
+    GHOSTED? ABSTRACT PROCEDURE methodName OPEN_BRACKET paramList? CLOSE_BRACKET NL
 ;
 // END Frames
 
 // START Fields
-standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
+standardName: NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
 identifierDef: standardName;
 identifierUse: standardName;
 assignable:
@@ -213,7 +206,8 @@ assignable:
 
 methodName: standardName;
 testName: NAME_STARTING_TEST_;
-typeName:     INT_NAME           # intTypeName
+typeName:
+    INT_NAME           # intTypeName
     | FLOAT_NAME       # floatTypeName
     | BOOL_NAME        # boolTypeName
     | STRING_NAME      # stringTypeName

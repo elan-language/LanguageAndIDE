@@ -108,7 +108,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitComment? = (ctx: CommentContext) => {
     const com = new CommentFrame(this.parent);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       com.setGhosted(true);
     }
     const text = this.sourceVisitor.visit(ctx.commentText())!;
@@ -121,7 +121,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitMain = (ctx: MainContext) => {
     const main = new MainRoutine(this.file);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       main.setGhosted(true);
     }
     const previousParent = this.parent;
@@ -139,7 +139,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
     const name = this.sourceVisitor.visit(ctx.identifierDef()!)!;
     const value = this.sourceVisitor.visit(ctx.constantValue()!)!;
     const gc = new ConstantGlobal(this.file);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       gc.setGhosted(true);
     }
     gc.name.setFieldToKnownValidText(name);
@@ -150,7 +150,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitProcedure = (ctx: ProcedureContext) => {
     const proc = new GlobalProcedure(this.file);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       proc.setGhosted(true);
     }
     proc.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
@@ -170,7 +170,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitFunction = (ctx: FunctionContext) => {
     const func = new GlobalFunction(this.file);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       func.setGhosted(true);
     }
     func.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
@@ -197,7 +197,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitTest = (ctx: TestContext) => {
     const test = new TestFrame(this.file);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       test.setGhosted(true);
     }
     test.testName.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.testName()!)!);
@@ -214,7 +214,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitEnum = (ctx: EnumContext) => {
     const enum_ = new Enum(this.file);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       enum_.setGhosted(true);
     }
     enum_.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.typeName()!)!);
@@ -225,7 +225,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitConcreteClass = (ctx: ConcreteClassContext) => {
     const cls = new ConcreteClass(this.file);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       cls.setGhosted(true);
     }
     cls.getChildren().length = 0;
@@ -254,7 +254,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitAbstractClass = (ctx: AbstractClassContext) => {
     const cls = new AbstractClass(this.file);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       cls.setGhosted(true);
     }
     cls.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx._classTypeName!)!);
@@ -276,7 +276,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
   // Statements
   override visitVariableDefinition = (ctx: VariableDefinitionContext) => {
     const varDef = new VariableDefinition(this.parent);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       varDef.setGhosted(true);
     }
     varDef.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.identifierDef()!)!);
@@ -287,7 +287,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitAssert = (ctx: AssertContext) => {
     const assert = new AssertStatement(this.parent);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       assert.setGhosted(true);
     }
     assert.actual.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.assertActual()!)!);
@@ -298,7 +298,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitAssignment = (ctx: AssignmentContext) => {
     const assignment = new Assignment(this.parent);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       assignment.setGhosted(true);
     }
     assignment.assignable.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.assignable()!)!);
@@ -309,7 +309,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitIfStatement = (ctx: IfStatementContext) => {
     const if_ = new IfStatement(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       if_.setGhosted(true);
     }
     if_.getChildren().length = 0;
@@ -336,7 +336,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitWhileLoop = (ctx: WhileLoopContext) => {
     const whileLoop = new WhileLoop(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       whileLoop.setGhosted(true);
     }
     whileLoop.condition.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.expression()!)!);
@@ -354,7 +354,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitForLoop = (ctx: ForLoopContext) => {
     const forLoop = new ForLoop(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       forLoop.setGhosted(true);
     }
     forLoop.variable.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.identifierDef()!)!);
@@ -373,7 +373,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitProcedureCall = (ctx: ProcedureCallContext) => {
     const procedureCall = new ProcedureCall(this.parent);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       procedureCall.setGhosted(true);
     }
     procedureCall.procRef.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.term())!);
@@ -383,7 +383,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitTryStatement = (ctx: TryStatementContext) => {
     const trySt = new TryStatement(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       trySt.setGhosted(true);
     }
     const children = trySt.getChildren();
@@ -405,7 +405,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitThrowStatement = (ctx: ThrowStatementContext) => {
     const thrw = new ThrowStatement(this.parent);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       thrw.setGhosted(true);
     }
     thrw.type.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.typeName()!)!);
@@ -418,7 +418,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitConstructorMember = (ctx: ConstructorMemberContext) => {
     const ctor = new Constructor(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       ctor.setGhosted(true);
     }
     ctor.params.setFieldToKnownValidText(
@@ -439,7 +439,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitProperty = (ctx: PropertyContext) => {
     const prop = new Property(this.parent);
-    if (ctx.GHOSTED_LINE()) {
+    if (ctx.GHOSTED()) {
       prop.setGhosted(true);
     }
     if (ctx.PRIVATE()) {
@@ -458,7 +458,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitFunctionMethod = (ctx: FunctionMethodContext) => {
     const func = new FunctionMethod(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       func.setGhosted(true);
     }
     func.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
@@ -487,7 +487,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitProcedureMethod = (ctx: ProcedureMethodContext) => {
     const proc = new ProcedureMethod(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       proc.setGhosted(true);
     }
     proc.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
@@ -509,7 +509,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitAbstractFunction = (ctx: AbstractFunctionContext) => {
     const func = new AbstractFunction(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       func.setGhosted(true);
     }
     func.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
@@ -523,7 +523,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitAbstractProcedure = (ctx: AbstractProcedureContext) => {
     const proc = new AbstractProcedure(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       proc.setGhosted(true);
     }
     proc.name.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.methodName()!)!);
@@ -557,7 +557,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitElseIfClause = (ctx: ElseIfClauseContext) => {
     const elseIfClause = new ElseIfClause(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       elseIfClause.setGhosted(true);
     }
     elseIfClause.condition.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.expression()!)!);
@@ -576,7 +576,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitElseClause = (ctx: ElseClauseContext) => {
     const elseClause = new ElseClause(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       elseClause.setGhosted(true);
     }
     const previousParent = this.parent;
@@ -608,7 +608,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
 
   override visitCatchClause = (ctx: CatchClauseContext) => {
     const catchClause = new CatchClause(this.parent);
-    if (ctx.GHOSTED_BLOCK_START()) {
+    if (ctx.GHOSTED()) {
       catchClause.setGhosted(true);
     }
     catchClause.variable.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.identifierDef()!)!);
