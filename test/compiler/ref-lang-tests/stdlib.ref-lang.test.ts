@@ -2046,13 +2046,13 @@ async function main() {
   let b = system.list(["2", "7"]).asHashSet();
   let c = system.list(["7", "2"]).asHashSet();
   let d = system.list(["8", "2"]).asHashSet();
-  await _stdlib.printNoLine(_stdlib.equals(b, c));
-  await _stdlib.printNoLine(_stdlib.equals(b, d));
+  await _stdlib.printNoLine((await b.equals(c)));
+  await _stdlib.printNoLine((await b.equals(d)));
   let b2 = system.list([2, 7]).asHashSet();
   let c2 = system.list([7, 2]).asHashSet();
   let d2 = system.list([8, 2]).asHashSet();
-  await _stdlib.printNoLine(_stdlib.equals(b2, c2));
-  await _stdlib.printNoLine(_stdlib.equals(b2, d2));
+  await _stdlib.printNoLine((await b2.equals(c2)));
+  await _stdlib.printNoLine((await b2.equals(d2)));
 }
 return [main, _tests];}`;
 

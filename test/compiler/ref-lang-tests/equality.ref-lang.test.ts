@@ -339,7 +339,9 @@ end class`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertDoesNotCompile(fileImpl, ["a msg"]);
+    assertDoesNotCompile(fileImpl, [
+      "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
+    ]);
   });
 
   test("Pass_ValueEqualityString", async () => {

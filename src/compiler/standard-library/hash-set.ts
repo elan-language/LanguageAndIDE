@@ -134,9 +134,7 @@ export class HashSet<T1> {
   equals(@elanClassType(HashSet) other: HashSet<T1>) {
     if (other instanceof HashSet) {
       if (this.contents.size === other.contents.size) {
-        return this.contents
-          .values()
-          .every((c, i) => this.system!.equals(c, Array.from(other.contents.values())[i]));
+        return this.contents.values().every((c) => other.contains(c));
       }
     }
     return false;
