@@ -344,13 +344,13 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(litBoolean, `True`, false);
   });
 
-  test("Enum Value", () => {
-    const enumValue: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+  test("Enum Member Use", () => {
+    const enumMemberUse: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguageRefLang.Instance,
       (p: Parser) => p.enumMemberUse(),
     ];
     testAntlrParse(
-      enumValue,
+      enumMemberUse,
       `Foo.bar`,
       true,
       `Foo.bar`,
@@ -359,12 +359,12 @@ suite("Parsing Rules RefLang", () => {
       ``,
       "Foo.bar",
     );
-    testAntlrParse(enumValue, `foo.bar`, false);
-    testAntlrParse(enumValue, `Foo.Bar`, false);
-    testAntlrParse(enumValue, `Foo.BAR`, true);
-    testAntlrParse(enumValue, `Foo._B`, true);
-    testAntlrParse(enumValue, `Foo._b`, true);
-    testAntlrParse(enumValue, `_`, false);
+    testAntlrParse(enumMemberUse, `foo.bar`, false);
+    testAntlrParse(enumMemberUse, `Foo.Bar`, false);
+    testAntlrParse(enumMemberUse, `Foo.BAR`, true);
+    testAntlrParse(enumMemberUse, `Foo._BAR`, false);
+    testAntlrParse(enumMemberUse, `Foo._b`, false);
+    testAntlrParse(enumMemberUse, `_`, false);
   });
 
   test("Method Call", () => {
@@ -743,7 +743,7 @@ suite("Parsing Rules RefLang", () => {
       `if_(cell, Colour.green, Colour.black)`,
       "<el-method>if_</el-method>(<el-id>cell</el-id>, <el-type>Colour</el-type>.<el-id>green</el-id>, <el-type>Colour</el-type>.<el-id>black</el-id>)",
       "",
-      "",
+      "(cell ? Colour.green : Colour.black)",
     );
     testAntlrParse(
       expr,

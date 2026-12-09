@@ -48,6 +48,7 @@ import {
   ChainableTermContext,
   DictionaryContext,
   EnumMemberDefContext,
+  EnumMemberNameContext,
   EnumMemberUseContext,
   ExpressionContext,
   IdentifierDefContext,
@@ -227,6 +228,9 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       this.fieldId,
       this.scope,
     );
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) =>
+    new IdentifierDefAsn(ctx.getText(), this.fieldId, this.scope);
 
   override visitParamDef = (ctx: ParamDefContext) => {
     const idDef = ctx.identifierDef();

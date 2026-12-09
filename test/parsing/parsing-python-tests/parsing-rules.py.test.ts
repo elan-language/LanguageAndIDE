@@ -314,13 +314,13 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(litBoolean, `true`, false);
   });
 
-  test("Enum Value", () => {
-    const enumValue: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+  test("Enum Member Use", () => {
+    const enumMemberUse: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
       (p: Parser) => p.enumMemberUse(),
     ];
     testAntlrParse(
-      enumValue,
+      enumMemberUse,
       `Foo.bar`,
       true,
       `Foo.bar`,
@@ -329,11 +329,11 @@ suite("Parsing Rules Python", () => {
       ``,
       "Foo.bar",
     );
-    testAntlrParse(enumValue, `Foo.Bar`, false);
-    testAntlrParse(enumValue, `Foo.BAR`, true);
-    testAntlrParse(enumValue, `Foo._BAR`, false);
-    testAntlrParse(enumValue, `Foo._`, false);
-    testAntlrParse(enumValue, `foo.bar`, true);
+    testAntlrParse(enumMemberUse, `Foo.Bar`, false);
+    testAntlrParse(enumMemberUse, `Foo.BAR`, true);
+    testAntlrParse(enumMemberUse, `Foo._BAR`, false);
+    testAntlrParse(enumMemberUse, `Foo._`, false);
+    testAntlrParse(enumMemberUse, `foo.bar`, false);
   });
 
   test("Method Call", () => {

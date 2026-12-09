@@ -444,8 +444,8 @@ enum fruit apple, orange, pear`;
     const code = `${testRefLangHeader}
 
 main
-  call printNoLine(enumToString(Fruit.Apple))
-  call printNoLine(enumToString(Fruit._orange))
+  call printNoLine(enumToString(Fruit.apple))
+  call printNoLine(enumToString(Fruit.orange))
   call printNoLine(enumToString(Fruit.PEAR))
 end main
 

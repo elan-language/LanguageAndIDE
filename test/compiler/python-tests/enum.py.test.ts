@@ -66,6 +66,12 @@ return [main, _tests];}`;
   test("Pass_useInVariable", async () => {
     const code = `${testPythonHeader}
 
+def main() -> None:
+  x = Fruit.apple # variable definition
+  x = Fruit.pear # assignment
+  printNoLine(enumToString(x))
+# end main
+
 class Fruit(Enum):
   apple = 1
   orange = 2
@@ -101,7 +107,6 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertDoesNotCompile(fileImpl, ["$"]);
     assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "pear");
   });

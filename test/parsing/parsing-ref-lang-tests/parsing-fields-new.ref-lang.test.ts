@@ -5,6 +5,7 @@ import {
   assignableFieldSpec,
   commentFieldSpec,
   constantValueFieldSpec,
+  enumMemberNameFieldSpec,
   exceptionMessageFieldSpec,
   exceptionTypeFieldSpec,
   expressionFieldSpec,
@@ -202,16 +203,16 @@ suite("Parsing Fields (New) RefLang", () => {
     );
     testFieldParse(field, "sleep()", true, "");
   });
-  test("EnumValues", () => {
+  test("EnumMemberDefinition", () => {
     const field = new FieldImpl(
       new EnumMemberDefinition(fileImplFor(refLang)),
-      identifierFieldSpec,
+      enumMemberNameFieldSpec,
     );
     testFieldParse(field, "foo, bar", false);
     testFieldParse(field, "foo", true);
     testFieldParse(field, "Foo", false);
     testFieldParse(field, "FOO", true);
-    testFieldParse(field, "_f", true);
+    testFieldParse(field, "_f", false);
     testFieldParse(field, "_", false);
     testFieldParse(field, "foo bar", false);
     testFieldParse(field, "foo, ", false);

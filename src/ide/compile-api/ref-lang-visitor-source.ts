@@ -10,6 +10,7 @@ import {
   CommentTextContext,
   DictionaryContext,
   EnumMemberDefContext,
+  EnumMemberNameContext,
   EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
@@ -132,9 +133,6 @@ export class RefLangVisitorSource extends RefLangVisitor<string> {
     return `[${expr}]`;
   };
 
-  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
-    `${this.visit(ctx.typeName())}.${this.visit(ctx.enumMemberName())}`;
-
   override visitOpEQUAL = (_ctx: BinaryOperatorContext) =>
     this.language.mapOperationSymbol(OperationSymbol.Equals);
   override visitOpNOT_EQUAL = (_ctx: BinaryOperatorContext) =>
@@ -255,6 +253,11 @@ export class RefLangVisitorSource extends RefLangVisitor<string> {
   }
 
   override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
-    return `${this.visit(ctx.enumMemberName())}`;
+    return `${this.visit(ctx.enumMemberName())}.${this.visit(ctx.enumMemberName())}`;
   };
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) => `${ctx.getText()}`;
+
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
+    `${this.visit(ctx.typeName())}.${this.visit(ctx.enumMemberName())}`;
 }
