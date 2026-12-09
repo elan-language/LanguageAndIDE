@@ -4,6 +4,7 @@ import { LanguageRefLang } from "../../../src/ide/frames/language-ref-lang";
 import { Paradigm } from "../../../src/ide/frames/paradigm";
 import { StubInputOutput } from "../../../src/ide/stub-input-output";
 import {
+  assertCompiles,
   assertDoesNotCompile,
   assertDoesNotParse,
   assertObjectCodeExecutes,
@@ -420,6 +421,7 @@ end enum
     const code = `${testRefLangHeader}
 
 main
+  print ($)
 end main
 
 enum fruit apple, orange, pear`;
@@ -442,12 +444,15 @@ enum fruit apple, orange, pear`;
     const code = `${testRefLangHeader}
 
 main
+  call printNoLine(enumToString(Fruit.apple))
+  call printNoLine(enumToString(Fruit.orange))
+  call printNoLine(enumToString(Fruit.PEAR))
 end main
 
 enum Fruit
   apple
-  _orange
-  pear
+  orange
+  PEAR
 end enum`;
 
     const fileImpl = new FileImpl(
@@ -462,6 +467,8 @@ end enum`;
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
     assertParses(fileImpl);
+    assertCompiles(fileImpl);
+    assertObjectCodeExecutes(fileImpl, "appleorangePEAR");
   });
 
   test("Fail_AssigningIntsToValuesInRefLang", async () => {

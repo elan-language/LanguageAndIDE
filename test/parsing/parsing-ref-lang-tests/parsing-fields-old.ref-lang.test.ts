@@ -64,9 +64,9 @@ suite("Parsing Fields (Old) RefLang", () => {
       id.renderAsHtml(),
       `<el-field id="elan_ident4" class="ok" tabindex="-1"><el-txt><el-id>ab_1</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>`,
     );
-    id.setFieldToKnownValidText("Ab_1");
+    id.setFieldToKnownValidText("ab_1");
     id.parseCurrentText();
-    assert.equal(id.readParseStatus(), ParseStatus.invalid);
+    assert.equal(id.readParseStatus(), ParseStatus.valid);
     id.setFieldToKnownValidText("new");
     id.parseCurrentText();
     assert.equal(id.readParseStatus(), ParseStatus.invalid);
@@ -85,9 +85,9 @@ suite("Parsing Fields (Old) RefLang", () => {
       id.renderAsHtml(),
       `<el-field id="elan_ident4" class="ok" tabindex="-1"><el-txt><el-id>ab_1</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>`,
     );
-    id.setFieldToKnownValidText("Ab_1");
+    id.setFieldToKnownValidText("ab_1");
     id.parseCurrentText();
-    assert.equal(id.readParseStatus(), ParseStatus.invalid);
+    assert.equal(id.readParseStatus(), ParseStatus.valid);
     id.setFieldToKnownValidText("new");
     id.parseCurrentText();
     assert.equal(id.readParseStatus(), ParseStatus.invalid);

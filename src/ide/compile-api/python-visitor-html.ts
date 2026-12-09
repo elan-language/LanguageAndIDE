@@ -9,6 +9,8 @@ import {
   ChainableTermContext,
   CommentTextContext,
   DictionaryContext,
+  EnumMemberDefContext,
+  EnumMemberNameContext,
   EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
@@ -149,9 +151,6 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
       ? `"${lit(escapeHtmlChars(this.visitChildren(ctx)!.slice(1, -1)))}"`
       : "";
 
-  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
-    `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
-
   handleKeyword(op: string): string {
     let html = op;
     if (/^[A-Za-z]+$/.test(op.trim())) {
@@ -291,4 +290,13 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
   override visitKeyWords = (ctx: KeyWordsContext) => {
     return kw(ctx.getText());
   };
+
+  override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
+    return `${this.visit(ctx.enumMemberName())}.${this.visit(ctx.enumMemberName())}`;
+  };
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) => `<el-id>${ctx.getText()}</el-id>`;
+
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
+    `${this.visit(ctx.typeName())}.${this.visit(ctx.enumMemberName())}`;
 }

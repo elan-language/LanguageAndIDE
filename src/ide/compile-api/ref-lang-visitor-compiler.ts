@@ -48,6 +48,7 @@ import {
   BracketedExpressionContext,
   ChainableTermContext,
   DictionaryContext,
+  EnumMemberNameContext,
   EnumMemberUseContext,
   ExpressionContext,
   IdentifierDefContext,
@@ -217,11 +218,14 @@ export class RefLangVisitorCompiler extends RefLangVisitor<AstNode> {
 
   override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     new EnumValueAsn(
-      this.visit(ctx.identifierUse())!,
+      this.visit(ctx.enumMemberName())!,
       new EnumType(ctx.typeName().getText()),
       this.fieldId,
       this.scope,
     );
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) =>
+    new IdentifierDefAsn(ctx.getText(), this.fieldId, this.scope);
 
   override visitParamDef = (ctx: ParamDefContext) =>
     new ParamDefAsn(

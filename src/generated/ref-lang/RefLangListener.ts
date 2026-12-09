@@ -52,6 +52,7 @@ import { SimpleAssignableContext } from "./RefLangParser.js";
 import { IndexedAssignableContext } from "./RefLangParser.js";
 import { ThisAssignableContext } from "./RefLangParser.js";
 import { EnumMemberDefContext } from "./RefLangParser.js";
+import { EnumMemberNameContext } from "./RefLangParser.js";
 import { MethodNameContext } from "./RefLangParser.js";
 import { TestNameContext } from "./RefLangParser.js";
 import { IntTypeNameContext } from "./RefLangParser.js";
@@ -647,6 +648,16 @@ export class RefLangListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitEnumMemberDef?: (ctx: EnumMemberDefContext) => void;
+  /**
+   * Enter a parse tree produced by `RefLangParser.enumMemberName`.
+   * @param ctx the parse tree
+   */
+  enterEnumMemberName?: (ctx: EnumMemberNameContext) => void;
+  /**
+   * Exit a parse tree produced by `RefLangParser.enumMemberName`.
+   * @param ctx the parse tree
+   */
+  exitEnumMemberName?: (ctx: EnumMemberNameContext) => void;
   /**
    * Enter a parse tree produced by `RefLangParser.methodName`.
    * @param ctx the parse tree

@@ -236,7 +236,7 @@ export class RefLangVisitorFrame extends RefLangVisitor<File | Frame | Frame[]> 
     if (ctx.GHOSTED()) {
       member.setGhosted(true);
     }
-    member.memberName.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.standardName()!)!);
+    member.memberName.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.enumMemberName()!)!);
     return member;
   };
 

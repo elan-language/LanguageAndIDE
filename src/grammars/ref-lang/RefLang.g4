@@ -205,7 +205,9 @@ assignable:
     | THIS_INSTANCE DOT identifierUse # thisAssignable
     | assignable index                # indexedAssignable
 ;
-enumMemberDef: GHOSTED? standardName NL;
+enumMemberDef: GHOSTED? enumMemberName NL;
+enumMemberName: NAME_STARTING_LC | NAME_ALL_CAPS ;
+
 
 methodName: standardName;
 testName: NAME_STARTING_TEST_;
@@ -265,7 +267,7 @@ interpolatedStringText: Grapheme+;
 
 interpolatedStringExpression: OPEN_BRACE expression CLOSE_BRACE;
 
-enumMemberUse: typeName DOT identifierUse;
+enumMemberUse: typeName DOT enumMemberName;
 
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 

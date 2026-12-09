@@ -52,6 +52,7 @@ import { SimpleAssignableContext } from "./RefLangParser.js";
 import { IndexedAssignableContext } from "./RefLangParser.js";
 import { ThisAssignableContext } from "./RefLangParser.js";
 import { EnumMemberDefContext } from "./RefLangParser.js";
+import { EnumMemberNameContext } from "./RefLangParser.js";
 import { MethodNameContext } from "./RefLangParser.js";
 import { TestNameContext } from "./RefLangParser.js";
 import { IntTypeNameContext } from "./RefLangParser.js";
@@ -447,6 +448,12 @@ export class RefLangVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitEnumMemberDef?: (ctx: EnumMemberDefContext) => Result;
+  /**
+   * Visit a parse tree produced by `RefLangParser.enumMemberName`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitEnumMemberName?: (ctx: EnumMemberNameContext) => Result;
   /**
    * Visit a parse tree produced by `RefLangParser.methodName`.
    * @param ctx the parse tree
