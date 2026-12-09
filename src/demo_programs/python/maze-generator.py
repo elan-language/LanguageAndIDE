@@ -17,7 +17,7 @@ def main() -> None:
   # end for
   displayBlockGraphics(blocks)
   name = input("File name to save: ") # variable definition
-  if not name.equals("x"):
+  if not name == "x":
     saveAsFile(name, blocks)
   # end if
 # end main

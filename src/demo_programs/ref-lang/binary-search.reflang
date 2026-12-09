@@ -1,11 +1,11 @@
-# 1236c4f6842a958af7192e27dbc7f1ea48914c2833abfe8cd24615d3197306f9 RefLang with Elan 3.0.0-alpha valid
+# cf0323d5689462ce687b0a577935c5dff4845f1a43498f80cf4694102a74d510 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable fruit set to ["apple", "avocado", "banana", "blueberry", "cherry", "fig", "grape", "kiwi", "lemon", "lychee", "mango", "orange", "papaya", "peach", "pear", "pineapple", "plum", "raspberry", "strawberry", "watermelon"]
   variable done set to false
   while not done
     variable wanted set to input("What type of fruit do you want ('x' to exit)? ")
-    if wanted.equals("x") then
+    if wanted is "x" then
       assign done to true
     else
       variable result set to binarySearch(fruit, wanted)
@@ -23,7 +23,7 @@ function binarySearch(li as List<of String>, item as String) returns Boolean
   if li.length() > 0 then
     variable mid set to divAsInt(li.length(), 2)
     variable value set to li[mid]
-    if item.equals(value) then
+    if item is value then
       assign result to true
     elif item.isBefore(value) then
       assign result to binarySearch(li.subList(0, mid), item)

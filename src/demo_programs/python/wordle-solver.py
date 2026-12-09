@@ -20,7 +20,7 @@ def main() -> None:
   possible = allValidAnswers.split(" ") # variable definition
   mark = "" # variable definition
   attempt = "RAISE" # variable definition
-  while not mark.equals("*****"):
+  while not mark == "*****":
     mark = input("" + attempt) # assignment
     possible = possibleAnswersAfterAttempt(possible, attempt, mark) # assignment
     attempt = bestAttempt(possible) # assignment
@@ -28,7 +28,7 @@ def main() -> None:
 # end main
 
 def isGreen(attempt: str, target: str, n: int) -> bool: # function
-  return target[n].equals(attempt[n])
+  return target[n] == attempt[n]
 # end function
 
 def setChar(word: str, n: int, newChar: str) -> str: # function
@@ -52,11 +52,11 @@ def isYellow(attempt: str, target: str, n: int) -> bool: # function
 # end function
 
 def setAttemptIfYellow(attempt: str, target: str, n: int) -> str: # function
-  return attempt if attempt[n].equals("*") else (setChar(attempt, n, "+") if isYellow(attempt, target, n) else setChar(attempt, n, "_"))
+  return attempt if attempt[n] == "*" else (setChar(attempt, n, "+") if isYellow(attempt, target, n) else setChar(attempt, n, "_"))
 # end function
 
 def isAlreadyMarkedGreen(attempt: str, n: int) -> bool: # function
-  return attempt[n].equals("*")
+  return attempt[n] == "*"
 # end function
 
 def setTargetIfYellow(attempt: str, target: str, n: int) -> str: # function
@@ -74,7 +74,7 @@ def markAttempt(attempt: str, target: str) -> str: # function
 # end function
 
 def possibleAnswersAfterAttempt(prior: list[str], attempt: str, mark: str) -> list[str]: # function
-  return prior.filter(lambda w : markAttempt(attempt, w).equals(mark))
+  return prior.filter(lambda w : markAttempt(attempt, w) == mark)
 # end function
 
 def maxWordCountRemainingAfterAttempt(possAnswers: list[str], attempt: str) -> int: # function

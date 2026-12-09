@@ -1,4 +1,4 @@
-# 0fc1eac59407ac00018fe70916d91fcb69a51dfb76fe9c4dc0db5e579ed814b1 RefLang with Elan 3.0.0-alpha valid
+# 41f7944dd0586a73929a8bddba06884db1d41f2ade75d20331f8d2b7fd0ccc80 RefLang with Elan 3.0.0-alpha valid
 
 # Acknowledgements:
 
@@ -84,26 +84,26 @@ class Coords
     while not changed
       variable k set to getKey()
       # loop because more than one key may have been pressed
-      while not k.equals("")
-        if k.equals("z") then
+      while k isnt ""
+        if k is "z" then
           assign this.scale to this.scale*1.2
-        elif k.equals("x") then
+        elif k is "x" then
           assign this.scale to this.scale/1.2
-        elif k.equals("ArrowUp") then
+        elif k is "ArrowUp" then
           assign this.yoff to this.yoff + panstep
-        elif k.equals("ArrowDown") then
+        elif k is "ArrowDown" then
           assign this.yoff to this.yoff - panstep
-        elif k.equals("ArrowLeft") then
+        elif k is "ArrowLeft" then
           assign this.xoff to this.xoff + panstep
-        elif k.equals("ArrowRight") then
+        elif k is "ArrowRight" then
           assign this.xoff to this.xoff - panstep
-        elif k.equals("g") then
+        elif k is "g" then
           assign this.jx to this.jx + jstep
-        elif k.equals("j") then
+        elif k is "j" then
           assign this.jx to this.jx - jstep
-        elif k.equals("y") then
+        elif k is "y" then
           assign this.jy to this.jy + jstep
-        elif k.equals("h") then
+        elif k is "h" then
           assign this.jy to this.jy - jstep
         else
           # ignore erroneous key presses

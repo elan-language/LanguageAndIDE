@@ -1,4 +1,4 @@
-# ce91f93a16cb7f7b2462da5df9ad393b1e0099ae06cadf7ba817b121db8e2d6e Python with Elan 3.0.0-alpha valid
+# a651c00f53e9a689b44a2e80bb227e5056df09980bb8ef3e2f0317e6368d92e2 Python with Elan 3.0.0-alpha valid
 
 # Use the W,A,S,D keys to change Snake direction
 
@@ -22,7 +22,7 @@ def main() -> None:
 # end main
 
 def clockTick(g: Game, k: str) -> Game: # function
-  g2 = g if k.equals("") else g.with_key(k) # variable definition
+  g2 = g if k == "" else g.with_key(k) # variable definition
   g3 = moveSnake(g2) # variable definition
   g4 = eatAppleIfPoss(g3) # variable definition
   return g4.with_isOn(False) if gameOver(g4) else g4
@@ -41,8 +41,8 @@ def moveSnake(g: Game) -> Game: # function
   k = g.key # variable definition
   col = g.head % width # variable definition
   row = divAsInt(g.head, width) # variable definition
-  newCol = col - 1 if k.equals("a") else (col + 1 if k.equals("d") else col) # variable definition
-  newRow = row - 1 if k.equals("w") else (row + 1 if k.equals("s") else row) # variable definition
+  newCol = col - 1 if k == "a" else (col + 1 if k == "d" else col) # variable definition
+  newRow = row - 1 if k == "w" else (row + 1 if k == "s" else row) # variable definition
   inBounds = (newCol >= 0) and (newCol < width) and (newRow >= 0) and (newRow < height) # variable definition
   newHead = newRow*width + newCol if inBounds else -1 # variable definition
   return g.with_isOn(False) if (newHead == -1) or selfCollision(newHead, g) else g.with_body(g.body.withAppend(newHead)).with_head(newHead)
@@ -53,7 +53,7 @@ def eatAppleIfPoss(g: Game) -> Game: # function
 # end function
 
 def headOverApple(g: Game) -> bool: # function
-  return g.head.equals(g.apple)
+  return g.head == g.apple
 # end function
 
 def gameOver(g: Game) -> bool: # function

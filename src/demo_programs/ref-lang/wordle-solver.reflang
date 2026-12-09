@@ -1,4 +1,4 @@
-# 3fa09fe1db42917c6713a7cc3034be26938ae20560bc95d185db49195f9c0b13 RefLang with Elan 3.0.0-alpha valid
+# 9a02c3e82b20b0e55160c58cdf6a1cc242eac5c6c5af8766263e193b36b0fca5 RefLang with Elan 3.0.0-alpha valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
@@ -20,7 +20,7 @@ main
   variable possible set to allValidAnswers.split(" ")
   variable mark set to ""
   variable attempt set to "RAISE"
-  while not mark.equals("*****")
+  while mark isnt "*****"
     assign mark to input("" + attempt)
     assign possible to possibleAnswersAfterAttempt(possible, attempt, mark)
     assign attempt to bestAttempt(possible)
@@ -28,7 +28,7 @@ main
 end main
 
 function isGreen(attempt as String, target as String, n as Int) returns Boolean
-  return target[n].equals(attempt[n])
+  return target[n] is attempt[n]
 end function
 
 function setChar(word as String, n as Int, newChar as String) returns String
@@ -52,11 +52,11 @@ function isYellow(attempt as String, target as String, n as Int) returns Boolean
 end function
 
 function setAttemptIfYellow(attempt as String, target as String, n as Int) returns String
-  return if_(attempt[n].equals("*"), attempt, if_(isYellow(attempt, target, n), setChar(attempt, n, "+"), setChar(attempt, n, "_")))
+  return if_(attempt[n] is "*", attempt, if_(isYellow(attempt, target, n), setChar(attempt, n, "+"), setChar(attempt, n, "_")))
 end function
 
 function isAlreadyMarkedGreen(attempt as String, n as Int) returns Boolean
-  return attempt[n].equals("*")
+  return attempt[n] is "*"
 end function
 
 function setTargetIfYellow(attempt as String, target as String, n as Int) returns String
@@ -74,7 +74,7 @@ function markAttempt(attempt as String, target as String) returns String
 end function
 
 function possibleAnswersAfterAttempt(prior as List<of String>, attempt as String, mark as String) returns List<of String>
-  return prior.filter(lambda w => markAttempt(attempt, w).equals(mark))
+  return prior.filter(lambda w => markAttempt(attempt, w) is mark)
 end function
 
 function maxWordCountRemainingAfterAttempt(possAnswers as List<of String>, attempt as String) returns Int

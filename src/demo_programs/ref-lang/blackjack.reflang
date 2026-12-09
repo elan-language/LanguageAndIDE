@@ -1,4 +1,4 @@
-# ad988e3fc3a3d85bb8926b797172dc6c783cb99d90ec034a43618ff44776c305 RefLang with Elan 3.0.0-alpha valid
+# 6725cbe3000f757b4bac1d0718c89ec8e31fa6a3ac396bb41e82c49c62ca9453 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable game set to new Game(1000)
@@ -10,7 +10,7 @@ main
     call clearKeyBuffer()
     call display(game)
     variable k set to waitForKey().lowerCase()
-    if k.equals("y") then
+    if k is "y" then
       call game.setMessage("")
     else
       assign anotherRound to false
@@ -199,7 +199,7 @@ function htmlForCard(card as Card) returns String
     variable v set to htmlForSpot("v", symbol)
     variable grid set to ""
     for location in gridForRank(rank)
-      if location.equals("royal") then
+      if location is "royal" then
         assign grid to grid + htmlForSpot(location, rank)
       else
         assign grid to grid + htmlForSpot(location, symbol)
@@ -359,7 +359,7 @@ abstract class Player
     variable newCard set to dealCard(random())
     variable cards set to this.cards
     call cards.append(newCard)
-    if newCard.rank.equals("A") then
+    if newCard.rank is "A" then
       call this.addAce()
     else
       assign this.handTotal to this.handTotal + valueForRank(newCard.rank)
@@ -509,11 +509,11 @@ class HumanPlayer inherits Player
   procedure nextAction(dealerFaceCard as Card)
     variable key set to ""
     call clearKeyBuffer()
-    while key.equals("")
+    while key is ""
       assign key to waitForKey()
-      if key.equals("d") then
+      if key is "d" then
         call this.draw()
-      elif key.equals("s") then
+      elif key is "s" then
         call this.stand()
       else
         assign key to ""

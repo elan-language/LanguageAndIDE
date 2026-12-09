@@ -76,7 +76,7 @@ procedure enterAttempt(attemptNo as Int, grid as List<of List<of String>>, used 
   variable word set to ""
   while chNo <= 5
     variable k set to waitForKey().upperCase()
-    if (k.equals("BACKSPACE")) and (chNo > 0) then
+    if (k is "BACKSPACE") and (chNo > 0) then
       assign chNo to chNo - 1
       assign grid[chNo][attemptNo] to ""
       assign word to word.subString(0, chNo)
@@ -85,7 +85,7 @@ procedure enterAttempt(attemptNo as Int, grid as List<of List<of String>>, used 
       assign grid[chNo][attemptNo] to k
       assign chNo to chNo + 1
       assign word to word + k
-    elif (chNo is 5) and (k.equals("ENTER")) then
+    elif (chNo is 5) and (k is "ENTER") then
       if allWords.contains(word) then
         assign chNo to chNo + 1
       else
@@ -107,7 +107,7 @@ procedure colourAttempt(attemptNo as Int, grid as List<of List<of String>>, targ
       assign used[letter] to mark
     end if
   end for
-  if marks.equals("22222") then
+  if marks is "22222" then
     call solved.put(true)
   end if
   call displayHtml(drawGrid(grid) + drawKeyboard(used))
@@ -129,7 +129,7 @@ procedure playReverseGame()
     variable markRef set to new AsRef<of String>(mark)
     call enterMark(attemptNo, grid, markRef)
     assign mark to markRef.value()
-    if mark.equals("22222") then
+    if mark is "22222" then
       assign solved to true
     else
       assign attemptNo to attemptNo + 1
@@ -150,7 +150,7 @@ procedure enterMark(attemptNo as Int, grid as List<of List<of String>>, markRef 
   variable chNo set to 0
   while chNo <= 5
     variable k set to waitForKey().upperCase()
-    if (k.equals("BACKSPACE")) and (chNo > 0) then
+    if (k is "BACKSPACE") and (chNo > 0) then
       assign chNo to chNo - 1
       variable entry set to grid[chNo][attemptNo]
       assign grid[chNo][attemptNo] to entry[0]
@@ -160,7 +160,7 @@ procedure enterMark(attemptNo as Int, grid as List<of List<of String>>, markRef 
       assign grid[chNo][attemptNo] to ch + k
       assign chNo to chNo + 1
       assign mark to mark + k
-    elif (chNo is 5) and (k.equals("ENTER")) then
+    elif (chNo is 5) and (k is "ENTER") then
       assign chNo to chNo + 1
     end if
     call displayHtml(drawGrid(grid))
@@ -176,7 +176,7 @@ procedure analyse()
     variable mark set to ""
     variable attempt set to "RAISE"
     variable attempts set to 0
-    while (not mark.equals("22222"))
+    while (not mark is "22222")
       assign attempts to attempts + 1
       assign mark to markAttempt(attempt, word)
       assign possible to possibleAnswersAfterAttempt(possible, attempt, mark)
@@ -232,13 +232,13 @@ function markAttempt(attempt as String, target as String) returns String
   variable mark set to "00000"
   variable unused set to target
   for n in range(0, 5)
-    if attempt[n].equals(unused[n]) then
+    if attempt[n] is unused[n] then
       assign mark to setChar(mark, n, "2")
       assign unused to setChar(unused, n, " ")
     end if
   end for
   for n in range(0, 5)
-    if (not mark[n].equals("2")) and unused.contains(attempt[n]) then
+    if (not mark[n] is "2") and unused.contains(attempt[n]) then
       assign mark to setChar(mark, n, "1")
       assign unused to setChar(unused, unused.indexOf(attempt[n]), " ")
     end if
@@ -263,7 +263,7 @@ function possibleAnswersAfterAttempt(possible as List<of String>, attempt as Str
   variable newPossible set to new List<of String>()
   for word in possible
     variable markForWord set to markAttempt(attempt, word)
-    if markForWord.equals(mark) then
+    if markForWord is mark then
       assign newPossible to newPossible.withAppend(word)
     end if
   end for
@@ -297,7 +297,7 @@ end function
 function drawKeyboard(used as Dictionary<of String, String>) returns String
   variable html set to "<keyboard><div>"
   for k in "QWERTYUIOP-ASDFGHJKL-ZXCVBNM"
-    if k.equals("-") then
+    if k is "-" then
       assign html to html + "</div><div>"
     else
       assign html to html + $"<key class='_{used[k]}'>{k}</key>"

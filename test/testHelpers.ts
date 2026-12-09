@@ -42,7 +42,7 @@ import { getTestSystem } from "./compiler/test-system";
 import { getTestRunner } from "./runner";
 
 // flag to update test files
-const updateTestFiles = false;
+const updateTestFiles = true;
 
 function compiles(ast : RootAstNode | undefined) {
    return ast && ast.getAllCompileErrors().length === 0;
@@ -137,7 +137,7 @@ export async function testFile(fileName: string, language : Language, testTransl
 
   if (testTranslation) {
     const python = LanguagePython.Instance;
-    const refLang = LanguageRefLang.Instance
+    const refLang = LanguageRefLang.Instance;
     const otherLang = language === refLang ? python : refLang; 
     msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
   }

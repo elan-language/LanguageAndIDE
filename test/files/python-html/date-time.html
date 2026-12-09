@@ -7,7 +7,7 @@
 <title>Elan Editor</title>
 </head>
 <body>
-<el-header># <el-hash>f88060aaaa53006c9213b16c0c8dc5efa43156914566b24fd75cdb628fbeee2a</el-hash> <el-version>Python with Elan 3.0.0-alpha</el-version></el-header>
+<el-header># <el-hash>b8728dbe4fceb63134d8028ac4a784a4b29bba68486efec11485375028559d1f</el-hash> <el-version>Python with Elan 3.0.0-alpha</el-version></el-header>
 <el-main class="selected focused ok multiline" id='python_main1' tabindex="-1" >
 <el-top><el-expand>+</el-expand><el-kw>def </el-kw><el-method>main</el-method>() -> <el-kw>None</el-kw>:
 <el-help title="Click to open Help for this instruction"> <a href="documentation/LangRef.html#main" target="help-iframe" tabindex="-1">?</a></el-help><el-msg></el-msg><el-fr>1</el-fr></el-top>
@@ -17,7 +17,7 @@
 <el-msg></el-msg><el-fr>3</el-fr></el-top>
 <el-statement class="ok" id='python_var9' tabindex="-1" ><el-top><el-field id="python_ident10" class="ok" tabindex="-1"><el-txt><el-id>reply</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field> = <el-field id="python_expr11" class="ok" tabindex="-1"><el-txt><el-method>input</el-method>("<el-lit>t - for time now, q - to quit, or an integer value to convert</el-lit>")</el-txt><el-place><i>value or expression</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field> <el-comment># variable definition</el-comment></el-top><el-msg></el-msg><el-fr>4</el-fr></el-statement>
 <el-statement class="ok multiline" id='python_if12' tabindex="-1" >
-<el-top><el-expand>+</el-expand><el-kw>if </el-kw><el-field id="python_expr14" class="ok" tabindex="-1"><el-txt><el-id>reply</el-id>.<el-method>upperCase</el-method>().<el-method>equals</el-method>("<el-lit>Q</el-lit>")</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
+<el-top><el-expand>+</el-expand><el-kw>if </el-kw><el-field id="python_expr14" class="ok" tabindex="-1"><el-txt><el-id>reply</el-id>.<el-method>upperCase</el-method>() == "<el-lit>Q</el-lit>"</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
 <el-msg></el-msg><el-fr>5</el-fr></el-top>
 <el-statement class="ok multiline outdent" id='python_then17' tabindex="-1" >
 <el-top><el-expand>+</el-expand>
@@ -26,7 +26,7 @@
 
 </el-statement>
 <el-statement class="ok multiline outdent" id='python_elseIf22' tabindex="-1" >
-<el-top><el-expand>+</el-expand><el-kw>elif</el-kw> <el-field id="python_expr24" class="ok" tabindex="-1"><el-txt><el-id>reply</el-id>.<el-method>upperCase</el-method>().<el-method>equals</el-method>("<el-lit>T</el-lit>")</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
+<el-top><el-expand>+</el-expand><el-kw>elif</el-kw> <el-field id="python_expr24" class="ok" tabindex="-1"><el-txt><el-id>reply</el-id>.<el-method>upperCase</el-method>() == "<el-lit>T</el-lit>"</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
 <el-msg></el-msg><el-fr>7</el-fr></el-top>
 <el-statement class="ok" id='python_var25' tabindex="-1" ><el-top><el-field id="python_ident26" class="ok" tabindex="-1"><el-txt><el-id>now</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field> = <el-field id="python_expr27" class="ok" tabindex="-1"><el-txt><el-method>divAsInt</el-method>(<el-method>clock</el-method>(), <el-lit>1000</el-lit>)</el-txt><el-place><i>value or expression</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field> <el-comment># variable definition</el-comment></el-top><el-msg></el-msg><el-fr>8</el-fr></el-statement>
 <el-statement class="ok" id='python_call28' tabindex="-1" ><el-top><el-field id="python_ident29" class="ok" tabindex="-1"><el-txt><el-method>print</el-method>(<el-id>now</el-id>)</el-txt><el-place><i>procedureName</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ProcRefField" target="help-iframe" tabindex="-1">?</a></el-help></el-field></el-top><el-msg></el-msg><el-fr>9</el-fr></el-statement>
@@ -311,7 +311,7 @@
 <el-top><el-expand>+</el-expand>
 <el-msg></el-msg></el-top>
 <el-statement class="ok multiline" id='python_if432' tabindex="-1" >
-<el-top><el-expand>+</el-expand><el-kw>if </el-kw><el-field id="python_expr434" class="ok" tabindex="-1"><el-txt><el-id>d</el-id>.<el-method>upperCase</el-method>().<el-method>equals</el-method>("<el-lit>L</el-lit>")</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
+<el-top><el-expand>+</el-expand><el-kw>if </el-kw><el-field id="python_expr434" class="ok" tabindex="-1"><el-txt><el-id>d</el-id>.<el-method>upperCase</el-method>() == "<el-lit>L</el-lit>"</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
 <el-msg></el-msg><el-fr>112</el-fr></el-top>
 <el-statement class="ok multiline outdent" id='python_then437' tabindex="-1" >
 <el-top><el-expand>+</el-expand>
@@ -321,7 +321,7 @@
 
 </el-statement>
 <el-statement class="ok multiline outdent" id='python_elseIf445' tabindex="-1" >
-<el-top><el-expand>+</el-expand><el-kw>elif</el-kw> <el-field id="python_expr447" class="ok" tabindex="-1"><el-txt><el-id>d</el-id>.<el-method>upperCase</el-method>().<el-method>equals</el-method>("<el-lit>R</el-lit>")</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
+<el-top><el-expand>+</el-expand><el-kw>elif</el-kw> <el-field id="python_expr447" class="ok" tabindex="-1"><el-txt><el-id>d</el-id>.<el-method>upperCase</el-method>() == "<el-lit>R</el-lit>"</el-txt><el-place><i>condition</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>:
 <el-msg></el-msg><el-fr>115</el-fr></el-top>
 <el-statement class="ok" id='python_set448' tabindex="-1" ><el-top><el-field id="python_ident449" class="ok" tabindex="-1"><el-txt><el-id>sR</el-id></el-txt><el-place><i>variableName</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#AssignableField" target="help-iframe" tabindex="-1">?</a></el-help></el-field> = <el-field id="python_expr450" class="ok" tabindex="-1"><el-txt>(<el-id>s</el-id> + <el-id>p</el-id>).<el-method>subString</el-method>(<el-lit>0</el-lit>, <el-id>p</el-id>.<el-method>length</el-method>())</el-txt><el-place><i>value or expression</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ExpressionField" target="help-iframe" tabindex="-1">?</a></el-help></el-field> <el-comment># assignment</el-comment></el-top><el-msg></el-msg><el-fr>116</el-fr></el-statement>
 

@@ -63,7 +63,7 @@ def enterAttempt(attemptNo: int, grid: list[list[str]], used: Dictionary[str, st
   word = "" # variable definition
   while chNo <= 5:
     k = waitForKey().upperCase() # variable definition
-    if (k.equals("BACKSPACE")) and (chNo > 0):
+    if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
       grid[chNo][attemptNo] = "" # reassign variable
       word = word # reassign variable
@@ -72,7 +72,7 @@ def enterAttempt(attemptNo: int, grid: list[list[str]], used: Dictionary[str, st
       grid[chNo][attemptNo] = k # reassign variable
       chNo = chNo + 1 # reassign variable
       word = word + k # reassign variable
-    elif (chNo == 5) and (k.equals("ENTER")): # else if
+    elif (chNo == 5) and (k == "ENTER"): # else if
       if allWords.contains(word):
         chNo = chNo + 1 # reassign variable
       else:
@@ -88,7 +88,7 @@ def colourAttempt(attemptNo: int, grid: list[list[str]], target: str, solved: As
     grid[i][attemptNo] = letter + mark # reassign variable
     if mark.isAfter(used[letter]):
       used[letter] = mark # reassign variable
-  if marks.equals("22222"):
+  if marks == "22222":
     solved.set(True) # call procedure
   displayHtml(drawGrid(grid) + drawKeyboard(used)) # call procedure
 
@@ -107,7 +107,7 @@ def playReverseGame() -> None: # procedure
     markRef = AsRef[str](mark) # variable definition
     enterMark(attemptNo, grid, markRef) # call procedure
     mark = markRef.value() # reassign variable
-    if mark.equals("22222"):
+    if mark == "22222":
       solved = True # reassign variable
     else:
       attemptNo = attemptNo + 1 # reassign variable
@@ -124,7 +124,7 @@ def enterMark(attemptNo: int, grid: list[list[str]], markRef: AsRef[str]) -> Non
   chNo = 0 # variable definition
   while chNo <= 5:
     k = waitForKey().upperCase() # variable definition
-    if (k.equals("BACKSPACE")) and (chNo > 0):
+    if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
       entry = grid[chNo][attemptNo] # variable definition
       grid[chNo][attemptNo] = entry[0] # reassign variable
@@ -134,7 +134,7 @@ def enterMark(attemptNo: int, grid: list[list[str]], markRef: AsRef[str]) -> Non
       grid[chNo][attemptNo] = ch + k # reassign variable
       chNo = chNo + 1 # reassign variable
       mark = mark + k # reassign variable
-    elif (chNo == 5) and (k.equals("ENTER")): # else if
+    elif (chNo == 5) and (k == "ENTER"): # else if
       chNo = chNo + 1 # reassign variable
     displayHtml(drawGrid(grid)) # call procedure
   markRef.set(mark) # call procedure
@@ -147,7 +147,7 @@ def analyse() -> None: # procedure
     mark = "" # variable definition
     attempt = "RAISE" # variable definition
     attempts = 0 # variable definition
-    while (not mark.equals("22222")):
+    while (not mark == "22222"):
       attempts = attempts + 1 # reassign variable
       mark = markAttempt(attempt, word) # reassign variable
       possible = possibleAnswersAfterAttempt(possible, attempt, mark) # reassign variable
@@ -192,11 +192,11 @@ def markAttempt(attempt: str, target: str) -> str: # function
   mark = "00000" # variable definition
   unused = target # variable definition
   for n in range(0, 5):
-    if attempt[n].equals(unused[n]):
+    if attempt[n] == unused[n]:
       mark = setChar(mark, n, "2") # reassign variable
       unused = setChar(unused, n, " ") # reassign variable
   for n in range(0, 5):
-    if (not mark[n].equals("2")) and unused.contains(attempt[n]):
+    if (not mark[n] == "2") and unused.contains(attempt[n]):
       mark = setChar(mark, n, "1") # reassign variable
       unused = setChar(unused, unused.indexOf(attempt[n]), " ") # reassign variable
   return mark
@@ -217,7 +217,7 @@ def possibleAnswersAfterAttempt(possible: list[str], attempt: str, mark: str) ->
   newPossible = list[str]() # variable definition
   for word in possible:
     markForWord = markAttempt(attempt, word) # constant
-    if markForWord.equals(mark):
+    if markForWord == mark:
       newPossible = newPossible.withAppend(word) # reassign variable
   return newPossible
 
@@ -244,7 +244,7 @@ def drawGrid(grid: list[list[str]]) -> str: # function
 def drawKeyboard(used: Dictionary[str, str]) -> str: # function
   html = "<keyboard><div>" # variable definition
   for k in "QWERTYUIOP-ASDFGHJKL-ZXCVBNM":
-    if k.equals("-"):
+    if k == "-":
       html = html + "</div><div>" # reassign variable
     else:
       html = html + f"<key class='_{used[k]}'>{k}</key>" # reassign variable

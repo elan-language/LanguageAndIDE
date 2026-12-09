@@ -1,4 +1,4 @@
-# 7c51045937088cad052deecff376e38a95a278157b3f487a970ad2ce11a2b84c RefLang with Elan 3.0.0-alpha valid
+# 8363dd3612f05f24e91101644238d90f3511426de252f2ea94f33359960aff6d RefLang with Elan 3.0.0-alpha valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -75,11 +75,11 @@ class TuringMachine
   end procedure
 
   function isHalted() returns Boolean
-    return this.currentState.equals(this.haltState)
+    return this.currentState is this.haltState
   end function
 
   function findMatchingRule() returns Rule
-    variable matches set to this.rules.filter(lambda r => (r.currentState.equals(this.currentState)) and (r.currentSymbol.equals(this.tape[this.headPosition])))
+    variable matches set to this.rules.filter(lambda r => (r.currentState is this.currentState) and (r.currentSymbol is this.tape[this.headPosition]))
     if matches.length() is 0 then
       throw ElanRuntimeError $"No rule matching state {this.currentState} and symbol {this.tape[this.headPosition]}"
     end if

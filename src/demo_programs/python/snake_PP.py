@@ -21,7 +21,7 @@ def main() -> None:
       gameOn = False # assignment
     # end if
     snake.append(head)
-    if head.equals(apple):
+    if head == apple:
       apple = -1 # assignment
     else:
       snake.removeAt(0)
@@ -40,7 +40,7 @@ def display(snake: list[int], apple: int) -> None: # procedure
 # end procedure
 
 def isValid(key: str) -> bool: # function
-  return (not key.equals("")) and ("wasd".contains(key))
+  return (not key == "") and ("wasd".contains(key))
 # end function
 
 class Test_isValid(unittest.TestCase):
@@ -52,13 +52,13 @@ class Test_isValid(unittest.TestCase):
 
 def getAdjacentBlock(block: int, direction: str) -> int: # function
   adj = -1 # variable definition
-  if direction.equals("d") and ((block % 40) < 39):
+  if direction == "d" and ((block % 40) < 39):
     adj = block + 1 # assignment
-  elif direction.equals("s") and (block < 1160):
+  elif direction == "s" and (block < 1160):
     adj = block + 40 # assignment
-  elif direction.equals("w") and (block > 39):
+  elif direction == "w" and (block > 39):
     adj = block - 40 # assignment
-  elif direction.equals("a") and ((block % 40) > 0):
+  elif direction == "a" and ((block % 40) > 0):
     adj = block - 1 # assignment
   # end if
   return adj

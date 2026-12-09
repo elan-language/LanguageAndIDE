@@ -84,26 +84,26 @@ class Coords :
     while not changed:
       k = getKey() # variable definition
       # loop because more than one key may have been pressed
-      while not k.equals(""):
-        if k.equals("z"):
+      while not k == "":
+        if k == "z":
           self.scale = self.scale*1.2 # assignment
-        elif k.equals("x"):
+        elif k == "x":
           self.scale = self.scale/1.2 # assignment
-        elif k.equals("ArrowUp"):
+        elif k == "ArrowUp":
           self.yoff = self.yoff + panstep # assignment
-        elif k.equals("ArrowDown"):
+        elif k == "ArrowDown":
           self.yoff = self.yoff - panstep # assignment
-        elif k.equals("ArrowLeft"):
+        elif k == "ArrowLeft":
           self.xoff = self.xoff + panstep # assignment
-        elif k.equals("ArrowRight"):
+        elif k == "ArrowRight":
           self.xoff = self.xoff - panstep # assignment
-        elif k.equals("g"):
+        elif k == "g":
           self.jx = self.jx + jstep # assignment
-        elif k.equals("j"):
+        elif k == "j":
           self.jx = self.jx - jstep # assignment
-        elif k.equals("y"):
+        elif k == "y":
           self.jy = self.jy + jstep # assignment
-        elif k.equals("h"):
+        elif k == "h":
           self.jy = self.jy - jstep # assignment
         else:
           # ignore erroneous key presses

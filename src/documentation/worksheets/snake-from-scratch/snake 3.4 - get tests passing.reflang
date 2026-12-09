@@ -23,13 +23,13 @@ end procedure
 
 function getAdjacentBlock(block as Int, direction as String) returns Int
   variable adj set to -1
-  if direction.equals("d") then
+  if direction is "d" then
     assign adj to block + 1
-  elif direction.equals("s") then
+  elif direction is "s" then
     assign adj to block + 40
-  elif direction.equals("w") then
+  elif direction is "w" then
     assign adj to block - 40
-  elif direction.equals("a") then
+  elif direction is "a" then
     assign adj to block - 1
   end if
   return adj

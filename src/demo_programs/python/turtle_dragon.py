@@ -1,4 +1,4 @@
-# f8f2fbb551559b39d0c4e65c7e1501e2b65f9665c5bb0a28f8307f835442869c Python with Elan 3.0.0-alpha valid
+# fd1c6833679bc2a57c48c71d3e7c61907f0890f22bddcb71c789a870a463a9c3 Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12) # variable definition
@@ -23,7 +23,7 @@ def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) ->
   p = (200.0/order).floor() # variable definition
   turnI = 0 # variable definition
   for turn in turns:
-    turnI = (-45 if turn.equals(left) else 45) # assignment
+    turnI = (-45 if turn == left else 45) # assignment
     t.turn(turnI)
     t.move(corner)
     t.turn(turnI)
@@ -52,7 +52,7 @@ def setTurns(turns: str) -> str: # function
 def reflect(s: str) -> str: # function
   sR = "" # variable definition
   for i in range(1, s.length() + 1):
-    inverse = right if (s[i - 1]).equals(left) else left # variable definition
+    inverse = right if (s[i - 1]) == left else left # variable definition
     sR = inverse + sR # assignment
   # end for
   return sR
