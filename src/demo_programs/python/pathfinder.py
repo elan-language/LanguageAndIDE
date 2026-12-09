@@ -1,4 +1,4 @@
-# 14fec00a24e74ea5c99f059646859c1486a2c182b0df2769bb18d1b8622faf81 Python with Elan 3.0.0-alpha valid
+# 4fa33b43e4bd669615dc7f3a56f25ce13a23a3c5f5797a71f32fb186412de54b Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   start = Point(5, 5) # variable definition
@@ -28,7 +28,7 @@ def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[P
     displayBlockGraphics(gr2)
     sleep_ms(0)
   # end while
-  if solver.getLastVisited() == destination:
+  if solver.getLastVisited().equals(destination):
     rl = solver.getRouteAndLength() # variable definition
     route = rl.item_0 # variable definition
     length = rl.item_1 # variable definition
@@ -44,9 +44,9 @@ def createRocksAndNodes(percentRocks: int, rocks: list[Point], nodes: list[Node]
   for x in range(0, 40):
     for y in range(1, 30):
       p = Point(x, y) # variable definition
-      if p == start:
+      if p.equals(start):
         nodes.append(Node(p, 0, p.minDistTo(dest)))
-      elif p == dest:
+      elif p.equals(dest):
         nodes.append(Node(p, infinity, 0))
       elif random() < divAsFloat(percentRocks, 100):
         rocks.append(p)
@@ -128,7 +128,7 @@ class Solver :
   def visitNextPoint(self: Solver) -> None:
     self.updateNeighbours()
     self.current = self.nextNodeToVisit() # assignment
-    if (self.current.isEmpty or (self.current.point == self.destination)):
+    if self.current.isEmpty or self.current.point.equals(self.destination):
       self.running = False # assignment
     else:
       current = self.current # variable definition
@@ -163,7 +163,7 @@ class Solver :
   # end function
 
   def getNodeFor(self: Solver, p: Point) -> Node:
-    matches = self.nodes.filter(lambda n : n.point == p) # variable definition
+    matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable definition
     return matches.head() if matches.length() == 1 else emptyNode()
   # end function
 
@@ -203,7 +203,7 @@ class Solver :
     route = [self.destination] # variable definition
     length = 0.0 # variable definition
     node = self.getNodeFor(self.destination) # variable definition
-    while not node.point == self.start:
+    while not node.point.equals(self.start):
       previous = node.via # variable definition
       p = node.point # variable definition
       length = length + p.minDistTo(previous) # assignment
@@ -294,6 +294,10 @@ class Point :
   y: int
 
   isEmpty: bool
+
+  def equals(self: Point, p: Point) -> bool:
+    return (p.x == self.x) and (p.y == self.y)
+  # end function
 
   def toString(self: Point) -> str:
     return f"{self.x},{self.y}"

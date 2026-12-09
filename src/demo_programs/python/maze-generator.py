@@ -1,4 +1,4 @@
-# 1be888a2e8babe8630ad85d4b6aa3088c06a818ee84ff65cc5b56fefb52deb13 Python with Elan 3.0.0-alpha valid
+# fa51f36f4a2081cefb2cdc0e30b3d2609236cdb20d590493ff41da58323cf5df Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   blocks = BlockGraphics() # variable definition
@@ -17,7 +17,7 @@ def main() -> None:
   # end for
   displayBlockGraphics(blocks)
   name = input("File name to save: ") # variable definition
-  if not name == "x":
+  if name != "x":
     saveAsFile(name, blocks)
   # end if
 # end main

@@ -1,4 +1,4 @@
-# 551d03b0b6139c205fbe7ec7761c16f2bd421d176b78716ef34680c011846471 Python with Elan 3.0.0-alpha valid
+# db5c18e36a4bf414cefc4e23c6808218dee0315e032355cc6661cebe299a161e Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   head = 620 # variable definition
@@ -40,7 +40,7 @@ def display(snake: list[int], apple: int) -> None: # procedure
 # end procedure
 
 def isValid(key: str) -> bool: # function
-  return (not key == "") and ("wasd".contains(key))
+  return (key != "") and ("wasd".contains(key))
 # end function
 
 class Test_isValid(unittest.TestCase):
@@ -52,13 +52,13 @@ class Test_isValid(unittest.TestCase):
 
 def getAdjacentBlock(block: int, direction: str) -> int: # function
   adj = -1 # variable definition
-  if direction == "d" and ((block % 40) < 39):
+  if (direction == "d") and ((block % 40) < 39):
     adj = block + 1 # assignment
-  elif direction == "s" and (block < 1160):
+  elif (direction == "s") and (block < 1160):
     adj = block + 40 # assignment
-  elif direction == "w" and (block > 39):
+  elif (direction == "w") and (block > 39):
     adj = block - 40 # assignment
-  elif direction == "a" and ((block % 40) > 0):
+  elif (direction == "a") and ((block % 40) > 0):
     adj = block - 1 # assignment
   # end if
   return adj

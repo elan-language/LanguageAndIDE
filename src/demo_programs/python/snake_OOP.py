@@ -1,4 +1,4 @@
-# 02499d52a91d874197e479b8c7cfb7709f51599dfbb4ae18dcc2c8fca4ab0d03 Python with Elan 3.0.0-alpha valid
+# c2c5a7221198ff123e4346618d3e8d4ab2a66c208fbc28845843b01e4b579540 Python with Elan 3.0.0-alpha valid
 
 width = 40
 
@@ -66,7 +66,7 @@ class Game :
   # end procedure
 
   def setDirectionIfKeyPress(self: Game, key: str) -> None:
-    if not key == "" and "wasd".contains(key):
+    if (key != "") and "wasd".contains(key):
       self._currentDir = key # assignment
     # end if
   # end procedure

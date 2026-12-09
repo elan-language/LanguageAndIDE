@@ -1,4 +1,4 @@
-# d92b1c0ecc967066402861b2c30f1ae803565c9700e4e304ea28840bd289b8fa Python with Elan 3.0.0-alpha valid
+# eacf09605887c86f4a4db1dc91db0ce0c7d7d35c61edaf6860d5ef3e6d7fbfa7 Python with Elan 3.0.0-alpha valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
@@ -20,7 +20,7 @@ def main() -> None:
   possible = allValidAnswers.split(" ") # variable definition
   mark = "" # variable definition
   attempt = "RAISE" # variable definition
-  while not mark == "*****":
+  while mark != "*****":
     mark = input("" + attempt) # assignment
     possible = possibleAnswersAfterAttempt(possible, attempt, mark) # assignment
     attempt = bestAttempt(possible) # assignment

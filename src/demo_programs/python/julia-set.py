@@ -1,4 +1,4 @@
-# 0a96daf295ef3bc1f8300af541d56910d2455f4cb808ce9fb471efd15f07faa3 Python with Elan 3.0.0-alpha valid
+# c680e9b87d39e1a7cb5c9df319f80d7a24d4b4044ce0e5c87edddfe11000aadd Python with Elan 3.0.0-alpha valid
 
 # Acknowledgements:
 
@@ -84,7 +84,7 @@ class Coords :
     while not changed:
       k = getKey() # variable definition
       # loop because more than one key may have been pressed
-      while not k == "":
+      while k != "":
         if k == "z":
           self.scale = self.scale*1.2 # assignment
         elif k == "x":
