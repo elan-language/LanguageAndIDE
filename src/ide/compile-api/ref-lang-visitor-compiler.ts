@@ -217,7 +217,7 @@ export class RefLangVisitorCompiler extends RefLangVisitor<AstNode> {
 
   override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     new EnumValueAsn(
-      this.visit(ctx.identifierUse())!,
+      this.visit(ctx.enumMemberName())!,
       new EnumType(ctx.typeName().getText()),
       this.fieldId,
       this.scope,

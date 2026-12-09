@@ -463,7 +463,7 @@ main()
     assertDoesNotParse(fileImpl);
   });
 
-  test("Fail_InvalidValueName", async () => {
+  test("Pass_InvalidValueName", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -472,7 +472,7 @@ def main() -> None:
 
 class Fruit(Enum):
   APPLE = 1
-  Orange = 2
+  orange = 2
   PEAR = 3
 # end enum
 
@@ -490,7 +490,7 @@ main()
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    assertDoesNotParse(fileImpl);
+    assertParses(fileImpl);
   });
 
   test("Fail_NotAssigningFloatsToValues", async () => {

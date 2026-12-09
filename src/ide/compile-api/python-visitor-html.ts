@@ -150,7 +150,7 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
       : "";
 
   override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
-    `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
+    `${this.visit(ctx.typeName())}.${this.visit(ctx.enumMemberName())}`;
 
   handleKeyword(op: string): string {
     let html = op;

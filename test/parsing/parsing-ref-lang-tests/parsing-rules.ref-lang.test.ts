@@ -126,8 +126,8 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(identifier, `a`, true, `a`, "a", "<el-id>a</el-id>", "a", "a");
     testAntlrParse(identifier, `aB_d`, true, `aB_d`, "aB_d", "<el-id>aB_d</el-id>", "aB_d", "aB_d");
     testAntlrParse(identifier, `abc `, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
-    testAntlrParse(identifier, `Abc`, true);
-    testAntlrParse(identifier, `ABC`, true);
+    testAntlrParse(identifier, `Abc`, false);
+    testAntlrParse(identifier, `ABC`, false);
     testAntlrParse(identifier, `_Abc`, true);
     testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `abc-de`, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
@@ -360,7 +360,7 @@ suite("Parsing Rules RefLang", () => {
       "Foo.bar",
     );
     testAntlrParse(enumValue, `foo.bar`, false);
-    testAntlrParse(enumValue, `Foo.Bar`, true);
+    testAntlrParse(enumValue, `Foo.Bar`, false);
     testAntlrParse(enumValue, `Foo.BAR`, true);
     testAntlrParse(enumValue, `Foo._B`, true);
     testAntlrParse(enumValue, `Foo._b`, true);
@@ -399,8 +399,7 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(methodCall, `yon(`, false);
     testAntlrParse(methodCall, `yon(a`, false);
     testAntlrParse(methodCall, `yon(a,`, false);
-    testAntlrParse(methodCall, `Foo()`, true);
-    testAntlrParse(methodCall, `FOO()`, true);
+    testAntlrParse(methodCall, `FOO()`, false);
     testAntlrParse(methodCall, `_Foo()`, true);
     testAntlrParse(methodCall, `_f()`, true);
     testAntlrParse(methodCall, `_()`, false);

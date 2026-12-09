@@ -106,7 +106,7 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(identifier, `a`, true, `a`, "a", "<el-id>a</el-id>", "a", "a");
     testAntlrParse(identifier, `aB_d`, true, `aB_d`, "aB_d", "<el-id>aB_d</el-id>", "aB_d", "aB_d");
     testAntlrParse(identifier, `abc `, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
-    testAntlrParse(identifier, `Abc`, true);
+    testAntlrParse(identifier, `Abc`, false);
     testAntlrParse(identifier, `ABC`, false); // reserved for constants & enums
     testAntlrParse(identifier, `_Abc`, true);
     testAntlrParse(identifier, `_abc`, true);
@@ -329,11 +329,11 @@ suite("Parsing Rules Python", () => {
       ``,
       "Foo.bar",
     );
-    testAntlrParse(enumValue, `Foo.Bar`, true);
+    testAntlrParse(enumValue, `Foo.Bar`, false);
     testAntlrParse(enumValue, `Foo.BAR`, true);
-    testAntlrParse(enumValue, `Foo._BAR`, true);
+    testAntlrParse(enumValue, `Foo._BAR`, false);
     testAntlrParse(enumValue, `Foo._`, false);
-    testAntlrParse(enumValue, `foo.bar`, false);
+    testAntlrParse(enumValue, `foo.bar`, true);
   });
 
   test("Method Call", () => {
@@ -368,8 +368,8 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(methodCall, `yon(`, false);
     testAntlrParse(methodCall, `yon(a`, false);
     testAntlrParse(methodCall, `yon(a,`, false);
-    testAntlrParse(methodCall, `Foo()`, true);
-    testAntlrParse(methodCall, `FOO()`, true);
+    testAntlrParse(methodCall, `Foo()`, false);
+    testAntlrParse(methodCall, `FOO()`, false);
     testAntlrParse(methodCall, `_Foo()`, true);
     testAntlrParse(methodCall, `_f()`, true);
     testAntlrParse(methodCall, `_`, false);
@@ -775,8 +775,8 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(paramList, `a: str,`, false);
     testAntlrParse(paramList, `a : str, bb: `, false);
     testAntlrParse(paramList, `a`, false, "");
-    testAntlrParse(paramList, `A: str`, true);
-    testAntlrParse(paramList, `Abc: str`, true);
+    testAntlrParse(paramList, `A: str`, false);
+    testAntlrParse(paramList, `Abc: str`, false);
     testAntlrParse(paramList, `ABC: str`, false);
     testAntlrParse(paramList, `_ABC: str`, true);
     testAntlrParse(paramList, `_a: str`, true);

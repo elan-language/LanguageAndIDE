@@ -79,8 +79,8 @@ suite("Parsing Fields (New) Python", () => {
       true,
       '<el-field id="python_ident4" class="ok" tabindex="-1"><el-txt><el-id>a</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
-    testFieldParse(field, "A", true, "");
-    testFieldParse(field, "DEF", true, "");
+    testFieldParse(field, "A", false, "");
+    testFieldParse(field, "DEF", false, "");
     testFieldParse(field, "_A", true, "");
     testFieldParse(field, "_a", true, "");
     testFieldParse(field, "_", false, "");

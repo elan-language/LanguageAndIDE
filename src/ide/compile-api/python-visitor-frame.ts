@@ -236,7 +236,7 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
     if (ctx.GHOSTED_LINE()) {
       member.setGhosted(true);
     }
-    member.memberName.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.standardName()!)!);
+    member.memberName.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.enumMemberName()!)!);
     return member;
   };
   override visitConcreteClass = (ctx: ConcreteClassContext) => {

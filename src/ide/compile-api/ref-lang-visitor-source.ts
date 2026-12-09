@@ -133,7 +133,7 @@ export class RefLangVisitorSource extends RefLangVisitor<string> {
   };
 
   override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
-    `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
+    `${this.visit(ctx.typeName())}.${this.visit(ctx.enumMemberName())}`;
 
   override visitOpEQUAL = (_ctx: BinaryOperatorContext) =>
     this.language.mapOperationSymbol(OperationSymbol.Equals);
@@ -255,6 +255,6 @@ export class RefLangVisitorSource extends RefLangVisitor<string> {
   }
 
   override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
-    return `${this.visit(ctx.standardName())}`;
+    return `${this.visit(ctx.enumMemberName())}`;
   };
 }
