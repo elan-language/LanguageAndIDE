@@ -445,8 +445,8 @@ end main
     const code = `${testRefLangHeader}
 
 main
-  call printNoLine(3.equals("3"))
-  call printNoLine(not 3.equals("3"))
+  call printNoLine(3 is "3")
+  call printNoLine(3 isnt "3")
   call printNoLine(3 < "3")
   call printNoLine(3 <= "3")
   call printNoLine(3 > "3")
@@ -467,8 +467,8 @@ end main
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: parameter1 (Int), Provided: String.ErrorMessages.html#compile_error",
-      "Argument types. Expected: parameter1 (Int), Provided: String.ErrorMessages.html#compile_error",
+      "Incompatible types. Expected: Int, Provided: String.ErrorMessages.html#TypesCompileError",
+      "Incompatible types. Expected: Int, Provided: String.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: Float or Int, Provided: String.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: Float or Int, Provided: String.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: Float or Int, Provided: String.ErrorMessages.html#TypesCompileError",

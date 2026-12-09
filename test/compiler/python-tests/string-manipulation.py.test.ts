@@ -304,13 +304,13 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine("abc".equals("abc")) 
-  printNoLine("abc".equals("abcd")) 
-  printNoLine("abc".equals("Abc")) 
-  printNoLine("abc".equals("abc")) 
-  printNoLine(not "abc".equals("abcd")) 
-  printNoLine(not "abc".equals("abcd")) 
-  printNoLine(not "abc".equals("Abc")) 
+  printNoLine("abc" == "abc")
+  printNoLine("abc" == "abcd")
+  printNoLine("abc" == "Abc")
+  printNoLine("abc" == "abc")
+  printNoLine("abc" != "abcd")
+  printNoLine("abc" != "abcd")
+  printNoLine("abc" != "Abc")
 # end main
 
 main()
@@ -319,13 +319,13 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.equals("abc", "abc"));
-  await _stdlib.printNoLine(_stdlib.equals("abc", "abcd"));
-  await _stdlib.printNoLine(_stdlib.equals("abc", "Abc"));
-  await _stdlib.printNoLine(_stdlib.equals("abc", "abc"));
-  await _stdlib.printNoLine(!_stdlib.equals("abc", "abcd"));
-  await _stdlib.printNoLine(!_stdlib.equals("abc", "abcd"));
-  await _stdlib.printNoLine(!_stdlib.equals("abc", "Abc"));
+  await _stdlib.printNoLine("abc" === "abc");
+  await _stdlib.printNoLine("abc" === "abcd");
+  await _stdlib.printNoLine("abc" === "Abc");
+  await _stdlib.printNoLine("abc" === "abc");
+  await _stdlib.printNoLine("abc" !== "abcd");
+  await _stdlib.printNoLine("abc" !== "abcd");
+  await _stdlib.printNoLine("abc" !== "Abc");
 }
 return [main, _tests];}`;
 

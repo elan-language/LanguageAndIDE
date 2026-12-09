@@ -2303,12 +2303,12 @@ end main
     const code = `${testRefLangHeader}
 
 main
-  variable a set to 1.equals(1)
-  variable b set to "".equals("")
-  variable c set to true.equals(true)
-  variable d set to 1.notEqualTo(2)
-  variable e set to "".notEqualTo("1")
-  variable f set to true.notEqualTo(false)
+  variable a set to 1 is 1
+  variable b set to "" is ""
+  variable c set to true is true
+  variable d set to 1 isnt 2
+  variable e set to "" isnt "1"
+  variable f set to true isnt false
   call printNoLine(a and b and c and d and e and f)
 end main
 `;
@@ -2316,12 +2316,12 @@ end main
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  let a = _stdlib.equals(1, 1);
-  let b = _stdlib.equals("", "");
-  let c = _stdlib.equals(true, true);
-  let d = _stdlib.notEqualTo(1, 2);
-  let e = _stdlib.notEqualTo("", "1");
-  let f = _stdlib.notEqualTo(true, false);
+  let a = 1 === 1;
+  let b = "" === "";
+  let c = true === true;
+  let d = 1 !== 2;
+  let e = "" !== "1";
+  let f = true !== false;
   await _stdlib.printNoLine(a && b && c && d && e && f);
 }
 return [main, _tests];}`;

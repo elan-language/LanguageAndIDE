@@ -199,7 +199,7 @@ return [main, _tests];}`;
 constant a set to ""
 main
   call printNoLine(a)
-  call printNoLine(a.equals(""))
+  call printNoLine(a is "")
 end main
 `;
 
@@ -210,7 +210,7 @@ const global = new class {
 };
 async function main() {
   await _stdlib.printNoLine(global.a);
-  await _stdlib.printNoLine(_stdlib.equals(global.a, ""));
+  await _stdlib.printNoLine(global.a === "");
 }
 return [main, _tests];}`;
 

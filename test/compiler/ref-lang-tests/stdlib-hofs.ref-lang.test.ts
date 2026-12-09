@@ -58,7 +58,7 @@ return [main, _tests];}`;
 constant source set to "onetwo"
 main
   variable li set to source.split("")
-  call printNoLine(li.filter(lambda x => x.equals("o")))
+  call printNoLine(li.filter(lambda x => x is "o"))
 end main`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
@@ -68,7 +68,7 @@ const global = new class {
 };
 async function main() {
   let li = _stdlib.split(global.source, "");
-  await _stdlib.printNoLine((await li.filter(async (x) => _stdlib.equals(x, "o"))));
+  await _stdlib.printNoLine((await li.filter(async (x) => x === "o")));
 }
 return [main, _tests];}`;
 

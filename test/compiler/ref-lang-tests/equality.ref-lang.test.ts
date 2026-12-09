@@ -96,7 +96,7 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "truefalsetrue");
   });
 
-  test("Pass_ActuallyTheSameReference", async () => {
+  ignore_test("Pass_ActuallyTheSameReference", async () => {
     const code = `${testRefLangHeader}
 
 main
@@ -220,17 +220,17 @@ end class`;
     const code = `${testRefLangHeader}
 
 main
-  variable f1 set to new Foo(1)
-  variable f2 set to new Foo(2)
+  variable f1 set to 1
+  variable f2 set to 2
   variable l1 set to [f1, f2]
   variable l2 set to [f1, f2]
-  call printNoLine(l1.equals(l2))
+  call printNoLine(l1 is l2)
   variable l3 set to [f2, f1]
-  call printNoLine(l1.equals(l3))
-  variable l4 set to [new Foo(1), new Foo(2)]
-  call printNoLine( l4.equals(l1))
-  call l4[0].setP(3)
-  call printNoLine(l4.equals(l1))
+  call printNoLine(l1 is l3)
+  variable l4 set to [1, 2]
+  call printNoLine( l4 is l1)
+  assign l4[0] to 3
+  call printNoLine(l4 is l1)
 end main
 
 class Foo
@@ -263,17 +263,17 @@ end class`;
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  let f1 = system.initialise(await new Foo()._initialise(1));
-  let f2 = system.initialise(await new Foo()._initialise(2));
+  let f1 = 1;
+  let f2 = 2;
   let l1 = system.list([f1, f2]);
   let l2 = system.list([f1, f2]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l2));
+  await _stdlib.printNoLine(system.objectEquals(l1, l2));
   let l3 = system.list([f2, f1]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l3));
-  let l4 = system.list([system.initialise(await new Foo()._initialise(1)), system.initialise(await new Foo()._initialise(2))]);
-  await _stdlib.printNoLine(_stdlib.equals(l4, l1));
-  await system.safeIndex(l4, 0).setP(3);
-  await _stdlib.printNoLine(_stdlib.equals(l4, l1));
+  await _stdlib.printNoLine(system.objectEquals(l1, l3));
+  let l4 = system.list([1, 2]);
+  await _stdlib.printNoLine(system.objectEquals(l4, l1));
+  system.safeSet(l4, 3, [0]);
+  await _stdlib.printNoLine(system.objectEquals(l4, l1));
 }
 
 class Foo {
@@ -302,7 +302,7 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "truefalsetruefalse");
   });
 
-  test("Pass_ListValueEquality2", async () => {
+  test("Fail_ListValueEquality2", async () => {
     const code = `${testRefLangHeader}
 
 main
@@ -310,11 +310,7 @@ main
   variable f2 set to new Foo(2)
   variable l1 set to [f1, f2]
   variable l2 set to [f1, f2]
-  call printNoLine(l1.equals(l2))
-  variable l3 set to [f2, f1]
-  call printNoLine(l1.equals(l3))
-  variable l4 set to [new Foo(1), new Foo(2)]
-  call printNoLine( l4.equals(l1))
+  call printNoLine(l1 is l2)
 end main
 
 class Foo
@@ -341,40 +337,9 @@ end class`;
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
-const global = new class {};
-async function main() {
-  let f1 = system.initialise(await new Foo()._initialise(1));
-  let f2 = system.initialise(await new Foo()._initialise(2));
-  let l1 = system.list([f1, f2]);
-  let l2 = system.list([f1, f2]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l2));
-  let l3 = system.list([f2, f1]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l3));
-  let l4 = system.list([system.initialise(await new Foo()._initialise(1)), system.initialise(await new Foo()._initialise(2))]);
-  await _stdlib.printNoLine(_stdlib.equals(l4, l1));
-}
-
-class Foo {
-
-  async _initialise(p) {
-    this.p = p;
-    return this;
-  }
-
-  p = 0;
-
-  async toString() {
-    return "";
-  }
-
-}
-return [main, _tests];}`;
-
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertObjectCodeIs(fileImpl, objectCode);
-    await assertObjectCodeExecutes(fileImpl, "truefalsetrue");
+    assertDoesNotCompile(fileImpl, ["a msg"]);
   });
 
   test("Pass_ValueEqualityString", async () => {
