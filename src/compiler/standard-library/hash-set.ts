@@ -129,4 +129,14 @@ export class HashSet<T1> {
     const list = this.system.initialise(new List(Array.from(this.contents)));
     return await this.stdlib.toString(list);
   }
+
+  @elanFunction([], FunctionOptions.pureAsync, ElanBoolean)
+  equals(@elanClassType(HashSet) other: HashSet<T1>) {
+    if (other instanceof HashSet) {
+      if (this.contents.size === other.contents.size) {
+        return this.contents.values().every((c) => other.contains(c));
+      }
+    }
+    return false;
+  }
 }

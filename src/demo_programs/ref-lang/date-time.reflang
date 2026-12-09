@@ -1,12 +1,12 @@
-# 9436a356e57ae786c58c2a22dd6ce36fe4aee210540e0b7c7b74ca3e0f9eebc4 RefLang with Elan 3.0.0-alpha valid
+# 5ad546ae8364ad6e6d9f28f01685f9ee9e5945cfe43a65f1f85cd33bb150d860 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable quit set to false
   while not quit
     variable reply set to input("t - for time now, q - to quit, or an integer value to convert")
-    if reply.upperCase().equals("Q") then
+    if reply.upperCase() is "Q" then
       assign quit to true
-    elif reply.upperCase().equals("T") then
+    elif reply.upperCase() is "T" then
       variable now set to divAsInt(clock(), 1000)
       call print(now)
       call print(getDate(now))
@@ -180,10 +180,10 @@ function pad(d as String, p as String, s as String) returns String
   # s: variable string
   variable sR set to s
   if p.length() > s.length() then
-    if d.upperCase().equals("L") then
+    if d.upperCase() is "L" then
       variable ps set to p + s
       assign sR to ps.subString(ps.length() - p.length(), ps.length())
-    elif d.upperCase().equals("R") then
+    elif d.upperCase() is "R" then
       assign sR to (s + p).subString(0, p.length())
     end if
   end if

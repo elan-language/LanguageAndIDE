@@ -577,9 +577,9 @@ def main() -> None:
   a.append([3]) 
   printNoLine(a) 
   printNoLine(b) 
-  printNoLine(a.equals(b)) 
-  printNoLine(a.equals(list[list[int]]())) 
-  printNoLine(b.equals(list[list[int]]())) 
+  printNoLine(a == b) 
+  printNoLine(a == list[list[int]]())
+  printNoLine(b == list[list[int]]()) 
 # end main
 
 main()
@@ -593,9 +593,9 @@ async function main() {
   a.append(system.list([3]));
   await _stdlib.printNoLine(a);
   await _stdlib.printNoLine(b);
-  await _stdlib.printNoLine(_stdlib.equals(a, b));
-  await _stdlib.printNoLine(_stdlib.equals(a, system.initialise(await new _stdlib.List()._initialise())));
-  await _stdlib.printNoLine(_stdlib.equals(b, system.initialise(await new _stdlib.List()._initialise())));
+  await _stdlib.printNoLine(system.objectEquals(a, b));
+  await _stdlib.printNoLine(system.objectEquals(a, system.initialise(await new _stdlib.List()._initialise())));
+  await _stdlib.printNoLine(system.objectEquals(b, system.initialise(await new _stdlib.List()._initialise())));
 }
 return [main, _tests];}`;
 

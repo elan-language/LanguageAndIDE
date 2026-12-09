@@ -1,4 +1,4 @@
-# dc8b6768b5f42736f08a186b33fb8b915cb258ba71254daafb6f7c4e098a8afe RefLang with Elan 3.0.0-alpha valid
+# 9e1f4dbbaf3b2135aee35adc316ea8d35842599b707150da1c94f14bf887b1bb RefLang with Elan 3.0.0-alpha valid
 
 # Use the W,A,S,D keys to change Snake direction
 
@@ -22,7 +22,7 @@ main
 end main
 
 function clockTick(g as Game, k as String) returns Game
-  variable g2 set to if_(k.equals(""), g, g.with_key(k))
+  variable g2 set to if_(k is "", g, g.with_key(k))
   variable g3 set to moveSnake(g2)
   variable g4 set to eatAppleIfPoss(g3)
   return if_(gameOver(g4), g4.with_isOn(false), g4)
@@ -41,8 +41,8 @@ function moveSnake(g as Game) returns Game
   variable k set to g.key
   variable col set to g.head mod width
   variable row set to divAsInt(g.head, width)
-  variable newCol set to if_(k.equals("a"), col - 1, if_(k.equals("d"), col + 1, col))
-  variable newRow set to if_(k.equals("w"), row - 1, if_(k.equals("s"), row + 1, row))
+  variable newCol set to if_(k is "a", col - 1, if_(k is "d", col + 1, col))
+  variable newRow set to if_(k is "w", row - 1, if_(k is "s", row + 1, row))
   variable inBounds set to (newCol >= 0) and (newCol < width) and (newRow >= 0) and (newRow < height)
   variable newHead set to if_(inBounds, newRow*width + newCol, -1)
   return if_((newHead is -1) or selfCollision(newHead, g), g.with_isOn(false), g.with_body(g.body.withAppend(newHead)).with_head(newHead))
@@ -53,7 +53,7 @@ function eatAppleIfPoss(g as Game) returns Game
 end function
 
 function headOverApple(g as Game) returns Boolean
-  return g.head.equals(g.apple)
+  return g.head is g.apple
 end function
 
 function gameOver(g as Game) returns Boolean
@@ -263,7 +263,7 @@ end test
 [ghosted] test test_newGame
   variable rnd set to new Random()
   variable game set to new Game(rnd)
-  variable totest set to game.rnd.equals(rnd)
+  variable totest set to game.rnd is rnd
   assert totest evaluates to true
   assert game.head evaluates to new Square(22, 15)
   variable body set to game.body

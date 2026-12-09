@@ -279,25 +279,25 @@ return [main, _tests];}`;
     const code = `${testRefLangHeader}
 
 main
-    call printNoLine("abc".equals("abc"))
-    call printNoLine("abc".equals("abcd"))
-    call printNoLine("abc".equals("Abc"))
-    call printNoLine("abc".equals("abc"))
-    call printNoLine(not "abc".equals("abcd"))
-    call printNoLine(not "abc".equals("abcd"))
-    call printNoLine(not "abc".equals("Abc"))
+    call printNoLine("abc" is "abc")
+    call printNoLine("abc" is "abcd")
+    call printNoLine("abc" is "Abc")
+    call printNoLine("abc" is "abc")
+    call printNoLine("abc" isnt "abcd")
+    call printNoLine("abc" isnt "abcd")
+    call printNoLine("abc" isnt "Abc")
 end main`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.equals("abc", "abc"));
-  await _stdlib.printNoLine(_stdlib.equals("abc", "abcd"));
-  await _stdlib.printNoLine(_stdlib.equals("abc", "Abc"));
-  await _stdlib.printNoLine(_stdlib.equals("abc", "abc"));
-  await _stdlib.printNoLine(!_stdlib.equals("abc", "abcd"));
-  await _stdlib.printNoLine(!_stdlib.equals("abc", "abcd"));
-  await _stdlib.printNoLine(!_stdlib.equals("abc", "Abc"));
+  await _stdlib.printNoLine("abc" === "abc");
+  await _stdlib.printNoLine("abc" === "abcd");
+  await _stdlib.printNoLine("abc" === "Abc");
+  await _stdlib.printNoLine("abc" === "abc");
+  await _stdlib.printNoLine("abc" !== "abcd");
+  await _stdlib.printNoLine("abc" !== "abcd");
+  await _stdlib.printNoLine("abc" !== "Abc");
 }
 return [main, _tests];}`;
 

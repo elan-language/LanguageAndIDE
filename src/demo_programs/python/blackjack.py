@@ -1,4 +1,4 @@
-# 425126602223940d0a139430fee789a336e0568a88aff772918f664596539df1 Python with Elan 3.0.0-alpha valid
+# 705a734ffbed727cb10fb19139cf249df9d494c3b1b46beab67bdd006968629d Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   game = Game(1000) # variable definition
@@ -10,7 +10,7 @@ def main() -> None:
     clearKeyBuffer()
     display(game)
     k = waitForKey().lowerCase() # variable definition
-    if k.equals("y"):
+    if k == "y":
       game.setMessage("")
     else:
       anotherRound = False # assignment
@@ -204,7 +204,7 @@ def htmlForCard(card: Card) -> str: # function
     v = htmlForSpot("v", symbol) # variable definition
     grid = "" # variable definition
     for location in gridForRank(rank):
-      if location.equals("royal"):
+      if location == "royal":
         grid = grid + htmlForSpot(location, rank) # assignment
       else:
         grid = grid + htmlForSpot(location, symbol) # assignment
@@ -366,7 +366,7 @@ class Player(ABC):
     newCard = dealCard(random()) # variable definition
     cards = self.cards # variable definition
     cards.append(newCard)
-    if newCard.rank.equals("A"):
+    if newCard.rank == "A":
       self.addAce()
     else:
       self.handTotal = self.handTotal + valueForRank(newCard.rank) # assignment
@@ -522,11 +522,11 @@ class HumanPlayer(Player):
   def nextAction(self: HumanPlayer, dealerFaceCard: Card) -> None:
     key = "" # variable definition
     clearKeyBuffer()
-    while key.equals(""):
+    while key == "":
       key = waitForKey() # assignment
-      if key.equals("d"):
+      if key == "d":
         self.draw()
-      elif key.equals("s"):
+      elif key == "s":
         self.stand()
       else:
         key = "" # assignment

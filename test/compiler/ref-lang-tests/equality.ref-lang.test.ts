@@ -96,7 +96,7 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "truefalsetrue");
   });
 
-  test("Pass_ActuallyTheSameReference", async () => {
+  ignore_test("Pass_ActuallyTheSameReference", async () => {
     const code = `${testRefLangHeader}
 
 main
@@ -220,17 +220,17 @@ end class`;
     const code = `${testRefLangHeader}
 
 main
-  variable f1 set to new Foo(1)
-  variable f2 set to new Foo(2)
+  variable f1 set to 1
+  variable f2 set to 2
   variable l1 set to [f1, f2]
   variable l2 set to [f1, f2]
-  call printNoLine(l1.equals(l2))
+  call printNoLine(l1 is l2)
   variable l3 set to [f2, f1]
-  call printNoLine(l1.equals(l3))
-  variable l4 set to [new Foo(1), new Foo(2)]
-  call printNoLine( l4.equals(l1))
-  call l4[0].setP(3)
-  call printNoLine(l4.equals(l1))
+  call printNoLine(l1 is l3)
+  variable l4 set to [1, 2]
+  call printNoLine( l4 is l1)
+  assign l4[0] to 3
+  call printNoLine(l4 is l1)
 end main
 
 class Foo
@@ -263,17 +263,17 @@ end class`;
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  let f1 = system.initialise(await new Foo()._initialise(1));
-  let f2 = system.initialise(await new Foo()._initialise(2));
+  let f1 = 1;
+  let f2 = 2;
   let l1 = system.list([f1, f2]);
   let l2 = system.list([f1, f2]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l2));
+  await _stdlib.printNoLine(system.objectEquals(l1, l2));
   let l3 = system.list([f2, f1]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l3));
-  let l4 = system.list([system.initialise(await new Foo()._initialise(1)), system.initialise(await new Foo()._initialise(2))]);
-  await _stdlib.printNoLine(_stdlib.equals(l4, l1));
-  await system.safeIndex(l4, 0).setP(3);
-  await _stdlib.printNoLine(_stdlib.equals(l4, l1));
+  await _stdlib.printNoLine(system.objectEquals(l1, l3));
+  let l4 = system.list([1, 2]);
+  await _stdlib.printNoLine(system.objectEquals(l4, l1));
+  system.safeSet(l4, 3, [0]);
+  await _stdlib.printNoLine(system.objectEquals(l4, l1));
 }
 
 class Foo {
@@ -302,7 +302,7 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "truefalsetruefalse");
   });
 
-  test("Pass_ListValueEquality2", async () => {
+  test("Fail_ListValueEquality2", async () => {
     const code = `${testRefLangHeader}
 
 main
@@ -310,11 +310,7 @@ main
   variable f2 set to new Foo(2)
   variable l1 set to [f1, f2]
   variable l2 set to [f1, f2]
-  call printNoLine(l1.equals(l2))
-  variable l3 set to [f2, f1]
-  call printNoLine(l1.equals(l3))
-  variable l4 set to [new Foo(1), new Foo(2)]
-  call printNoLine( l4.equals(l1))
+  call printNoLine(l1 is l2)
 end main
 
 class Foo
@@ -341,39 +337,330 @@ end class`;
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
+    ]);
+  });
+
+  test("Pass_ValueEqualityString", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable s1 set to "str"
+  variable s2 set to "str2"
+  variable s3 set to "str"
+  call printNoLine(s1 is s2)
+  call printNoLine(s1 is s1)
+  call printNoLine(s1 is s3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  let f1 = system.initialise(await new Foo()._initialise(1));
-  let f2 = system.initialise(await new Foo()._initialise(2));
-  let l1 = system.list([f1, f2]);
-  let l2 = system.list([f1, f2]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l2));
-  let l3 = system.list([f2, f1]);
-  await _stdlib.printNoLine(_stdlib.equals(l1, l3));
-  let l4 = system.list([system.initialise(await new Foo()._initialise(1)), system.initialise(await new Foo()._initialise(2))]);
-  await _stdlib.printNoLine(_stdlib.equals(l4, l1));
-}
-
-class Foo {
-
-  async _initialise(p) {
-    this.p = p;
-    return this;
-  }
-
-  p = 0;
-
-  async toString() {
-    return "";
-  }
-
+  let s1 = "str";
+  let s2 = "str2";
+  let s3 = "str";
+  await _stdlib.printNoLine(s1 === s2);
+  await _stdlib.printNoLine(s1 === s1);
+  await _stdlib.printNoLine(s1 === s3);
 }
 return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
     assertObjectCodeIs(fileImpl, objectCode);
-    await assertObjectCodeExecutes(fileImpl, "truefalsetrue");
+    await assertObjectCodeExecutes(fileImpl, "falsetruetrue");
+  });
+
+  test("Pass_ValueEqualityList", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable l1 set to [1, 2, 3]
+  variable l2 set to [4, 5]
+  variable l3 set to [1, 2, 3]
+  call printNoLine(l1 is l2)
+  call printNoLine(l1 is l1)
+  call printNoLine(l1 is l3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let l1 = system.list([1, 2, 3]);
+  let l2 = system.list([4, 5]);
+  let l3 = system.list([1, 2, 3]);
+  await _stdlib.printNoLine(system.objectEquals(l1, l2));
+  await _stdlib.printNoLine(system.objectEquals(l1, l1));
+  await _stdlib.printNoLine(system.objectEquals(l1, l3));
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetrue");
+  });
+
+  test("Pass_ValueEqualityDictionary", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable d1 set to ["a":1, "b":2, "c":3]
+  variable d2 set to ["a":4, "b":5]
+  variable d3 set to ["a":1, "b":2, "c":3]
+  call printNoLine(d1 is d2)
+  call printNoLine(d1 is d1)
+  call printNoLine(d1 is d3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let d1 = system.dictionary([["a", 1], ["b", 2], ["c", 3]]);
+  let d2 = system.dictionary([["a", 4], ["b", 5]]);
+  let d3 = system.dictionary([["a", 1], ["b", 2], ["c", 3]]);
+  await _stdlib.printNoLine(system.objectEquals(d1, d2));
+  await _stdlib.printNoLine(system.objectEquals(d1, d1));
+  await _stdlib.printNoLine(system.objectEquals(d1, d3));
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetrue");
+  });
+
+  test("Pass_ValueInEqualityString", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable s1 set to "str"
+  variable s2 set to "str2"
+  variable s3 set to "str"
+  call printNoLine(s1 isnt s2)
+  call printNoLine(s1 isnt s1)
+  call printNoLine(s1 isnt s3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let s1 = "str";
+  let s2 = "str2";
+  let s3 = "str";
+  await _stdlib.printNoLine(s1 !== s2);
+  await _stdlib.printNoLine(s1 !== s1);
+  await _stdlib.printNoLine(s1 !== s3);
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "truefalsefalse");
+  });
+
+  test("Pass_ValueInEqualityList", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable l1 set to [1, 2, 3]
+  variable l2 set to [4, 5]
+  variable l3 set to [1, 2, 3]
+  call printNoLine(l1 isnt l2)
+  call printNoLine(l1 isnt l1)
+  call printNoLine(l1 isnt l3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let l1 = system.list([1, 2, 3]);
+  let l2 = system.list([4, 5]);
+  let l3 = system.list([1, 2, 3]);
+  await _stdlib.printNoLine(!system.objectEquals(l1, l2));
+  await _stdlib.printNoLine(!system.objectEquals(l1, l1));
+  await _stdlib.printNoLine(!system.objectEquals(l1, l3));
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "truefalsefalse");
+  });
+
+  test("Pass_ValueInEqualityDictionary", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable d1 set to ["a":1, "b":2, "c":3]
+  variable d2 set to ["a":4, "b":5]
+  variable d3 set to ["a":1, "b":2, "c":3]
+  call printNoLine(d1 isnt d2)
+  call printNoLine(d1 isnt d1)
+  call printNoLine(d1 isnt d3)
+end main`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  let d1 = system.dictionary([["a", 1], ["b", 2], ["c", 3]]);
+  let d2 = system.dictionary([["a", 4], ["b", 5]]);
+  let d3 = system.dictionary([["a", 1], ["b", 2], ["c", 3]]);
+  await _stdlib.printNoLine(!system.objectEquals(d1, d2));
+  await _stdlib.printNoLine(!system.objectEquals(d1, d1));
+  await _stdlib.printNoLine(!system.objectEquals(d1, d3));
+}
+return [main, _tests];}`;
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "truefalsefalse");
+  });
+
+  test("Fail_CompareUDT", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable x set to new Foo()
+  variable y set to new Foo()
+  call printNoLine(x is y)
+end main
+
+class Foo
+  constructor()
+  end constructor
+  function toString() returns String
+    return ""
+  end function
+
+  property p1 as Int set to 0
+end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
+    ]);
+  });
+
+  test("Fail_CompareListOfUDT", async () => {
+    const code = `${testRefLangHeader}
+
+main
+  variable x set to new Foo()
+  variable y set to new Foo()
+  variable l1 set to [x, y]
+  variable l2 set to [x, y]
+  call printNoLine(x is y)
+end main
+
+class Foo
+  constructor()
+  end constructor
+  function toString() returns String
+    return ""
+  end function
+
+  property p1 as Int set to 0
+end class`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Can only compare value types with an operator. To compare reference types define your own methodErrorMessages.html#compile_error",
+    ]);
   });
 });

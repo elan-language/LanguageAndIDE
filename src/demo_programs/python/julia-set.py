@@ -1,4 +1,4 @@
-# 0a96daf295ef3bc1f8300af541d56910d2455f4cb808ce9fb471efd15f07faa3 Python with Elan 3.0.0-alpha valid
+# c680e9b87d39e1a7cb5c9df319f80d7a24d4b4044ce0e5c87edddfe11000aadd Python with Elan 3.0.0-alpha valid
 
 # Acknowledgements:
 
@@ -84,26 +84,26 @@ class Coords :
     while not changed:
       k = getKey() # variable definition
       # loop because more than one key may have been pressed
-      while not k.equals(""):
-        if k.equals("z"):
+      while k != "":
+        if k == "z":
           self.scale = self.scale*1.2 # assignment
-        elif k.equals("x"):
+        elif k == "x":
           self.scale = self.scale/1.2 # assignment
-        elif k.equals("ArrowUp"):
+        elif k == "ArrowUp":
           self.yoff = self.yoff + panstep # assignment
-        elif k.equals("ArrowDown"):
+        elif k == "ArrowDown":
           self.yoff = self.yoff - panstep # assignment
-        elif k.equals("ArrowLeft"):
+        elif k == "ArrowLeft":
           self.xoff = self.xoff + panstep # assignment
-        elif k.equals("ArrowRight"):
+        elif k == "ArrowRight":
           self.xoff = self.xoff - panstep # assignment
-        elif k.equals("g"):
+        elif k == "g":
           self.jx = self.jx + jstep # assignment
-        elif k.equals("j"):
+        elif k == "j":
           self.jx = self.jx - jstep # assignment
-        elif k.equals("y"):
+        elif k == "y":
           self.jy = self.jy + jstep # assignment
-        elif k.equals("h"):
+        elif k == "h":
           self.jy = self.jy - jstep # assignment
         else:
           # ignore erroneous key presses

@@ -343,7 +343,7 @@ export class List<T1> {
     return asStrings.join(separator);
   }
 
-  @elanFunction([], FunctionOptions.pure, ElanClassName("ElanSet"))
+  @elanFunction([], FunctionOptions.pure, ElanClassName("HashSet"))
   asHashSet() {
     return this.system!.listAsSet(this);
   }

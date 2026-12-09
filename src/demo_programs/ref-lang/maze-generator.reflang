@@ -1,4 +1,4 @@
-# 6ecc1b83540186e94590a725defce1c2a0f66edb2aba53bce06e78935a6ee409 RefLang with Elan 3.0.0-alpha valid
+# ea819d177e489c9dcbbe583a40618321935fe48f763dc9374cf7caef38245867 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable blocks set to new BlockGraphics()
@@ -17,7 +17,7 @@ main
   end for
   call displayBlockGraphics(blocks)
   variable name set to input("File name to save: ")
-  if not name.equals("x") then
+  if name isnt "x" then
     call saveAsFile(name, blocks)
   end if
 end main

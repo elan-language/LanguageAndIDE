@@ -1,11 +1,11 @@
-# 54553be922e80d6cda787a911e9bc5631a3d1880848f9feaff25678a4b0f91bb Python with Elan 3.0.0-alpha valid
+# a2f39e2a64d2ccc8d8565a6cacaee9f88ece5338e6e45cb50e5cef6afa63486a Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   fruit = ["apple", "avocado", "banana", "blueberry", "cherry", "fig", "grape", "kiwi", "lemon", "lychee", "mango", "orange", "papaya", "peach", "pear", "pineapple", "plum", "raspberry", "strawberry", "watermelon"] # variable definition
   done = False # variable definition
   while not done:
     wanted = input("What type of fruit do you want ('x' to exit)? ") # variable definition
-    if wanted.equals("x"):
+    if wanted == "x":
       done = True # assignment
     else:
       result = binarySearch(fruit, wanted) # variable definition
@@ -23,7 +23,7 @@ def binarySearch(li: list[str], item: str) -> bool: # function
   if li.length() > 0:
     mid = divAsInt(li.length(), 2) # variable definition
     value = li[mid] # variable definition
-    if item.equals(value):
+    if item == value:
       result = True # assignment
     elif item.isBefore(value):
       result = binarySearch(li.subList(0, mid), item) # assignment

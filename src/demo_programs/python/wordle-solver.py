@@ -1,4 +1,4 @@
-# d92b1c0ecc967066402861b2c30f1ae803565c9700e4e304ea28840bd289b8fa Python with Elan 3.0.0-alpha valid
+# eacf09605887c86f4a4db1dc91db0ce0c7d7d35c61edaf6860d5ef3e6d7fbfa7 Python with Elan 3.0.0-alpha valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
@@ -20,7 +20,7 @@ def main() -> None:
   possible = allValidAnswers.split(" ") # variable definition
   mark = "" # variable definition
   attempt = "RAISE" # variable definition
-  while not mark.equals("*****"):
+  while mark != "*****":
     mark = input("" + attempt) # assignment
     possible = possibleAnswersAfterAttempt(possible, attempt, mark) # assignment
     attempt = bestAttempt(possible) # assignment
@@ -28,7 +28,7 @@ def main() -> None:
 # end main
 
 def isGreen(attempt: str, target: str, n: int) -> bool: # function
-  return target[n].equals(attempt[n])
+  return target[n] == attempt[n]
 # end function
 
 def setChar(word: str, n: int, newChar: str) -> str: # function
@@ -52,11 +52,11 @@ def isYellow(attempt: str, target: str, n: int) -> bool: # function
 # end function
 
 def setAttemptIfYellow(attempt: str, target: str, n: int) -> str: # function
-  return attempt if attempt[n].equals("*") else (setChar(attempt, n, "+") if isYellow(attempt, target, n) else setChar(attempt, n, "_"))
+  return attempt if attempt[n] == "*" else (setChar(attempt, n, "+") if isYellow(attempt, target, n) else setChar(attempt, n, "_"))
 # end function
 
 def isAlreadyMarkedGreen(attempt: str, n: int) -> bool: # function
-  return attempt[n].equals("*")
+  return attempt[n] == "*"
 # end function
 
 def setTargetIfYellow(attempt: str, target: str, n: int) -> str: # function
@@ -74,7 +74,7 @@ def markAttempt(attempt: str, target: str) -> str: # function
 # end function
 
 def possibleAnswersAfterAttempt(prior: list[str], attempt: str, mark: str) -> list[str]: # function
-  return prior.filter(lambda w : markAttempt(attempt, w).equals(mark))
+  return prior.filter(lambda w : markAttempt(attempt, w) == mark)
 # end function
 
 def maxWordCountRemainingAfterAttempt(possAnswers: list[str], attempt: str) -> int: # function

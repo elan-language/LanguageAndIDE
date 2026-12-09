@@ -1,4 +1,4 @@
-# daddfeb92979205002fe113fde9e4efd07c20fa16dc5a6ecfa39d06d28dd75a4 RefLang with Elan 3.0.0-alpha valid
+# e108bbffa98a15b484e28a2b6c2ba284e009a2c65d8dfcbbaf02110d54033001 RefLang with Elan 3.0.0-alpha valid
 
 constant width set to 40
 
@@ -66,7 +66,7 @@ class Game
   end procedure
 
   procedure setDirectionIfKeyPress(key as String)
-    if not key.equals("") and "wasd".contains(key) then
+    if (key isnt "") and "wasd".contains(key) then
       assign this._currentDir to key
     end if
   end procedure
@@ -97,13 +97,13 @@ class Snake
   procedure moveHead(dir as String)
     variable newCol set to this.head mod width
     variable newRow set to divAsInt(this.head, width)
-    if dir.equals("w") then
+    if dir is "w" then
       assign newRow to newRow - 1
-    elif dir.equals("a") then
+    elif dir is "a" then
       assign newCol to newCol - 1
-    elif dir.equals("s") then
+    elif dir is "s" then
       assign newRow to newRow + 1
-    elif dir.equals("d") then
+    elif dir is "d" then
       assign newCol to newCol + 1
     end if
     assign this.head to -1

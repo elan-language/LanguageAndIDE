@@ -45,8 +45,8 @@ procedure processoneline(line as String, result as AsRef<of String>, skippingRef
     # fetch the number at the end of the line
     # note that the number is held as a string at all times in this program
     variable num set to gettrailingnumber(linem)
-    if not num.equals("") then
-      if num.equals("0") then
+    if not num is "" then
+      if num is "0" then
         # all values must be Floats
         assign num to "0.0"
       end if

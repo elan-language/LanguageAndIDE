@@ -1,4 +1,4 @@
-# 4f59dcb417534e8f245ebaecb46aa58d3749400a881422328f5c14ec99474cde Python with Elan 3.0.0-alpha valid
+# b18adeedb396d4ab3ace03a25dd9c075791e3cbfa92371dff9f128f3c4290828 Python with Elan 3.0.0-alpha valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -75,11 +75,11 @@ class TuringMachine :
   # end procedure
 
   def isHalted(self: TuringMachine) -> bool:
-    return self.currentState.equals(self.haltState)
+    return self.currentState == self.haltState
   # end function
 
   def findMatchingRule(self: TuringMachine) -> Rule:
-    matches = self.rules.filter(lambda r : (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
+    matches = self.rules.filter(lambda r : (r.currentState == self.currentState) and (r.currentSymbol == self.tape[self.headPosition])) # variable definition
     if matches.length() == 0:
       raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
     # end if

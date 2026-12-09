@@ -1,4 +1,4 @@
-# 14fec00a24e74ea5c99f059646859c1486a2c182b0df2769bb18d1b8622faf81 Python with Elan 3.0.0-alpha valid
+# 4fa33b43e4bd669615dc7f3a56f25ce13a23a3c5f5797a71f32fb186412de54b Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   start = Point(5, 5) # variable definition
@@ -128,7 +128,7 @@ class Solver :
   def visitNextPoint(self: Solver) -> None:
     self.updateNeighbours()
     self.current = self.nextNodeToVisit() # assignment
-    if (self.current.isEmpty or (self.current.point.equals(self.destination))):
+    if self.current.isEmpty or self.current.point.equals(self.destination):
       self.running = False # assignment
     else:
       current = self.current # variable definition
@@ -295,6 +295,10 @@ class Point :
 
   isEmpty: bool
 
+  def equals(self: Point, p: Point) -> bool:
+    return (p.x == self.x) and (p.y == self.y)
+  # end function
+
   def toString(self: Point) -> str:
     return f"{self.x},{self.y}"
   # end function
@@ -319,9 +323,9 @@ orange = 0xe97132
 
 def getAlgFromLetter(letter: str) -> Algorithm: # function
   alg = Algorithm.heuristic # variable definition
-  if letter.equals("a"):
+  if letter == "a":
     alg = Algorithm.aStar # assignment
-  elif letter.equals("d"):
+  elif letter == "d":
     alg = Algorithm.dijkstra # assignment
   # end if
   return alg

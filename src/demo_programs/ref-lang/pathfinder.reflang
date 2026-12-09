@@ -1,4 +1,4 @@
-# 39c60c905361d45eea11f333bcbc8f6f66a996bfe63ecbc21faabd41b6ea907b RefLang with Elan 3.0.0-alpha valid
+# 3a834a554fff3b05eb12bd5417a0dc977d9d63f0827c0e3b8c709b2a156170f0 RefLang with Elan 3.0.0-alpha valid
 
 main
   variable start set to new Point(5, 5)
@@ -128,7 +128,7 @@ class Solver
   procedure visitNextPoint()
     call this.updateNeighbours()
     assign this.current to this.nextNodeToVisit()
-    if (this.current.isEmpty or (this.current.point.equals(this.destination))) then
+    if this.current.isEmpty or this.current.point.equals(this.destination) then
       assign this.running to false
     else
       variable current set to this.current
@@ -292,6 +292,10 @@ class Point
 
   property isEmpty as Boolean
 
+  function equals(p as Point) returns Boolean
+    return (p.x is this.x) and (p.y is this.y)
+  end function
+
   function toString() returns String
     return $"{this.x},{this.y}"
   end function
@@ -316,9 +320,9 @@ constant orange set to 0xe97132
 
 function getAlgFromLetter(letter as String) returns Algorithm
   variable alg set to Algorithm.heuristic
-  if letter.equals("a") then
+  if letter is "a" then
     assign alg to Algorithm.aStar
-  elif letter.equals("d") then
+  elif letter is "d" then
     assign alg to Algorithm.dijkstra
   end if
   return alg

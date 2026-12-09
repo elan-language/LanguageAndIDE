@@ -62,7 +62,7 @@ source = "onetwo" # constant
 
 def main() -> None:
   li = source.split("") # variable definition
-  printNoLine(li.filter(lambda x: x.equals("o"))) 
+  printNoLine(li.filter(lambda x: x == "o")) 
 # end main
 
 main()
@@ -75,7 +75,7 @@ const global = new class {
 };
 async function main() {
   let li = _stdlib.split(global.source, "");
-  await _stdlib.printNoLine((await li.filter(async (x) => _stdlib.equals(x, "o"))));
+  await _stdlib.printNoLine((await li.filter(async (x) => x === "o")));
 }
 return [main, _tests];}`;
 

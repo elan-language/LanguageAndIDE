@@ -47,7 +47,7 @@ procedure processNewShape(bg as BlockGraphics, delay as Float)
       assign moving to false
     end if
     call drawShape(shape, position, shapeColour, bg)
-    if key.equals("ArrowDown") then
+    if key is "ArrowDown" then
       call rapidDrop(shape, position, shapeColour, bg)
       assign moving to false
     end if
@@ -134,9 +134,9 @@ end function
 function newPositionFromKey(shape as List<of Int>, position as Int, key as String, bg as BlockGraphics) returns Int
   variable result set to position
   variable newPos set to position
-  if key.equals("ArrowRight") then
+  if key is "ArrowRight" then
     assign newPos to position + 1
-  elif key.equals("ArrowLeft") then
+  elif key is "ArrowLeft" then
     assign newPos to position - 1
   end if
   if allSquaresValid(shape, newPos, bg) then
@@ -148,7 +148,7 @@ end function
 function rotateShapeFromKey(shape as List<of Int>, position as Int, key as String, bg as BlockGraphics) returns List<of Int>
   variable result set to shape
   variable newShape set to shape
-  if key.equals("ArrowUp") then
+  if key is "ArrowUp" then
     assign newShape to quarterTurn(shape)
   end if
   if allSquaresValid(newShape, position, bg) then

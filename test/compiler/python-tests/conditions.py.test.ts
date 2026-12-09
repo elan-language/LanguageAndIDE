@@ -483,8 +483,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(3.equals("3")) 
-  printNoLine(not 3.equals("3")) 
+  printNoLine(3 == "3") 
+  printNoLine(3 != "3") 
   printNoLine(3 < "3") 
   printNoLine(3 <= "3") 
   printNoLine(3 > "3") 
@@ -507,8 +507,8 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: parameter1 (int), Provided: str.ErrorMessages.html#compile_error",
-      "Argument types. Expected: parameter1 (int), Provided: str.ErrorMessages.html#compile_error",
+      "Incompatible types. Expected: int, Provided: str.ErrorMessages.html#TypesCompileError",
+      "Incompatible types. Expected: int, Provided: str.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
