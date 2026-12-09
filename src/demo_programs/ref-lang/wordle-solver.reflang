@@ -1,4 +1,4 @@
-# 8544a1f88b0a5338811cf90df5469e4ba6a34054d1d8573d2a12df9b54646314 RefLang with Elan 3.0.0-alpha valid
+# 3fa09fe1db42917c6713a7cc3034be26938ae20560bc95d185db49195f9c0b13 RefLang with Elan 3.0.0-alpha valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
@@ -21,8 +21,7 @@ main
   variable mark set to ""
   variable attempt set to "RAISE"
   while not mark.equals("*****")
-    variable inp set to input("" + attempt)
-    assign mark to inp
+    assign mark to input("" + attempt)
     assign possible to possibleAnswersAfterAttempt(possible, attempt, mark)
     assign attempt to bestAttempt(possible)
   end while

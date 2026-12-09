@@ -102,7 +102,6 @@ suite("RefLang Demo compile", () => {
     await testFile("turtle-spiral", LanguageRefLang.Instance, true);
   });
 
-  // Ignored just becasuse these are very slow tests
   test("test wordle-solver", async () => {
     await testFile("wordle-solver", LanguageRefLang.Instance, false);
   });

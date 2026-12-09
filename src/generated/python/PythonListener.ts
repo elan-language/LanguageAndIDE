@@ -69,8 +69,7 @@ import { ParamListContext } from "./PythonParser.js";
 import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
-import { EnumDefValueContext } from "./PythonParser.js";
-import { EnumListContext } from "./PythonParser.js";
+import { EnumMemberDefContext } from "./PythonParser.js";
 import { TypeContext } from "./PythonParser.js";
 import { AssertActualContext } from "./PythonParser.js";
 import { AssertExpectedContext } from "./PythonParser.js";
@@ -86,7 +85,7 @@ import { InterpolatedStringContext } from "./PythonParser.js";
 import { SegmentContext } from "./PythonParser.js";
 import { InterpolatedStringTextContext } from "./PythonParser.js";
 import { InterpolatedStringExpressionContext } from "./PythonParser.js";
-import { EnumValueContext } from "./PythonParser.js";
+import { EnumMemberUseContext } from "./PythonParser.js";
 import { IndexContext } from "./PythonParser.js";
 import { BinaryExpressionLabelContext } from "./PythonParser.js";
 import { NewInstanceExpressionContext } from "./PythonParser.js";
@@ -138,6 +137,7 @@ import { TypeGenericContext } from "./PythonParser.js";
 import { TypeFuncContext } from "./PythonParser.js";
 import { TypeTupleContext } from "./PythonParser.js";
 import { LambdaContext } from "./PythonParser.js";
+import { KeyWordsContext } from "./PythonParser.js";
 
 /**
  * This interface defines a complete listener for a parse tree produced by
@@ -835,25 +835,15 @@ export class PythonListener implements ParseTreeListener {
    */
   exitExpressionList?: (ctx: ExpressionListContext) => void;
   /**
-   * Enter a parse tree produced by `PythonParser.enumDefValue`.
+   * Enter a parse tree produced by `PythonParser.enumMemberDef`.
    * @param ctx the parse tree
    */
-  enterEnumDefValue?: (ctx: EnumDefValueContext) => void;
+  enterEnumMemberDef?: (ctx: EnumMemberDefContext) => void;
   /**
-   * Exit a parse tree produced by `PythonParser.enumDefValue`.
+   * Exit a parse tree produced by `PythonParser.enumMemberDef`.
    * @param ctx the parse tree
    */
-  exitEnumDefValue?: (ctx: EnumDefValueContext) => void;
-  /**
-   * Enter a parse tree produced by `PythonParser.enumList`.
-   * @param ctx the parse tree
-   */
-  enterEnumList?: (ctx: EnumListContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.enumList`.
-   * @param ctx the parse tree
-   */
-  exitEnumList?: (ctx: EnumListContext) => void;
+  exitEnumMemberDef?: (ctx: EnumMemberDefContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.type`.
    * @param ctx the parse tree
@@ -1015,15 +1005,15 @@ export class PythonListener implements ParseTreeListener {
    */
   exitInterpolatedStringExpression?: (ctx: InterpolatedStringExpressionContext) => void;
   /**
-   * Enter a parse tree produced by `PythonParser.enumValue`.
+   * Enter a parse tree produced by `PythonParser.enumMemberUse`.
    * @param ctx the parse tree
    */
-  enterEnumValue?: (ctx: EnumValueContext) => void;
+  enterEnumMemberUse?: (ctx: EnumMemberUseContext) => void;
   /**
-   * Exit a parse tree produced by `PythonParser.enumValue`.
+   * Exit a parse tree produced by `PythonParser.enumMemberUse`.
    * @param ctx the parse tree
    */
-  exitEnumValue?: (ctx: EnumValueContext) => void;
+  exitEnumMemberUse?: (ctx: EnumMemberUseContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.index`.
    * @param ctx the parse tree
@@ -1596,6 +1586,16 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitLambda?: (ctx: LambdaContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.keyWords`.
+   * @param ctx the parse tree
+   */
+  enterKeyWords?: (ctx: KeyWordsContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.keyWords`.
+   * @param ctx the parse tree
+   */
+  exitKeyWords?: (ctx: KeyWordsContext) => void;
 
   visitTerminal(node: TerminalNode): void {}
   visitErrorNode(node: ErrorNode): void {}

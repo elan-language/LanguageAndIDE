@@ -36,6 +36,7 @@ import { Frame } from "./frame-interfaces/frame";
 import { FrameFactory } from "./frame-interfaces/frame-factory";
 import { Language } from "./frame-interfaces/language";
 import { Parent } from "./frame-interfaces/parent";
+import { ParseErrorHolder } from "./frame-interfaces/parser-error-holder";
 import { Selectable } from "./frame-interfaces/selectable";
 import { Selector } from "./frame-interfaces/selector";
 import { FrameType } from "./frame-type";
@@ -91,7 +92,7 @@ export const cannotLoadEmptyFile = `${fileErrorPrefix} no code found to load.`;
 export const cannotLoadFile = `${fileErrorPrefix} it has been created or modified outside Elan IDE`;
 export const cannotLoadUnparseableFile = `${fileErrorPrefix} cannot parse code`;
 
-export class FileImpl implements File {
+export class FileImpl implements File, ParseErrorHolder {
   frameType: FrameType = FrameType.file;
   currentHash: string = "";
   isParent: boolean = true;

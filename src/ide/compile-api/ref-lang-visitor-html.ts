@@ -9,7 +9,7 @@ import {
   ChainableTermContext,
   CommentTextContext,
   DictionaryContext,
-  EnumValueContext,
+  EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
   IdentifierUseContext,
@@ -20,6 +20,7 @@ import {
   InterpolatedStringContext,
   InterpolatedStringExpressionContext,
   InterpolatedStringTextContext,
+  KeyWordsContext,
   KvpContext,
   LambdaContext,
   ListContext,
@@ -148,7 +149,7 @@ export class RefLangVisitorHtml extends RefLangVisitor<string> {
       ? `"${lit(escapeHtmlChars(this.visitChildren(ctx)!.slice(1, -1)))}"`
       : "";
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
 
   handleKeyword(op: string): string {
@@ -277,4 +278,8 @@ export class RefLangVisitorHtml extends RefLangVisitor<string> {
   override visitTerminal(ctx: TerminalNode) {
     return ctx.getText();
   }
+
+  override visitKeyWords = (ctx: KeyWordsContext) => {
+    return kw(ctx.getText());
+  };
 }

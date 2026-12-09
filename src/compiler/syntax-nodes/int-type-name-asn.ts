@@ -17,10 +17,6 @@ export class IntTypeNameAsn extends AbstractAstNode implements AstNode {
     return IntType.Instance.languageSpecificName(this.language);
   }
 
-  compileToEmptyObjectCode(): string {
-    return this.symbolType().initialValue;
-  }
-
   symbolType() {
     return IntType.Instance;
   }

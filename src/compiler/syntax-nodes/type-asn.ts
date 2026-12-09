@@ -1,5 +1,4 @@
 import { AstNode } from "../../compiler/compiler-interfaces/ast-node";
-import { AstTypeNode } from "../../compiler/compiler-interfaces/ast-type-node";
 import { Scope } from "../../compiler/compiler-interfaces/scope";
 import { isAnyDictionary } from "../../compiler/compiler-interfaces/type-options";
 import { ClassType } from "../../compiler/symbols/class-type";
@@ -22,7 +21,7 @@ import {
 import { AbstractAstNode } from "./abstract-ast-node";
 import { isAstIdNode } from "./ast-helpers";
 
-export class TypeAsn extends AbstractAstNode implements AstTypeNode {
+export class TypeAsn extends AbstractAstNode {
   constructor(
     public readonly name: AstNode,
     public readonly genericParameters: AstNode[],
@@ -119,12 +118,6 @@ export class TypeAsn extends AbstractAstNode implements AstTypeNode {
     const name = this.commonCompile();
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
     return name;
-  }
-
-  compileToEmptyObjectCode(): string {
-    this.commonCompile();
-    getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
-    return this.symbolType().initialValue;
   }
 
   getGenericParameterSymbolTypes() {

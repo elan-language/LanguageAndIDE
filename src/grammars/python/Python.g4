@@ -56,7 +56,8 @@ constant:
 
 enum:
     GHOSTED_BLOCK_START? CLASS typeName OPEN_BRACKET ENUM CLOSE_BRACKET COLON commentText? NL
-        enumList NL END_ENUM GHOSTED_BLOCK_END? NL
+        enumMemberDef* 
+    END_ENUM GHOSTED_BLOCK_END? NL
 ;
 
 concreteClass:
@@ -190,12 +191,14 @@ selectableMember:
 ; // Does not (currently) include constructor
 
 constructorMember:
-    GHOSTED_BLOCK_START? DEF INIT OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE COLON commentText
-        ? GHOSTED_BLOCK_END? NL ordinaryStatement* END_CONSTRUCTOR NL
+    GHOSTED_BLOCK_START? DEF INIT OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE COLON
+        commentText? GHOSTED_BLOCK_END? NL ordinaryStatement* END_CONSTRUCTOR NL
 ;
 
 property:
-    GHOSTED_LINE? identifierDef COLON type (SINGLE_EQUALS constantValue)? PRIVATE_ANNOTATION? commentText? NL
+    GHOSTED_LINE? identifierDef COLON type (
+        SINGLE_EQUALS constantValue
+    )? PRIVATE_ANNOTATION? commentText? NL
 ;
 
 functionMethod:
@@ -210,18 +213,18 @@ procedureMethod:
 ;
 
 abstractFunction:
-    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW type
-        COLON NL PASS commentText? NL
+    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW
+        type COLON NL PASS commentText? NL
 ;
 
 abstractProcedure:
-    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW NONE
-        COLON PRIVATE_ANNOTATION? NL PASS commentText? NL
+    GHOSTED_LINE? ABSTRACT_METHOD NL DEF methodName OPEN_BRACKET memberParamList CLOSE_BRACKET ARROW
+        NONE COLON PRIVATE_ANNOTATION? NL PASS commentText? NL
 ;
 // END Frames
 
 // START Fields
-standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE  | NAME_STARTING_UC | NAME_ALL_CAPS;
+standardName: NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
 identifierDef: standardName;
 identifierUse: standardName;
 
@@ -234,7 +237,8 @@ assignable:
 methodName: standardName;
 testName: NAME_STARTING_TEST_;
 testClassName: NAME_STARTING_UC;
-typeName:     INT_NAME           # intTypeName
+typeName:
+    INT_NAME           # intTypeName
     | FLOAT_NAME       # floatTypeName
     | BOOL_NAME        # boolTypeName
     | STRING_NAME      # stringTypeName
@@ -252,8 +256,8 @@ memberParamList: THIS_INSTANCE COLON type (COMMA paramList)?;
 identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
-enumDefValue: standardName SINGLE_EQUALS litInt;
-enumList: enumDefValue (NL enumDefValue)*;
+enumMemberDef: GHOSTED_LINE? enumMemberName SINGLE_EQUALS litInt NL;
+enumMemberName: NAME_STARTING_LC | NAME_ALL_CAPS ;
 
 type: typeTuple | typeName | typeGeneric | typeFunc;
 
@@ -268,7 +272,7 @@ litValue:
     | litFloat
     | litString
     | interpolatedString
-    | enumValue
+    | enumMemberUse
 ;
 
 litBoolean: TRUE # litBooleanTrue | FALSE # litBooleanFalse;
@@ -290,7 +294,7 @@ segment: interpolatedStringText | interpolatedStringExpression;
 interpolatedStringText: Grapheme+;
 
 interpolatedStringExpression: OPEN_BRACE expression CLOSE_BRACE;
-enumValue: typeName DOT identifierUse;
+enumMemberUse: typeName DOT enumMemberName;
 
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 
@@ -374,3 +378,17 @@ typeTuple:
 lambda: LAMBDA identifierList COLON expression;
 
 // END SubNodes
+
+keyWords:
+    AS
+    | DEF
+    | EXCEPT
+    | INIT
+    | NONE
+    | PASS
+    | RAISE
+    | ABC
+    | ENUM
+    | TESTCASE
+    | TUPLE
+;

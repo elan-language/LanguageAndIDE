@@ -31,8 +31,9 @@ import {
 import { SymbolWrapper } from "../symbol-wrapper";
 import { FieldSpec } from "./field-spec";
 import { TerminalSymbol } from "../../../compiler/syntax-nodes/terminal-symbol";
+import { ParseErrorHolder } from "../frame-interfaces/parser-error-holder";
 
-export class FieldImpl implements Selectable, Field {
+export class FieldImpl implements Selectable, Field, ParseErrorHolder {
   // interface Field
   public readonly isField: boolean = true;
   public allPossibleSymbolCompletions: SymbolWrapper[] = [];
@@ -110,6 +111,7 @@ export class FieldImpl implements Selectable, Field {
 
   addParseError(msg: string) {
     this._parserErrorMessages.push(msg);
+    this.getFile().addParseError(msg);
   }
 
   getParserErrors() {

@@ -44,12 +44,6 @@ export class AbstractMemberFunctionAsn extends BreakpointAsn implements Member, 
 
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
 
-    if (name !== "toString") {
-      return `${this.indent()}async ${name}(${this.paramList.compile()}) {\r
-${this.indent()}${this.indent()}return ${this.type.compile()};\r
-${this.indent()}}\r
-`;
-    }
     return "";
   }
 

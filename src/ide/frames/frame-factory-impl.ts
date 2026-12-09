@@ -13,6 +13,7 @@ import { Assignment } from "./statements/assignment";
 import { CatchClause } from "./statements/catch-clause";
 import { ElseClause } from "./statements/else-clause";
 import { ElseIfClause } from "./statements/elseIf-clause";
+import { EnumMemberDefinition } from "./statements/enum-member-definition";
 import { ForLoop } from "./statements/forLoop";
 import { IfStatement } from "./statements/if-statement";
 import { ProcedureCall } from "./statements/procedureCall";
@@ -59,6 +60,8 @@ export class FrameFactoryImpl implements FrameFactory {
       return new AbstractFunction(parent);
     } else if (type === FrameType.abstractProcedure) {
       return new AbstractProcedure(parent);
+    } else if (type === FrameType.enumMemberDefinition) {
+      return new EnumMemberDefinition(parent);
     } else {
       throw new Error(`FrameType: ${type.toString()} not supported`);
     }

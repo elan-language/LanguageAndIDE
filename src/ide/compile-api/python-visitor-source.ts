@@ -9,9 +9,7 @@ import {
   ChainableTermContext,
   CommentTextContext,
   DictionaryContext,
-  EnumDefValueContext,
-  EnumListContext,
-  EnumValueContext,
+  EnumContext,
   IdentifierDefContext,
   IdentifierListContext,
   IdentifierUseContext,
@@ -118,9 +116,6 @@ export class PythonVisitorSource extends PythonVisitor<string> {
   override visitLitBooleanFalse = (_ctx: LitBooleanContext) =>
     this.language.mapTerminalSymbol(TerminalSymbol.False);
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
-    `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
-
   override visitArgList = (ctx: ArgListContext) => `${getArgs<string>(this, ctx).join(", ")}`;
 
   override visitMethodCall = (ctx: MethodCallContext) => {
@@ -187,9 +182,8 @@ export class PythonVisitorSource extends PythonVisitor<string> {
 
   override visitLambda = (ctx: LambdaContext) => {
     const lambda = this.visit(ctx.LAMBDA()) ?? "";
-    const colon = this.visit(ctx.COLON());
     const params = ctx.identifierList() ? this.visit(ctx.identifierList()!) : "";
-    return `${lambda} ${params} ${colon} ${this.visit(ctx.expression())}`;
+    return `${lambda} ${params} : ${this.visit(ctx.expression())}`;
   };
 
   override visitIfExpression = (ctx: IfExpressionContext) => {
@@ -236,15 +230,9 @@ export class PythonVisitorSource extends PythonVisitor<string> {
     return ids.join(", ");
   };
 
-  override visitEnumDefValue = (ctx: EnumDefValueContext) => {
-    const id = this.visit(ctx.standardName());
-    const val = this.visit(ctx.litInt());
-    return `${id} = ${val}`;
-  };
-
-  override visitEnumList = (ctx: EnumListContext) => {
-    const ids = ctx.enumDefValue().map((id) => this.visit(id)!);
-    return ids.join("\n");
+  override visitEnum = (ctx: EnumContext) => {
+    const members = ctx.enumMemberDef().map((m, index) => `${this.visit(m)!} = ${index + 1}`);
+    return members.join("\n");
   };
 
   override visitIndexedTerm = (ctx: IndexedTermContext) =>

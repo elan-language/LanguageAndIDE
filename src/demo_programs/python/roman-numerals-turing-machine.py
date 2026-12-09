@@ -1,4 +1,4 @@
-# Python with Elan 3.0.0-alpha
+# 4f59dcb417534e8f245ebaecb46aa58d3749400a881422328f5c14ec99474cde Python with Elan 3.0.0-alpha valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -12,67 +12,66 @@
 
 def main() -> None:
   tm = TuringMachine(initState, haltState) # variable definition
-  addRulesForRomanNumeralsInto(tm) # procedure call
+  addRulesForRomanNumeralsInto(tm)
   dec = inputIntBetween("Enter a year:", 1, 3999) # variable definition
-  tm.setTape(dec.toString()) # procedure call
+  tm.setTape(dec.toString())
   steps = 0 # variable definition
   while not tm.isHalted():
     rule = tm.findMatchingRule() # variable definition
-    tm.singleStep() # procedure call
+    tm.singleStep()
     steps = steps + 1 # assignment
-    clearPrintedText() # procedure call
+    clearPrintedText()
     print(tm.tape)
-    printTab(tm.headPosition - 1, "^") # procedure call
+    printTab(tm.headPosition - 1, "^")
     print(f"Step: {steps}")
     print(f"State: {tm.currentState}")
     print(f"Rule applied: {rule.toString()}")
-    sleep_ms(40) # procedure call
+    sleep_ms(40)
   # end while
   print(f"The roman numeral equivalent for {dec} is {tm.tape.trim()}")
 # end main
 
-initState = "init" # constant
+initState = "init"
 
-haltState = "halt" # constant
+haltState = "halt"
 
-class TuringMachine: # concrete class
-
+class TuringMachine :
   def __init__(self: TuringMachine, initialState: str, haltState: str) -> None:
-    self.tape = "" # assignment
     self.initialState = initialState # assignment
-    self.haltState = haltState # assignment
-    self.rules = list[Rule]() # assignment
     self.currentState = initialState # assignment
     self.headPosition = 0 # assignment
+    self.haltState = haltState # assignment
+    self.rules = list[Rule]() # assignment
+    self.tape = "" # assignment
   # end constructor
 
   def toString(self: TuringMachine) -> str:
     return "a TuringMachine"
   # end function
 
-  initialState: str # property
+  initialState: str
 
-  currentState: str # property
+  currentState: str
 
-  headPosition: int # property
+  headPosition: int
 
-  haltState: str # property
+  haltState: str
 
-  rules: list[Rule] # property
+  rules: list[Rule]
 
-  tape: str # property
+  tape: str
 
-  def setTape(self: TuringMachine, tape: str) -> None: # procedure method
+  def setTape(self: TuringMachine, tape: str) -> None:
     self.tape = tape # assignment
   # end procedure
 
-  def append(self: TuringMachine, rule: Rule) -> None: # procedure method
+  def append(self: TuringMachine, rule: Rule) -> None:
     self.rules = self.rules.withAppend(rule) # assignment
   # end procedure
 
-  def singleStep(self: TuringMachine) -> None: # procedure method
+  def singleStep(self: TuringMachine) -> None:
     rule = self.findMatchingRule() # variable definition
-    self.execute(rule) # procedure call
+    self.execute(rule)
   # end procedure
 
   def isHalted(self: TuringMachine) -> bool:
@@ -80,21 +79,21 @@ class TuringMachine: # concrete class
   # end function
 
   def findMatchingRule(self: TuringMachine) -> Rule:
-    matches = self.rules.filter(lambda r: (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
+    matches = self.rules.filter(lambda r : (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
     if matches.length() == 0:
       raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
     # end if
     return matches.head()
   # end function
 
-  def write(self: TuringMachine, newSymbol: str) -> None: # procedure method
+  def write(self: TuringMachine, newSymbol: str) -> None:
     hp = self.headPosition # variable definition
     self.tape = self.tape.subString(0, hp) + newSymbol + self.tape.subString(hp + 1, self.tape.length()) # assignment
   # end procedure
 
-  def execute(self: TuringMachine, rule: Rule) -> None: # procedure method
+  def execute(self: TuringMachine, rule: Rule) -> None:
     self.currentState = rule.nextState # assignment
-    self.write(rule.writeSymbol) # procedure call
+    self.write(rule.writeSymbol)
     if rule.move == Dir.right:
       self.headPosition = self.headPosition + 1 # assignment
       if self.headPosition >= self.tape.length():
@@ -111,8 +110,7 @@ class TuringMachine: # concrete class
 
 # end class
 
-class Rule: # concrete class
-
+class Rule :
   def __init__(self: Rule, currentState: str, currentSymbol: str, nextState: str, writeSymbol: str, move: Dir) -> None:
     self.currentState = currentState # assignment
     self.currentSymbol = currentSymbol # assignment
@@ -121,15 +119,15 @@ class Rule: # concrete class
     self.move = move # assignment
   # end constructor
 
-  currentState: str # property
+  currentState: str
 
-  currentSymbol: str # property
+  currentSymbol: str
 
-  nextState: str # property
+  nextState: str
 
-  writeSymbol: str # property
+  writeSymbol: str
 
-  move: Dir # property
+  move: Dir
 
   def toString(self: Rule) -> str:
     return f"{self.currentState},{self.currentSymbol},{self.nextState},{self.writeSymbol},{enumToString(self.move)}"
@@ -138,357 +136,358 @@ class Rule: # concrete class
 # end class
 
 class Dir(Enum):
-  left = 1
-  right = 2
+left = 1
+right = 2
+# end enum
 
 # rename this method and define new transition rules to solve a different problem
 
 def addRulesForRomanNumeralsInto(tm: TuringMachine) -> None: # procedure
   # name: Denary to Roman "Numerals", initial state = "init", accept state = "halt"
   # Example tape input:  2024 (between 1 and 3999)
-  tm.append(Rule("init", "0", "init", "0", Dir.right)) # procedure call
-  tm.append(Rule("init", "1", "init", "1", Dir.right)) # procedure call
-  tm.append(Rule("init", "2", "init", "2", Dir.right)) # procedure call
-  tm.append(Rule("init", "3", "init", "3", Dir.right)) # procedure call
-  tm.append(Rule("init", "4", "init", "4", Dir.right)) # procedure call
-  tm.append(Rule("init", "5", "init", "5", Dir.right)) # procedure call
-  tm.append(Rule("init", "6", "init", "6", Dir.right)) # procedure call
-  tm.append(Rule("init", "7", "init", "7", Dir.right)) # procedure call
-  tm.append(Rule("init", "8", "init", "8", Dir.right)) # procedure call
-  tm.append(Rule("init", "9", "init", "9", Dir.right)) # procedure call
-  tm.append(Rule("init", " ", "return", "]", Dir.left)) # procedure call
+  tm.append(Rule("init", "0", "init", "0", Dir.right))
+  tm.append(Rule("init", "1", "init", "1", Dir.right))
+  tm.append(Rule("init", "2", "init", "2", Dir.right))
+  tm.append(Rule("init", "3", "init", "3", Dir.right))
+  tm.append(Rule("init", "4", "init", "4", Dir.right))
+  tm.append(Rule("init", "5", "init", "5", Dir.right))
+  tm.append(Rule("init", "6", "init", "6", Dir.right))
+  tm.append(Rule("init", "7", "init", "7", Dir.right))
+  tm.append(Rule("init", "8", "init", "8", Dir.right))
+  tm.append(Rule("init", "9", "init", "9", Dir.right))
+  tm.append(Rule("init", " ", "return", "]", Dir.left))
   # read next digit
-  tm.append(Rule("readNextDigit", "0", "write0", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "1", "write1", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "2", "write2", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "3", "write3", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "4", "write4", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "5", "write5", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "6", "write6", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "7", "write7", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "8", "write8", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "9", "write9", "[", Dir.right)) # procedure call
-  tm.append(Rule("readNextDigit", "]", "gotoEnd", " ", Dir.right)) # procedure call
+  tm.append(Rule("readNextDigit", "0", "write0", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "1", "write1", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "2", "write2", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "3", "write3", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "4", "write4", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "5", "write5", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "6", "write6", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "7", "write7", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "8", "write8", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "9", "write9", "[", Dir.right))
+  tm.append(Rule("readNextDigit", "]", "gotoEnd", " ", Dir.right))
   # write0
-  tm.append(Rule("write0", "0", "write0", "0", Dir.right)) # procedure call
-  tm.append(Rule("write0", "1", "write0", "1", Dir.right)) # procedure call
-  tm.append(Rule("write0", "2", "write0", "2", Dir.right)) # procedure call
-  tm.append(Rule("write0", "3", "write0", "3", Dir.right)) # procedure call
-  tm.append(Rule("write0", "4", "write0", "4", Dir.right)) # procedure call
-  tm.append(Rule("write0", "5", "write0", "5", Dir.right)) # procedure call
-  tm.append(Rule("write0", "6", "write0", "6", Dir.right)) # procedure call
-  tm.append(Rule("write0", "7", "write0", "7", Dir.right)) # procedure call
-  tm.append(Rule("write0", "8", "write0", "8", Dir.right)) # procedure call
-  tm.append(Rule("write0", "9", "write0", "9", Dir.right)) # procedure call
-  tm.append(Rule("write0", "]", "write0", "]", Dir.right)) # procedure call
-  tm.append(Rule("write0", "I", "write0", "I", Dir.right)) # procedure call
-  tm.append(Rule("write0", "V", "write0", "V", Dir.right)) # procedure call
-  tm.append(Rule("write0", "X", "write0", "X", Dir.right)) # procedure call
-  tm.append(Rule("write0", "|", "write0", "|", Dir.right)) # procedure call
-  tm.append(Rule("write0", " ", "return", "|", Dir.left)) # procedure call
+  tm.append(Rule("write0", "0", "write0", "0", Dir.right))
+  tm.append(Rule("write0", "1", "write0", "1", Dir.right))
+  tm.append(Rule("write0", "2", "write0", "2", Dir.right))
+  tm.append(Rule("write0", "3", "write0", "3", Dir.right))
+  tm.append(Rule("write0", "4", "write0", "4", Dir.right))
+  tm.append(Rule("write0", "5", "write0", "5", Dir.right))
+  tm.append(Rule("write0", "6", "write0", "6", Dir.right))
+  tm.append(Rule("write0", "7", "write0", "7", Dir.right))
+  tm.append(Rule("write0", "8", "write0", "8", Dir.right))
+  tm.append(Rule("write0", "9", "write0", "9", Dir.right))
+  tm.append(Rule("write0", "]", "write0", "]", Dir.right))
+  tm.append(Rule("write0", "I", "write0", "I", Dir.right))
+  tm.append(Rule("write0", "V", "write0", "V", Dir.right))
+  tm.append(Rule("write0", "X", "write0", "X", Dir.right))
+  tm.append(Rule("write0", "|", "write0", "|", Dir.right))
+  tm.append(Rule("write0", " ", "return", "|", Dir.left))
   # write1
-  tm.append(Rule("write1", "0", "write1", "0", Dir.right)) # procedure call
-  tm.append(Rule("write1", "1", "write1", "1", Dir.right)) # procedure call
-  tm.append(Rule("write1", "2", "write1", "2", Dir.right)) # procedure call
-  tm.append(Rule("write1", "3", "write1", "3", Dir.right)) # procedure call
-  tm.append(Rule("write1", "4", "write1", "4", Dir.right)) # procedure call
-  tm.append(Rule("write1", "5", "write1", "5", Dir.right)) # procedure call
-  tm.append(Rule("write1", "6", "write1", "6", Dir.right)) # procedure call
-  tm.append(Rule("write1", "7", "write1", "7", Dir.right)) # procedure call
-  tm.append(Rule("write1", "8", "write1", "8", Dir.right)) # procedure call
-  tm.append(Rule("write1", "9", "write1", "9", Dir.right)) # procedure call
-  tm.append(Rule("write1", "]", "write1", "]", Dir.right)) # procedure call
-  tm.append(Rule("write1", "I", "write1", "I", Dir.right)) # procedure call
-  tm.append(Rule("write1", "V", "write1", "V", Dir.right)) # procedure call
-  tm.append(Rule("write1", "X", "write1", "X", Dir.right)) # procedure call
-  tm.append(Rule("write1", "|", "write1", "|", Dir.right)) # procedure call
-  tm.append(Rule("write1", " ", "write0", "I", Dir.right)) # procedure call
+  tm.append(Rule("write1", "0", "write1", "0", Dir.right))
+  tm.append(Rule("write1", "1", "write1", "1", Dir.right))
+  tm.append(Rule("write1", "2", "write1", "2", Dir.right))
+  tm.append(Rule("write1", "3", "write1", "3", Dir.right))
+  tm.append(Rule("write1", "4", "write1", "4", Dir.right))
+  tm.append(Rule("write1", "5", "write1", "5", Dir.right))
+  tm.append(Rule("write1", "6", "write1", "6", Dir.right))
+  tm.append(Rule("write1", "7", "write1", "7", Dir.right))
+  tm.append(Rule("write1", "8", "write1", "8", Dir.right))
+  tm.append(Rule("write1", "9", "write1", "9", Dir.right))
+  tm.append(Rule("write1", "]", "write1", "]", Dir.right))
+  tm.append(Rule("write1", "I", "write1", "I", Dir.right))
+  tm.append(Rule("write1", "V", "write1", "V", Dir.right))
+  tm.append(Rule("write1", "X", "write1", "X", Dir.right))
+  tm.append(Rule("write1", "|", "write1", "|", Dir.right))
+  tm.append(Rule("write1", " ", "write0", "I", Dir.right))
   # write2  
-  tm.append(Rule("write2", "0", "write2", "0", Dir.right)) # procedure call
-  tm.append(Rule("write2", "1", "write2", "1", Dir.right)) # procedure call
-  tm.append(Rule("write2", "2", "write2", "2", Dir.right)) # procedure call
-  tm.append(Rule("write2", "3", "write2", "3", Dir.right)) # procedure call
-  tm.append(Rule("write2", "4", "write2", "4", Dir.right)) # procedure call
-  tm.append(Rule("write2", "5", "write2", "5", Dir.right)) # procedure call
-  tm.append(Rule("write2", "6", "write2", "6", Dir.right)) # procedure call
-  tm.append(Rule("write2", "7", "write2", "7", Dir.right)) # procedure call
-  tm.append(Rule("write2", "8", "write2", "8", Dir.right)) # procedure call
-  tm.append(Rule("write2", "9", "write2", "9", Dir.right)) # procedure call
-  tm.append(Rule("write2", "]", "write2", "]", Dir.right)) # procedure call
-  tm.append(Rule("write2", "I", "write2", "I", Dir.right)) # procedure call
-  tm.append(Rule("write2", "V", "write2", "V", Dir.right)) # procedure call
-  tm.append(Rule("write2", "X", "write2", "X", Dir.right)) # procedure call
-  tm.append(Rule("write2", "|", "write2", "|", Dir.right)) # procedure call
-  tm.append(Rule("write2", " ", "write1", "I", Dir.right)) # procedure call
+  tm.append(Rule("write2", "0", "write2", "0", Dir.right))
+  tm.append(Rule("write2", "1", "write2", "1", Dir.right))
+  tm.append(Rule("write2", "2", "write2", "2", Dir.right))
+  tm.append(Rule("write2", "3", "write2", "3", Dir.right))
+  tm.append(Rule("write2", "4", "write2", "4", Dir.right))
+  tm.append(Rule("write2", "5", "write2", "5", Dir.right))
+  tm.append(Rule("write2", "6", "write2", "6", Dir.right))
+  tm.append(Rule("write2", "7", "write2", "7", Dir.right))
+  tm.append(Rule("write2", "8", "write2", "8", Dir.right))
+  tm.append(Rule("write2", "9", "write2", "9", Dir.right))
+  tm.append(Rule("write2", "]", "write2", "]", Dir.right))
+  tm.append(Rule("write2", "I", "write2", "I", Dir.right))
+  tm.append(Rule("write2", "V", "write2", "V", Dir.right))
+  tm.append(Rule("write2", "X", "write2", "X", Dir.right))
+  tm.append(Rule("write2", "|", "write2", "|", Dir.right))
+  tm.append(Rule("write2", " ", "write1", "I", Dir.right))
   # write3  
-  tm.append(Rule("write3", "0", "write3", "0", Dir.right)) # procedure call
-  tm.append(Rule("write3", "1", "write3", "1", Dir.right)) # procedure call
-  tm.append(Rule("write3", "2", "write3", "2", Dir.right)) # procedure call
-  tm.append(Rule("write3", "3", "write3", "3", Dir.right)) # procedure call
-  tm.append(Rule("write3", "4", "write3", "4", Dir.right)) # procedure call
-  tm.append(Rule("write3", "5", "write3", "5", Dir.right)) # procedure call
-  tm.append(Rule("write3", "6", "write3", "6", Dir.right)) # procedure call
-  tm.append(Rule("write3", "7", "write3", "7", Dir.right)) # procedure call
-  tm.append(Rule("write3", "8", "write3", "8", Dir.right)) # procedure call
-  tm.append(Rule("write3", "9", "write3", "9", Dir.right)) # procedure call
-  tm.append(Rule("write3", "]", "write3", "]", Dir.right)) # procedure call
-  tm.append(Rule("write3", "I", "write3", "I", Dir.right)) # procedure call
-  tm.append(Rule("write3", "V", "write3", "V", Dir.right)) # procedure call
-  tm.append(Rule("write3", "X", "write3", "X", Dir.right)) # procedure call
-  tm.append(Rule("write3", "|", "write3", "|", Dir.right)) # procedure call
-  tm.append(Rule("write3", " ", "write2", "I", Dir.right)) # procedure call
+  tm.append(Rule("write3", "0", "write3", "0", Dir.right))
+  tm.append(Rule("write3", "1", "write3", "1", Dir.right))
+  tm.append(Rule("write3", "2", "write3", "2", Dir.right))
+  tm.append(Rule("write3", "3", "write3", "3", Dir.right))
+  tm.append(Rule("write3", "4", "write3", "4", Dir.right))
+  tm.append(Rule("write3", "5", "write3", "5", Dir.right))
+  tm.append(Rule("write3", "6", "write3", "6", Dir.right))
+  tm.append(Rule("write3", "7", "write3", "7", Dir.right))
+  tm.append(Rule("write3", "8", "write3", "8", Dir.right))
+  tm.append(Rule("write3", "9", "write3", "9", Dir.right))
+  tm.append(Rule("write3", "]", "write3", "]", Dir.right))
+  tm.append(Rule("write3", "I", "write3", "I", Dir.right))
+  tm.append(Rule("write3", "V", "write3", "V", Dir.right))
+  tm.append(Rule("write3", "X", "write3", "X", Dir.right))
+  tm.append(Rule("write3", "|", "write3", "|", Dir.right))
+  tm.append(Rule("write3", " ", "write2", "I", Dir.right))
   # write4  
-  tm.append(Rule("write4", "0", "write4", "0", Dir.right)) # procedure call
-  tm.append(Rule("write4", "1", "write4", "1", Dir.right)) # procedure call
-  tm.append(Rule("write4", "2", "write4", "2", Dir.right)) # procedure call
-  tm.append(Rule("write4", "3", "write4", "3", Dir.right)) # procedure call
-  tm.append(Rule("write4", "4", "write4", "4", Dir.right)) # procedure call
-  tm.append(Rule("write4", "5", "write4", "5", Dir.right)) # procedure call
-  tm.append(Rule("write4", "6", "write4", "6", Dir.right)) # procedure call
-  tm.append(Rule("write4", "7", "write4", "7", Dir.right)) # procedure call
-  tm.append(Rule("write4", "8", "write4", "8", Dir.right)) # procedure call
-  tm.append(Rule("write4", "9", "write4", "9", Dir.right)) # procedure call
-  tm.append(Rule("write4", "]", "write4", "]", Dir.right)) # procedure call
-  tm.append(Rule("write4", "I", "write4", "I", Dir.right)) # procedure call
-  tm.append(Rule("write4", "V", "write4", "V", Dir.right)) # procedure call
-  tm.append(Rule("write4", "X", "write4", "X", Dir.right)) # procedure call
-  tm.append(Rule("write4", "|", "write4", "|", Dir.right)) # procedure call
-  tm.append(Rule("write4", " ", "write5", "I", Dir.right)) # procedure call
+  tm.append(Rule("write4", "0", "write4", "0", Dir.right))
+  tm.append(Rule("write4", "1", "write4", "1", Dir.right))
+  tm.append(Rule("write4", "2", "write4", "2", Dir.right))
+  tm.append(Rule("write4", "3", "write4", "3", Dir.right))
+  tm.append(Rule("write4", "4", "write4", "4", Dir.right))
+  tm.append(Rule("write4", "5", "write4", "5", Dir.right))
+  tm.append(Rule("write4", "6", "write4", "6", Dir.right))
+  tm.append(Rule("write4", "7", "write4", "7", Dir.right))
+  tm.append(Rule("write4", "8", "write4", "8", Dir.right))
+  tm.append(Rule("write4", "9", "write4", "9", Dir.right))
+  tm.append(Rule("write4", "]", "write4", "]", Dir.right))
+  tm.append(Rule("write4", "I", "write4", "I", Dir.right))
+  tm.append(Rule("write4", "V", "write4", "V", Dir.right))
+  tm.append(Rule("write4", "X", "write4", "X", Dir.right))
+  tm.append(Rule("write4", "|", "write4", "|", Dir.right))
+  tm.append(Rule("write4", " ", "write5", "I", Dir.right))
   # write5
-  tm.append(Rule("write5", "0", "write5", "0", Dir.right)) # procedure call
-  tm.append(Rule("write5", "1", "write5", "1", Dir.right)) # procedure call
-  tm.append(Rule("write5", "2", "write5", "2", Dir.right)) # procedure call
-  tm.append(Rule("write5", "3", "write5", "3", Dir.right)) # procedure call
-  tm.append(Rule("write5", "4", "write5", "4", Dir.right)) # procedure call
-  tm.append(Rule("write5", "5", "write5", "5", Dir.right)) # procedure call
-  tm.append(Rule("write5", "6", "write5", "6", Dir.right)) # procedure call
-  tm.append(Rule("write5", "7", "write5", "7", Dir.right)) # procedure call
-  tm.append(Rule("write5", "8", "write5", "8", Dir.right)) # procedure call
-  tm.append(Rule("write5", "9", "write5", "9", Dir.right)) # procedure call
-  tm.append(Rule("write5", "]", "write5", "]", Dir.right)) # procedure call
-  tm.append(Rule("write5", "I", "write5", "I", Dir.right)) # procedure call
-  tm.append(Rule("write5", "V", "write5", "V", Dir.right)) # procedure call
-  tm.append(Rule("write5", "X", "write5", "X", Dir.right)) # procedure call
-  tm.append(Rule("write5", "|", "write5", "|", Dir.right)) # procedure call
-  tm.append(Rule("write5", " ", "write0", "V", Dir.right)) # procedure call
+  tm.append(Rule("write5", "0", "write5", "0", Dir.right))
+  tm.append(Rule("write5", "1", "write5", "1", Dir.right))
+  tm.append(Rule("write5", "2", "write5", "2", Dir.right))
+  tm.append(Rule("write5", "3", "write5", "3", Dir.right))
+  tm.append(Rule("write5", "4", "write5", "4", Dir.right))
+  tm.append(Rule("write5", "5", "write5", "5", Dir.right))
+  tm.append(Rule("write5", "6", "write5", "6", Dir.right))
+  tm.append(Rule("write5", "7", "write5", "7", Dir.right))
+  tm.append(Rule("write5", "8", "write5", "8", Dir.right))
+  tm.append(Rule("write5", "9", "write5", "9", Dir.right))
+  tm.append(Rule("write5", "]", "write5", "]", Dir.right))
+  tm.append(Rule("write5", "I", "write5", "I", Dir.right))
+  tm.append(Rule("write5", "V", "write5", "V", Dir.right))
+  tm.append(Rule("write5", "X", "write5", "X", Dir.right))
+  tm.append(Rule("write5", "|", "write5", "|", Dir.right))
+  tm.append(Rule("write5", " ", "write0", "V", Dir.right))
   # write6
-  tm.append(Rule("write6", "0", "write6", "0", Dir.right)) # procedure call
-  tm.append(Rule("write6", "1", "write6", "1", Dir.right)) # procedure call
-  tm.append(Rule("write6", "2", "write6", "2", Dir.right)) # procedure call
-  tm.append(Rule("write6", "3", "write6", "3", Dir.right)) # procedure call
-  tm.append(Rule("write6", "4", "write6", "4", Dir.right)) # procedure call
-  tm.append(Rule("write6", "5", "write6", "5", Dir.right)) # procedure call
-  tm.append(Rule("write6", "6", "write6", "6", Dir.right)) # procedure call
-  tm.append(Rule("write6", "7", "write6", "7", Dir.right)) # procedure call
-  tm.append(Rule("write6", "8", "write6", "8", Dir.right)) # procedure call
-  tm.append(Rule("write6", "9", "write6", "9", Dir.right)) # procedure call
-  tm.append(Rule("write6", "]", "write6", "]", Dir.right)) # procedure call
-  tm.append(Rule("write6", "I", "write6", "I", Dir.right)) # procedure call
-  tm.append(Rule("write6", "V", "write6", "V", Dir.right)) # procedure call
-  tm.append(Rule("write6", "X", "write6", "X", Dir.right)) # procedure call
-  tm.append(Rule("write6", "|", "write6", "|", Dir.right)) # procedure call
-  tm.append(Rule("write6", " ", "write1", "V", Dir.right)) # procedure call
+  tm.append(Rule("write6", "0", "write6", "0", Dir.right))
+  tm.append(Rule("write6", "1", "write6", "1", Dir.right))
+  tm.append(Rule("write6", "2", "write6", "2", Dir.right))
+  tm.append(Rule("write6", "3", "write6", "3", Dir.right))
+  tm.append(Rule("write6", "4", "write6", "4", Dir.right))
+  tm.append(Rule("write6", "5", "write6", "5", Dir.right))
+  tm.append(Rule("write6", "6", "write6", "6", Dir.right))
+  tm.append(Rule("write6", "7", "write6", "7", Dir.right))
+  tm.append(Rule("write6", "8", "write6", "8", Dir.right))
+  tm.append(Rule("write6", "9", "write6", "9", Dir.right))
+  tm.append(Rule("write6", "]", "write6", "]", Dir.right))
+  tm.append(Rule("write6", "I", "write6", "I", Dir.right))
+  tm.append(Rule("write6", "V", "write6", "V", Dir.right))
+  tm.append(Rule("write6", "X", "write6", "X", Dir.right))
+  tm.append(Rule("write6", "|", "write6", "|", Dir.right))
+  tm.append(Rule("write6", " ", "write1", "V", Dir.right))
   # write7
-  tm.append(Rule("write7", "0", "write7", "0", Dir.right)) # procedure call
-  tm.append(Rule("write7", "1", "write7", "1", Dir.right)) # procedure call
-  tm.append(Rule("write7", "2", "write7", "2", Dir.right)) # procedure call
-  tm.append(Rule("write7", "3", "write7", "3", Dir.right)) # procedure call
-  tm.append(Rule("write7", "4", "write7", "4", Dir.right)) # procedure call
-  tm.append(Rule("write7", "5", "write7", "5", Dir.right)) # procedure call
-  tm.append(Rule("write7", "6", "write7", "6", Dir.right)) # procedure call
-  tm.append(Rule("write7", "7", "write7", "7", Dir.right)) # procedure call
-  tm.append(Rule("write7", "8", "write7", "8", Dir.right)) # procedure call
-  tm.append(Rule("write7", "9", "write7", "9", Dir.right)) # procedure call
-  tm.append(Rule("write7", "]", "write7", "]", Dir.right)) # procedure call
-  tm.append(Rule("write7", "I", "write7", "I", Dir.right)) # procedure call
-  tm.append(Rule("write7", "V", "write7", "V", Dir.right)) # procedure call
-  tm.append(Rule("write7", "X", "write7", "X", Dir.right)) # procedure call
-  tm.append(Rule("write7", "|", "write7", "|", Dir.right)) # procedure call
-  tm.append(Rule("write7", " ", "write2", "V", Dir.right)) # procedure call
+  tm.append(Rule("write7", "0", "write7", "0", Dir.right))
+  tm.append(Rule("write7", "1", "write7", "1", Dir.right))
+  tm.append(Rule("write7", "2", "write7", "2", Dir.right))
+  tm.append(Rule("write7", "3", "write7", "3", Dir.right))
+  tm.append(Rule("write7", "4", "write7", "4", Dir.right))
+  tm.append(Rule("write7", "5", "write7", "5", Dir.right))
+  tm.append(Rule("write7", "6", "write7", "6", Dir.right))
+  tm.append(Rule("write7", "7", "write7", "7", Dir.right))
+  tm.append(Rule("write7", "8", "write7", "8", Dir.right))
+  tm.append(Rule("write7", "9", "write7", "9", Dir.right))
+  tm.append(Rule("write7", "]", "write7", "]", Dir.right))
+  tm.append(Rule("write7", "I", "write7", "I", Dir.right))
+  tm.append(Rule("write7", "V", "write7", "V", Dir.right))
+  tm.append(Rule("write7", "X", "write7", "X", Dir.right))
+  tm.append(Rule("write7", "|", "write7", "|", Dir.right))
+  tm.append(Rule("write7", " ", "write2", "V", Dir.right))
   # write8
-  tm.append(Rule("write8", "0", "write8", "0", Dir.right)) # procedure call
-  tm.append(Rule("write8", "1", "write8", "1", Dir.right)) # procedure call
-  tm.append(Rule("write8", "2", "write8", "2", Dir.right)) # procedure call
-  tm.append(Rule("write8", "3", "write8", "3", Dir.right)) # procedure call
-  tm.append(Rule("write8", "4", "write8", "4", Dir.right)) # procedure call
-  tm.append(Rule("write8", "5", "write8", "5", Dir.right)) # procedure call
-  tm.append(Rule("write8", "6", "write8", "6", Dir.right)) # procedure call
-  tm.append(Rule("write8", "7", "write8", "7", Dir.right)) # procedure call
-  tm.append(Rule("write8", "8", "write8", "8", Dir.right)) # procedure call
-  tm.append(Rule("write8", "9", "write8", "9", Dir.right)) # procedure call
-  tm.append(Rule("write8", "]", "write8", "]", Dir.right)) # procedure call
-  tm.append(Rule("write8", "I", "write8", "I", Dir.right)) # procedure call
-  tm.append(Rule("write8", "V", "write8", "V", Dir.right)) # procedure call
-  tm.append(Rule("write8", "X", "write8", "X", Dir.right)) # procedure call
-  tm.append(Rule("write8", "|", "write8", "|", Dir.right)) # procedure call
-  tm.append(Rule("write8", " ", "write3", "V", Dir.right)) # procedure call
+  tm.append(Rule("write8", "0", "write8", "0", Dir.right))
+  tm.append(Rule("write8", "1", "write8", "1", Dir.right))
+  tm.append(Rule("write8", "2", "write8", "2", Dir.right))
+  tm.append(Rule("write8", "3", "write8", "3", Dir.right))
+  tm.append(Rule("write8", "4", "write8", "4", Dir.right))
+  tm.append(Rule("write8", "5", "write8", "5", Dir.right))
+  tm.append(Rule("write8", "6", "write8", "6", Dir.right))
+  tm.append(Rule("write8", "7", "write8", "7", Dir.right))
+  tm.append(Rule("write8", "8", "write8", "8", Dir.right))
+  tm.append(Rule("write8", "9", "write8", "9", Dir.right))
+  tm.append(Rule("write8", "]", "write8", "]", Dir.right))
+  tm.append(Rule("write8", "I", "write8", "I", Dir.right))
+  tm.append(Rule("write8", "V", "write8", "V", Dir.right))
+  tm.append(Rule("write8", "X", "write8", "X", Dir.right))
+  tm.append(Rule("write8", "|", "write8", "|", Dir.right))
+  tm.append(Rule("write8", " ", "write3", "V", Dir.right))
   # write9
-  tm.append(Rule("write9", "0", "write9", "0", Dir.right)) # procedure call
-  tm.append(Rule("write9", "1", "write9", "1", Dir.right)) # procedure call
-  tm.append(Rule("write9", "2", "write9", "2", Dir.right)) # procedure call
-  tm.append(Rule("write9", "3", "write9", "3", Dir.right)) # procedure call
-  tm.append(Rule("write9", "4", "write9", "4", Dir.right)) # procedure call
-  tm.append(Rule("write9", "5", "write9", "5", Dir.right)) # procedure call
-  tm.append(Rule("write9", "6", "write9", "6", Dir.right)) # procedure call
-  tm.append(Rule("write9", "7", "write9", "7", Dir.right)) # procedure call
-  tm.append(Rule("write9", "8", "write9", "8", Dir.right)) # procedure call
-  tm.append(Rule("write9", "9", "write9", "9", Dir.right)) # procedure call
-  tm.append(Rule("write9", "]", "write9", "]", Dir.right)) # procedure call
-  tm.append(Rule("write9", "I", "write9", "I", Dir.right)) # procedure call
-  tm.append(Rule("write9", "V", "write9", "V", Dir.right)) # procedure call
-  tm.append(Rule("write9", "X", "write9", "X", Dir.right)) # procedure call
-  tm.append(Rule("write9", "|", "write9", "|", Dir.right)) # procedure call
-  tm.append(Rule("write9", " ", "write10", "I", Dir.right)) # procedure call
+  tm.append(Rule("write9", "0", "write9", "0", Dir.right))
+  tm.append(Rule("write9", "1", "write9", "1", Dir.right))
+  tm.append(Rule("write9", "2", "write9", "2", Dir.right))
+  tm.append(Rule("write9", "3", "write9", "3", Dir.right))
+  tm.append(Rule("write9", "4", "write9", "4", Dir.right))
+  tm.append(Rule("write9", "5", "write9", "5", Dir.right))
+  tm.append(Rule("write9", "6", "write9", "6", Dir.right))
+  tm.append(Rule("write9", "7", "write9", "7", Dir.right))
+  tm.append(Rule("write9", "8", "write9", "8", Dir.right))
+  tm.append(Rule("write9", "9", "write9", "9", Dir.right))
+  tm.append(Rule("write9", "]", "write9", "]", Dir.right))
+  tm.append(Rule("write9", "I", "write9", "I", Dir.right))
+  tm.append(Rule("write9", "V", "write9", "V", Dir.right))
+  tm.append(Rule("write9", "X", "write9", "X", Dir.right))
+  tm.append(Rule("write9", "|", "write9", "|", Dir.right))
+  tm.append(Rule("write9", " ", "write10", "I", Dir.right))
   # Write10
-  tm.append(Rule("write10", " ", "write0", "X", Dir.right)) # procedure call
+  tm.append(Rule("write10", " ", "write0", "X", Dir.right))
   # return  
-  tm.append(Rule("return", "0", "return", "0", Dir.left)) # procedure call
-  tm.append(Rule("return", "1", "return", "1", Dir.left)) # procedure call
-  tm.append(Rule("return", "2", "return", "2", Dir.left)) # procedure call
-  tm.append(Rule("return", "3", "return", "3", Dir.left)) # procedure call
-  tm.append(Rule("return", "4", "return", "4", Dir.left)) # procedure call
-  tm.append(Rule("return", "5", "return", "5", Dir.left)) # procedure call
-  tm.append(Rule("return", "6", "return", "6", Dir.left)) # procedure call
-  tm.append(Rule("return", "7", "return", "7", Dir.left)) # procedure call
-  tm.append(Rule("return", "8", "return", "8", Dir.left)) # procedure call
-  tm.append(Rule("return", "9", "return", "9", Dir.left)) # procedure call
-  tm.append(Rule("return", "I", "return", "I", Dir.left)) # procedure call
-  tm.append(Rule("return", "V", "return", "V", Dir.left)) # procedure call
-  tm.append(Rule("return", "X", "return", "X", Dir.left)) # procedure call
-  tm.append(Rule("return", "|", "return", "|", Dir.left)) # procedure call
-  tm.append(Rule("return", "]", "return", "]", Dir.left)) # procedure call
-  tm.append(Rule("return", "[", "readNextDigit", " ", Dir.right)) # procedure call
-  tm.append(Rule("return", " ", "readNextDigit", " ", Dir.right)) # procedure call
+  tm.append(Rule("return", "0", "return", "0", Dir.left))
+  tm.append(Rule("return", "1", "return", "1", Dir.left))
+  tm.append(Rule("return", "2", "return", "2", Dir.left))
+  tm.append(Rule("return", "3", "return", "3", Dir.left))
+  tm.append(Rule("return", "4", "return", "4", Dir.left))
+  tm.append(Rule("return", "5", "return", "5", Dir.left))
+  tm.append(Rule("return", "6", "return", "6", Dir.left))
+  tm.append(Rule("return", "7", "return", "7", Dir.left))
+  tm.append(Rule("return", "8", "return", "8", Dir.left))
+  tm.append(Rule("return", "9", "return", "9", Dir.left))
+  tm.append(Rule("return", "I", "return", "I", Dir.left))
+  tm.append(Rule("return", "V", "return", "V", Dir.left))
+  tm.append(Rule("return", "X", "return", "X", Dir.left))
+  tm.append(Rule("return", "|", "return", "|", Dir.left))
+  tm.append(Rule("return", "]", "return", "]", Dir.left))
+  tm.append(Rule("return", "[", "readNextDigit", " ", Dir.right))
+  tm.append(Rule("return", " ", "readNextDigit", " ", Dir.right))
   # gotoEnd -  only after deleting input.
-  tm.append(Rule("gotoEnd", "|", "gotoEnd", "|", Dir.right)) # procedure call
-  tm.append(Rule("gotoEnd", "I", "gotoEnd", "I", Dir.right)) # procedure call
-  tm.append(Rule("gotoEnd", "V", "gotoEnd", "V", Dir.right)) # procedure call
-  tm.append(Rule("gotoEnd", "X", "gotoEnd", "X", Dir.right)) # procedure call
-  tm.append(Rule("gotoEnd", " ", "deleteLastBar", " ", Dir.left)) # procedure call
-  tm.append(Rule("deleteLastBar", "|", "symbols1", " ", Dir.left)) # procedure call
+  tm.append(Rule("gotoEnd", "|", "gotoEnd", "|", Dir.right))
+  tm.append(Rule("gotoEnd", "I", "gotoEnd", "I", Dir.right))
+  tm.append(Rule("gotoEnd", "V", "gotoEnd", "V", Dir.right))
+  tm.append(Rule("gotoEnd", "X", "gotoEnd", "X", Dir.right))
+  tm.append(Rule("gotoEnd", " ", "deleteLastBar", " ", Dir.left))
+  tm.append(Rule("deleteLastBar", "|", "symbols1", " ", Dir.left))
   # symbols1
-  tm.append(Rule("symbols1", "I", "symbols1", "I", Dir.left)) # procedure call
-  tm.append(Rule("symbols1", "V", "symbols1", "V", Dir.left)) # procedure call
-  tm.append(Rule("symbols1", "X", "symbols1", "X", Dir.left)) # procedure call
-  tm.append(Rule("symbols1", "|", "symbols10", "|", Dir.left)) # procedure call
-  tm.append(Rule("symbols1", " ", "removeBars", " ", Dir.right)) # procedure call
-  tm.append(Rule("symbols10", "I", "symbols10", "X", Dir.left)) # procedure call
-  tm.append(Rule("symbols10", "V", "symbols10", "L", Dir.left)) # procedure call
-  tm.append(Rule("symbols10", "X", "symbols10", "C", Dir.left)) # procedure call
-  tm.append(Rule("symbols10", "|", "symbols100", "|", Dir.left)) # procedure call
-  tm.append(Rule("symbols10", " ", "removeBars", " ", Dir.right)) # procedure call
-  tm.append(Rule("symbols100", "I", "symbols100", "C", Dir.left)) # procedure call
-  tm.append(Rule("symbols100", "V", "symbols100", "D", Dir.left)) # procedure call
-  tm.append(Rule("symbols100", "X", "symbols100", "M", Dir.left)) # procedure call
-  tm.append(Rule("symbols100", "|", "symbols1000", "|", Dir.left)) # procedure call
-  tm.append(Rule("symbols100", " ", "removeBars", " ", Dir.right)) # procedure call
-  tm.append(Rule("symbols1000", "I", "symbols1000", "M", Dir.left)) # procedure call
-  tm.append(Rule("symbols1000", " ", "removeBars", " ", Dir.right)) # procedure call
+  tm.append(Rule("symbols1", "I", "symbols1", "I", Dir.left))
+  tm.append(Rule("symbols1", "V", "symbols1", "V", Dir.left))
+  tm.append(Rule("symbols1", "X", "symbols1", "X", Dir.left))
+  tm.append(Rule("symbols1", "|", "symbols10", "|", Dir.left))
+  tm.append(Rule("symbols1", " ", "removeBars", " ", Dir.right))
+  tm.append(Rule("symbols10", "I", "symbols10", "X", Dir.left))
+  tm.append(Rule("symbols10", "V", "symbols10", "L", Dir.left))
+  tm.append(Rule("symbols10", "X", "symbols10", "C", Dir.left))
+  tm.append(Rule("symbols10", "|", "symbols100", "|", Dir.left))
+  tm.append(Rule("symbols10", " ", "removeBars", " ", Dir.right))
+  tm.append(Rule("symbols100", "I", "symbols100", "C", Dir.left))
+  tm.append(Rule("symbols100", "V", "symbols100", "D", Dir.left))
+  tm.append(Rule("symbols100", "X", "symbols100", "M", Dir.left))
+  tm.append(Rule("symbols100", "|", "symbols1000", "|", Dir.left))
+  tm.append(Rule("symbols100", " ", "removeBars", " ", Dir.right))
+  tm.append(Rule("symbols1000", "I", "symbols1000", "M", Dir.left))
+  tm.append(Rule("symbols1000", " ", "removeBars", " ", Dir.right))
   # Remove bars
-  tm.append(Rule("removeBars", "|", "removeBars", " ", Dir.right)) # procedure call
-  tm.append(Rule("removeBars", "I", "moveI", " ", Dir.right)) # procedure call
-  tm.append(Rule("removeBars", "V", "moveV", " ", Dir.right)) # procedure call
-  tm.append(Rule("removeBars", "X", "moveX", " ", Dir.right)) # procedure call
-  tm.append(Rule("removeBars", "L", "moveL", " ", Dir.right)) # procedure call
-  tm.append(Rule("removeBars", "C", "moveC", " ", Dir.right)) # procedure call
-  tm.append(Rule("removeBars", "D", "moveD", " ", Dir.right)) # procedure call
-  tm.append(Rule("removeBars", "M", "moveM", " ", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", "|", "nextChar", "|", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", " ", "checkForBars", " ", Dir.left)) # procedure call
-  tm.append(Rule("nextChar", "I", "moveI", "|", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", "V", "moveV", "|", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", "X", "moveX", "|", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", "L", "moveL", "|", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", "C", "moveC", "|", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", "D", "moveD", "|", Dir.right)) # procedure call
-  tm.append(Rule("nextChar", "M", "moveM", "|", Dir.right)) # procedure call
+  tm.append(Rule("removeBars", "|", "removeBars", " ", Dir.right))
+  tm.append(Rule("removeBars", "I", "moveI", " ", Dir.right))
+  tm.append(Rule("removeBars", "V", "moveV", " ", Dir.right))
+  tm.append(Rule("removeBars", "X", "moveX", " ", Dir.right))
+  tm.append(Rule("removeBars", "L", "moveL", " ", Dir.right))
+  tm.append(Rule("removeBars", "C", "moveC", " ", Dir.right))
+  tm.append(Rule("removeBars", "D", "moveD", " ", Dir.right))
+  tm.append(Rule("removeBars", "M", "moveM", " ", Dir.right))
+  tm.append(Rule("nextChar", "|", "nextChar", "|", Dir.right))
+  tm.append(Rule("nextChar", " ", "checkForBars", " ", Dir.left))
+  tm.append(Rule("nextChar", "I", "moveI", "|", Dir.right))
+  tm.append(Rule("nextChar", "V", "moveV", "|", Dir.right))
+  tm.append(Rule("nextChar", "X", "moveX", "|", Dir.right))
+  tm.append(Rule("nextChar", "L", "moveL", "|", Dir.right))
+  tm.append(Rule("nextChar", "C", "moveC", "|", Dir.right))
+  tm.append(Rule("nextChar", "D", "moveD", "|", Dir.right))
+  tm.append(Rule("nextChar", "M", "moveM", "|", Dir.right))
   # moveI
-  tm.append(Rule("moveI", "|", "nextChar", "I", Dir.right)) # procedure call
-  tm.append(Rule("moveI", "I", "writeI", "I", Dir.left)) # procedure call
-  tm.append(Rule("moveI", "V", "writeI", "V", Dir.left)) # procedure call
-  tm.append(Rule("moveI", "X", "writeI", "X", Dir.left)) # procedure call
-  tm.append(Rule("moveI", " ", "writeI", " ", Dir.left)) # procedure call
+  tm.append(Rule("moveI", "|", "nextChar", "I", Dir.right))
+  tm.append(Rule("moveI", "I", "writeI", "I", Dir.left))
+  tm.append(Rule("moveI", "V", "writeI", "V", Dir.left))
+  tm.append(Rule("moveI", "X", "writeI", "X", Dir.left))
+  tm.append(Rule("moveI", " ", "writeI", " ", Dir.left))
   # moveV
-  tm.append(Rule("moveV", "|", "nextChar", "V", Dir.right)) # procedure call
-  tm.append(Rule("moveV", "I", "writeV", "I", Dir.left)) # procedure call
-  tm.append(Rule("moveV", " ", "writeV", " ", Dir.left)) # procedure call
+  tm.append(Rule("moveV", "|", "nextChar", "V", Dir.right))
+  tm.append(Rule("moveV", "I", "writeV", "I", Dir.left))
+  tm.append(Rule("moveV", " ", "writeV", " ", Dir.left))
   # moveX  
-  tm.append(Rule("moveX", "|", "nextChar", "X", Dir.right)) # procedure call
-  tm.append(Rule("moveX", "I", "writeX", "I", Dir.left)) # procedure call
-  tm.append(Rule("moveX", "V", "writeX", "V", Dir.left)) # procedure call
-  tm.append(Rule("moveX", "X", "writeX", "X", Dir.left)) # procedure call
-  tm.append(Rule("moveX", "L", "writeX", "L", Dir.left)) # procedure call
-  tm.append(Rule("moveX", "C", "writeX", "C", Dir.left)) # procedure call
-  tm.append(Rule("moveX", " ", "writeX", " ", Dir.left)) # procedure call
+  tm.append(Rule("moveX", "|", "nextChar", "X", Dir.right))
+  tm.append(Rule("moveX", "I", "writeX", "I", Dir.left))
+  tm.append(Rule("moveX", "V", "writeX", "V", Dir.left))
+  tm.append(Rule("moveX", "X", "writeX", "X", Dir.left))
+  tm.append(Rule("moveX", "L", "writeX", "L", Dir.left))
+  tm.append(Rule("moveX", "C", "writeX", "C", Dir.left))
+  tm.append(Rule("moveX", " ", "writeX", " ", Dir.left))
   # moveL  
-  tm.append(Rule("moveL", "|", "nextChar", "L", Dir.right)) # procedure call
-  tm.append(Rule("moveL", "I", "writeL", "I", Dir.left)) # procedure call
-  tm.append(Rule("moveL", "V", "writeL", "V", Dir.left)) # procedure call
-  tm.append(Rule("moveL", "X", "writeL", "X", Dir.left)) # procedure call
-  tm.append(Rule("moveL", " ", "writeL", " ", Dir.left)) # procedure call
+  tm.append(Rule("moveL", "|", "nextChar", "L", Dir.right))
+  tm.append(Rule("moveL", "I", "writeL", "I", Dir.left))
+  tm.append(Rule("moveL", "V", "writeL", "V", Dir.left))
+  tm.append(Rule("moveL", "X", "writeL", "X", Dir.left))
+  tm.append(Rule("moveL", " ", "writeL", " ", Dir.left))
   # moveC  
-  tm.append(Rule("moveC", "|", "nextChar", "C", Dir.right)) # procedure call
-  tm.append(Rule("moveC", "I", "writeC", "I", Dir.left)) # procedure call
-  tm.append(Rule("moveC", "V", "writeC", "V", Dir.left)) # procedure call
-  tm.append(Rule("moveC", "X", "writeC", "X", Dir.left)) # procedure call
-  tm.append(Rule("moveC", "L", "writeC", "L", Dir.left)) # procedure call
-  tm.append(Rule("moveC", "C", "writeC", "C", Dir.left)) # procedure call
-  tm.append(Rule("moveC", "D", "writeC", "D", Dir.left)) # procedure call
-  tm.append(Rule("moveC", "M", "writeC", "M", Dir.left)) # procedure call
-  tm.append(Rule("moveC", " ", "writeC", " ", Dir.left)) # procedure call
+  tm.append(Rule("moveC", "|", "nextChar", "C", Dir.right))
+  tm.append(Rule("moveC", "I", "writeC", "I", Dir.left))
+  tm.append(Rule("moveC", "V", "writeC", "V", Dir.left))
+  tm.append(Rule("moveC", "X", "writeC", "X", Dir.left))
+  tm.append(Rule("moveC", "L", "writeC", "L", Dir.left))
+  tm.append(Rule("moveC", "C", "writeC", "C", Dir.left))
+  tm.append(Rule("moveC", "D", "writeC", "D", Dir.left))
+  tm.append(Rule("moveC", "M", "writeC", "M", Dir.left))
+  tm.append(Rule("moveC", " ", "writeC", " ", Dir.left))
   # moveD  
-  tm.append(Rule("moveD", "|", "nextChar", "D", Dir.right)) # procedure call
-  tm.append(Rule("moveD", "I", "writeD", "I", Dir.left)) # procedure call
-  tm.append(Rule("moveD", "V", "writeD", "V", Dir.left)) # procedure call
-  tm.append(Rule("moveD", "X", "writeD", "X", Dir.left)) # procedure call
-  tm.append(Rule("moveD", "L", "writeD", "L", Dir.left)) # procedure call
-  tm.append(Rule("moveD", "C", "writeD", "C", Dir.left)) # procedure call
-  tm.append(Rule("moveD", " ", "writeD", " ", Dir.left)) # procedure call
+  tm.append(Rule("moveD", "|", "nextChar", "D", Dir.right))
+  tm.append(Rule("moveD", "I", "writeD", "I", Dir.left))
+  tm.append(Rule("moveD", "V", "writeD", "V", Dir.left))
+  tm.append(Rule("moveD", "X", "writeD", "X", Dir.left))
+  tm.append(Rule("moveD", "L", "writeD", "L", Dir.left))
+  tm.append(Rule("moveD", "C", "writeD", "C", Dir.left))
+  tm.append(Rule("moveD", " ", "writeD", " ", Dir.left))
   # moveM
-  tm.append(Rule("moveM", "|", "nextChar", "M", Dir.right)) # procedure call
-  tm.append(Rule("moveM", "I", "writeM", "I", Dir.left)) # procedure call
-  tm.append(Rule("moveM", "V", "writeM", "V", Dir.left)) # procedure call
-  tm.append(Rule("moveM", "X", "writeM", "X", Dir.left)) # procedure call
-  tm.append(Rule("moveM", "L", "writeM", "L", Dir.left)) # procedure call
-  tm.append(Rule("moveM", "C", "writeM", "C", Dir.left)) # procedure call
-  tm.append(Rule("moveM", "D", "writeM", "D", Dir.left)) # procedure call
-  tm.append(Rule("moveM", "M", "writeM", "M", Dir.left)) # procedure call
-  tm.append(Rule("moveM", " ", "writeM", " ", Dir.left)) # procedure call
+  tm.append(Rule("moveM", "|", "nextChar", "M", Dir.right))
+  tm.append(Rule("moveM", "I", "writeM", "I", Dir.left))
+  tm.append(Rule("moveM", "V", "writeM", "V", Dir.left))
+  tm.append(Rule("moveM", "X", "writeM", "X", Dir.left))
+  tm.append(Rule("moveM", "L", "writeM", "L", Dir.left))
+  tm.append(Rule("moveM", "C", "writeM", "C", Dir.left))
+  tm.append(Rule("moveM", "D", "writeM", "D", Dir.left))
+  tm.append(Rule("moveM", "M", "writeM", "M", Dir.left))
+  tm.append(Rule("moveM", " ", "writeM", " ", Dir.left))
   # write char
-  tm.append(Rule("writeI", "|", "nextChar", "I", Dir.right)) # procedure call
-  tm.append(Rule("writeI", " ", "nextChar", "I", Dir.right)) # procedure call
-  tm.append(Rule("writeV", "|", "nextChar", "V", Dir.right)) # procedure call
-  tm.append(Rule("writeV", " ", "nextChar", "V", Dir.right)) # procedure call
-  tm.append(Rule("writeX", "|", "nextChar", "X", Dir.right)) # procedure call
-  tm.append(Rule("writeX", " ", "nextChar", "X", Dir.right)) # procedure call
-  tm.append(Rule("writeL", "|", "nextChar", "L", Dir.right)) # procedure call
-  tm.append(Rule("writeL", " ", "nextChar", "L", Dir.right)) # procedure call
-  tm.append(Rule("writeC", "|", "nextChar", "C", Dir.right)) # procedure call
-  tm.append(Rule("writeC", " ", "nextChar", "C", Dir.right)) # procedure call
-  tm.append(Rule("writeD", "|", "nextChar", "D", Dir.right)) # procedure call
-  tm.append(Rule("writeD", " ", "nextChar", "D", Dir.right)) # procedure call
-  tm.append(Rule("writeM", "|", "nextChar", "M", Dir.right)) # procedure call
-  tm.append(Rule("writeM", " ", "nextChar", "M", Dir.right)) # procedure call
+  tm.append(Rule("writeI", "|", "nextChar", "I", Dir.right))
+  tm.append(Rule("writeI", " ", "nextChar", "I", Dir.right))
+  tm.append(Rule("writeV", "|", "nextChar", "V", Dir.right))
+  tm.append(Rule("writeV", " ", "nextChar", "V", Dir.right))
+  tm.append(Rule("writeX", "|", "nextChar", "X", Dir.right))
+  tm.append(Rule("writeX", " ", "nextChar", "X", Dir.right))
+  tm.append(Rule("writeL", "|", "nextChar", "L", Dir.right))
+  tm.append(Rule("writeL", " ", "nextChar", "L", Dir.right))
+  tm.append(Rule("writeC", "|", "nextChar", "C", Dir.right))
+  tm.append(Rule("writeC", " ", "nextChar", "C", Dir.right))
+  tm.append(Rule("writeD", "|", "nextChar", "D", Dir.right))
+  tm.append(Rule("writeD", " ", "nextChar", "D", Dir.right))
+  tm.append(Rule("writeM", "|", "nextChar", "M", Dir.right))
+  tm.append(Rule("writeM", " ", "nextChar", "M", Dir.right))
   # checkForBars  
-  tm.append(Rule("checkForBars", "I", "checkForBars", "I", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", "V", "checkForBars", "V", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", "X", "checkForBars", "X", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", "L", "checkForBars", "L", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", "C", "checkForBars", "C", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", "D", "checkForBars", "D", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", "M", "checkForBars", "M", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", "|", "barFound", "|", Dir.left)) # procedure call
-  tm.append(Rule("checkForBars", " ", "halt", " ", Dir.right)) # procedure call
+  tm.append(Rule("checkForBars", "I", "checkForBars", "I", Dir.left))
+  tm.append(Rule("checkForBars", "V", "checkForBars", "V", Dir.left))
+  tm.append(Rule("checkForBars", "X", "checkForBars", "X", Dir.left))
+  tm.append(Rule("checkForBars", "L", "checkForBars", "L", Dir.left))
+  tm.append(Rule("checkForBars", "C", "checkForBars", "C", Dir.left))
+  tm.append(Rule("checkForBars", "D", "checkForBars", "D", Dir.left))
+  tm.append(Rule("checkForBars", "M", "checkForBars", "M", Dir.left))
+  tm.append(Rule("checkForBars", "|", "barFound", "|", Dir.left))
+  tm.append(Rule("checkForBars", " ", "halt", " ", Dir.right))
   # barFound
-  tm.append(Rule("barFound", "I", "barFound", "I", Dir.left)) # procedure call
-  tm.append(Rule("barFound", "V", "barFound", "V", Dir.left)) # procedure call
-  tm.append(Rule("barFound", "X", "barFound", "X", Dir.left)) # procedure call
-  tm.append(Rule("barFound", "L", "barFound", "L", Dir.left)) # procedure call
-  tm.append(Rule("barFound", "C", "barFound", "C", Dir.left)) # procedure call
-  tm.append(Rule("barFound", "D", "barFound", "D", Dir.left)) # procedure call
-  tm.append(Rule("barFound", "M", "barFound", "M", Dir.left)) # procedure call
-  tm.append(Rule("barFound", "|", "barFound", "|", Dir.left)) # procedure call
-  tm.append(Rule("barFound", " ", "removeBars", " ", Dir.right)) # procedure call
+  tm.append(Rule("barFound", "I", "barFound", "I", Dir.left))
+  tm.append(Rule("barFound", "V", "barFound", "V", Dir.left))
+  tm.append(Rule("barFound", "X", "barFound", "X", Dir.left))
+  tm.append(Rule("barFound", "L", "barFound", "L", Dir.left))
+  tm.append(Rule("barFound", "C", "barFound", "C", Dir.left))
+  tm.append(Rule("barFound", "D", "barFound", "D", Dir.left))
+  tm.append(Rule("barFound", "M", "barFound", "M", Dir.left))
+  tm.append(Rule("barFound", "|", "barFound", "|", Dir.left))
+  tm.append(Rule("barFound", " ", "removeBars", " ", Dir.right))
 # end procedure
 
 main()

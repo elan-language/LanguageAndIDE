@@ -51,6 +51,7 @@ import { IdentifierUseContext } from "./RefLangParser.js";
 import { SimpleAssignableContext } from "./RefLangParser.js";
 import { IndexedAssignableContext } from "./RefLangParser.js";
 import { ThisAssignableContext } from "./RefLangParser.js";
+import { EnumMemberDefContext } from "./RefLangParser.js";
 import { MethodNameContext } from "./RefLangParser.js";
 import { TestNameContext } from "./RefLangParser.js";
 import { IntTypeNameContext } from "./RefLangParser.js";
@@ -81,7 +82,7 @@ import { InterpolatedStringContext } from "./RefLangParser.js";
 import { SegmentContext } from "./RefLangParser.js";
 import { InterpolatedStringTextContext } from "./RefLangParser.js";
 import { InterpolatedStringExpressionContext } from "./RefLangParser.js";
-import { EnumValueContext } from "./RefLangParser.js";
+import { EnumMemberUseContext } from "./RefLangParser.js";
 import { IndexContext } from "./RefLangParser.js";
 import { NewInstanceExpressionContext } from "./RefLangParser.js";
 import { TermExpressionContext } from "./RefLangParser.js";
@@ -133,6 +134,7 @@ import { TypeGenericContext } from "./RefLangParser.js";
 import { TypeFuncContext } from "./RefLangParser.js";
 import { TypeTupleContext } from "./RefLangParser.js";
 import { LambdaContext } from "./RefLangParser.js";
+import { KeyWordsContext } from "./RefLangParser.js";
 
 /**
  * This interface defines a complete generic visitor for a parse tree produced
@@ -440,6 +442,12 @@ export class RefLangVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitThisAssignable?: (ctx: ThisAssignableContext) => Result;
   /**
+   * Visit a parse tree produced by `RefLangParser.enumMemberDef`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitEnumMemberDef?: (ctx: EnumMemberDefContext) => Result;
+  /**
    * Visit a parse tree produced by `RefLangParser.methodName`.
    * @param ctx the parse tree
    * @return the visitor result
@@ -632,11 +640,11 @@ export class RefLangVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitInterpolatedStringExpression?: (ctx: InterpolatedStringExpressionContext) => Result;
   /**
-   * Visit a parse tree produced by `RefLangParser.enumValue`.
+   * Visit a parse tree produced by `RefLangParser.enumMemberUse`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitEnumValue?: (ctx: EnumValueContext) => Result;
+  visitEnumMemberUse?: (ctx: EnumMemberUseContext) => Result;
   /**
    * Visit a parse tree produced by `RefLangParser.index`.
    * @param ctx the parse tree
@@ -974,4 +982,10 @@ export class RefLangVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitLambda?: (ctx: LambdaContext) => Result;
+  /**
+   * Visit a parse tree produced by `RefLangParser.keyWords`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitKeyWords?: (ctx: KeyWordsContext) => Result;
 }

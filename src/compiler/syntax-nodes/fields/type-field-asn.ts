@@ -2,7 +2,6 @@ import { AstIdNode } from "../../../compiler/compiler-interfaces/ast-id-node";
 import { AstNode } from "../../../compiler/compiler-interfaces/ast-node";
 import { getId } from "../../compile-rules";
 import { AbstractAstNode } from "../abstract-ast-node";
-import { isAstTypeNode } from "../ast-helpers";
 import { EmptyAsn } from "../empty-asn";
 
 export class TypeFieldAsn extends AbstractAstNode implements AstIdNode {
@@ -18,11 +17,7 @@ export class TypeFieldAsn extends AbstractAstNode implements AstIdNode {
 
   compile(): string {
     this.compileErrors = [];
-    const astNode = this.type;
-    if (isAstTypeNode(astNode)) {
-      return astNode.compileToEmptyObjectCode();
-    }
-    return astNode.compile();
+    return this.type.compile();
   }
 
   symbolType() {

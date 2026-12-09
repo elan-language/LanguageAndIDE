@@ -128,7 +128,12 @@ function hypotenuse(sideB as float, sideC as float) returns float
   return 0.0
 end function
 
-enum Fruit apple, orange, pear
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+
 `;
     const source = new CodeSourceFromString(code);
     const fl = fileImplForRefLang();

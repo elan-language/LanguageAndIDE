@@ -202,7 +202,12 @@ main
    call printNoLine($"{Fruit.apple}")
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,

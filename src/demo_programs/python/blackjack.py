@@ -1,4 +1,4 @@
-# 1be781f4ff7921b4f654abb3880a197d80924163c5afe5f4536a9270175a9029 Python with Elan 3.0.0-alpha valid
+# 425126602223940d0a139430fee789a336e0568a88aff772918f664596539df1 Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   game = Game(1000) # variable definition
@@ -392,7 +392,7 @@ class Player(ABC):
   # end procedure
 
   @abstractmethod
-  def newHand(self: Player) -> None
+  def newHand(self: Player) -> None:
     pass
 
   def newHandHelper(self: Player) -> None:
@@ -425,7 +425,7 @@ class Player(ABC):
   # end function
 
   @abstractmethod
-  def nextAction(self: Player, dealerFaceCard: Card) -> None
+  def nextAction(self: Player, dealerFaceCard: Card) -> None:
     pass
 
 # end class
@@ -548,13 +548,32 @@ class HumanPlayer(Player):
 
 # end class
 
-class Choice(Enum):stand, draw
+class Choice(Enum):
+stand = 1
+draw = 2
+# end enum
 
-class Outcome(Enum):undecided, lose, draw, win, winDouble
+class Outcome(Enum):
+undecided = 1
+lose = 2
+draw = 3
+win = 4
+winDouble = 5
+# end enum
 
-class Status(Enum):active, standing, blackjack, bust
+class Status(Enum):
+active = 1
+standing = 2
+blackjack = 3
+bust = 4
+# end enum
 
-class Suit(Enum):clubs, diamonds, hearts, spades
+class Suit(Enum):
+clubs = 1
+diamonds = 2
+hearts = 3
+spades = 4
+# end enum
 
 def symbolForSuit(suit: Suit) -> str: # function
   suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable definition

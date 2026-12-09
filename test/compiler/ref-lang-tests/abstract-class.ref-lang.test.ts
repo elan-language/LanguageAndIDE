@@ -61,12 +61,7 @@ async function main() {
 }
 
 class Foo {
-  async func() {
-    return 0;
-  }
 
-  proc() {
-  }
 
 }
 
@@ -316,9 +311,6 @@ async function main() {
 }
 
 class Foo {
-  async func() {
-    return 0;
-  }
 
   async proc() {
     await _stdlib.printNoLine((await this.func()));
@@ -413,15 +405,10 @@ async function main() {
 }
 
 class Foo {
-  async func() {
-    return 0;
-  }
 
 }
 
 class Foo1 extends Foo {
-  proc() {
-  }
 
 }
 
@@ -530,16 +517,10 @@ async function func2(f) {
 global["func2"] = func2;
 
 class Foo1 {
-  async ff1() {
-    return 0;
-  }
 
 }
 
 class Foo2 extends Foo1 {
-  async ff2() {
-    return 0;
-  }
 
 }
 
@@ -643,16 +624,10 @@ async function func2(f) {
 global["func2"] = func2;
 
 class Foo1 {
-  async ff1() {
-    return 0;
-  }
 
 }
 
 class Foo2 extends Foo1 {
-  async ff2() {
-    return 0;
-  }
 
 }
 

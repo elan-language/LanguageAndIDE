@@ -347,7 +347,7 @@ suite("Parsing Rules RefLang", () => {
   test("Enum Value", () => {
     const enumValue: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguageRefLang.Instance,
-      (p: Parser) => p.enumValue(),
+      (p: Parser) => p.enumMemberUse(),
     ];
     testAntlrParse(
       enumValue,

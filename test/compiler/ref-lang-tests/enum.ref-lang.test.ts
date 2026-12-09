@@ -27,7 +27,11 @@ main
   call printNoLine(enumToString(Fruit.pear))
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const Fruit = {
@@ -60,7 +64,12 @@ main
   call printNoLine(enumToString(x))
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const Fruit = {
@@ -99,7 +108,12 @@ main
   variable fruit set to Fruit.apple
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const Fruit = {
@@ -138,7 +152,12 @@ main
   call printNoLine(enumToString(y))
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const Fruit = {
@@ -178,7 +197,11 @@ main
   call printNoLine(isFavourite(Fruit.pear))
 end main
 
-enum Fruit apple, orange, pear
+enum Fruit
+  apple
+  orange
+  pear
+end enum
 
 function isFavourite(f as Fruit) returns Boolean
   return f is Fruit.pear
@@ -226,7 +249,11 @@ main
   call printNoLine(firstFruit() is Fruit.apple)
 end main
 
-enum Fruit apple, orange, pear
+enum Fruit
+  apple
+  orange
+  pear
+end enum
 
 function firstFruit() returns Fruit
   return Fruit.apple
@@ -275,7 +302,12 @@ main
   call printNoLine(x is Fruit.pear)
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const Fruit = {
@@ -315,7 +347,12 @@ main
   call printNoLine(a)
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const Fruit = {
@@ -354,7 +391,12 @@ main
   call printNoLine(a)
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -398,7 +440,7 @@ enum fruit apple, orange, pear`;
     assertDoesNotParse(fileImpl);
   });
 
-  test("Pass_ValueNameOptions", async () => {
+  test("differentMemberNameFormats", async () => {
     const code = `${testRefLangHeader}
 
 main
@@ -407,7 +449,11 @@ main
   call printNoLine(enumToString(Fruit.PEAR))
 end main
 
-enum Fruit Apple, _orange, PEAR`;
+enum Fruit
+  apple
+  orange
+  PEAR
+end enum`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -422,16 +468,21 @@ enum Fruit Apple, _orange, PEAR`;
 
     assertParses(fileImpl);
     assertCompiles(fileImpl);
-    assertObjectCodeExecutes(fileImpl, "Apple_oranePEAR");
+    assertObjectCodeExecutes(fileImpl, "appleorangePEAR");
   });
 
-  test("Fail_AssigningIntsToValues", async () => {
+  test("Fail_AssigningIntsToValuesInRefLang", async () => {
     const code = `${testRefLangHeader}
 
 main
 end main
 
-enum Fruit apple = 1, orange = 2, pear = 3`;
+enum Fruit
+  apple = 1
+  orange = 2
+  pear = 3
+end enum;
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -455,7 +506,12 @@ main
   assign a to Fruit.apple
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -503,7 +559,12 @@ main
   call printNoLine(Fruit.kiwi)
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -550,7 +611,12 @@ main
 
 end main
 
-enum Fruit apple, orange, if`;
+enum Fruit
+  apple
+  orange
+  if
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -573,7 +639,12 @@ main
 
 end main
 
-enum Fruit apple, orange, function`;
+enum Fruit
+  apple
+  orange
+  function
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -596,9 +667,17 @@ main
 
 end main
 
-enum Fruit banana, kiwi
+enum Fruit
+  banana
+  kiwi
+end enum
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -624,7 +703,13 @@ main
 
 end main
 
-enum Fruit apple, orange, pear, orange`;
+enum Fruit
+  apple
+  orange
+  pear
+  orange
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -652,7 +737,12 @@ main
   call printNoLine(Fruit.pear)
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -678,7 +768,12 @@ main
   call printNoLine(enumToString("Fruit.apple"))
 end main
 
-enum Fruit apple, orange, pear`;
+enum Fruit
+  apple
+  orange
+  pear
+end enum
+`;
 
     const fileImpl = new FileImpl(
       testHash,

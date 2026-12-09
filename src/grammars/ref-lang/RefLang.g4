@@ -45,7 +45,9 @@ procedure:
 constant:
     GHOSTED? CONSTANT identifierDef SET TO constantValue NL
 ;
-enum: GHOSTED? ENUM typeName identifierList NL;
+enum: GHOSTED? ENUM typeName NL
+        enumMemberDef*  
+      END ENUM NL;
 
 concreteClass:
     GHOSTED? CLASS classTypeName = typeName (
@@ -169,7 +171,11 @@ constructorMember:
         NL
 ;
 
-property: GHOSTED? PRIVATE? PROPERTY identifierDef AS type (SET TO constantValue)? NL;
+property:
+    GHOSTED? PRIVATE? PROPERTY identifierDef AS type (
+        SET TO constantValue
+    )? NL
+;
 
 functionMethod:
     GHOSTED? PRIVATE? FUNCTION methodName OPEN_BRACKET paramList? CLOSE_BRACKET RETURNS type NL (
@@ -191,7 +197,7 @@ abstractProcedure:
 // END Frames
 
 // START Fields
-standardName:  NAME_STARTING_LC | NAME_STARTING_UNDERSCORE | NAME_STARTING_UC | NAME_ALL_CAPS;
+standardName: NAME_STARTING_LC | NAME_STARTING_UNDERSCORE;
 identifierDef: standardName;
 identifierUse: standardName;
 assignable:
@@ -199,10 +205,14 @@ assignable:
     | THIS_INSTANCE DOT identifierUse # thisAssignable
     | assignable index                # indexedAssignable
 ;
+enumMemberDef: GHOSTED? enumMemberName NL;
+enumMemberName: NAME_STARTING_LC | NAME_ALL_CAPS ;
+
 
 methodName: standardName;
 testName: NAME_STARTING_TEST_;
-typeName:     INT_NAME           # intTypeName
+typeName:
+    INT_NAME           # intTypeName
     | FLOAT_NAME       # floatTypeName
     | BOOL_NAME        # boolTypeName
     | STRING_NAME      # stringTypeName
@@ -233,7 +243,7 @@ litValue:
     | litFloat
     | litString
     | interpolatedString
-    | enumValue
+    | enumMemberUse
 ;
 
 litBoolean: TRUE # litBooleanTrue | FALSE # litBooleanFalse;
@@ -257,7 +267,7 @@ interpolatedStringText: Grapheme+;
 
 interpolatedStringExpression: OPEN_BRACE expression CLOSE_BRACE;
 
-enumValue: typeName DOT identifierUse;
+enumMemberUse: typeName DOT enumMemberName;
 
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 
@@ -336,3 +346,35 @@ typeTuple: OPEN_BRACKET type (COMMA type)+ CLOSE_BRACKET;
 
 lambda: LAMBDA identifierList ARROW expression;
 // END SubNodes
+
+keyWords:
+    ABSTRACT
+    | ASSERT
+    | ASSIGN
+    | BE
+    | CALL
+    | CATCH
+    | CONSTANT
+    | CONSTRUCTOR
+    | COPY
+    | DIV
+    | END
+    | EVALUATES
+    | FROM
+    | FUNCTION
+    | INHERITS
+    | LET
+    | NEW
+    | OF
+    | PRIVATE
+    | PROCEDURE
+    | PROPERTY
+    | RETURNS
+    | SET
+    | STEP
+    | TEST
+    | THEN
+    | THROW
+    | TO
+    | VARIABLE
+;
