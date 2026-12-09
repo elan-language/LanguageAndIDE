@@ -12,6 +12,7 @@ export enum FieldType {
   exceptionType,
   expression,
   identifier,
+  enumMemberName,
   inheritsFrom,
   methodName,
   procRef,
@@ -75,6 +76,16 @@ export const identifierFieldSpec: FieldSpec = new FieldSpec(
   true,
   false,
   (parser: PythonParser | RefLangParser) => parser.identifierDef(),
+);
+
+export const enumMemberNameFieldSpec: FieldSpec = new FieldSpec(
+  FieldType.enumMemberName,
+  "<i>name</i>",
+  "IdentifierField",
+  "_ident",
+  true,
+  false,
+  (parser: PythonParser | RefLangParser) => parser.enumMemberName(),
 );
 
 export const testNameFieldSpec: FieldSpec = new FieldSpec(

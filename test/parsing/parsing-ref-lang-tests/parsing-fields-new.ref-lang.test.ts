@@ -5,6 +5,7 @@ import {
   assignableFieldSpec,
   commentFieldSpec,
   constantValueFieldSpec,
+  enumMemberNameFieldSpec,
   exceptionMessageFieldSpec,
   exceptionTypeFieldSpec,
   expressionFieldSpec,
@@ -77,6 +78,10 @@ suite("Parsing Fields (New) RefLang", () => {
       '<el-field id="elan_ident4" class="ok" tabindex="-1"><el-txt><el-id>a</el-id></el-txt><el-place><i>name</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#IdentifierField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
     testFieldParse(field, "A", false);
+    testFieldParse(field, "ABC", false);
+    testFieldParse(field, "_ABC", true);
+    testFieldParse(field, "_a", true);
+    testFieldParse(field, "_", false);
   });
   test("TestName", () => {
     const field = new FieldImpl(new TestFrame(fileImplFor(refLang)), testNameFieldSpec);
@@ -197,6 +202,20 @@ suite("Parsing Fields (New) RefLang", () => {
       '<el-field id="elan_ident3" class="ok" tabindex="-1"><el-txt><el-id>bg</el-id>.<el-method>put</el-method>()</el-txt><el-place><i>procedureCall</i></el-place><el-msg></el-msg><el-help title="Click to open Help for this field"><a href="documentation/LangRef.html#ProcRefField" target="help-iframe" tabindex="-1">?</a></el-help></el-field>',
     );
     testFieldParse(field, "sleep()", true, "");
+  });
+  test("EnumMemberDefinition", () => {
+    const field = new FieldImpl(
+      new EnumMemberDefinition(fileImplFor(refLang)),
+      enumMemberNameFieldSpec,
+    );
+    testFieldParse(field, "foo, bar", false);
+    testFieldParse(field, "foo", true);
+    testFieldParse(field, "Foo", false);
+    testFieldParse(field, "FOO", true);
+    testFieldParse(field, "_f", false);
+    testFieldParse(field, "_", false);
+    testFieldParse(field, "foo bar", false);
+    testFieldParse(field, "foo, ", false);
   });
   test("Expression", () => {
     const field = new FieldImpl(new Assignment(fileImplFor(refLang)), expressionFieldSpec);

@@ -70,6 +70,7 @@ import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
 import { EnumMemberDefContext } from "./PythonParser.js";
+import { EnumMemberNameContext } from "./PythonParser.js";
 import { TypeContext } from "./PythonParser.js";
 import { AssertActualContext } from "./PythonParser.js";
 import { AssertExpectedContext } from "./PythonParser.js";
@@ -844,6 +845,16 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitEnumMemberDef?: (ctx: EnumMemberDefContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.enumMemberName`.
+   * @param ctx the parse tree
+   */
+  enterEnumMemberName?: (ctx: EnumMemberNameContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.enumMemberName`.
+   * @param ctx the parse tree
+   */
+  exitEnumMemberName?: (ctx: EnumMemberNameContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.type`.
    * @param ctx the parse tree

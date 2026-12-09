@@ -69,7 +69,7 @@ return [main, _tests];}`;
 def main() -> None:
   x = Fruit.apple # variable definition
   x = Fruit.pear # assignment
-  printNoLine(enumToString(x)) 
+  printNoLine(enumToString(x))
 # end main
 
 class Fruit(Enum):
@@ -468,7 +468,7 @@ main()
     assertDoesNotParse(fileImpl);
   });
 
-  test("Fail_InvalidValueName", async () => {
+  test("Pass_InvalidValueName", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -476,9 +476,9 @@ def main() -> None:
 # end main
 
 class Fruit(Enum):
-  apple = 1
-  Orange = 2
-  pear = 3
+  APPLE = 1
+  orange = 2
+  PEAR = 3
 # end enum
 
 main()
@@ -495,7 +495,7 @@ main()
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    assertDoesNotParse(fileImpl);
+    assertParses(fileImpl);
   });
 
   test("Fail_NotAssigningFloatsToValues", async () => {

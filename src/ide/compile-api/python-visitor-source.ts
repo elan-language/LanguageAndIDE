@@ -10,6 +10,8 @@ import {
   CommentTextContext,
   DictionaryContext,
   EnumContext,
+  EnumMemberDefContext,
+  EnumMemberNameContext,
   EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
@@ -116,9 +118,6 @@ export class PythonVisitorSource extends PythonVisitor<string> {
 
   override visitLitBooleanFalse = (_ctx: LitBooleanContext) =>
     this.language.mapTerminalSymbol(TerminalSymbol.False);
-
-  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
-    `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
 
   override visitArgList = (ctx: ArgListContext) => `${getArgs<string>(this, ctx).join(", ")}`;
 
@@ -233,12 +232,6 @@ export class PythonVisitorSource extends PythonVisitor<string> {
     const ids = ctx.identifierDef().map((id) => this.visit(id)!);
     return ids.join(", ");
   };
-
-  override visitEnum = (ctx: EnumContext) => {
-    const members = ctx.enumMemberDef().map((m, index) => `${this.visit(m)!} = ${index + 1}`);
-    return members.join("\n");
-  };
-
   override visitIndexedTerm = (ctx: IndexedTermContext) =>
     `${this.visit(ctx.term())}${this.visit(ctx.index())}`;
 
@@ -283,4 +276,18 @@ export class PythonVisitorSource extends PythonVisitor<string> {
     const additionalParams = ctx.paramList() ? `, ${this.visit(ctx.paramList()!)}` : "";
     return `self: ${classType}${additionalParams}`;
   };
+
+  override visitEnum = (ctx: EnumContext) => {
+    const members = ctx.enumMemberDef().map((m, index) => `${this.visit(m)!} = ${index + 1}`);
+    return members.join("\n");
+  };
+
+  override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
+    return `${this.visit(ctx.enumMemberName())}.${this.visit(ctx.enumMemberName())}`;
+  };
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) => `${ctx.getText()}`;
+
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
+    `${this.visit(ctx.typeName())}.${this.visit(ctx.enumMemberName())}`;
 }

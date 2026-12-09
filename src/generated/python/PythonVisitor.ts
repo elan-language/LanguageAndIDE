@@ -70,6 +70,7 @@ import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
 import { EnumMemberDefContext } from "./PythonParser.js";
+import { EnumMemberNameContext } from "./PythonParser.js";
 import { TypeContext } from "./PythonParser.js";
 import { AssertActualContext } from "./PythonParser.js";
 import { AssertExpectedContext } from "./PythonParser.js";
@@ -565,6 +566,12 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitEnumMemberDef?: (ctx: EnumMemberDefContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.enumMemberName`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitEnumMemberName?: (ctx: EnumMemberNameContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.type`.
    * @param ctx the parse tree

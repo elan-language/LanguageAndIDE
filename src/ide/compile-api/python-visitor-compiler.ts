@@ -48,6 +48,7 @@ import {
   ChainableTermContext,
   DictionaryContext,
   EnumMemberDefContext,
+  EnumMemberNameContext,
   EnumMemberUseContext,
   ExpressionContext,
   IdentifierDefContext,
@@ -196,7 +197,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
   };
 
   override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
-    return this.visit(ctx.standardName()!)!;
+    return this.visit(ctx.enumMemberName()!)!;
   };
 
   // type: typeTuple | typeName | typeGeneric | typeFunc;
@@ -222,11 +223,14 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
 
   override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     new EnumValueAsn(
-      this.visit(ctx.identifierUse())!,
+      this.visit(ctx.enumMemberName())!,
       new EnumType(ctx.typeName().getText()),
       this.fieldId,
       this.scope,
     );
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) =>
+    new IdentifierDefAsn(ctx.getText(), this.fieldId, this.scope);
 
   override visitParamDef = (ctx: ParamDefContext) => {
     const idDef = ctx.identifierDef();

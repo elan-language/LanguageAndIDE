@@ -1,5 +1,5 @@
 import { FieldImpl } from "../fields/field-impl";
-import { identifierFieldSpec } from "../fields/field-spec";
+import { enumMemberNameFieldSpec } from "../fields/field-spec";
 import { Field } from "../frame-interfaces/field";
 import { Parent } from "../frame-interfaces/parent";
 import { Statement } from "../frame-interfaces/statement";
@@ -13,7 +13,7 @@ export class EnumMemberDefinition extends SingleLineFrame implements Statement {
 
   constructor(parent: Parent) {
     super(parent);
-    this.memberName = new FieldImpl(this, identifierFieldSpec);
+    this.memberName = new FieldImpl(this, enumMemberNameFieldSpec);
   }
   isStatement: boolean = true;
 

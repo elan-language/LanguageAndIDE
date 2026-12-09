@@ -256,7 +256,8 @@ memberParamList: THIS_INSTANCE COLON type (COMMA paramList)?;
 identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
-enumMemberDef: GHOSTED_LINE? standardName SINGLE_EQUALS litInt NL;
+enumMemberDef: GHOSTED_LINE? enumMemberName SINGLE_EQUALS litInt NL;
+enumMemberName: NAME_STARTING_LC | NAME_ALL_CAPS ;
 
 type: typeTuple | typeName | typeGeneric | typeFunc;
 
@@ -293,7 +294,7 @@ segment: interpolatedStringText | interpolatedStringExpression;
 interpolatedStringText: Grapheme+;
 
 interpolatedStringExpression: OPEN_BRACE expression CLOSE_BRACE;
-enumMemberUse: typeName DOT identifierUse;
+enumMemberUse: typeName DOT enumMemberName;
 
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 

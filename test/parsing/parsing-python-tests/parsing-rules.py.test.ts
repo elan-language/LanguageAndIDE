@@ -107,6 +107,11 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(identifier, `aB_d`, true, `aB_d`, "aB_d", "<el-id>aB_d</el-id>", "aB_d", "aB_d");
     testAntlrParse(identifier, `abc `, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
     testAntlrParse(identifier, `Abc`, false);
+    testAntlrParse(identifier, `ABC`, false); // reserved for constants & enums
+    testAntlrParse(identifier, `_Abc`, true);
+    testAntlrParse(identifier, `_abc`, true);
+    testAntlrParse(identifier, `_abc_def`, true);
+    testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `abc-de`, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
     // Can be a keyword - because that will be RefLangParser | PythonParserompile stage, not parse stage
     testAntlrParse(identifier, `new`, false);
@@ -121,7 +126,7 @@ suite("Parsing Rules Python", () => {
       "global",
     );
     testAntlrParse(identifier, `x as`, true, `x`, "x", "<el-id>x</el-id>", "x", "x");
-    testAntlrParse(identifier, `_a`, true, `_a`);
+    testAntlrParse(identifier, `_a`, true);
     testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `()_a`, false);
   });
@@ -309,13 +314,13 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(litBoolean, `true`, false);
   });
 
-  test("Enum Value", () => {
-    const enumValue: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+  test("Enum Member Use", () => {
+    const enumMemberUse: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
       (p: Parser) => p.enumMemberUse(),
     ];
     testAntlrParse(
-      enumValue,
+      enumMemberUse,
       `Foo.bar`,
       true,
       `Foo.bar`,
@@ -324,8 +329,11 @@ suite("Parsing Rules Python", () => {
       ``,
       "Foo.bar",
     );
-    testAntlrParse(enumValue, `foo.bar`, false);
-    testAntlrParse(enumValue, `Foo.Bar`, false);
+    testAntlrParse(enumMemberUse, `Foo.Bar`, false);
+    testAntlrParse(enumMemberUse, `Foo.BAR`, true);
+    testAntlrParse(enumMemberUse, `Foo._BAR`, false);
+    testAntlrParse(enumMemberUse, `Foo._`, false);
+    testAntlrParse(enumMemberUse, `foo.bar`, false);
   });
 
   test("Method Call", () => {
@@ -361,6 +369,10 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(methodCall, `yon(a`, false);
     testAntlrParse(methodCall, `yon(a,`, false);
     testAntlrParse(methodCall, `Foo()`, false);
+    testAntlrParse(methodCall, `FOO()`, false);
+    testAntlrParse(methodCall, `_Foo()`, true);
+    testAntlrParse(methodCall, `_f()`, true);
+    testAntlrParse(methodCall, `_`, false);
     testAntlrParse(methodCall, `foo[]`, false);
     testAntlrParse(
       methodCall,
@@ -764,6 +776,11 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(paramList, `a : str, bb: `, false);
     testAntlrParse(paramList, `a`, false, "");
     testAntlrParse(paramList, `A: str`, false);
+    testAntlrParse(paramList, `Abc: str`, false);
+    testAntlrParse(paramList, `ABC: str`, false);
+    testAntlrParse(paramList, `_ABC: str`, true);
+    testAntlrParse(paramList, `_a: str`, true);
+    testAntlrParse(paramList, `_: str`, false);
     testAntlrParse(paramList, ``, false);
   });
 
