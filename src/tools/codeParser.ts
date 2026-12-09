@@ -19,6 +19,8 @@ import { Paradigm } from "../ide/frames/paradigm";
 import { StubInputOutput } from "../ide/stub-input-output";
 import { hash } from "../ide/util";
 import { codeBlockEndTag, codeBlockTag, codeEndTag, codeTag } from "./parserConstants";
+import { LanguagePython } from "../ide/frames/language-python";
+import { LanguageCSharp } from "../ide/frames/language-c-sharp";
 
 let documentationLogs: string[] = [];
 
@@ -34,7 +36,7 @@ export function writeLogs() {
   return documentationLogs.join("\n");
 }
 
-type TransformedCode = [string, string];
+type TransformedCode = [string, string, string];
 
 const counts = new Map<string, number>();
 
@@ -87,8 +89,8 @@ function newFileImpl(): FileImpl {
 
 const languages = [
   LanguageRefLang.Instance,
-  //LanguagePython.Instance,
-  // LanguageCS.Instance,
+  LanguagePython.Instance,
+  LanguageCSharp.Instance,
   // LanguageVB.Instance,
   // LanguageJava.Instance,
 ];
@@ -344,7 +346,6 @@ export async function processInnerCode(code: string): Promise<TransformedCode> {
   code = code.replaceAll("&lt;", "<").replaceAll("&gt;", ">");
   const _hasHeader = code.includes("guest default_profile valid");
   const keyword = code.trim().split(" ").length === 1;
-  //throw new Error("Needs re-writing to use ANTLR");
   return (
     (keyword && (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.keyWords()))) ||
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.global())) ||
@@ -353,18 +354,11 @@ export async function processInnerCode(code: string): Promise<TransformedCode> {
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.constructorMember())) ||
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.selectableMember())) ||
     (await parseAs(code, true, (p: PythonParser | RefLangParser) => p.file())) ||
-    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.expression())) ||
-    //(await parseAs("Statement", StatementParserAndRender, code, true)) ||
-    //(await parseAs("Function", FunctionParserAndRender, code, true)) ||
-    //(await parseAs("FunctionStatement", FunctionStatementParserAndRender, code, true)) ||
-    //(await parseAs("Main", MainParserAndRender, code, true)) ||
-    //(await parseAs("Member", MemberParserAndRender, code, true)) ||
-    //(await parseAs("AbstractMember", AbstractMemberParserAndRender, code, true)) ||
-    //(await parseAs("Parameter", ParameterParserAndRender, code.trim(), true, ")")) ||
-    //(await parseAs("Lambda", LambdaParserAndRender, code.trim(), true, ")")) ||
-    //(hasHeader
-    //  ? await parseAs("FileWithHeader", FileWithHeaderParserAndRender, code, true)
-    //  : await parseAs("File", FileParserAndRender, code, true)) ||
+    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.argList())) ||
+    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.paramList())) ||
+    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.identifierList())) ||
+    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.expressionList())) ||
+    (await parseAs(code, false, (p: PythonParser | RefLangParser) => p.type_())) ||
     failedToParse(code)
   );
 }
@@ -407,6 +401,8 @@ export async function processElanCode(codeAndTag: string, startTag: string, endT
 
   const pCode = await processInnerCode(code);
   let index = 0;
+
+  
 
   for (const l of languages) {
     const cc = pCode[index++];

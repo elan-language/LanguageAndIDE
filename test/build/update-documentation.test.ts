@@ -70,14 +70,14 @@ end for`;
     assert.strictEqual(actual[0].startsWith("<el-statement"), true);
   });
 
-  ignore_test("process constructor", async () => {
+  test("process constructor", async () => {
     const code = `constructor()
   assign this.p1 to 1
 end constructor`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-method>"), true);
+    assert.strictEqual(actual[0].startsWith("<el-constructor"), true);
   });
 
   test("process expression", async () => {
@@ -153,7 +153,7 @@ end main`;
     assert.strictEqual(actual[0].startsWith("<el-method"), true);
   });
 
-  ignore_test("process type1", async () => {
+  test("process type1", async () => {
     const code = `Int`;
 
     const actual = await processInnerCode(code);
@@ -161,7 +161,7 @@ end main`;
     assert.strictEqual(actual[0].startsWith("<el-type"), true);
   });
 
-  ignore_test("process function1", async () => {
+  test("process function1", async () => {
     const code = `function hex(n as Int) returns String
   return ""
 end function`;
@@ -171,7 +171,7 @@ end function`;
     assert.strictEqual(actual[0].startsWith("<el-func"), true);
   });
 
-  ignore_test("process function", async () => {
+  test("process function", async () => {
     const code = `function hex(n as Int) returns String
   variable h set to ""
   if (n &lt; 1) then
@@ -198,7 +198,7 @@ end main`;
     assert.strictEqual(actual[0].startsWith("<el-func"), true);
   });
 
-  ignore_test("process type2", async () => {
+  test("process type2", async () => {
     const code = `List<of Int>`;
 
     const actual = await processInnerCode(code);
@@ -206,7 +206,7 @@ end main`;
     assert.strictEqual(actual[0].startsWith("<el-type"), true);
   });
 
-  test("process expression", async () => {
+  test("process expression2", async () => {
     const code = `mark[something] + "2" + mark[something]`;
 
     const actual = await processInnerCode(code);
@@ -222,7 +222,7 @@ end main`;
     assert.strictEqual(actual[0].startsWith("<el-id"), true);
   });
 
-  ignore_test("process call statement", async () => {
+  test("process call statement", async () => {
     const code = `call moveGrowBurst(bubbles)`;
 
     const actual = await processInnerCode(code);
@@ -230,15 +230,15 @@ end main`;
     assert.strictEqual(actual[0].startsWith("<el-statement"), true);
   });
 
-  ignore_test("process comment", async () => {
+  test("process comment", async () => {
     const code = `# `;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-statement"), true);
+    assert.strictEqual(actual[0].startsWith("<el-global><el-comment"), true);
   });
 
-  ignore_test("process lambda", async () => {
+  test("process lambda", async () => {
     const code = `lambda n => n.point.equals(p)`;
 
     const actual = await processInnerCode(code);
@@ -246,17 +246,17 @@ end main`;
     assert.strictEqual(actual[0].startsWith("<el-kw"), true);
   });
 
-  ignore_test("process copy", async () => {
+  test("process copy", async () => {
     const code = `function withHead(head as Square) returns Game
   return copyWith(this, "head", head)
-end funcion`;
+end function`;
 
     const actual = await processInnerCode(code);
 
     assert.strictEqual(actual[0].startsWith("<el-func"), true);
   });
 
-  ignore_test("process procedure", async () => {
+  test("process procedure", async () => {
     const code = `procedure updateSnake(currentDirRef as AsRef&lt;of Direction&gt;, tailRef as AsRef&lt;of List&lt;of Int&gt;&gt;, headRef as AsRef&lt;of List&lt;of Int&gt;&gt;, body as List&lt;of List&lt;of Int&gt;&gt;)
   variable head set to headRef.value()
   variable tail set to tailRef.value()
