@@ -2,6 +2,7 @@ import { TerminalNode } from "antlr4ng";
 import { OperationSymbol } from "../../compiler/syntax-nodes/operation-symbol";
 import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import {
+  AddSubtractExpressionContext,
   ArgListContext,
   BinaryExpressionContext,
   BinaryOperatorContext,
@@ -201,7 +202,12 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
     const op = ctx.opMULT() ? this.visit(ctx.opMULT()!) : this.visit(ctx.opDIVIDE()!);
     return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };
-  
+
+  override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) => {
+    const op = ctx.opPLUS() ? this.visit(ctx.opPLUS()!) : this.visit(ctx.opMINUS()!);
+    return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
+  };
+
   override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
     `${this.visit(ctx.term())}${this.visit(ctx.binaryOperator())}${this.visit(ctx.expression())}`;
 

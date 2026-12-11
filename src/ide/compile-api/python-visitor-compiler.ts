@@ -42,6 +42,7 @@ import { TypeAsn } from "../../compiler/syntax-nodes/type-asn";
 import { TypeNameAsn } from "../../compiler/syntax-nodes/type-name-asn";
 import { UnaryExprAsn } from "../../compiler/syntax-nodes/unary-expr-asn";
 import {
+  AddSubtractExpressionContext,
   ArgListContext,
   BinaryExpressionContext,
   BracketedExpressionContext,
@@ -344,6 +345,16 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
   override visitMultDivExpression = (ctx: MultDivExpressionContext) =>
     new BinaryExpressionAsn(
       ctx.opMULT() ? ctx.opMULT()!.getText() : ctx.opDIVIDE()!.getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+
+  override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.opPLUS() ? ctx.opPLUS()!.getText() : ctx.opMINUS()!.getText(),
       this.visit(ctx._left!)!,
       this.visit(ctx._right!)!,
       this.fieldId,

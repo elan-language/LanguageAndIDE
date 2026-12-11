@@ -91,12 +91,15 @@ import { IndexContext } from "./PythonParser.js";
 import { PowerExpressionContext } from "./PythonParser.js";
 import { MultDivExpressionContext } from "./PythonParser.js";
 import { BinaryExpressionLabelContext } from "./PythonParser.js";
+import { AddSubtractExpressionContext } from "./PythonParser.js";
 import { NewInstanceExpressionContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
 import { OpPOWERContext } from "./PythonParser.js";
 import { OpMULTContext } from "./PythonParser.js";
 import { OpDIVIDEContext } from "./PythonParser.js";
+import { OpPLUSContext } from "./PythonParser.js";
+import { OpMINUSContext } from "./PythonParser.js";
 import { OpEQUALContext } from "./PythonParser.js";
 import { OpNOT_EQUALContext } from "./PythonParser.js";
 import { OpREF_EQUALContext } from "./PythonParser.js";
@@ -105,8 +108,6 @@ import { OpGTContext } from "./PythonParser.js";
 import { OpLTContext } from "./PythonParser.js";
 import { OpGEContext } from "./PythonParser.js";
 import { OpLEContext } from "./PythonParser.js";
-import { OpPLUSContext } from "./PythonParser.js";
-import { OpMINUSContext } from "./PythonParser.js";
 import { OpANDContext } from "./PythonParser.js";
 import { OpORContext } from "./PythonParser.js";
 import { OpMODContext } from "./PythonParser.js";
@@ -703,6 +704,13 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitBinaryExpressionLabel?: (ctx: BinaryExpressionLabelContext) => Result;
   /**
+   * Visit a parse tree produced by the `addSubtractExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitAddSubtractExpression?: (ctx: AddSubtractExpressionContext) => Result;
+  /**
    * Visit a parse tree produced by the `newInstanceExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
@@ -741,6 +749,18 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitOpDIVIDE?: (ctx: OpDIVIDEContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.opPLUS`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitOpPLUS?: (ctx: OpPLUSContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.opMINUS`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitOpMINUS?: (ctx: OpMINUSContext) => Result;
   /**
    * Visit a parse tree produced by the `opEQUAL`
    * labeled alternative in `PythonParser.binaryOperator`.
@@ -797,20 +817,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitOpLE?: (ctx: OpLEContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opPLUS`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpPLUS?: (ctx: OpPLUSContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opMINUS`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpMINUS?: (ctx: OpMINUSContext) => Result;
   /**
    * Visit a parse tree produced by the `opAND`
    * labeled alternative in `PythonParser.binaryOperator`.

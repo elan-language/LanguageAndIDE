@@ -1,7 +1,7 @@
 import { TerminalNode } from "antlr4ng";
-import { OperationSymbol } from "../../compiler/syntax-nodes/operation-symbol";
 import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import {
+  AddSubtractExpressionContext,
   ArgListContext,
   BinaryExpressionContext,
   BinaryOperatorContext,
@@ -60,6 +60,7 @@ import {
   getParamDefs,
   visitTypeHelper,
 } from "./parser-helpers";
+import { OperationSymbol } from "../../compiler/syntax-nodes/operation-symbol";
 
 export class PythonVisitorSource extends PythonVisitor<string> {
   constructor(private readonly language: Language) {
@@ -173,6 +174,11 @@ export class PythonVisitorSource extends PythonVisitor<string> {
 
   override visitMultDivExpression = (ctx: MultDivExpressionContext) => {
     const op = ctx.opMULT() ? this.visit(ctx.opMULT()!) : this.visit(ctx.opDIVIDE()!);
+    return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
+  };
+
+  override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) => {
+    const op = ctx.opPLUS() ? this.visit(ctx.opPLUS()!) : this.visit(ctx.opMINUS()!);
     return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };
 

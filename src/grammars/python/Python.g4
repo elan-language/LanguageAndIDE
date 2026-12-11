@@ -303,14 +303,19 @@ expression:
     | term             # termExpression
     | left = expression opPOWER right = expression # powerExpression
     | left = expression (opMULT | opDIVIDE) right = expression # multDivExpression
+    | left = expression (opPLUS | opMINUS) right = expression # addSubtractExpression
     | binaryExpression # binaryExpressionLabel
     | trueExpr = expression IF condition = expression (
         ELIF elifCondition = expression
     )* ELSE falseExpr = expression # ifExpression
 ;
+
 opPOWER: POWER;
 opMULT: MULT;
 opDIVIDE: DIVIDE;
+opPLUS: PLUS;
+opMINUS: MINUS;
+
 binaryOperator:
     EQUAL           # opEQUAL
     | NOT_EQUAL     # opNOT_EQUAL
@@ -320,8 +325,6 @@ binaryOperator:
     | LT            # opLT
     | GE            # opGE
     | LE            # opLE
-    | PLUS          # opPLUS
-    | MINUS         # opMINUS
     | AND           # opAND
     | OR            # opOR
     | MOD           # opMOD
