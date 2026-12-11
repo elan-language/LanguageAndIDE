@@ -45,7 +45,6 @@ import {
   AddSubtractExpressionContext,
   AndExpressionContext,
   ArgListContext,
-  BinaryExpressionContext,
   BracketedExpressionContext,
   ChainableTermContext,
   ComparisonExpressionContext,
@@ -274,11 +273,6 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     return this.visitChildren(ctx)!;
   };
 
-  override visitBinaryExpressionLabel = (ctx: ExpressionContext) => {
-    this.precedingNode = EmptyAsn.Instance;
-    return this.visitChildren(ctx)!;
-  };
-
   override visitIfExpression = (ctx: IfExpressionContext) => {
     const condition = this.visit(ctx._condition!)!;
     const trueExpression = this.visit(ctx._trueExpr!)!;
@@ -414,16 +408,6 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       ctx.opOR().getText(),
       this.visit(ctx._left!)!,
       this.visit(ctx._right!)!,
-      this.fieldId,
-      this.scope,
-      this.language,
-    );
-
-  override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
-    new BinaryExpressionAsn(
-      ctx.binaryOperator().getText(),
-      this.visit(ctx.term())!,
-      this.visit(ctx.expression())!,
       this.fieldId,
       this.scope,
       this.language,

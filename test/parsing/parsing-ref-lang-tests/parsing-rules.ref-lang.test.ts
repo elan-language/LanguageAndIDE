@@ -467,12 +467,12 @@ suite("Parsing Rules RefLang", () => {
   });
 
   test("BinaryExpression", () => {
-    const binaryExpression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguageRefLang.Instance,
-      (p: Parser) => p.binaryExpression(),
+      (p: Parser) => p.expression(),
     ];
     testAntlrParse(
-      binaryExpression,
+      expression,
       `true and false`,
       true,
       `true and false`,
@@ -482,7 +482,7 @@ suite("Parsing Rules RefLang", () => {
       `true && false`,
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `a+3`,
       true,
       `a+3`,
@@ -492,7 +492,7 @@ suite("Parsing Rules RefLang", () => {
       `a + 3`,
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `a * 3`,
       true,
       `a * 3`,
@@ -501,12 +501,12 @@ suite("Parsing Rules RefLang", () => {
       `a*3`,
       `a * 3`,
     );
-    testAntlrParse(binaryExpression, `"a"+  "b"`, true);
-    testAntlrParse(binaryExpression, `3+`, false);
-    testAntlrParse(binaryExpression, `3 +`, false);
-    testAntlrParse(binaryExpression, `3 `, false);
+    testAntlrParse(expression, `"a"+  "b"`, true);
+    testAntlrParse(expression, `3+`, false);
+    testAntlrParse(expression, `3 +`, false);
+    testAntlrParse(expression, `3 `, true);
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3+4`,
       true,
       "3+4",
@@ -516,7 +516,7 @@ suite("Parsing Rules RefLang", () => {
       "3 + 4",
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3>=4`,
       true,
       "3>=4",
@@ -525,15 +525,15 @@ suite("Parsing Rules RefLang", () => {
       "3 >= 4",
       "3 >= 4",
     );
-    testAntlrParse(binaryExpression, `3>`, false);
-    testAntlrParse(binaryExpression, `3> `, false);
-    testAntlrParse(binaryExpression, `3> 4`, true, "3> 4", "3 > 4");
-    testAntlrParse(binaryExpression, `3>4`, true, "3>4", "3 > 4");
-    testAntlrParse(binaryExpression, `3 > 4`, true, "3 > 4", "3 > 4");
-    testAntlrParse(binaryExpression, `3>=`, false);
-    testAntlrParse(binaryExpression, `3>=4`, true, "3>=4", "3 >= 4");
+    testAntlrParse(expression, `3>`, false);
+    testAntlrParse(expression, `3> `, false);
+    testAntlrParse(expression, `3> 4`, true, "3> 4", "3 > 4");
+    testAntlrParse(expression, `3>4`, true, "3>4", "3 > 4");
+    testAntlrParse(expression, `3 > 4`, true, "3 > 4", "3 > 4");
+    testAntlrParse(expression, `3>=`, false);
+    testAntlrParse(expression, `3>=4`, true, "3>=4", "3 >= 4");
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3 is 4`,
       true,
       "3 is 4",
@@ -543,7 +543,7 @@ suite("Parsing Rules RefLang", () => {
       "3 === 4",
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       "a and not b",
       true,
       "a and not b",

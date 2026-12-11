@@ -452,8 +452,8 @@ suite("Parsing Rules Python", () => {
       `a * 3`,
     );
     testAntlrParse(expression, `"a"+  "b"`, true);
-    testAntlrParse(expression, `3+`, true, `3`);
-    testAntlrParse(expression, `3 +`, true, `3`);
+    testAntlrParse(expression, `3+`, false);
+    testAntlrParse(expression, `3 +`, false);
     testAntlrParse(expression, `3 `, true);
     testAntlrParse(
       expression,

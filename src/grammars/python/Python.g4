@@ -307,7 +307,6 @@ expression:
     | left = expression (opEQUAL | opNOT_EQUAL | opGT | opLT | opGE | opLE) right = expression # comparisonExpression
     | left = expression opAND right = expression # andExpression
     | left = expression opOR right = expression # orExpression
-    | binaryExpression # binaryExpressionLabel
     | trueExpr = expression IF condition = expression (
         ELIF elifCondition = expression
     )* ELSE falseExpr = expression # ifExpression
@@ -354,8 +353,6 @@ bracketedExpression: OPEN_BRACKET expression CLOSE_BRACKET;
 unaryExpression: negateNumeric | negateLogical;
 negateNumeric: MINUS term;
 negateLogical: NOT term;
-
-binaryExpression: left = term binaryOperator right = expression;
 
 list: OPEN_SQ_BRACKET expressionList CLOSE_SQ_BRACKET;
 tuple: OPEN_BRACKET expressionList CLOSE_BRACKET;

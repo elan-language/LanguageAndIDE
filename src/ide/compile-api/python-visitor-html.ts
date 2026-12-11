@@ -5,7 +5,6 @@ import {
   AddSubtractExpressionContext,
   AndExpressionContext,
   ArgListContext,
-  BinaryExpressionContext,
   BinaryOperatorContext,
   BracketedExpressionContext,
   ChainableTermContext,
@@ -241,9 +240,6 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
 
     override visitOrExpression = (ctx: OrExpressionContext) =>
     `${this.visit(ctx._left!)}${this.visit(ctx.opOR())}${this.visit(ctx._right!)}`;
-
-  override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
-    `${this.visit(ctx.term())}${this.visit(ctx.binaryOperator())}${this.visit(ctx.expression())}`;
 
   override visitNegateNumeric = (ctx: NegateNumericContext) =>
     `${this.visit(ctx.MINUS())}${this.visit(ctx.term())}`;

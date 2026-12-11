@@ -92,7 +92,6 @@ import { IndexContext } from "./PythonParser.js";
 import { OrExpressionContext } from "./PythonParser.js";
 import { PowerExpressionContext } from "./PythonParser.js";
 import { AndExpressionContext } from "./PythonParser.js";
-import { BinaryExpressionLabelContext } from "./PythonParser.js";
 import { AddSubtractExpressionContext } from "./PythonParser.js";
 import { ComparisonExpressionContext } from "./PythonParser.js";
 import { NewInstanceExpressionContext } from "./PythonParser.js";
@@ -132,7 +131,6 @@ import { BracketedExpressionContext } from "./PythonParser.js";
 import { UnaryExpressionContext } from "./PythonParser.js";
 import { NegateNumericContext } from "./PythonParser.js";
 import { NegateLogicalContext } from "./PythonParser.js";
-import { BinaryExpressionContext } from "./PythonParser.js";
 import { ListContext } from "./PythonParser.js";
 import { TupleContext } from "./PythonParser.js";
 import { DictionaryContext } from "./PythonParser.js";
@@ -1080,18 +1078,6 @@ export class PythonListener implements ParseTreeListener {
      */
     exitAndExpression?: (ctx: AndExpressionContext) => void;
     /**
-     * Enter a parse tree produced by the `binaryExpressionLabel`
-     * labeled alternative in `PythonParser.expression`.
-     * @param ctx the parse tree
-     */
-    enterBinaryExpressionLabel?: (ctx: BinaryExpressionLabelContext) => void;
-    /**
-     * Exit a parse tree produced by the `binaryExpressionLabel`
-     * labeled alternative in `PythonParser.expression`.
-     * @param ctx the parse tree
-     */
-    exitBinaryExpressionLabel?: (ctx: BinaryExpressionLabelContext) => void;
-    /**
      * Enter a parse tree produced by the `addSubtractExpression`
      * labeled alternative in `PythonParser.expression`.
      * @param ctx the parse tree
@@ -1519,16 +1505,6 @@ export class PythonListener implements ParseTreeListener {
      * @param ctx the parse tree
      */
     exitNegateLogical?: (ctx: NegateLogicalContext) => void;
-    /**
-     * Enter a parse tree produced by `PythonParser.binaryExpression`.
-     * @param ctx the parse tree
-     */
-    enterBinaryExpression?: (ctx: BinaryExpressionContext) => void;
-    /**
-     * Exit a parse tree produced by `PythonParser.binaryExpression`.
-     * @param ctx the parse tree
-     */
-    exitBinaryExpression?: (ctx: BinaryExpressionContext) => void;
     /**
      * Enter a parse tree produced by `PythonParser.list`.
      * @param ctx the parse tree
