@@ -3,6 +3,7 @@ import { OperationSymbol } from "../../compiler/syntax-nodes/operation-symbol";
 import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import {
   AddSubtractExpressionContext,
+  AndExpressionContext,
   ArgListContext,
   BinaryExpressionContext,
   BinaryOperatorContext,
@@ -35,10 +36,11 @@ import {
   MemberParamListContext,
   MethodCallContext,
   MethodNameContext,
-  MultDivExpressionContext,
+  MultDivModExpressionContext,
   NegateLogicalContext,
   NegateNumericContext,
   NewInstanceContext,
+  OrExpressionContext,
   ParamDefContext,
   ParamListContext,
   PowerExpressionContext,
@@ -199,8 +201,15 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
   override visitPowerExpression = (ctx: PowerExpressionContext) =>
     `${this.visit(ctx._left!)}${this.visit(ctx.opPOWER())}${this.visit(ctx._right!)}`;
 
-  override visitMultDivExpression = (ctx: MultDivExpressionContext) => {
-    const op = ctx.opMULT() ? this.visit(ctx.opMULT()!) : this.visit(ctx.opDIVIDE()!);
+  override visitMultDivModExpression = (ctx: MultDivModExpressionContext) => {
+    let op = "";
+    if (ctx.opMULT()) {
+      op = this.visit(ctx.opMULT()!)!;
+    } else if (ctx.opDIVIDE()) {
+      op = this.visit(ctx.opDIVIDE()!)!;
+    } else {
+      op = this.visit(ctx.opMOD()!)!;
+    }
     return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };
 
@@ -212,20 +221,26 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
   override visitComparisonExpression = (ctx: ComparisonExpressionContext) => {
     let op = "";
     if (ctx.opEQUAL()) {
-        op = this.visit(ctx.opEQUAL()!)!;
-    } else  if (ctx.opNOT_EQUAL()) {
-        op = this.visit(ctx.opNOT_EQUAL()!)!;
-    } else  if (ctx.opGT()) {
-        op = this.visit(ctx.opGT()!)!;
-    } else  if (ctx.opLT()) {
-        op = this.visit(ctx.opLT()!)!;
-    } else  if (ctx.opGE()) {
-        op = this.visit(ctx.opGE()!)!;
-    } else  if (ctx.opLE()) {
-        op = this.visit(ctx.opLE()!)!;
+      op = this.visit(ctx.opEQUAL()!)!;
+    } else if (ctx.opNOT_EQUAL()) {
+      op = this.visit(ctx.opNOT_EQUAL()!)!;
+    } else if (ctx.opGT()) {
+      op = this.visit(ctx.opGT()!)!;
+    } else if (ctx.opLT()) {
+      op = this.visit(ctx.opLT()!)!;
+    } else if (ctx.opGE()) {
+      op = this.visit(ctx.opGE()!)!;
+    } else if (ctx.opLE()) {
+      op = this.visit(ctx.opLE()!)!;
     }
     return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };
+
+  override visitAndExpression = (ctx: AndExpressionContext) =>
+    `${this.visit(ctx._left!)}${this.visit(ctx.opAND())}${this.visit(ctx._right!)}`;
+
+    override visitOrExpression = (ctx: OrExpressionContext) =>
+    `${this.visit(ctx._left!)}${this.visit(ctx.opOR())}${this.visit(ctx._right!)}`;
 
   override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
     `${this.visit(ctx.term())}${this.visit(ctx.binaryOperator())}${this.visit(ctx.expression())}`;

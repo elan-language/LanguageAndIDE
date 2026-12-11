@@ -43,6 +43,7 @@ import { TypeNameAsn } from "../../compiler/syntax-nodes/type-name-asn";
 import { UnaryExprAsn } from "../../compiler/syntax-nodes/unary-expr-asn";
 import {
   AddSubtractExpressionContext,
+  AndExpressionContext,
   ArgListContext,
   BinaryExpressionContext,
   BracketedExpressionContext,
@@ -74,10 +75,11 @@ import {
   LitStringContext,
   MethodCallContext,
   MethodNameContext,
-  MultDivExpressionContext,
+  MultDivModExpressionContext,
   NegateLogicalContext,
   NegateNumericContext,
   NewInstanceContext,
+  OrExpressionContext,
   ParamDefContext,
   ParamListContext,
   PowerExpressionContext,
@@ -343,15 +345,24 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       this.language,
     );
 
-  override visitMultDivExpression = (ctx: MultDivExpressionContext) =>
-    new BinaryExpressionAsn(
-      ctx.opMULT() ? ctx.opMULT()!.getText() : ctx.opDIVIDE()!.getText(),
+  override visitMultDivModExpression = (ctx: MultDivModExpressionContext) => {
+    let op = "";
+    if (ctx.opMULT()) {
+      op = ctx.opMULT()!.getText();
+    } else if (ctx.opDIVIDE()) {
+      op = ctx.opDIVIDE()!.getText();
+    } else {
+      op = ctx.opMOD()!.getText();
+    }
+    return new BinaryExpressionAsn(
+      op,
       this.visit(ctx._left!)!,
       this.visit(ctx._right!)!,
       this.fieldId,
       this.scope,
       this.language,
     );
+  };
 
   override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) =>
     new BinaryExpressionAsn(
@@ -366,17 +377,17 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
   override visitComparisonExpression = (ctx: ComparisonExpressionContext) => {
     let op = "";
     if (ctx.opEQUAL()) {
-        op = ctx.opEQUAL()!.getText();
-    } else  if (ctx.opNOT_EQUAL()) {
-        op = ctx.opNOT_EQUAL()!.getText();
-    } else  if (ctx.opGT()) {
-        op = ctx.opGT()!.getText();
-    } else  if (ctx.opLT()) {
-        op = ctx.opLT()!.getText();
-    } else  if (ctx.opGE()) {
-        op = ctx.opGE()!.getText();
-    } else  if (ctx.opLE()) {
-        op = ctx.opLE()!.getText();
+      op = ctx.opEQUAL()!.getText();
+    } else if (ctx.opNOT_EQUAL()) {
+      op = ctx.opNOT_EQUAL()!.getText();
+    } else if (ctx.opGT()) {
+      op = ctx.opGT()!.getText();
+    } else if (ctx.opLT()) {
+      op = ctx.opLT()!.getText();
+    } else if (ctx.opGE()) {
+      op = ctx.opGE()!.getText();
+    } else if (ctx.opLE()) {
+      op = ctx.opLE()!.getText();
     }
     return new BinaryExpressionAsn(
       op,
@@ -388,6 +399,25 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     );
   };
 
+    override visitAndExpression = (ctx: AndExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.opAND().getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+
+    override visitOrExpression = (ctx: OrExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.opOR().getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
 
   override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
     new BinaryExpressionAsn(

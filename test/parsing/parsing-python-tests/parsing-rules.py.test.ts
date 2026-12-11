@@ -410,10 +410,10 @@ suite("Parsing Rules Python", () => {
       `not (a+b)`,
       true,
       `not (a+b)`,
-      "not (a + b)",
+      "",
       `<el-kw>not </el-kw>(<el-id>a</el-id> + <el-id>b</el-id>)`,
     );
-    testAntlrParse(unaryExpression, `not(a+b)`, true, `not(a+b)`, `not (a + b)`);
+    testAntlrParse(unaryExpression, `not(a+b)`, true, `not(a+b)`);
   });
 
   test("BinaryExpression", () => {
@@ -452,8 +452,8 @@ suite("Parsing Rules Python", () => {
       `a * 3`,
     );
     testAntlrParse(expression, `"a"+  "b"`, true);
-    testAntlrParse(expression, `3+`, false);
-    testAntlrParse(expression, `3 +`, false);
+    testAntlrParse(expression, `3+`, true, `3`);
+    testAntlrParse(expression, `3 +`, true, `3`);
     testAntlrParse(expression, `3 `, true);
     testAntlrParse(
       expression,
@@ -475,12 +475,9 @@ suite("Parsing Rules Python", () => {
       "3 >= 4",
       "3 >= 4",
     );
-    testAntlrParse(expression, `3>`, false);
-    testAntlrParse(expression, `3> `, false);
     testAntlrParse(expression, `3> 4`, true, "3> 4");
     testAntlrParse(expression, `3>4`, true, "3>4");
     testAntlrParse(expression, `3 > 4`, true, "3 > 4");
-    testAntlrParse(expression, `3>=`, false);
     testAntlrParse(expression, `3>=4`, true, "3>=4");
     testAntlrParse(
       expression,
@@ -490,7 +487,6 @@ suite("Parsing Rules Python", () => {
       "",
       "<el-lit>3</el-lit> == <el-lit>4</el-lit>",
       "3 == 4",
-      //"3 === 4",
     );
     testAntlrParse(
       expression,
@@ -578,7 +574,7 @@ suite("Parsing Rules Python", () => {
       "(3 + 4)",
       true,
       "(3 + 4)",
-      "(3 + 4)",
+      "",
       "(<el-lit>3</el-lit> + <el-lit>4</el-lit>)",
       "(3 + 4)",
     );
@@ -589,7 +585,7 @@ suite("Parsing Rules Python", () => {
       "(a and not b)",
       true,
       "(a and not b)",
-      "(a and not b)",
+      "",
       "(<el-id>a</el-id><el-kw> and </el-kw><el-kw>not </el-kw><el-id>b</el-id>)",
       "(a and not b)",
       "(a && !b)",

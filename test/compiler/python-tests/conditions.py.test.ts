@@ -564,7 +564,7 @@ main()
     assertParses(fileImpl);
   });
 
-  test("Fail_combineComparisonWithArithmeticWithoutBrackets", async () => {
+  test("Pass_combineComparisonWithArithmeticWithoutBrackets", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -585,8 +585,6 @@ main()
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
     assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Incompatible types. Expected: float or int, Provided: bool.ErrorMessages.html#TypesCompileError",
-    ]);
+    await assertObjectCodeExecutes(fileImpl, "true");
   });
 });

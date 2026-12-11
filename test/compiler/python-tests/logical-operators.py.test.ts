@@ -334,10 +334,7 @@ main()
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Incompatible types. Expected: bool, Provided: int.ErrorMessages.html#TypesCompileError",
-      "Incompatible types. Expected: float or int, Provided: bool.ErrorMessages.html#TypesCompileError",
-    ]);
+    await assertObjectCodeExecutes(fileImpl, "true");
   });
 
   test("Fail_CombineLogicalOpsWithComparisonWithoutBrackets2", async () => {

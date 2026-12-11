@@ -302,9 +302,11 @@ expression:
     newInstance        # newInstanceExpression
     | term             # termExpression
     | left = expression opPOWER right = expression # powerExpression
-    | left = expression (opMULT | opDIVIDE) right = expression # multDivExpression
+    | left = expression (opMULT | opDIVIDE | opMOD) right = expression # multDivModExpression
     | left = expression (opPLUS | opMINUS) right = expression # addSubtractExpression
     | left = expression (opEQUAL | opNOT_EQUAL | opGT | opLT | opGE | opLE) right = expression # comparisonExpression
+    | left = expression opAND right = expression # andExpression
+    | left = expression opOR right = expression # orExpression
     | binaryExpression # binaryExpressionLabel
     | trueExpr = expression IF condition = expression (
         ELIF elifCondition = expression
@@ -313,6 +315,7 @@ expression:
 
 opPOWER: POWER;
 opMULT: MULT;
+opMOD: MOD;
 opDIVIDE: DIVIDE;
 opPLUS: PLUS;
 opMINUS: MINUS;
@@ -322,13 +325,12 @@ opGT: GT;
 opLT: LT;
 opGE: GE;
 opLE: LE;
+opAND: AND;
+opOR: OR;
 
 binaryOperator:
       REF_EQUAL     # opREF_EQUAL
     | REF_NOT_EQUAL # opREF_NOT_EQUAL
-    | AND           # opAND
-    | OR            # opOR
-    | MOD           # opMOD
 ;
 
 term:
