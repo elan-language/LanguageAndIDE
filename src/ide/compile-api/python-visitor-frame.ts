@@ -392,7 +392,7 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
     if (ctx.GHOSTED_LINE()) {
       procedureCall.setGhosted(true);
     }
-    procedureCall.procRef.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.term())!);
+    procedureCall.procRef.setFieldToKnownValidText(this.sourceVisitor.visit(ctx.expression())!);
     procedureCall.updateParseStatus();
     return procedureCall;
   };

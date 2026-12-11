@@ -153,7 +153,7 @@ forLoop:
         END_FOR GHOSTED_BLOCK_END? NL
 ;
 
-procedureCall: GHOSTED_LINE? term commentText? NL;
+procedureCall: GHOSTED_LINE? expression commentText? NL;
 
 tryStatement:
     GHOSTED_BLOCK_START? TRY COLON commentText? NL tryClause catchClause+ END_TRY GHOSTED_BLOCK_END?
