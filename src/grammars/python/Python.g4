@@ -301,10 +301,30 @@ index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 expression:
     newInstance        # newInstanceExpression
     | term             # termExpression
+    | left = expression opPOWER right = expression # powerExpression
+    | left = expression (opMULT | opDIVIDE) right = expression # multDivExpression
     | binaryExpression # binaryExpressionLabel
     | trueExpr = expression IF condition = expression (
         ELIF elifCondition = expression
     )* ELSE falseExpr = expression # ifExpression
+;
+opPOWER: POWER;
+opMULT: MULT;
+opDIVIDE: DIVIDE;
+binaryOperator:
+    EQUAL           # opEQUAL
+    | NOT_EQUAL     # opNOT_EQUAL
+    | REF_EQUAL     # opREF_EQUAL
+    | REF_NOT_EQUAL # opREF_NOT_EQUAL
+    | GT            # opGT
+    | LT            # opLT
+    | GE            # opGE
+    | LE            # opLE
+    | PLUS          # opPLUS
+    | MINUS         # opMINUS
+    | AND           # opAND
+    | OR            # opOR
+    | MOD           # opMOD
 ;
 
 term:
@@ -338,25 +358,6 @@ kvpList: kvp (COMMA kvp)*;
 kvp: key = expression COLON value = expression;
 
 methodCall: methodName OPEN_BRACKET argList? CLOSE_BRACKET;
-
-binaryOperator:
-    EQUAL           # opEQUAL
-    | NOT_EQUAL     # opNOT_EQUAL
-    | REF_EQUAL     # opREF_EQUAL
-    | REF_NOT_EQUAL # opREF_NOT_EQUAL
-    | GT            # opGT
-    | LT            # opLT
-    | GE            # opGE
-    | LE            # opLE
-    | MULT          # opMULT
-    | DIVIDE        # opDIVIDE
-    | PLUS          # opPLUS
-    | MINUS         # opMINUS
-    | AND           # opAND
-    | OR            # opOR
-    | MOD           # opMOD
-    | POWER         # opPOWER
-;
 
 newInstance: type OPEN_BRACKET argList? CLOSE_BRACKET;
 

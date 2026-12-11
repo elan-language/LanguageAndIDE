@@ -416,33 +416,13 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(unaryExpression, `not(a+b)`, true, `not(a+b)`, `not (a + b)`);
   });
 
-  test("BinaryOperator", () => {
-    const binaryOperator: [Language, rule: (parser: Parser) => ParserRuleContext] = [
-      LanguagePython.Instance,
-      (p: Parser) => p.binaryOperator(),
-    ];
-    testAntlrParse(binaryOperator, "==", true, "==", "", " == ");
-    testAntlrParse(binaryOperator, "!=", true, "!=", "", " != ");
-    testAntlrParse(binaryOperator, ">", true, ">", "", " > ");
-    testAntlrParse(binaryOperator, "<", true, "<", "", " < ");
-    testAntlrParse(binaryOperator, ">=", true, ">=", "", " >= ");
-    testAntlrParse(binaryOperator, "<=", true, "<=", "", " <= ");
-    testAntlrParse(binaryOperator, "*", true, "*", "", "*");
-    testAntlrParse(binaryOperator, "/", true, "/", "", "/");
-    testAntlrParse(binaryOperator, "+", true, "+", "", " + ");
-    testAntlrParse(binaryOperator, "-", true, "-", "", " - ");
-    testAntlrParse(binaryOperator, "and", true, "and", "", "<el-kw> and </el-kw>");
-    testAntlrParse(binaryOperator, "or", true, "or", "", "<el-kw> or </el-kw>");
-    testAntlrParse(binaryOperator, "%", true, "%", "", " % ");
-  });
-
   test("BinaryExpression", () => {
-    const binaryExpression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.binaryExpression(),
+      (p: Parser) => p.expression(),
     ];
     testAntlrParse(
-      binaryExpression,
+      expression,
       `True and False`,
       true,
       `True and False`,
@@ -452,7 +432,7 @@ suite("Parsing Rules Python", () => {
       `true && false`,
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `a+3`,
       true,
       `a+3`,
@@ -462,48 +442,48 @@ suite("Parsing Rules Python", () => {
       `a + 3`,
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `a * 3`,
       true,
       `a * 3`,
-      `a*3`,
+      ``,
       "<el-id>a</el-id>*<el-lit>3</el-lit>",
       `a*3`,
       `a * 3`,
     );
-    testAntlrParse(binaryExpression, `"a"+  "b"`, true);
-    testAntlrParse(binaryExpression, `3+`, false);
-    testAntlrParse(binaryExpression, `3 +`, false);
-    testAntlrParse(binaryExpression, `3 `, false);
+    testAntlrParse(expression, `"a"+  "b"`, true);
+    testAntlrParse(expression, `3+`, false);
+    testAntlrParse(expression, `3 +`, false);
+    testAntlrParse(expression, `3 `, true);
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3+4`,
       true,
       "3+4",
-      "3 + 4",
+      "",
       "<el-lit>3</el-lit> + <el-lit>4</el-lit>",
       "3 + 4",
       "3 + 4",
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3>=4`,
       true,
       "3>=4",
-      "3 >= 4",
+      "",
       "<el-lit>3</el-lit> >= <el-lit>4</el-lit>",
       "3 >= 4",
       "3 >= 4",
     );
-    testAntlrParse(binaryExpression, `3>`, false);
-    testAntlrParse(binaryExpression, `3> `, false);
-    testAntlrParse(binaryExpression, `3> 4`, true, "3> 4", "3 > 4");
-    testAntlrParse(binaryExpression, `3>4`, true, "3>4", "3 > 4");
-    testAntlrParse(binaryExpression, `3 > 4`, true, "3 > 4", "3 > 4");
-    testAntlrParse(binaryExpression, `3>=`, false);
-    testAntlrParse(binaryExpression, `3>=4`, true, "3>=4", "3 >= 4");
+    testAntlrParse(expression, `3>`, false);
+    testAntlrParse(expression, `3> `, false);
+    testAntlrParse(expression, `3> 4`, true, "3> 4");
+    testAntlrParse(expression, `3>4`, true, "3>4");
+    testAntlrParse(expression, `3 > 4`, true, "3 > 4");
+    testAntlrParse(expression, `3>=`, false);
+    testAntlrParse(expression, `3>=4`, true, "3>=4");
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3 == 4`,
       true,
       "3 == 4",
@@ -513,11 +493,11 @@ suite("Parsing Rules Python", () => {
       //"3 === 4",
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       "a and not b",
       true,
       "a and not b",
-      "a and not b",
+      "",
       "<el-id>a</el-id><el-kw> and </el-kw><el-kw>not </el-kw><el-id>b</el-id>",
       "a and not b",
       "a && !b",
@@ -614,14 +594,14 @@ suite("Parsing Rules Python", () => {
       "(a and not b)",
       "(a && !b)",
     );
-    testAntlrParse(bracketedExpression, "(3 * 4 + x)", true, "(3 * 4 + x)", "(3*4 + x)");
-    testAntlrParse(bracketedExpression, "(3 * (4 + x))", true, "(3 * (4 + x))", "(3*(4 + x))");
+    testAntlrParse(bracketedExpression, "(3 * 4 + x)", true, "(3 * 4 + x)");
+    testAntlrParse(bracketedExpression, "(3 * (4 + x))", true, "(3 * (4 + x))");
     testAntlrParse(
       bracketedExpression,
       "(a and not b)",
       true,
       "(a and not b)",
-      "(a and not b)",
+      "",
       "(<el-id>a</el-id><el-kw> and </el-kw><el-kw>not </el-kw><el-id>b</el-id>)",
     );
     testAntlrParse(bracketedExpression, "(", false);

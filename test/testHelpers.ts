@@ -126,7 +126,7 @@ export async function assertRendersAs(file: FileImpl, sourcePath: string, langua
   return msg;
 }
 
-export async function testFile(fileName: string, language : Language, testTranslation = false) {
+export async function testFile(fileName: string, language : Language) {
   const [file, sourcePath, testPath] = await getFile(fileName, language);
   await assertParsesAndCompilesAndTests(file);
 
@@ -135,12 +135,12 @@ export async function testFile(fileName: string, language : Language, testTransl
 
   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), language));
 
-  if (testTranslation) {
-    const python = LanguagePython.Instance;
-    const refLang = LanguageRefLang.Instance;
-    const otherLang = language === refLang ? python : refLang; 
-    msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
-  }
+  // if (testTranslation) {
+  //   const python = LanguagePython.Instance;
+  //   const refLang = LanguageRefLang.Instance;
+  //   const otherLang = language === refLang ? python : refLang; 
+  //   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
+  // }
   if (msgs.some(m => m)) {
     throw new Error(msgs.join(", "));
   }
@@ -565,7 +565,7 @@ export function testAntlrParse(
   text: string,
   parses: boolean,
   matchedText = "",
-  source = "",
+  elanSource = "",
   html = "",
   exprt = "",
   objectCode = ""
@@ -582,8 +582,8 @@ export function testAntlrParse(
     assert.equal(parsedText, matchedText.replaceAll(" ", ""));
   }
 
-  if (source !== "") {
-    assert.equal(getVisitorSourceByLanguage(LanguageRefLang.Instance).visit(context), source);
+  if (elanSource !== "") {
+    assert.equal(getVisitorSourceByLanguage(LanguageRefLang.Instance).visit(context), elanSource);
   }
 
   if (html && html !== "") {

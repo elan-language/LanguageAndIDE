@@ -72,11 +72,13 @@ import {
   LitStringContext,
   MethodCallContext,
   MethodNameContext,
+  MultDivExpressionContext,
   NegateLogicalContext,
   NegateNumericContext,
   NewInstanceContext,
   ParamDefContext,
   ParamListContext,
+  PowerExpressionContext,
   SimpleAssignableContext,
   TestNameContext,
   ThisAssignableContext,
@@ -328,6 +330,26 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
 
   override visitBracketedExpression = (ctx: BracketedExpressionContext) =>
     new BracketedExpressionAsn(this.visit(ctx.expression())!, this.fieldId);
+
+  override visitPowerExpression = (ctx: PowerExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.opPOWER().getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+
+  override visitMultDivExpression = (ctx: MultDivExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.opMULT() ? ctx.opMULT()!.getText() : ctx.opDIVIDE()!.getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
 
   override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
     new BinaryExpressionAsn(

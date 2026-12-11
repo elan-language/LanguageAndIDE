@@ -33,11 +33,13 @@ import {
   MemberParamListContext,
   MethodCallContext,
   MethodNameContext,
+  MultDivExpressionContext,
   NegateLogicalContext,
   NegateNumericContext,
   NewInstanceContext,
   ParamDefContext,
   ParamListContext,
+  PowerExpressionContext,
   TestNameContext,
   ThisAssignableContext,
   ThisInstanceContext,
@@ -192,6 +194,14 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
   override visitOpPOWER = (_ctx: BinaryOperatorContext) =>
     this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Power));
 
+  override visitPowerExpression = (ctx: PowerExpressionContext) =>
+    `${this.visit(ctx._left!)}${this.visit(ctx.opPOWER())}${this.visit(ctx._right!)}`;
+
+  override visitMultDivExpression = (ctx: MultDivExpressionContext) => {
+    const op = ctx.opMULT() ? this.visit(ctx.opMULT()!) : this.visit(ctx.opDIVIDE()!);
+    return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
+  };
+  
   override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
     `${this.visit(ctx.term())}${this.visit(ctx.binaryOperator())}${this.visit(ctx.expression())}`;
 
