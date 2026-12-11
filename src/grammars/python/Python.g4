@@ -351,8 +351,8 @@ chainable: identifierUse | methodCall;
 thisInstance: THIS_INSTANCE;
 bracketedExpression: OPEN_BRACKET expression CLOSE_BRACKET;
 unaryExpression: negateNumeric | negateLogical;
-negateNumeric: MINUS term;
-negateLogical: NOT term;
+negateNumeric: MINUS expression;
+negateLogical: NOT expression;
 
 list: OPEN_SQ_BRACKET expressionList CLOSE_SQ_BRACKET;
 tuple: OPEN_BRACKET expressionList CLOSE_BRACKET;

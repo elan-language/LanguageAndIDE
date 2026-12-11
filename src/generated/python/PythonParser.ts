@@ -5412,7 +5412,7 @@ export class PythonParser extends antlr.Parser {
             this.state = 1199;
             this.match(PythonParser.MINUS);
             this.state = 1200;
-            this.term(0);
+            this.expression(0);
             }
         }
         catch (re) {
@@ -5437,7 +5437,7 @@ export class PythonParser extends antlr.Parser {
             this.state = 1202;
             this.match(PythonParser.NOT);
             this.state = 1203;
-            this.term(0);
+            this.expression(0);
             }
         }
         catch (re) {
@@ -6433,8 +6433,8 @@ export class PythonParser extends antlr.Parser {
         0,1191,1192,5,79,0,0,1192,1193,3,150,75,0,1193,1194,5,80,0,0,1194,
         189,1,0,0,0,1195,1198,3,192,96,0,1196,1198,3,194,97,0,1197,1195,
         1,0,0,0,1197,1196,1,0,0,0,1198,191,1,0,0,0,1199,1200,5,85,0,0,1200,
-        1201,3,182,91,0,1201,193,1,0,0,0,1202,1203,5,63,0,0,1203,1204,3,
-        182,91,0,1204,195,1,0,0,0,1205,1206,5,77,0,0,1206,1207,3,116,58,
+        1201,3,150,75,0,1201,193,1,0,0,0,1202,1203,5,63,0,0,1203,1204,3,
+        150,75,0,1204,195,1,0,0,0,1205,1206,5,77,0,0,1206,1207,3,116,58,
         0,1207,1208,5,78,0,0,1208,197,1,0,0,0,1209,1210,5,79,0,0,1210,1211,
         3,116,58,0,1211,1212,5,80,0,0,1212,199,1,0,0,0,1213,1214,5,75,0,
         0,1214,1215,3,202,101,0,1215,1216,5,76,0,0,1216,201,1,0,0,0,1217,
@@ -11736,8 +11736,8 @@ export class NegateNumericContext extends antlr.ParserRuleContext {
     public MINUS(): antlr.TerminalNode {
         return this.getToken(PythonParser.MINUS, 0)!;
     }
-    public term(): TermContext {
-        return this.getRuleContext(0, TermContext)!;
+    public expression(): ExpressionContext {
+        return this.getRuleContext(0, ExpressionContext)!;
     }
     public override get ruleIndex(): number {
         return PythonParser.RULE_negateNumeric;
@@ -11769,8 +11769,8 @@ export class NegateLogicalContext extends antlr.ParserRuleContext {
     public NOT(): antlr.TerminalNode {
         return this.getToken(PythonParser.NOT, 0)!;
     }
-    public term(): TermContext {
-        return this.getRuleContext(0, TermContext)!;
+    public expression(): ExpressionContext {
+        return this.getRuleContext(0, ExpressionContext)!;
     }
     public override get ruleIndex(): number {
         return PythonParser.RULE_negateLogical;

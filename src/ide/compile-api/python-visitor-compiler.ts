@@ -298,7 +298,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
   override visitNegateLogical = (ctx: NegateLogicalContext) =>
     new UnaryExprAsn(
       OperationSymbol.Not,
-      this.visit(ctx.term())!,
+      this.visit(ctx.expression())!,
       this.fieldId,
       this.scope,
       this.language,
@@ -307,7 +307,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
   override visitNegateNumeric = (ctx: NegateNumericContext) =>
     new UnaryExprAsn(
       OperationSymbol.Minus,
-      this.visit(ctx.term())!,
+      this.visit(ctx.expression())!,
       this.fieldId,
       this.scope,
       this.language,

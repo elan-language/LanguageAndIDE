@@ -7155,8 +7155,8 @@ public class PythonParser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class NegateNumericContext extends ParserRuleContext {
 		public TerminalNode MINUS() { return getToken(PythonParser.MINUS, 0); }
-		public TermContext term() {
-			return getRuleContext(TermContext.class,0);
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
 		}
 		public NegateNumericContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -7173,7 +7173,7 @@ public class PythonParser extends Parser {
 			setState(1199);
 			match(MINUS);
 			setState(1200);
-			term(0);
+			expression(0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -7190,8 +7190,8 @@ public class PythonParser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class NegateLogicalContext extends ParserRuleContext {
 		public TerminalNode NOT() { return getToken(PythonParser.NOT, 0); }
-		public TermContext term() {
-			return getRuleContext(TermContext.class,0);
+		public ExpressionContext expression() {
+			return getRuleContext(ExpressionContext.class,0);
 		}
 		public NegateLogicalContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -7208,7 +7208,7 @@ public class PythonParser extends Parser {
 			setState(1202);
 			match(NOT);
 			setState(1203);
-			term(0);
+			expression(0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -8716,8 +8716,8 @@ public class PythonParser extends Parser {
 		"\u0001\u0000\u0000\u0000\u04ab\u04ae\u0003\u00c0`\u0000\u04ac\u04ae\u0003"+
 		"\u00c2a\u0000\u04ad\u04ab\u0001\u0000\u0000\u0000\u04ad\u04ac\u0001\u0000"+
 		"\u0000\u0000\u04ae\u00bf\u0001\u0000\u0000\u0000\u04af\u04b0\u0005U\u0000"+
-		"\u0000\u04b0\u04b1\u0003\u00b6[\u0000\u04b1\u00c1\u0001\u0000\u0000\u0000"+
-		"\u04b2\u04b3\u0005?\u0000\u0000\u04b3\u04b4\u0003\u00b6[\u0000\u04b4\u00c3"+
+		"\u0000\u04b0\u04b1\u0003\u0096K\u0000\u04b1\u00c1\u0001\u0000\u0000\u0000"+
+		"\u04b2\u04b3\u0005?\u0000\u0000\u04b3\u04b4\u0003\u0096K\u0000\u04b4\u00c3"+
 		"\u0001\u0000\u0000\u0000\u04b5\u04b6\u0005M\u0000\u0000\u04b6\u04b7\u0003"+
 		"t:\u0000\u04b7\u04b8\u0005N\u0000\u0000\u04b8\u00c5\u0001\u0000\u0000"+
 		"\u0000\u04b9\u04ba\u0005O\u0000\u0000\u04ba\u04bb\u0003t:\u0000\u04bb"+

@@ -242,14 +242,14 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
     `${this.visit(ctx._left!)}${this.visit(ctx.opOR())}${this.visit(ctx._right!)}`;
 
   override visitNegateNumeric = (ctx: NegateNumericContext) =>
-    `${this.visit(ctx.MINUS())}${this.visit(ctx.term())}`;
+    `${this.visit(ctx.MINUS())}${this.visit(ctx.expression())}`;
 
   override visitNegateLogical = (ctx: NegateLogicalContext) => {
     let not = ctx.NOT().getText();
     if (/^[A-Za-z]+$/.test(not)) {
       not = kw(`${not} `);
     }
-    return `${not}${this.visit(ctx.term())}`;
+    return `${not}${this.visit(ctx.expression())}`;
   };
 
   override visitBracketedExpression = (ctx: BracketedExpressionContext) =>
