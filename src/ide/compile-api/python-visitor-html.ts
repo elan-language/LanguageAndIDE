@@ -9,6 +9,7 @@ import {
   BracketedExpressionContext,
   ChainableTermContext,
   CommentTextContext,
+  ComparisonExpressionContext,
   DictionaryContext,
   EnumMemberDefContext,
   EnumMemberNameContext,
@@ -205,6 +206,24 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
 
   override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) => {
     const op = ctx.opPLUS() ? this.visit(ctx.opPLUS()!) : this.visit(ctx.opMINUS()!);
+    return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
+  };
+
+  override visitComparisonExpression = (ctx: ComparisonExpressionContext) => {
+    let op = "";
+    if (ctx.opEQUAL()) {
+        op = this.visit(ctx.opEQUAL()!)!;
+    } else  if (ctx.opNOT_EQUAL()) {
+        op = this.visit(ctx.opNOT_EQUAL()!)!;
+    } else  if (ctx.opGT()) {
+        op = this.visit(ctx.opGT()!)!;
+    } else  if (ctx.opLT()) {
+        op = this.visit(ctx.opLT()!)!;
+    } else  if (ctx.opGE()) {
+        op = this.visit(ctx.opGE()!)!;
+    } else  if (ctx.opLE()) {
+        op = this.visit(ctx.opLE()!)!;
+    }
     return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };
 

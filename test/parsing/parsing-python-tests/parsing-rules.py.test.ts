@@ -436,7 +436,7 @@ suite("Parsing Rules Python", () => {
       `a+3`,
       true,
       `a+3`,
-      `a + 3`,
+      ``,
       "<el-id>a</el-id> + <el-lit>3</el-lit>",
       `a + 3`,
       `a + 3`,

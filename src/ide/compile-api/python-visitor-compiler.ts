@@ -47,6 +47,7 @@ import {
   BinaryExpressionContext,
   BracketedExpressionContext,
   ChainableTermContext,
+  ComparisonExpressionContext,
   DictionaryContext,
   EnumMemberDefContext,
   EnumMemberNameContext,
@@ -361,6 +362,32 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       this.scope,
       this.language,
     );
+
+  override visitComparisonExpression = (ctx: ComparisonExpressionContext) => {
+    let op = "";
+    if (ctx.opEQUAL()) {
+        op = ctx.opEQUAL()!.getText();
+    } else  if (ctx.opNOT_EQUAL()) {
+        op = ctx.opNOT_EQUAL()!.getText();
+    } else  if (ctx.opGT()) {
+        op = ctx.opGT()!.getText();
+    } else  if (ctx.opLT()) {
+        op = ctx.opLT()!.getText();
+    } else  if (ctx.opGE()) {
+        op = ctx.opGE()!.getText();
+    } else  if (ctx.opLE()) {
+        op = ctx.opLE()!.getText();
+    }
+    return new BinaryExpressionAsn(
+      op,
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+  };
+
 
   override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
     new BinaryExpressionAsn(

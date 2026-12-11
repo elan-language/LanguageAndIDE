@@ -118,7 +118,7 @@ main()
 const global = new class {};
 async function main() {
   let score = 70;
-  score = score + (score === 70 ? 1 : 2);
+  score = (score === 70 ? score + 1 : 2);
   await _stdlib.printNoLine(score);
 }
 return [main, _tests];}`;
