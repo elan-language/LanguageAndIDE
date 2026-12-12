@@ -181,7 +181,7 @@ export class PythonVisitorSource extends PythonVisitor<string> {
     } else if (ctx.DIVIDE()) {
       op = ctx.DIVIDE()!.getText();
     } else {
-      op = ctx.MOD()!.getText();
+      op = ` ${ctx.MOD()!.getText()} `;
     }
     return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };

@@ -216,9 +216,9 @@ export class PythonParser extends antlr.Parser {
   public static readonly RULE_interpolatedStringText = 71;
   public static readonly RULE_interpolatedStringExpression = 72;
   public static readonly RULE_enumMemberUse = 73;
-  public static readonly RULE_index = 74;
-  public static readonly RULE_expression = 75;
-  public static readonly RULE_term = 76;
+  public static readonly RULE_expression = 74;
+  public static readonly RULE_term = 75;
+  public static readonly RULE_index = 76;
   public static readonly RULE_chainable = 77;
   public static readonly RULE_opPOWER = 78;
   public static readonly RULE_opMULT = 79;
@@ -593,9 +593,9 @@ export class PythonParser extends antlr.Parser {
     "interpolatedStringText",
     "interpolatedStringExpression",
     "enumMemberUse",
-    "index",
     "expression",
     "term",
+    "index",
     "chainable",
     "opPOWER",
     "opMULT",
@@ -4683,31 +4683,6 @@ export class PythonParser extends antlr.Parser {
     }
     return localContext;
   }
-  public index(): IndexContext {
-    let localContext = new IndexContext(this.context, this.state);
-    this.enterRule(localContext, 148, PythonParser.RULE_index);
-    try {
-      this.enterOuterAlt(localContext, 1);
-      {
-        this.state = 1056;
-        this.match(PythonParser.OPEN_SQ_BRACKET);
-        this.state = 1057;
-        this.expression(0);
-        this.state = 1058;
-        this.match(PythonParser.CLOSE_SQ_BRACKET);
-      }
-    } catch (re) {
-      if (re instanceof antlr.RecognitionException) {
-        this.errorHandler.reportError(this, re);
-        this.errorHandler.recover(this, re);
-      } else {
-        throw re;
-      }
-    } finally {
-      this.exitRule();
-    }
-    return localContext;
-  }
 
   public expression(): ExpressionContext;
   public expression(_p: number): ExpressionContext;
@@ -4720,14 +4695,14 @@ export class PythonParser extends antlr.Parser {
     let parentState = this.state;
     let localContext = new ExpressionContext(this.context, parentState);
     let previousContext = localContext;
-    let _startState = 150;
-    this.enterRecursionRule(localContext, 150, PythonParser.RULE_expression, _p);
+    let _startState = 148;
+    this.enterRecursionRule(localContext, 148, PythonParser.RULE_expression, _p);
     let _la: number;
     try {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1066;
+        this.state = 1062;
         this.errorHandler.sync(this);
         switch (this.tokenStream.LA(1)) {
           case PythonParser.TUPLE:
@@ -4758,7 +4733,7 @@ export class PythonParser extends antlr.Parser {
               this.context = localContext;
               previousContext = localContext;
 
-              this.state = 1061;
+              this.state = 1057;
               this.term(0);
             }
             break;
@@ -4767,9 +4742,9 @@ export class PythonParser extends antlr.Parser {
               localContext = new NegateNumericContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1062;
+              this.state = 1058;
               this.match(PythonParser.MINUS);
-              this.state = 1063;
+              this.state = 1059;
               this.expression(9);
             }
             break;
@@ -4778,9 +4753,9 @@ export class PythonParser extends antlr.Parser {
               localContext = new NegateLogicalContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1064;
+              this.state = 1060;
               this.match(PythonParser.NOT);
-              this.state = 1065;
+              this.state = 1061;
               this.expression(4);
             }
             break;
@@ -4788,7 +4763,7 @@ export class PythonParser extends antlr.Parser {
             throw new antlr.NoViableAltException(this);
         }
         this.context!.stop = this.tokenStream.LT(-1);
-        this.state = 1101;
+        this.state = 1097;
         this.errorHandler.sync(this);
         alternative = this.interpreter.adaptivePredict(this.tokenStream, 130, this.context);
         while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -4798,7 +4773,7 @@ export class PythonParser extends antlr.Parser {
             }
             previousContext = localContext;
             {
-              this.state = 1099;
+              this.state = 1095;
               this.errorHandler.sync(this);
               switch (this.interpreter.adaptivePredict(this.tokenStream, 129, this.context)) {
                 case 1:
@@ -4812,13 +4787,13 @@ export class PythonParser extends antlr.Parser {
                       _startState,
                       PythonParser.RULE_expression,
                     );
-                    this.state = 1068;
+                    this.state = 1064;
                     if (!this.precpred(this.context, 8)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 8)");
                     }
-                    this.state = 1069;
+                    this.state = 1065;
                     this.match(PythonParser.POWER);
-                    this.state = 1070;
+                    this.state = 1066;
                     (localContext as PowerExpressionContext)._right = this.expression(9);
                   }
                   break;
@@ -4833,11 +4808,11 @@ export class PythonParser extends antlr.Parser {
                       _startState,
                       PythonParser.RULE_expression,
                     );
-                    this.state = 1071;
+                    this.state = 1067;
                     if (!this.precpred(this.context, 7)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 7)");
                     }
-                    this.state = 1072;
+                    this.state = 1068;
                     _la = this.tokenStream.LA(1);
                     if (!(((_la - 68) & ~0x1f) === 0 && ((1 << (_la - 68)) & 786433) !== 0)) {
                       this.errorHandler.recoverInline(this);
@@ -4845,7 +4820,7 @@ export class PythonParser extends antlr.Parser {
                       this.errorHandler.reportMatch(this);
                       this.consume();
                     }
-                    this.state = 1073;
+                    this.state = 1069;
                     (localContext as MultDivModExpressionContext)._right = this.expression(8);
                   }
                   break;
@@ -4860,11 +4835,11 @@ export class PythonParser extends antlr.Parser {
                       _startState,
                       PythonParser.RULE_expression,
                     );
-                    this.state = 1074;
+                    this.state = 1070;
                     if (!this.precpred(this.context, 6)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 6)");
                     }
-                    this.state = 1075;
+                    this.state = 1071;
                     _la = this.tokenStream.LA(1);
                     if (!(_la === 84 || _la === 85)) {
                       this.errorHandler.recoverInline(this);
@@ -4872,7 +4847,7 @@ export class PythonParser extends antlr.Parser {
                       this.errorHandler.reportMatch(this);
                       this.consume();
                     }
-                    this.state = 1076;
+                    this.state = 1072;
                     (localContext as AddSubtractExpressionContext)._right = this.expression(7);
                   }
                   break;
@@ -4887,11 +4862,11 @@ export class PythonParser extends antlr.Parser {
                       _startState,
                       PythonParser.RULE_expression,
                     );
-                    this.state = 1077;
+                    this.state = 1073;
                     if (!this.precpred(this.context, 5)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 5)");
                     }
-                    this.state = 1078;
+                    this.state = 1074;
                     _la = this.tokenStream.LA(1);
                     if (!(((_la - 64) & ~0x1f) === 0 && ((1 << (_la - 64)) & 251658243) !== 0)) {
                       this.errorHandler.recoverInline(this);
@@ -4899,7 +4874,7 @@ export class PythonParser extends antlr.Parser {
                       this.errorHandler.reportMatch(this);
                       this.consume();
                     }
-                    this.state = 1079;
+                    this.state = 1075;
                     (localContext as ComparisonExpressionContext)._right = this.expression(6);
                   }
                   break;
@@ -4914,13 +4889,13 @@ export class PythonParser extends antlr.Parser {
                       _startState,
                       PythonParser.RULE_expression,
                     );
-                    this.state = 1080;
+                    this.state = 1076;
                     if (!this.precpred(this.context, 3)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 3)");
                     }
-                    this.state = 1081;
+                    this.state = 1077;
                     this.match(PythonParser.AND);
-                    this.state = 1082;
+                    this.state = 1078;
                     (localContext as AndExpressionContext)._right = this.expression(4);
                   }
                   break;
@@ -4935,13 +4910,13 @@ export class PythonParser extends antlr.Parser {
                       _startState,
                       PythonParser.RULE_expression,
                     );
-                    this.state = 1083;
+                    this.state = 1079;
                     if (!this.precpred(this.context, 2)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 2)");
                     }
-                    this.state = 1084;
+                    this.state = 1080;
                     this.match(PythonParser.OR);
-                    this.state = 1085;
+                    this.state = 1081;
                     (localContext as OrExpressionContext)._right = this.expression(3);
                   }
                   break;
@@ -4956,40 +4931,40 @@ export class PythonParser extends antlr.Parser {
                       _startState,
                       PythonParser.RULE_expression,
                     );
-                    this.state = 1086;
+                    this.state = 1082;
                     if (!this.precpred(this.context, 1)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 1)");
                     }
-                    this.state = 1087;
+                    this.state = 1083;
                     this.match(PythonParser.IF);
-                    this.state = 1088;
+                    this.state = 1084;
                     (localContext as IfExpressionContext)._condition = this.expression(0);
-                    this.state = 1093;
+                    this.state = 1089;
                     this.errorHandler.sync(this);
                     _la = this.tokenStream.LA(1);
                     while (_la === 2) {
                       {
                         {
-                          this.state = 1089;
+                          this.state = 1085;
                           this.match(PythonParser.ELIF);
-                          this.state = 1090;
+                          this.state = 1086;
                           (localContext as IfExpressionContext)._elifCondition = this.expression(0);
                         }
                       }
-                      this.state = 1095;
+                      this.state = 1091;
                       this.errorHandler.sync(this);
                       _la = this.tokenStream.LA(1);
                     }
-                    this.state = 1096;
+                    this.state = 1092;
                     this.match(PythonParser.ELSE);
-                    this.state = 1097;
+                    this.state = 1093;
                     (localContext as IfExpressionContext)._falseExpr = this.expression(2);
                   }
                   break;
               }
             }
           }
-          this.state = 1103;
+          this.state = 1099;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 130, this.context);
         }
@@ -5018,13 +4993,13 @@ export class PythonParser extends antlr.Parser {
     let parentState = this.state;
     let localContext = new TermContext(this.context, parentState);
     let previousContext = localContext;
-    let _startState = 152;
-    this.enterRecursionRule(localContext, 152, PythonParser.RULE_term, _p);
+    let _startState = 150;
+    this.enterRecursionRule(localContext, 150, PythonParser.RULE_term, _p);
     try {
       let alternative: number;
       this.enterOuterAlt(localContext, 1);
       {
-        this.state = 1117;
+        this.state = 1113;
         this.errorHandler.sync(this);
         switch (this.interpreter.adaptivePredict(this.tokenStream, 131, this.context)) {
           case 1:
@@ -5033,11 +5008,11 @@ export class PythonParser extends antlr.Parser {
               this.context = localContext;
               previousContext = localContext;
 
-              this.state = 1105;
+              this.state = 1101;
               this.match(PythonParser.OPEN_BRACKET);
-              this.state = 1106;
+              this.state = 1102;
               this.expression(0);
-              this.state = 1107;
+              this.state = 1103;
               this.match(PythonParser.CLOSE_BRACKET);
             }
             break;
@@ -5046,7 +5021,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new ListTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1109;
+              this.state = 1105;
               this.list();
             }
             break;
@@ -5055,7 +5030,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new DictionaryTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1110;
+              this.state = 1106;
               this.dictionary();
             }
             break;
@@ -5064,7 +5039,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new TupleTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1111;
+              this.state = 1107;
               this.tuple();
             }
             break;
@@ -5073,7 +5048,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new MethodCallTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1112;
+              this.state = 1108;
               this.methodCall();
             }
             break;
@@ -5082,7 +5057,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new NewInstanceExpressionContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1113;
+              this.state = 1109;
               this.newInstance();
             }
             break;
@@ -5091,7 +5066,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new IdentifierUseTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1114;
+              this.state = 1110;
               this.identifierUse();
             }
             break;
@@ -5100,7 +5075,7 @@ export class PythonParser extends antlr.Parser {
               localContext = new LitValueTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1115;
+              this.state = 1111;
               this.litValue();
             }
             break;
@@ -5109,13 +5084,13 @@ export class PythonParser extends antlr.Parser {
               localContext = new ThisInstanceContext(localContext);
               this.context = localContext;
               previousContext = localContext;
-              this.state = 1116;
+              this.state = 1112;
               this.match(PythonParser.THIS_INSTANCE);
             }
             break;
         }
         this.context!.stop = this.tokenStream.LT(-1);
-        this.state = 1126;
+        this.state = 1122;
         this.errorHandler.sync(this);
         alternative = this.interpreter.adaptivePredict(this.tokenStream, 133, this.context);
         while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -5125,7 +5100,7 @@ export class PythonParser extends antlr.Parser {
             }
             previousContext = localContext;
             {
-              this.state = 1124;
+              this.state = 1120;
               this.errorHandler.sync(this);
               switch (this.interpreter.adaptivePredict(this.tokenStream, 132, this.context)) {
                 case 1:
@@ -5134,11 +5109,11 @@ export class PythonParser extends antlr.Parser {
                       new TermContext(parentContext, parentState),
                     );
                     this.pushNewRecursionContext(localContext, _startState, PythonParser.RULE_term);
-                    this.state = 1119;
+                    this.state = 1115;
                     if (!this.precpred(this.context, 5)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 5)");
                     }
-                    this.state = 1120;
+                    this.state = 1116;
                     this.index();
                   }
                   break;
@@ -5148,20 +5123,20 @@ export class PythonParser extends antlr.Parser {
                       new TermContext(parentContext, parentState),
                     );
                     this.pushNewRecursionContext(localContext, _startState, PythonParser.RULE_term);
-                    this.state = 1121;
+                    this.state = 1117;
                     if (!this.precpred(this.context, 4)) {
                       throw this.createFailedPredicateException("this.precpred(this.context, 4)");
                     }
-                    this.state = 1122;
+                    this.state = 1118;
                     this.match(PythonParser.DOT);
-                    this.state = 1123;
+                    this.state = 1119;
                     this.chainable();
                   }
                   break;
               }
             }
           }
-          this.state = 1128;
+          this.state = 1124;
           this.errorHandler.sync(this);
           alternative = this.interpreter.adaptivePredict(this.tokenStream, 133, this.context);
         }
@@ -5175,6 +5150,31 @@ export class PythonParser extends antlr.Parser {
       }
     } finally {
       this.unrollRecursionContexts(parentContext);
+    }
+    return localContext;
+  }
+  public index(): IndexContext {
+    let localContext = new IndexContext(this.context, this.state);
+    this.enterRule(localContext, 152, PythonParser.RULE_index);
+    try {
+      this.enterOuterAlt(localContext, 1);
+      {
+        this.state = 1125;
+        this.match(PythonParser.OPEN_SQ_BRACKET);
+        this.state = 1126;
+        this.expression(0);
+        this.state = 1127;
+        this.match(PythonParser.CLOSE_SQ_BRACKET);
+      }
+    } catch (re) {
+      if (re instanceof antlr.RecognitionException) {
+        this.errorHandler.reportError(this, re);
+        this.errorHandler.recover(this, re);
+      } else {
+        throw re;
+      }
+    } finally {
+      this.exitRule();
     }
     return localContext;
   }
@@ -6008,9 +6008,9 @@ export class PythonParser extends antlr.Parser {
     switch (ruleIndex) {
       case 47:
         return this.assignable_sempred(localContext as AssignableContext, predIndex);
-      case 75:
+      case 74:
         return this.expression_sempred(localContext as ExpressionContext, predIndex);
-      case 76:
+      case 75:
         return this.term_sempred(localContext as TermContext, predIndex);
     }
     return true;
@@ -6137,12 +6137,12 @@ export class PythonParser extends antlr.Parser {
     1020, 8, 65, 1, 66, 1, 66, 1, 66, 3, 66, 1025, 8, 66, 1, 67, 1, 67, 1, 68, 1, 68, 1, 69, 1, 69,
     5, 69, 1033, 8, 69, 10, 69, 12, 69, 1036, 9, 69, 1, 69, 1, 69, 1, 70, 1, 70, 3, 70, 1042, 8, 70,
     1, 71, 4, 71, 1045, 8, 71, 11, 71, 12, 71, 1046, 1, 72, 1, 72, 1, 72, 1, 72, 1, 73, 1, 73, 1,
-    73, 1, 73, 1, 74, 1, 74, 1, 74, 1, 74, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 3, 75, 1067, 8,
-    75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75,
-    1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 5, 75, 1092, 8, 75, 10,
-    75, 12, 75, 1095, 9, 75, 1, 75, 1, 75, 1, 75, 5, 75, 1100, 8, 75, 10, 75, 12, 75, 1103, 9, 75,
-    1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 3,
-    76, 1118, 8, 76, 1, 76, 1, 76, 1, 76, 1, 76, 1, 76, 5, 76, 1125, 8, 76, 10, 76, 12, 76, 1128, 9,
+    73, 1, 73, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 3, 74, 1063, 8, 74, 1, 74, 1, 74, 1, 74, 1,
+    74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74,
+    1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 5, 74, 1088, 8, 74, 10, 74, 12, 74, 1091, 9, 74, 1,
+    74, 1, 74, 1, 74, 5, 74, 1096, 8, 74, 10, 74, 12, 74, 1099, 9, 74, 1, 75, 1, 75, 1, 75, 1, 75,
+    1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 1, 75, 3, 75, 1114, 8, 75, 1, 75, 1, 75,
+    1, 75, 1, 75, 1, 75, 5, 75, 1121, 8, 75, 10, 75, 12, 75, 1124, 9, 75, 1, 76, 1, 76, 1, 76, 1,
     76, 1, 77, 1, 77, 3, 77, 1132, 8, 77, 1, 78, 1, 78, 1, 79, 1, 79, 1, 80, 1, 80, 1, 81, 1, 81, 1,
     82, 1, 82, 1, 83, 1, 83, 1, 84, 1, 84, 1, 85, 1, 85, 1, 86, 1, 86, 1, 87, 1, 87, 1, 88, 1, 88,
     1, 89, 1, 89, 1, 90, 1, 90, 1, 91, 1, 91, 1, 92, 1, 92, 3, 92, 1164, 8, 92, 1, 93, 1, 93, 1, 93,
@@ -6154,7 +6154,7 @@ export class PythonParser extends antlr.Parser {
     102, 1, 102, 1, 102, 5, 102, 1229, 8, 102, 10, 102, 12, 102, 1232, 9, 102, 1, 102, 1, 102, 1,
     102, 1, 102, 1, 102, 1, 103, 1, 103, 1, 103, 1, 103, 1, 103, 4, 103, 1244, 8, 103, 11, 103, 12,
     103, 1245, 1, 103, 1, 103, 1, 104, 1, 104, 1, 104, 1, 104, 1, 104, 1, 105, 1, 105, 1, 105, 0, 3,
-    94, 150, 152, 106, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38,
+    94, 148, 150, 106, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38,
     40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86,
     88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126,
     128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164,
@@ -6177,7 +6177,7 @@ export class PythonParser extends antlr.Parser {
     122, 1003, 1, 0, 0, 0, 124, 1005, 1, 0, 0, 0, 126, 1007, 1, 0, 0, 0, 128, 1015, 1, 0, 0, 0, 130,
     1019, 1, 0, 0, 0, 132, 1024, 1, 0, 0, 0, 134, 1026, 1, 0, 0, 0, 136, 1028, 1, 0, 0, 0, 138,
     1030, 1, 0, 0, 0, 140, 1041, 1, 0, 0, 0, 142, 1044, 1, 0, 0, 0, 144, 1048, 1, 0, 0, 0, 146,
-    1052, 1, 0, 0, 0, 148, 1056, 1, 0, 0, 0, 150, 1066, 1, 0, 0, 0, 152, 1117, 1, 0, 0, 0, 154,
+    1052, 1, 0, 0, 0, 148, 1062, 1, 0, 0, 0, 150, 1113, 1, 0, 0, 0, 152, 1125, 1, 0, 0, 0, 154,
     1131, 1, 0, 0, 0, 156, 1133, 1, 0, 0, 0, 158, 1135, 1, 0, 0, 0, 160, 1137, 1, 0, 0, 0, 162,
     1139, 1, 0, 0, 0, 164, 1141, 1, 0, 0, 0, 166, 1143, 1, 0, 0, 0, 168, 1145, 1, 0, 0, 0, 170,
     1147, 1, 0, 0, 0, 172, 1149, 1, 0, 0, 0, 174, 1151, 1, 0, 0, 0, 176, 1153, 1, 0, 0, 0, 178,
@@ -6277,12 +6277,12 @@ export class PythonParser extends antlr.Parser {
     0, 0, 0, 517, 509, 1, 0, 0, 0, 517, 510, 1, 0, 0, 0, 517, 511, 1, 0, 0, 0, 517, 512, 1, 0, 0, 0,
     517, 513, 1, 0, 0, 0, 517, 514, 1, 0, 0, 0, 517, 515, 1, 0, 0, 0, 517, 516, 1, 0, 0, 0, 518, 39,
     1, 0, 0, 0, 519, 521, 5, 108, 0, 0, 520, 519, 1, 0, 0, 0, 520, 521, 1, 0, 0, 0, 521, 522, 1, 0,
-    0, 0, 522, 523, 3, 90, 45, 0, 523, 524, 5, 74, 0, 0, 524, 525, 3, 150, 75, 0, 525, 526, 5, 125,
+    0, 0, 522, 523, 3, 90, 45, 0, 523, 524, 5, 74, 0, 0, 524, 525, 3, 148, 74, 0, 525, 526, 5, 125,
     0, 0, 526, 527, 5, 94, 0, 0, 527, 41, 1, 0, 0, 0, 528, 530, 5, 108, 0, 0, 529, 528, 1, 0, 0, 0,
     529, 530, 1, 0, 0, 0, 530, 531, 1, 0, 0, 0, 531, 532, 3, 94, 47, 0, 532, 533, 5, 74, 0, 0, 533,
-    534, 3, 150, 75, 0, 534, 535, 5, 124, 0, 0, 535, 536, 5, 94, 0, 0, 536, 43, 1, 0, 0, 0, 537,
+    534, 3, 148, 74, 0, 534, 535, 5, 124, 0, 0, 535, 536, 5, 94, 0, 0, 536, 43, 1, 0, 0, 0, 537,
     539, 5, 109, 0, 0, 538, 537, 1, 0, 0, 0, 538, 539, 1, 0, 0, 0, 539, 540, 1, 0, 0, 0, 540, 541,
-    5, 5, 0, 0, 541, 542, 3, 150, 75, 0, 542, 544, 5, 83, 0, 0, 543, 545, 3, 32, 16, 0, 544, 543, 1,
+    5, 5, 0, 0, 541, 542, 3, 148, 74, 0, 542, 544, 5, 83, 0, 0, 543, 545, 3, 32, 16, 0, 544, 543, 1,
     0, 0, 0, 544, 545, 1, 0, 0, 0, 545, 546, 1, 0, 0, 0, 546, 547, 5, 94, 0, 0, 547, 551, 3, 46, 23,
     0, 548, 550, 3, 48, 24, 0, 549, 548, 1, 0, 0, 0, 550, 553, 1, 0, 0, 0, 551, 549, 1, 0, 0, 0,
     551, 552, 1, 0, 0, 0, 552, 555, 1, 0, 0, 0, 553, 551, 1, 0, 0, 0, 554, 556, 3, 50, 25, 0, 555,
@@ -6291,7 +6291,7 @@ export class PythonParser extends antlr.Parser {
     0, 0, 562, 45, 1, 0, 0, 0, 563, 565, 3, 38, 19, 0, 564, 563, 1, 0, 0, 0, 565, 568, 1, 0, 0, 0,
     566, 564, 1, 0, 0, 0, 566, 567, 1, 0, 0, 0, 567, 47, 1, 0, 0, 0, 568, 566, 1, 0, 0, 0, 569, 571,
     5, 109, 0, 0, 570, 569, 1, 0, 0, 0, 570, 571, 1, 0, 0, 0, 571, 572, 1, 0, 0, 0, 572, 573, 5, 2,
-    0, 0, 573, 574, 3, 150, 75, 0, 574, 576, 5, 83, 0, 0, 575, 577, 3, 32, 16, 0, 576, 575, 1, 0, 0,
+    0, 0, 573, 574, 3, 148, 74, 0, 574, 576, 5, 83, 0, 0, 575, 577, 3, 32, 16, 0, 576, 575, 1, 0, 0,
     0, 576, 577, 1, 0, 0, 0, 577, 578, 1, 0, 0, 0, 578, 582, 5, 94, 0, 0, 579, 581, 3, 38, 19, 0,
     580, 579, 1, 0, 0, 0, 581, 584, 1, 0, 0, 0, 582, 580, 1, 0, 0, 0, 582, 583, 1, 0, 0, 0, 583,
     586, 1, 0, 0, 0, 584, 582, 1, 0, 0, 0, 585, 587, 5, 110, 0, 0, 586, 585, 1, 0, 0, 0, 586, 587,
@@ -6301,20 +6301,20 @@ export class PythonParser extends antlr.Parser {
     599, 3, 38, 19, 0, 598, 597, 1, 0, 0, 0, 599, 602, 1, 0, 0, 0, 600, 598, 1, 0, 0, 0, 600, 601,
     1, 0, 0, 0, 601, 604, 1, 0, 0, 0, 602, 600, 1, 0, 0, 0, 603, 605, 5, 110, 0, 0, 604, 603, 1, 0,
     0, 0, 604, 605, 1, 0, 0, 0, 605, 51, 1, 0, 0, 0, 606, 608, 5, 109, 0, 0, 607, 606, 1, 0, 0, 0,
-    607, 608, 1, 0, 0, 0, 608, 609, 1, 0, 0, 0, 609, 610, 5, 11, 0, 0, 610, 611, 3, 150, 75, 0, 611,
+    607, 608, 1, 0, 0, 0, 608, 609, 1, 0, 0, 0, 609, 610, 5, 11, 0, 0, 610, 611, 3, 148, 74, 0, 611,
     613, 5, 83, 0, 0, 612, 614, 3, 32, 16, 0, 613, 612, 1, 0, 0, 0, 613, 614, 1, 0, 0, 0, 614, 615,
     1, 0, 0, 0, 615, 619, 5, 94, 0, 0, 616, 618, 3, 38, 19, 0, 617, 616, 1, 0, 0, 0, 618, 621, 1, 0,
     0, 0, 619, 617, 1, 0, 0, 0, 619, 620, 1, 0, 0, 0, 620, 622, 1, 0, 0, 0, 621, 619, 1, 0, 0, 0,
     622, 624, 5, 118, 0, 0, 623, 625, 5, 110, 0, 0, 624, 623, 1, 0, 0, 0, 624, 625, 1, 0, 0, 0, 625,
     626, 1, 0, 0, 0, 626, 627, 5, 94, 0, 0, 627, 53, 1, 0, 0, 0, 628, 630, 5, 109, 0, 0, 629, 628,
     1, 0, 0, 0, 629, 630, 1, 0, 0, 0, 630, 631, 1, 0, 0, 0, 631, 632, 5, 4, 0, 0, 632, 633, 3, 90,
-    45, 0, 633, 634, 5, 6, 0, 0, 634, 635, 3, 150, 75, 0, 635, 637, 5, 83, 0, 0, 636, 638, 3, 32,
+    45, 0, 633, 634, 5, 6, 0, 0, 634, 635, 3, 148, 74, 0, 635, 637, 5, 83, 0, 0, 636, 638, 3, 32,
     16, 0, 637, 636, 1, 0, 0, 0, 637, 638, 1, 0, 0, 0, 638, 639, 1, 0, 0, 0, 639, 643, 5, 94, 0, 0,
     640, 642, 3, 38, 19, 0, 641, 640, 1, 0, 0, 0, 642, 645, 1, 0, 0, 0, 643, 641, 1, 0, 0, 0, 643,
     644, 1, 0, 0, 0, 644, 646, 1, 0, 0, 0, 645, 643, 1, 0, 0, 0, 646, 648, 5, 119, 0, 0, 647, 649,
     5, 110, 0, 0, 648, 647, 1, 0, 0, 0, 648, 649, 1, 0, 0, 0, 649, 650, 1, 0, 0, 0, 650, 651, 5, 94,
     0, 0, 651, 55, 1, 0, 0, 0, 652, 654, 5, 108, 0, 0, 653, 652, 1, 0, 0, 0, 653, 654, 1, 0, 0, 0,
-    654, 655, 1, 0, 0, 0, 655, 657, 3, 150, 75, 0, 656, 658, 3, 32, 16, 0, 657, 656, 1, 0, 0, 0,
+    654, 655, 1, 0, 0, 0, 655, 657, 3, 148, 74, 0, 656, 658, 3, 32, 16, 0, 657, 656, 1, 0, 0, 0,
     657, 658, 1, 0, 0, 0, 658, 659, 1, 0, 0, 0, 659, 660, 5, 94, 0, 0, 660, 57, 1, 0, 0, 0, 661,
     663, 5, 109, 0, 0, 662, 661, 1, 0, 0, 0, 662, 663, 1, 0, 0, 0, 663, 664, 1, 0, 0, 0, 664, 665,
     5, 10, 0, 0, 665, 667, 5, 83, 0, 0, 666, 668, 3, 32, 16, 0, 667, 666, 1, 0, 0, 0, 667, 668, 1,
@@ -6339,7 +6339,7 @@ export class PythonParser extends antlr.Parser {
     0, 732, 733, 5, 40, 0, 0, 733, 734, 5, 79, 0, 0, 734, 735, 3, 124, 62, 0, 735, 736, 5, 82, 0, 0,
     736, 737, 3, 126, 63, 0, 737, 739, 5, 80, 0, 0, 738, 740, 3, 32, 16, 0, 739, 738, 1, 0, 0, 0,
     739, 740, 1, 0, 0, 0, 740, 741, 1, 0, 0, 0, 741, 742, 5, 94, 0, 0, 742, 69, 1, 0, 0, 0, 743,
-    744, 5, 9, 0, 0, 744, 746, 3, 150, 75, 0, 745, 747, 3, 32, 16, 0, 746, 745, 1, 0, 0, 0, 746,
+    744, 5, 9, 0, 0, 744, 746, 3, 148, 74, 0, 745, 747, 3, 32, 16, 0, 746, 745, 1, 0, 0, 0, 746,
     747, 1, 0, 0, 0, 747, 748, 1, 0, 0, 0, 748, 749, 5, 94, 0, 0, 749, 71, 1, 0, 0, 0, 750, 752, 3,
     74, 37, 0, 751, 750, 1, 0, 0, 0, 752, 753, 1, 0, 0, 0, 753, 751, 1, 0, 0, 0, 753, 754, 1, 0, 0,
     0, 754, 73, 1, 0, 0, 0, 755, 761, 3, 78, 39, 0, 756, 761, 3, 80, 40, 0, 757, 761, 3, 82, 41, 0,
@@ -6387,7 +6387,7 @@ export class PythonParser extends antlr.Parser {
     905, 906, 7, 0, 0, 0, 906, 89, 1, 0, 0, 0, 907, 908, 3, 88, 44, 0, 908, 91, 1, 0, 0, 0, 909,
     910, 3, 88, 44, 0, 910, 93, 1, 0, 0, 0, 911, 912, 6, 47, -1, 0, 912, 917, 3, 92, 46, 0, 913,
     914, 5, 73, 0, 0, 914, 915, 5, 81, 0, 0, 915, 917, 3, 92, 46, 0, 916, 911, 1, 0, 0, 0, 916, 913,
-    1, 0, 0, 0, 917, 922, 1, 0, 0, 0, 918, 919, 10, 1, 0, 0, 919, 921, 3, 148, 74, 0, 920, 918, 1,
+    1, 0, 0, 0, 917, 922, 1, 0, 0, 0, 918, 919, 10, 1, 0, 0, 919, 921, 3, 152, 76, 0, 920, 918, 1,
     0, 0, 0, 921, 924, 1, 0, 0, 0, 922, 920, 1, 0, 0, 0, 922, 923, 1, 0, 0, 0, 923, 95, 1, 0, 0, 0,
     924, 922, 1, 0, 0, 0, 925, 926, 3, 88, 44, 0, 926, 97, 1, 0, 0, 0, 927, 928, 5, 96, 0, 0, 928,
     99, 1, 0, 0, 0, 929, 930, 5, 99, 0, 0, 930, 101, 1, 0, 0, 0, 931, 939, 5, 52, 0, 0, 932, 939, 5,
@@ -6398,7 +6398,7 @@ export class PythonParser extends antlr.Parser {
     945, 3, 136, 68, 0, 944, 940, 1, 0, 0, 0, 944, 941, 1, 0, 0, 0, 944, 942, 1, 0, 0, 0, 944, 943,
     1, 0, 0, 0, 945, 105, 1, 0, 0, 0, 946, 951, 3, 108, 54, 0, 947, 948, 5, 82, 0, 0, 948, 950, 3,
     108, 54, 0, 949, 947, 1, 0, 0, 0, 950, 953, 1, 0, 0, 0, 951, 949, 1, 0, 0, 0, 951, 952, 1, 0, 0,
-    0, 952, 107, 1, 0, 0, 0, 953, 951, 1, 0, 0, 0, 954, 957, 3, 208, 104, 0, 955, 957, 3, 150, 75,
+    0, 952, 107, 1, 0, 0, 0, 953, 951, 1, 0, 0, 0, 954, 957, 3, 208, 104, 0, 955, 957, 3, 148, 74,
     0, 956, 954, 1, 0, 0, 0, 956, 955, 1, 0, 0, 0, 957, 109, 1, 0, 0, 0, 958, 963, 3, 200, 100, 0,
     959, 960, 5, 82, 0, 0, 960, 962, 3, 200, 100, 0, 961, 959, 1, 0, 0, 0, 962, 965, 1, 0, 0, 0,
     963, 961, 1, 0, 0, 0, 963, 964, 1, 0, 0, 0, 964, 111, 1, 0, 0, 0, 965, 963, 1, 0, 0, 0, 966,
@@ -6406,14 +6406,14 @@ export class PythonParser extends antlr.Parser {
     972, 3, 110, 55, 0, 971, 969, 1, 0, 0, 0, 971, 972, 1, 0, 0, 0, 972, 113, 1, 0, 0, 0, 973, 978,
     3, 90, 45, 0, 974, 975, 5, 82, 0, 0, 975, 977, 3, 90, 45, 0, 976, 974, 1, 0, 0, 0, 977, 980, 1,
     0, 0, 0, 978, 976, 1, 0, 0, 0, 978, 979, 1, 0, 0, 0, 979, 115, 1, 0, 0, 0, 980, 978, 1, 0, 0, 0,
-    981, 986, 3, 150, 75, 0, 982, 983, 5, 82, 0, 0, 983, 985, 3, 150, 75, 0, 984, 982, 1, 0, 0, 0,
+    981, 986, 3, 148, 74, 0, 982, 983, 5, 82, 0, 0, 983, 985, 3, 148, 74, 0, 984, 982, 1, 0, 0, 0,
     985, 988, 1, 0, 0, 0, 986, 984, 1, 0, 0, 0, 986, 987, 1, 0, 0, 0, 987, 117, 1, 0, 0, 0, 988,
     986, 1, 0, 0, 0, 989, 991, 5, 108, 0, 0, 990, 989, 1, 0, 0, 0, 990, 991, 1, 0, 0, 0, 991, 992,
     1, 0, 0, 0, 992, 993, 3, 120, 60, 0, 993, 994, 5, 74, 0, 0, 994, 995, 3, 132, 66, 0, 995, 996,
     5, 94, 0, 0, 996, 119, 1, 0, 0, 0, 997, 998, 7, 1, 0, 0, 998, 121, 1, 0, 0, 0, 999, 1004, 3,
     206, 103, 0, 1000, 1004, 3, 102, 51, 0, 1001, 1004, 3, 202, 101, 0, 1002, 1004, 3, 204, 102, 0,
     1003, 999, 1, 0, 0, 0, 1003, 1000, 1, 0, 0, 0, 1003, 1001, 1, 0, 0, 0, 1003, 1002, 1, 0, 0, 0,
-    1004, 123, 1, 0, 0, 0, 1005, 1006, 3, 150, 75, 0, 1006, 125, 1, 0, 0, 0, 1007, 1008, 3, 150, 75,
+    1004, 123, 1, 0, 0, 0, 1005, 1006, 3, 148, 74, 0, 1006, 125, 1, 0, 0, 0, 1007, 1008, 3, 148, 74,
     0, 1008, 127, 1, 0, 0, 0, 1009, 1016, 3, 130, 65, 0, 1010, 1016, 3, 132, 66, 0, 1011, 1016, 3,
     134, 67, 0, 1012, 1016, 3, 136, 68, 0, 1013, 1016, 3, 138, 69, 0, 1014, 1016, 3, 146, 73, 0,
     1015, 1009, 1, 0, 0, 0, 1015, 1010, 1, 0, 0, 0, 1015, 1011, 1, 0, 0, 0, 1015, 1012, 1, 0, 0, 0,
@@ -6427,76 +6427,76 @@ export class PythonParser extends antlr.Parser {
     1038, 5, 92, 0, 0, 1038, 139, 1, 0, 0, 0, 1039, 1042, 3, 142, 71, 0, 1040, 1042, 3, 144, 72, 0,
     1041, 1039, 1, 0, 0, 0, 1041, 1040, 1, 0, 0, 0, 1042, 141, 1, 0, 0, 0, 1043, 1045, 5, 129, 0, 0,
     1044, 1043, 1, 0, 0, 0, 1045, 1046, 1, 0, 0, 0, 1046, 1044, 1, 0, 0, 0, 1046, 1047, 1, 0, 0, 0,
-    1047, 143, 1, 0, 0, 0, 1048, 1049, 5, 75, 0, 0, 1049, 1050, 3, 150, 75, 0, 1050, 1051, 5, 76, 0,
+    1047, 143, 1, 0, 0, 0, 1048, 1049, 5, 75, 0, 0, 1049, 1050, 3, 148, 74, 0, 1050, 1051, 5, 76, 0,
     0, 1051, 145, 1, 0, 0, 0, 1052, 1053, 3, 102, 51, 0, 1053, 1054, 5, 81, 0, 0, 1054, 1055, 3,
-    120, 60, 0, 1055, 147, 1, 0, 0, 0, 1056, 1057, 5, 77, 0, 0, 1057, 1058, 3, 150, 75, 0, 1058,
-    1059, 5, 78, 0, 0, 1059, 149, 1, 0, 0, 0, 1060, 1061, 6, 75, -1, 0, 1061, 1067, 3, 152, 76, 0,
-    1062, 1063, 5, 85, 0, 0, 1063, 1067, 3, 150, 75, 9, 1064, 1065, 5, 63, 0, 0, 1065, 1067, 3, 150,
-    75, 4, 1066, 1060, 1, 0, 0, 0, 1066, 1062, 1, 0, 0, 0, 1066, 1064, 1, 0, 0, 0, 1067, 1101, 1, 0,
-    0, 0, 1068, 1069, 10, 8, 0, 0, 1069, 1070, 5, 70, 0, 0, 1070, 1100, 3, 150, 75, 9, 1071, 1072,
-    10, 7, 0, 0, 1072, 1073, 7, 2, 0, 0, 1073, 1100, 3, 150, 75, 8, 1074, 1075, 10, 6, 0, 0, 1075,
-    1076, 7, 3, 0, 0, 1076, 1100, 3, 150, 75, 7, 1077, 1078, 10, 5, 0, 0, 1078, 1079, 7, 4, 0, 0,
-    1079, 1100, 3, 150, 75, 6, 1080, 1081, 10, 3, 0, 0, 1081, 1082, 5, 61, 0, 0, 1082, 1100, 3, 150,
-    75, 4, 1083, 1084, 10, 2, 0, 0, 1084, 1085, 5, 62, 0, 0, 1085, 1100, 3, 150, 75, 3, 1086, 1087,
-    10, 1, 0, 0, 1087, 1088, 5, 5, 0, 0, 1088, 1093, 3, 150, 75, 0, 1089, 1090, 5, 2, 0, 0, 1090,
-    1092, 3, 150, 75, 0, 1091, 1089, 1, 0, 0, 0, 1092, 1095, 1, 0, 0, 0, 1093, 1091, 1, 0, 0, 0,
-    1093, 1094, 1, 0, 0, 0, 1094, 1096, 1, 0, 0, 0, 1095, 1093, 1, 0, 0, 0, 1096, 1097, 5, 3, 0, 0,
-    1097, 1098, 3, 150, 75, 2, 1098, 1100, 1, 0, 0, 0, 1099, 1068, 1, 0, 0, 0, 1099, 1071, 1, 0, 0,
-    0, 1099, 1074, 1, 0, 0, 0, 1099, 1077, 1, 0, 0, 0, 1099, 1080, 1, 0, 0, 0, 1099, 1083, 1, 0, 0,
-    0, 1099, 1086, 1, 0, 0, 0, 1100, 1103, 1, 0, 0, 0, 1101, 1099, 1, 0, 0, 0, 1101, 1102, 1, 0, 0,
-    0, 1102, 151, 1, 0, 0, 0, 1103, 1101, 1, 0, 0, 0, 1104, 1105, 6, 76, -1, 0, 1105, 1106, 5, 79,
-    0, 0, 1106, 1107, 3, 150, 75, 0, 1107, 1108, 5, 80, 0, 0, 1108, 1118, 1, 0, 0, 0, 1109, 1118, 3,
-    186, 93, 0, 1110, 1118, 3, 190, 95, 0, 1111, 1118, 3, 188, 94, 0, 1112, 1118, 3, 196, 98, 0,
-    1113, 1118, 3, 198, 99, 0, 1114, 1118, 3, 92, 46, 0, 1115, 1118, 3, 128, 64, 0, 1116, 1118, 5,
-    73, 0, 0, 1117, 1104, 1, 0, 0, 0, 1117, 1109, 1, 0, 0, 0, 1117, 1110, 1, 0, 0, 0, 1117, 1111, 1,
-    0, 0, 0, 1117, 1112, 1, 0, 0, 0, 1117, 1113, 1, 0, 0, 0, 1117, 1114, 1, 0, 0, 0, 1117, 1115, 1,
-    0, 0, 0, 1117, 1116, 1, 0, 0, 0, 1118, 1126, 1, 0, 0, 0, 1119, 1120, 10, 5, 0, 0, 1120, 1125, 3,
-    148, 74, 0, 1121, 1122, 10, 4, 0, 0, 1122, 1123, 5, 81, 0, 0, 1123, 1125, 3, 154, 77, 0, 1124,
-    1119, 1, 0, 0, 0, 1124, 1121, 1, 0, 0, 0, 1125, 1128, 1, 0, 0, 0, 1126, 1124, 1, 0, 0, 0, 1126,
-    1127, 1, 0, 0, 0, 1127, 153, 1, 0, 0, 0, 1128, 1126, 1, 0, 0, 0, 1129, 1132, 3, 92, 46, 0, 1130,
-    1132, 3, 196, 98, 0, 1131, 1129, 1, 0, 0, 0, 1131, 1130, 1, 0, 0, 0, 1132, 155, 1, 0, 0, 0,
-    1133, 1134, 5, 70, 0, 0, 1134, 157, 1, 0, 0, 0, 1135, 1136, 5, 86, 0, 0, 1136, 159, 1, 0, 0, 0,
-    1137, 1138, 5, 68, 0, 0, 1138, 161, 1, 0, 0, 0, 1139, 1140, 5, 87, 0, 0, 1140, 163, 1, 0, 0, 0,
-    1141, 1142, 5, 84, 0, 0, 1142, 165, 1, 0, 0, 0, 1143, 1144, 5, 85, 0, 0, 1144, 167, 1, 0, 0, 0,
-    1145, 1146, 5, 64, 0, 0, 1146, 169, 1, 0, 0, 0, 1147, 1148, 5, 65, 0, 0, 1148, 171, 1, 0, 0, 0,
-    1149, 1150, 5, 89, 0, 0, 1150, 173, 1, 0, 0, 0, 1151, 1152, 5, 88, 0, 0, 1152, 175, 1, 0, 0, 0,
-    1153, 1154, 5, 91, 0, 0, 1154, 177, 1, 0, 0, 0, 1155, 1156, 5, 90, 0, 0, 1156, 179, 1, 0, 0, 0,
-    1157, 1158, 5, 61, 0, 0, 1158, 181, 1, 0, 0, 0, 1159, 1160, 5, 62, 0, 0, 1160, 183, 1, 0, 0, 0,
-    1161, 1164, 5, 66, 0, 0, 1162, 1164, 5, 67, 0, 0, 1163, 1161, 1, 0, 0, 0, 1163, 1162, 1, 0, 0,
-    0, 1164, 185, 1, 0, 0, 0, 1165, 1166, 5, 77, 0, 0, 1166, 1167, 3, 116, 58, 0, 1167, 1168, 5, 78,
-    0, 0, 1168, 187, 1, 0, 0, 0, 1169, 1170, 5, 79, 0, 0, 1170, 1171, 3, 116, 58, 0, 1171, 1172, 5,
-    80, 0, 0, 1172, 189, 1, 0, 0, 0, 1173, 1174, 5, 75, 0, 0, 1174, 1175, 3, 192, 96, 0, 1175, 1176,
-    5, 76, 0, 0, 1176, 191, 1, 0, 0, 0, 1177, 1182, 3, 194, 97, 0, 1178, 1179, 5, 82, 0, 0, 1179,
-    1181, 3, 194, 97, 0, 1180, 1178, 1, 0, 0, 0, 1181, 1184, 1, 0, 0, 0, 1182, 1180, 1, 0, 0, 0,
-    1182, 1183, 1, 0, 0, 0, 1183, 193, 1, 0, 0, 0, 1184, 1182, 1, 0, 0, 0, 1185, 1186, 3, 150, 75,
-    0, 1186, 1187, 5, 83, 0, 0, 1187, 1188, 3, 150, 75, 0, 1188, 195, 1, 0, 0, 0, 1189, 1190, 3, 96,
-    48, 0, 1190, 1192, 5, 79, 0, 0, 1191, 1193, 3, 106, 53, 0, 1192, 1191, 1, 0, 0, 0, 1192, 1193,
-    1, 0, 0, 0, 1193, 1194, 1, 0, 0, 0, 1194, 1195, 5, 80, 0, 0, 1195, 197, 1, 0, 0, 0, 1196, 1197,
-    3, 122, 61, 0, 1197, 1199, 5, 79, 0, 0, 1198, 1200, 3, 106, 53, 0, 1199, 1198, 1, 0, 0, 0, 1199,
-    1200, 1, 0, 0, 0, 1200, 1201, 1, 0, 0, 0, 1201, 1202, 5, 80, 0, 0, 1202, 199, 1, 0, 0, 0, 1203,
-    1206, 3, 90, 45, 0, 1204, 1206, 5, 73, 0, 0, 1205, 1203, 1, 0, 0, 0, 1205, 1204, 1, 0, 0, 0,
-    1206, 1207, 1, 0, 0, 0, 1207, 1208, 5, 83, 0, 0, 1208, 1209, 3, 122, 61, 0, 1209, 201, 1, 0, 0,
-    0, 1210, 1211, 3, 102, 51, 0, 1211, 1212, 5, 77, 0, 0, 1212, 1217, 3, 122, 61, 0, 1213, 1214, 5,
-    82, 0, 0, 1214, 1216, 3, 122, 61, 0, 1215, 1213, 1, 0, 0, 0, 1216, 1219, 1, 0, 0, 0, 1217, 1215,
-    1, 0, 0, 0, 1217, 1218, 1, 0, 0, 0, 1218, 1220, 1, 0, 0, 0, 1219, 1217, 1, 0, 0, 0, 1220, 1221,
-    5, 78, 0, 0, 1221, 203, 1, 0, 0, 0, 1222, 1223, 5, 58, 0, 0, 1223, 1224, 5, 77, 0, 0, 1224,
-    1225, 5, 77, 0, 0, 1225, 1230, 3, 122, 61, 0, 1226, 1227, 5, 82, 0, 0, 1227, 1229, 3, 122, 61,
-    0, 1228, 1226, 1, 0, 0, 0, 1229, 1232, 1, 0, 0, 0, 1230, 1228, 1, 0, 0, 0, 1230, 1231, 1, 0, 0,
-    0, 1231, 1233, 1, 0, 0, 0, 1232, 1230, 1, 0, 0, 0, 1233, 1234, 5, 78, 0, 0, 1234, 1235, 5, 82,
-    0, 0, 1235, 1236, 3, 122, 61, 0, 1236, 1237, 5, 78, 0, 0, 1237, 205, 1, 0, 0, 0, 1238, 1239, 5,
-    51, 0, 0, 1239, 1240, 5, 77, 0, 0, 1240, 1243, 3, 122, 61, 0, 1241, 1242, 5, 82, 0, 0, 1242,
+    120, 60, 0, 1055, 147, 1, 0, 0, 0, 1056, 1057, 6, 74, -1, 0, 1057, 1063, 3, 150, 75, 0, 1058,
+    1059, 5, 85, 0, 0, 1059, 1063, 3, 148, 74, 9, 1060, 1061, 5, 63, 0, 0, 1061, 1063, 3, 148, 74,
+    4, 1062, 1056, 1, 0, 0, 0, 1062, 1058, 1, 0, 0, 0, 1062, 1060, 1, 0, 0, 0, 1063, 1097, 1, 0, 0,
+    0, 1064, 1065, 10, 8, 0, 0, 1065, 1066, 5, 70, 0, 0, 1066, 1096, 3, 148, 74, 9, 1067, 1068, 10,
+    7, 0, 0, 1068, 1069, 7, 2, 0, 0, 1069, 1096, 3, 148, 74, 8, 1070, 1071, 10, 6, 0, 0, 1071, 1072,
+    7, 3, 0, 0, 1072, 1096, 3, 148, 74, 7, 1073, 1074, 10, 5, 0, 0, 1074, 1075, 7, 4, 0, 0, 1075,
+    1096, 3, 148, 74, 6, 1076, 1077, 10, 3, 0, 0, 1077, 1078, 5, 61, 0, 0, 1078, 1096, 3, 148, 74,
+    4, 1079, 1080, 10, 2, 0, 0, 1080, 1081, 5, 62, 0, 0, 1081, 1096, 3, 148, 74, 3, 1082, 1083, 10,
+    1, 0, 0, 1083, 1084, 5, 5, 0, 0, 1084, 1089, 3, 148, 74, 0, 1085, 1086, 5, 2, 0, 0, 1086, 1088,
+    3, 148, 74, 0, 1087, 1085, 1, 0, 0, 0, 1088, 1091, 1, 0, 0, 0, 1089, 1087, 1, 0, 0, 0, 1089,
+    1090, 1, 0, 0, 0, 1090, 1092, 1, 0, 0, 0, 1091, 1089, 1, 0, 0, 0, 1092, 1093, 5, 3, 0, 0, 1093,
+    1094, 3, 148, 74, 2, 1094, 1096, 1, 0, 0, 0, 1095, 1064, 1, 0, 0, 0, 1095, 1067, 1, 0, 0, 0,
+    1095, 1070, 1, 0, 0, 0, 1095, 1073, 1, 0, 0, 0, 1095, 1076, 1, 0, 0, 0, 1095, 1079, 1, 0, 0, 0,
+    1095, 1082, 1, 0, 0, 0, 1096, 1099, 1, 0, 0, 0, 1097, 1095, 1, 0, 0, 0, 1097, 1098, 1, 0, 0, 0,
+    1098, 149, 1, 0, 0, 0, 1099, 1097, 1, 0, 0, 0, 1100, 1101, 6, 75, -1, 0, 1101, 1102, 5, 79, 0,
+    0, 1102, 1103, 3, 148, 74, 0, 1103, 1104, 5, 80, 0, 0, 1104, 1114, 1, 0, 0, 0, 1105, 1114, 3,
+    186, 93, 0, 1106, 1114, 3, 190, 95, 0, 1107, 1114, 3, 188, 94, 0, 1108, 1114, 3, 196, 98, 0,
+    1109, 1114, 3, 198, 99, 0, 1110, 1114, 3, 92, 46, 0, 1111, 1114, 3, 128, 64, 0, 1112, 1114, 5,
+    73, 0, 0, 1113, 1100, 1, 0, 0, 0, 1113, 1105, 1, 0, 0, 0, 1113, 1106, 1, 0, 0, 0, 1113, 1107, 1,
+    0, 0, 0, 1113, 1108, 1, 0, 0, 0, 1113, 1109, 1, 0, 0, 0, 1113, 1110, 1, 0, 0, 0, 1113, 1111, 1,
+    0, 0, 0, 1113, 1112, 1, 0, 0, 0, 1114, 1122, 1, 0, 0, 0, 1115, 1116, 10, 5, 0, 0, 1116, 1121, 3,
+    152, 76, 0, 1117, 1118, 10, 4, 0, 0, 1118, 1119, 5, 81, 0, 0, 1119, 1121, 3, 154, 77, 0, 1120,
+    1115, 1, 0, 0, 0, 1120, 1117, 1, 0, 0, 0, 1121, 1124, 1, 0, 0, 0, 1122, 1120, 1, 0, 0, 0, 1122,
+    1123, 1, 0, 0, 0, 1123, 151, 1, 0, 0, 0, 1124, 1122, 1, 0, 0, 0, 1125, 1126, 5, 77, 0, 0, 1126,
+    1127, 3, 148, 74, 0, 1127, 1128, 5, 78, 0, 0, 1128, 153, 1, 0, 0, 0, 1129, 1132, 3, 92, 46, 0,
+    1130, 1132, 3, 196, 98, 0, 1131, 1129, 1, 0, 0, 0, 1131, 1130, 1, 0, 0, 0, 1132, 155, 1, 0, 0,
+    0, 1133, 1134, 5, 70, 0, 0, 1134, 157, 1, 0, 0, 0, 1135, 1136, 5, 86, 0, 0, 1136, 159, 1, 0, 0,
+    0, 1137, 1138, 5, 68, 0, 0, 1138, 161, 1, 0, 0, 0, 1139, 1140, 5, 87, 0, 0, 1140, 163, 1, 0, 0,
+    0, 1141, 1142, 5, 84, 0, 0, 1142, 165, 1, 0, 0, 0, 1143, 1144, 5, 85, 0, 0, 1144, 167, 1, 0, 0,
+    0, 1145, 1146, 5, 64, 0, 0, 1146, 169, 1, 0, 0, 0, 1147, 1148, 5, 65, 0, 0, 1148, 171, 1, 0, 0,
+    0, 1149, 1150, 5, 89, 0, 0, 1150, 173, 1, 0, 0, 0, 1151, 1152, 5, 88, 0, 0, 1152, 175, 1, 0, 0,
+    0, 1153, 1154, 5, 91, 0, 0, 1154, 177, 1, 0, 0, 0, 1155, 1156, 5, 90, 0, 0, 1156, 179, 1, 0, 0,
+    0, 1157, 1158, 5, 61, 0, 0, 1158, 181, 1, 0, 0, 0, 1159, 1160, 5, 62, 0, 0, 1160, 183, 1, 0, 0,
+    0, 1161, 1164, 5, 66, 0, 0, 1162, 1164, 5, 67, 0, 0, 1163, 1161, 1, 0, 0, 0, 1163, 1162, 1, 0,
+    0, 0, 1164, 185, 1, 0, 0, 0, 1165, 1166, 5, 77, 0, 0, 1166, 1167, 3, 116, 58, 0, 1167, 1168, 5,
+    78, 0, 0, 1168, 187, 1, 0, 0, 0, 1169, 1170, 5, 79, 0, 0, 1170, 1171, 3, 116, 58, 0, 1171, 1172,
+    5, 80, 0, 0, 1172, 189, 1, 0, 0, 0, 1173, 1174, 5, 75, 0, 0, 1174, 1175, 3, 192, 96, 0, 1175,
+    1176, 5, 76, 0, 0, 1176, 191, 1, 0, 0, 0, 1177, 1182, 3, 194, 97, 0, 1178, 1179, 5, 82, 0, 0,
+    1179, 1181, 3, 194, 97, 0, 1180, 1178, 1, 0, 0, 0, 1181, 1184, 1, 0, 0, 0, 1182, 1180, 1, 0, 0,
+    0, 1182, 1183, 1, 0, 0, 0, 1183, 193, 1, 0, 0, 0, 1184, 1182, 1, 0, 0, 0, 1185, 1186, 3, 148,
+    74, 0, 1186, 1187, 5, 83, 0, 0, 1187, 1188, 3, 148, 74, 0, 1188, 195, 1, 0, 0, 0, 1189, 1190, 3,
+    96, 48, 0, 1190, 1192, 5, 79, 0, 0, 1191, 1193, 3, 106, 53, 0, 1192, 1191, 1, 0, 0, 0, 1192,
+    1193, 1, 0, 0, 0, 1193, 1194, 1, 0, 0, 0, 1194, 1195, 5, 80, 0, 0, 1195, 197, 1, 0, 0, 0, 1196,
+    1197, 3, 122, 61, 0, 1197, 1199, 5, 79, 0, 0, 1198, 1200, 3, 106, 53, 0, 1199, 1198, 1, 0, 0, 0,
+    1199, 1200, 1, 0, 0, 0, 1200, 1201, 1, 0, 0, 0, 1201, 1202, 5, 80, 0, 0, 1202, 199, 1, 0, 0, 0,
+    1203, 1206, 3, 90, 45, 0, 1204, 1206, 5, 73, 0, 0, 1205, 1203, 1, 0, 0, 0, 1205, 1204, 1, 0, 0,
+    0, 1206, 1207, 1, 0, 0, 0, 1207, 1208, 5, 83, 0, 0, 1208, 1209, 3, 122, 61, 0, 1209, 201, 1, 0,
+    0, 0, 1210, 1211, 3, 102, 51, 0, 1211, 1212, 5, 77, 0, 0, 1212, 1217, 3, 122, 61, 0, 1213, 1214,
+    5, 82, 0, 0, 1214, 1216, 3, 122, 61, 0, 1215, 1213, 1, 0, 0, 0, 1216, 1219, 1, 0, 0, 0, 1217,
+    1215, 1, 0, 0, 0, 1217, 1218, 1, 0, 0, 0, 1218, 1220, 1, 0, 0, 0, 1219, 1217, 1, 0, 0, 0, 1220,
+    1221, 5, 78, 0, 0, 1221, 203, 1, 0, 0, 0, 1222, 1223, 5, 58, 0, 0, 1223, 1224, 5, 77, 0, 0,
+    1224, 1225, 5, 77, 0, 0, 1225, 1230, 3, 122, 61, 0, 1226, 1227, 5, 82, 0, 0, 1227, 1229, 3, 122,
+    61, 0, 1228, 1226, 1, 0, 0, 0, 1229, 1232, 1, 0, 0, 0, 1230, 1228, 1, 0, 0, 0, 1230, 1231, 1, 0,
+    0, 0, 1231, 1233, 1, 0, 0, 0, 1232, 1230, 1, 0, 0, 0, 1233, 1234, 5, 78, 0, 0, 1234, 1235, 5,
+    82, 0, 0, 1235, 1236, 3, 122, 61, 0, 1236, 1237, 5, 78, 0, 0, 1237, 205, 1, 0, 0, 0, 1238, 1239,
+    5, 51, 0, 0, 1239, 1240, 5, 77, 0, 0, 1240, 1243, 3, 122, 61, 0, 1241, 1242, 5, 82, 0, 0, 1242,
     1244, 3, 122, 61, 0, 1243, 1241, 1, 0, 0, 0, 1244, 1245, 1, 0, 0, 0, 1245, 1243, 1, 0, 0, 0,
     1245, 1246, 1, 0, 0, 0, 1246, 1247, 1, 0, 0, 0, 1247, 1248, 5, 78, 0, 0, 1248, 207, 1, 0, 0, 0,
-    1249, 1250, 5, 7, 0, 0, 1250, 1251, 3, 114, 57, 0, 1251, 1252, 5, 83, 0, 0, 1252, 1253, 3, 150,
-    75, 0, 1253, 209, 1, 0, 0, 0, 1254, 1255, 7, 5, 0, 0, 1255, 211, 1, 0, 0, 0, 143, 215, 219, 224,
+    1249, 1250, 5, 7, 0, 0, 1250, 1251, 3, 114, 57, 0, 1251, 1252, 5, 83, 0, 0, 1252, 1253, 3, 148,
+    74, 0, 1253, 209, 1, 0, 0, 0, 1254, 1255, 7, 5, 0, 0, 1255, 211, 1, 0, 0, 0, 143, 215, 219, 224,
     232, 243, 246, 259, 264, 273, 279, 286, 292, 298, 303, 323, 329, 334, 341, 344, 350, 357, 363,
     368, 373, 379, 384, 393, 399, 404, 409, 417, 421, 428, 433, 441, 444, 451, 457, 463, 468, 478,
     481, 491, 506, 517, 520, 529, 538, 544, 551, 555, 559, 566, 570, 576, 582, 586, 589, 594, 600,
     604, 607, 613, 619, 624, 629, 637, 643, 648, 653, 657, 662, 667, 674, 678, 685, 689, 697, 703,
     707, 710, 718, 725, 728, 739, 746, 753, 760, 763, 774, 777, 783, 790, 797, 800, 803, 808, 819,
     825, 831, 836, 847, 853, 858, 863, 878, 883, 896, 901, 916, 922, 938, 944, 951, 956, 963, 971,
-    978, 986, 990, 1003, 1015, 1019, 1024, 1034, 1041, 1046, 1066, 1093, 1099, 1101, 1117, 1124,
-    1126, 1131, 1163, 1182, 1192, 1199, 1205, 1217, 1230, 1245,
+    978, 986, 990, 1003, 1015, 1019, 1024, 1034, 1041, 1046, 1062, 1089, 1095, 1097, 1113, 1120,
+    1122, 1131, 1163, 1182, 1192, 1199, 1205, 1217, 1230, 1245,
   ];
 
   private static __ATN: antlr.ATN;
@@ -10393,41 +10393,6 @@ export class EnumMemberUseContext extends antlr.ParserRuleContext {
   }
 }
 
-export class IndexContext extends antlr.ParserRuleContext {
-  public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
-    super(parent, invokingState);
-  }
-  public OPEN_SQ_BRACKET(): antlr.TerminalNode {
-    return this.getToken(PythonParser.OPEN_SQ_BRACKET, 0)!;
-  }
-  public expression(): ExpressionContext {
-    return this.getRuleContext(0, ExpressionContext)!;
-  }
-  public CLOSE_SQ_BRACKET(): antlr.TerminalNode {
-    return this.getToken(PythonParser.CLOSE_SQ_BRACKET, 0)!;
-  }
-  public override get ruleIndex(): number {
-    return PythonParser.RULE_index;
-  }
-  public override enterRule(listener: PythonListener): void {
-    if (listener.enterIndex) {
-      listener.enterIndex(this);
-    }
-  }
-  public override exitRule(listener: PythonListener): void {
-    if (listener.exitIndex) {
-      listener.exitIndex(this);
-    }
-  }
-  public override accept<Result>(visitor: PythonVisitor<Result>): Result | null {
-    if (visitor.visitIndex) {
-      return visitor.visitIndex(this);
-    } else {
-      return visitor.visitChildren(this);
-    }
-  }
-}
-
 export class ExpressionContext extends antlr.ParserRuleContext {
   public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
     super(parent, invokingState);
@@ -11128,6 +11093,41 @@ export class ListTermContext extends TermContext {
   public override accept<Result>(visitor: PythonVisitor<Result>): Result | null {
     if (visitor.visitListTerm) {
       return visitor.visitListTerm(this);
+    } else {
+      return visitor.visitChildren(this);
+    }
+  }
+}
+
+export class IndexContext extends antlr.ParserRuleContext {
+  public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
+    super(parent, invokingState);
+  }
+  public OPEN_SQ_BRACKET(): antlr.TerminalNode {
+    return this.getToken(PythonParser.OPEN_SQ_BRACKET, 0)!;
+  }
+  public expression(): ExpressionContext {
+    return this.getRuleContext(0, ExpressionContext)!;
+  }
+  public CLOSE_SQ_BRACKET(): antlr.TerminalNode {
+    return this.getToken(PythonParser.CLOSE_SQ_BRACKET, 0)!;
+  }
+  public override get ruleIndex(): number {
+    return PythonParser.RULE_index;
+  }
+  public override enterRule(listener: PythonListener): void {
+    if (listener.enterIndex) {
+      listener.enterIndex(this);
+    }
+  }
+  public override exitRule(listener: PythonListener): void {
+    if (listener.exitIndex) {
+      listener.exitIndex(this);
+    }
+  }
+  public override accept<Result>(visitor: PythonVisitor<Result>): Result | null {
+    if (visitor.visitIndex) {
+      return visitor.visitIndex(this);
     } else {
       return visitor.visitChildren(this);
     }

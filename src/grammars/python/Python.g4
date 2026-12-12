@@ -296,8 +296,6 @@ interpolatedStringText: Grapheme+;
 interpolatedStringExpression: OPEN_BRACE expression CLOSE_BRACE;
 enumMemberUse: typeName DOT enumMemberName;
 
-index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
-
 expression:
      term             # termExpression
     | MINUS expression     # negateNumeric
@@ -327,6 +325,7 @@ term:
     | THIS_INSTANCE       # thisInstance
 ;
 
+index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 chainable: identifierUse | methodCall;
 
 opPOWER: POWER;

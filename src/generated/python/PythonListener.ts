@@ -87,7 +87,6 @@ import { SegmentContext } from "./PythonParser.js";
 import { InterpolatedStringTextContext } from "./PythonParser.js";
 import { InterpolatedStringExpressionContext } from "./PythonParser.js";
 import { EnumMemberUseContext } from "./PythonParser.js";
-import { IndexContext } from "./PythonParser.js";
 import { OrExpressionContext } from "./PythonParser.js";
 import { PowerExpressionContext } from "./PythonParser.js";
 import { AndExpressionContext } from "./PythonParser.js";
@@ -109,6 +108,7 @@ import { ChainableTermContext } from "./PythonParser.js";
 import { TupleTermContext } from "./PythonParser.js";
 import { NewInstanceExpressionContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
+import { IndexContext } from "./PythonParser.js";
 import { ChainableContext } from "./PythonParser.js";
 import { OpPOWERContext } from "./PythonParser.js";
 import { OpMULTContext } from "./PythonParser.js";
@@ -1026,16 +1026,6 @@ export class PythonListener implements ParseTreeListener {
    */
   exitEnumMemberUse?: (ctx: EnumMemberUseContext) => void;
   /**
-   * Enter a parse tree produced by `PythonParser.index`.
-   * @param ctx the parse tree
-   */
-  enterIndex?: (ctx: IndexContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.index`.
-   * @param ctx the parse tree
-   */
-  exitIndex?: (ctx: IndexContext) => void;
-  /**
    * Enter a parse tree produced by the `orExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
@@ -1287,6 +1277,16 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitListTerm?: (ctx: ListTermContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.index`.
+   * @param ctx the parse tree
+   */
+  enterIndex?: (ctx: IndexContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.index`.
+   * @param ctx the parse tree
+   */
+  exitIndex?: (ctx: IndexContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.chainable`.
    * @param ctx the parse tree
