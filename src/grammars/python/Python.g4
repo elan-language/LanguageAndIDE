@@ -301,13 +301,13 @@ index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 expression:
      term             # termExpression
     | MINUS expression     # negateNumeric
-    | left = expression opPOWER right = expression # powerExpression
-    | left = expression (opMULT | opDIVIDE | opMOD) right = expression # multDivModExpression
-    | left = expression (opPLUS | opMINUS) right = expression # addSubtractExpression
-    | left = expression (opEQUAL | opNOT_EQUAL | opGT | opLT | opGE | opLE) right = expression # comparisonExpression
+    | left = expression POWER right = expression # powerExpression
+    | left = expression (MULT | DIVIDE | MOD) right = expression # multDivModExpression
+    | left = expression (PLUS | MINUS) right = expression # addSubtractExpression
+    | left = expression (EQUAL | NOT_EQUAL | GT | LT | GE | LE) right = expression # comparisonExpression
     | NOT expression # negateLogical
-    | left = expression opAND right = expression # andExpression
-    | left = expression opOR right = expression # orExpression
+    | left = expression AND right = expression # andExpression
+    | left = expression OR right = expression # orExpression
     | trueExpr = expression IF condition = expression (
         ELIF elifCondition = expression
     )* ELSE falseExpr = expression # ifExpression

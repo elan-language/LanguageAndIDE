@@ -172,58 +172,53 @@ export class PythonVisitorSource extends PythonVisitor<string> {
     this.language.mapOperationSymbol(OperationSymbol.Power);
 
   override visitPowerExpression = (ctx: PowerExpressionContext) =>
-    `${this.visit(ctx._left!)}${this.visit(ctx.opPOWER())}${this.visit(ctx._right!)}`;
+    `${this.visit(ctx._left!)}**${this.visit(ctx._right!)}`;
 
   override visitMultDivModExpression = (ctx: MultDivModExpressionContext) => {
     let op = "";
-    if (ctx.opMULT()) {
-      op = this.visit(ctx.opMULT()!)!;
-    } else if (ctx.opDIVIDE()) {
-      op = this.visit(ctx.opDIVIDE()!)!;
+    if (ctx.MULT()) {
+      op = ctx.MULT()!.getText();
+    } else if (ctx.DIVIDE()) {
+      op = ctx.DIVIDE()!.getText();
     } else {
-      op = this.visit(ctx.opMOD()!)!;
+      op = ctx.MOD()!.getText();
     }
     return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };
 
   override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) => {
-    const op = ctx.opPLUS() ? this.visit(ctx.opPLUS()!) : this.visit(ctx.opMINUS()!);
-    return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
+    const op = ctx.PLUS() ? ctx.PLUS()!.getText() : ctx.MINUS()!.getText();
+    return `${this.visit(ctx._left!)} ${op} ${this.visit(ctx._right!)}`;
   };
 
   override visitComparisonExpression = (ctx: ComparisonExpressionContext) => {
     let op = "";
-    if (ctx.opEQUAL()) {
-      op = this.visit(ctx.opEQUAL()!)!;
-    } else if (ctx.opNOT_EQUAL()) {
-      op = this.visit(ctx.opNOT_EQUAL()!)!;
-    } else if (ctx.opGT()) {
-      op = this.visit(ctx.opGT()!)!;
-    } else if (ctx.opLT()) {
-      op = this.visit(ctx.opLT()!)!;
-    } else if (ctx.opGE()) {
-      op = this.visit(ctx.opGE()!)!;
+    if (ctx.EQUAL()) {
+      op = ctx.EQUAL()!.getText();
+    } else if (ctx.NOT_EQUAL()) {
+      op = ctx.NOT_EQUAL()!.getText();
+    } else if (ctx.GT()) {
+      op = ctx.GT()!.getText();
+    } else if (ctx.LT()) {
+      op = ctx.LT()!.getText();
+    } else if (ctx.GE()) {
+      op = ctx.GE()!.getText();
     } else {
-      op = this.visit(ctx.opLE()!)!;
+      op = ctx.LE()!.getText();
     }
-    return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
+    return `${this.visit(ctx._left!)} ${op} ${this.visit(ctx._right!)}`;
   };
 
   override visitAndExpression = (ctx: AndExpressionContext) =>
-    `${this.visit(ctx._left!)}${this.visit(ctx.opAND())}${this.visit(ctx._right!)}`;
+    `${this.visit(ctx._left!)} and ${this.visit(ctx._right!)}`;
 
   override visitOrExpression = (ctx: OrExpressionContext) =>
-    `${this.visit(ctx._left!)}${this.visit(ctx.opOR())}${this.visit(ctx._right!)}`;
+    `${this.visit(ctx._left!)} or ${this.visit(ctx._right!)}`;
 
-  override visitNegateNumeric = (ctx: NegateNumericContext) =>
-    `${this.visit(ctx.MINUS())}${this.visit(ctx.expression())}`;
+  override visitNegateNumeric = (ctx: NegateNumericContext) => `-${this.visit(ctx.expression())}`;
 
   override visitNegateLogical = (ctx: NegateLogicalContext) => {
-    let not = ctx.NOT().getText();
-    if (/^[A-Za-z]+$/.test(not)) {
-      not = `${not} `;
-    }
-    return `${not}${this.visit(ctx.expression())}`;
+    return `not ${this.visit(ctx.expression())}`;
   };
 
   override visitBracketedExpression = (ctx: BracketedExpressionContext) =>
