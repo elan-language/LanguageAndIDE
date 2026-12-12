@@ -45,7 +45,7 @@ import {
   AddSubtractExpressionContext,
   AndExpressionContext,
   ArgListContext,
-  BracketedExpressionContext,
+  BracketedExpressionTermContext,
   ChainableTermContext,
   ComparisonExpressionContext,
   DictionaryContext,
@@ -75,8 +75,8 @@ import {
   MethodCallContext,
   MethodNameContext,
   MultDivModExpressionContext,
-  NegateLogicalContext,
-  NegateNumericContext,
+  NegateLogicalExpressionContext,
+  NegateNumericExpressionContext,
   NewInstanceContext,
   OrExpressionContext,
   ParamDefContext,
@@ -85,7 +85,7 @@ import {
   SimpleAssignableContext,
   TestNameContext,
   ThisAssignableContext,
-  ThisInstanceContext,
+  ThisInstanceTermContext,
   TupleContext,
   TypeFuncContext,
   TypeGenericContext,
@@ -263,7 +263,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
 
   // expression
 
-  override visitNewInstanceExpression = (ctx: ExpressionContext) => {
+  override visitNewInstanceTerm = (ctx: ExpressionContext) => {
     this.precedingNode = EmptyAsn.Instance;
     return this.visitChildren(ctx)!;
   };
@@ -295,7 +295,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     );
 
   // unary expression
-  override visitNegateLogical = (ctx: NegateLogicalContext) =>
+  override visitNegateLogicalExpression = (ctx: NegateLogicalExpressionContext) =>
     new UnaryExprAsn(
       OperationSymbol.Not,
       this.visit(ctx.expression())!,
@@ -304,7 +304,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       this.language,
     );
 
-  override visitNegateNumeric = (ctx: NegateNumericContext) =>
+  override visitNegateNumericExpression = (ctx: NegateNumericExpressionContext) =>
     new UnaryExprAsn(
       OperationSymbol.Minus,
       this.visit(ctx.expression())!,
@@ -323,10 +323,10 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     return this.visit(ctx.chainable()!)!;
   };
 
-  override visitThisInstance = (_ctx: ThisInstanceContext) =>
+  override visitThisInstanceTerm = (_ctx: ThisInstanceTermContext) =>
     new ThisInstanceAsn(this.fieldId, this.scope);
 
-  override visitBracketedExpression = (ctx: BracketedExpressionContext) =>
+  override visitBracketedExpressionTerm = (ctx: BracketedExpressionTermContext) =>
     new BracketedExpressionAsn(this.visit(ctx.expression())!, this.fieldId);
 
   override visitPowerExpression = (ctx: PowerExpressionContext) =>

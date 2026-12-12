@@ -63,12 +63,13 @@ import { ListTypeNameContext } from "./PythonParser.js";
 import { DictTypeNameContext } from "./PythonParser.js";
 import { UdtTypeNameContext } from "./PythonParser.js";
 import { ConstantValueContext } from "./PythonParser.js";
-import { ArgListContext } from "./PythonParser.js";
-import { ArgumentContext } from "./PythonParser.js";
 import { ParamListContext } from "./PythonParser.js";
 import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
+import { ArgListContext } from "./PythonParser.js";
+import { ArgumentContext } from "./PythonParser.js";
+import { LambdaContext } from "./PythonParser.js";
 import { EnumMemberDefContext } from "./PythonParser.js";
 import { EnumMemberNameContext } from "./PythonParser.js";
 import { TypeContext } from "./PythonParser.js";
@@ -90,26 +91,24 @@ import { EnumMemberUseContext } from "./PythonParser.js";
 import { OrExpressionContext } from "./PythonParser.js";
 import { PowerExpressionContext } from "./PythonParser.js";
 import { AndExpressionContext } from "./PythonParser.js";
-import { NegateLogicalContext } from "./PythonParser.js";
 import { AddSubtractExpressionContext } from "./PythonParser.js";
 import { ComparisonExpressionContext } from "./PythonParser.js";
-import { NegateNumericContext } from "./PythonParser.js";
+import { NegateNumericExpressionContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
+import { NegateLogicalExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
 import { MultDivModExpressionContext } from "./PythonParser.js";
 import { MethodCallTermContext } from "./PythonParser.js";
 import { IdentifierUseTermContext } from "./PythonParser.js";
 import { IndexedTermContext } from "./PythonParser.js";
+import { NewInstanceTermContext } from "./PythonParser.js";
 import { LitValueTermContext } from "./PythonParser.js";
 import { DictionaryTermContext } from "./PythonParser.js";
-import { ThisInstanceContext } from "./PythonParser.js";
-import { BracketedExpressionContext } from "./PythonParser.js";
+import { BracketedExpressionTermContext } from "./PythonParser.js";
 import { ChainableTermContext } from "./PythonParser.js";
 import { TupleTermContext } from "./PythonParser.js";
-import { NewInstanceExpressionContext } from "./PythonParser.js";
+import { ThisInstanceTermContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
-import { IndexContext } from "./PythonParser.js";
-import { ChainableContext } from "./PythonParser.js";
 import { ListContext } from "./PythonParser.js";
 import { TupleContext } from "./PythonParser.js";
 import { DictionaryContext } from "./PythonParser.js";
@@ -117,11 +116,12 @@ import { KvpListContext } from "./PythonParser.js";
 import { KvpContext } from "./PythonParser.js";
 import { MethodCallContext } from "./PythonParser.js";
 import { NewInstanceContext } from "./PythonParser.js";
+import { IndexContext } from "./PythonParser.js";
+import { ChainableContext } from "./PythonParser.js";
 import { ParamDefContext } from "./PythonParser.js";
 import { TypeGenericContext } from "./PythonParser.js";
 import { TypeFuncContext } from "./PythonParser.js";
 import { TypeTupleContext } from "./PythonParser.js";
-import { LambdaContext } from "./PythonParser.js";
 import { KeyWordsContext } from "./PythonParser.js";
 
 /**
@@ -760,26 +760,6 @@ export class PythonListener implements ParseTreeListener {
    */
   exitConstantValue?: (ctx: ConstantValueContext) => void;
   /**
-   * Enter a parse tree produced by `PythonParser.argList`.
-   * @param ctx the parse tree
-   */
-  enterArgList?: (ctx: ArgListContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.argList`.
-   * @param ctx the parse tree
-   */
-  exitArgList?: (ctx: ArgListContext) => void;
-  /**
-   * Enter a parse tree produced by `PythonParser.argument`.
-   * @param ctx the parse tree
-   */
-  enterArgument?: (ctx: ArgumentContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.argument`.
-   * @param ctx the parse tree
-   */
-  exitArgument?: (ctx: ArgumentContext) => void;
-  /**
    * Enter a parse tree produced by `PythonParser.paramList`.
    * @param ctx the parse tree
    */
@@ -819,6 +799,36 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitExpressionList?: (ctx: ExpressionListContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.argList`.
+   * @param ctx the parse tree
+   */
+  enterArgList?: (ctx: ArgListContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.argList`.
+   * @param ctx the parse tree
+   */
+  exitArgList?: (ctx: ArgListContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.argument`.
+   * @param ctx the parse tree
+   */
+  enterArgument?: (ctx: ArgumentContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.argument`.
+   * @param ctx the parse tree
+   */
+  exitArgument?: (ctx: ArgumentContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.lambda`.
+   * @param ctx the parse tree
+   */
+  enterLambda?: (ctx: LambdaContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.lambda`.
+   * @param ctx the parse tree
+   */
+  exitLambda?: (ctx: LambdaContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.enumMemberDef`.
    * @param ctx the parse tree
@@ -1046,18 +1056,6 @@ export class PythonListener implements ParseTreeListener {
    */
   exitAndExpression?: (ctx: AndExpressionContext) => void;
   /**
-   * Enter a parse tree produced by the `negateLogical`
-   * labeled alternative in `PythonParser.expression`.
-   * @param ctx the parse tree
-   */
-  enterNegateLogical?: (ctx: NegateLogicalContext) => void;
-  /**
-   * Exit a parse tree produced by the `negateLogical`
-   * labeled alternative in `PythonParser.expression`.
-   * @param ctx the parse tree
-   */
-  exitNegateLogical?: (ctx: NegateLogicalContext) => void;
-  /**
    * Enter a parse tree produced by the `addSubtractExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
@@ -1082,17 +1080,17 @@ export class PythonListener implements ParseTreeListener {
    */
   exitComparisonExpression?: (ctx: ComparisonExpressionContext) => void;
   /**
-   * Enter a parse tree produced by the `negateNumeric`
+   * Enter a parse tree produced by the `negateNumericExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
    */
-  enterNegateNumeric?: (ctx: NegateNumericContext) => void;
+  enterNegateNumericExpression?: (ctx: NegateNumericExpressionContext) => void;
   /**
-   * Exit a parse tree produced by the `negateNumeric`
+   * Exit a parse tree produced by the `negateNumericExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
    */
-  exitNegateNumeric?: (ctx: NegateNumericContext) => void;
+  exitNegateNumericExpression?: (ctx: NegateNumericExpressionContext) => void;
   /**
    * Enter a parse tree produced by the `ifExpression`
    * labeled alternative in `PythonParser.expression`.
@@ -1105,6 +1103,18 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitIfExpression?: (ctx: IfExpressionContext) => void;
+  /**
+   * Enter a parse tree produced by the `negateLogicalExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   */
+  enterNegateLogicalExpression?: (ctx: NegateLogicalExpressionContext) => void;
+  /**
+   * Exit a parse tree produced by the `negateLogicalExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   */
+  exitNegateLogicalExpression?: (ctx: NegateLogicalExpressionContext) => void;
   /**
    * Enter a parse tree produced by the `termExpression`
    * labeled alternative in `PythonParser.expression`.
@@ -1166,6 +1176,18 @@ export class PythonListener implements ParseTreeListener {
    */
   exitIndexedTerm?: (ctx: IndexedTermContext) => void;
   /**
+   * Enter a parse tree produced by the `newInstanceTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   */
+  enterNewInstanceTerm?: (ctx: NewInstanceTermContext) => void;
+  /**
+   * Exit a parse tree produced by the `newInstanceTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   */
+  exitNewInstanceTerm?: (ctx: NewInstanceTermContext) => void;
+  /**
    * Enter a parse tree produced by the `litValueTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
@@ -1190,29 +1212,17 @@ export class PythonListener implements ParseTreeListener {
    */
   exitDictionaryTerm?: (ctx: DictionaryTermContext) => void;
   /**
-   * Enter a parse tree produced by the `thisInstance`
+   * Enter a parse tree produced by the `bracketedExpressionTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    */
-  enterThisInstance?: (ctx: ThisInstanceContext) => void;
+  enterBracketedExpressionTerm?: (ctx: BracketedExpressionTermContext) => void;
   /**
-   * Exit a parse tree produced by the `thisInstance`
+   * Exit a parse tree produced by the `bracketedExpressionTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    */
-  exitThisInstance?: (ctx: ThisInstanceContext) => void;
-  /**
-   * Enter a parse tree produced by the `bracketedExpression`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   */
-  enterBracketedExpression?: (ctx: BracketedExpressionContext) => void;
-  /**
-   * Exit a parse tree produced by the `bracketedExpression`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   */
-  exitBracketedExpression?: (ctx: BracketedExpressionContext) => void;
+  exitBracketedExpressionTerm?: (ctx: BracketedExpressionTermContext) => void;
   /**
    * Enter a parse tree produced by the `chainableTerm`
    * labeled alternative in `PythonParser.term`.
@@ -1238,17 +1248,17 @@ export class PythonListener implements ParseTreeListener {
    */
   exitTupleTerm?: (ctx: TupleTermContext) => void;
   /**
-   * Enter a parse tree produced by the `newInstanceExpression`
+   * Enter a parse tree produced by the `thisInstanceTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    */
-  enterNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => void;
+  enterThisInstanceTerm?: (ctx: ThisInstanceTermContext) => void;
   /**
-   * Exit a parse tree produced by the `newInstanceExpression`
+   * Exit a parse tree produced by the `thisInstanceTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    */
-  exitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => void;
+  exitThisInstanceTerm?: (ctx: ThisInstanceTermContext) => void;
   /**
    * Enter a parse tree produced by the `listTerm`
    * labeled alternative in `PythonParser.term`.
@@ -1261,26 +1271,6 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitListTerm?: (ctx: ListTermContext) => void;
-  /**
-   * Enter a parse tree produced by `PythonParser.index`.
-   * @param ctx the parse tree
-   */
-  enterIndex?: (ctx: IndexContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.index`.
-   * @param ctx the parse tree
-   */
-  exitIndex?: (ctx: IndexContext) => void;
-  /**
-   * Enter a parse tree produced by `PythonParser.chainable`.
-   * @param ctx the parse tree
-   */
-  enterChainable?: (ctx: ChainableContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.chainable`.
-   * @param ctx the parse tree
-   */
-  exitChainable?: (ctx: ChainableContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.list`.
    * @param ctx the parse tree
@@ -1352,6 +1342,26 @@ export class PythonListener implements ParseTreeListener {
    */
   exitNewInstance?: (ctx: NewInstanceContext) => void;
   /**
+   * Enter a parse tree produced by `PythonParser.index`.
+   * @param ctx the parse tree
+   */
+  enterIndex?: (ctx: IndexContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.index`.
+   * @param ctx the parse tree
+   */
+  exitIndex?: (ctx: IndexContext) => void;
+  /**
+   * Enter a parse tree produced by `PythonParser.chainable`.
+   * @param ctx the parse tree
+   */
+  enterChainable?: (ctx: ChainableContext) => void;
+  /**
+   * Exit a parse tree produced by `PythonParser.chainable`.
+   * @param ctx the parse tree
+   */
+  exitChainable?: (ctx: ChainableContext) => void;
+  /**
    * Enter a parse tree produced by `PythonParser.paramDef`.
    * @param ctx the parse tree
    */
@@ -1391,16 +1401,6 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitTypeTuple?: (ctx: TypeTupleContext) => void;
-  /**
-   * Enter a parse tree produced by `PythonParser.lambda`.
-   * @param ctx the parse tree
-   */
-  enterLambda?: (ctx: LambdaContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.lambda`.
-   * @param ctx the parse tree
-   */
-  exitLambda?: (ctx: LambdaContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.keyWords`.
    * @param ctx the parse tree

@@ -4,7 +4,7 @@ import {
   AddSubtractExpressionContext,
   AndExpressionContext,
   ArgListContext,
-  BracketedExpressionContext,
+  BracketedExpressionTermContext,
   ChainableTermContext,
   CommentTextContext,
   ComparisonExpressionContext,
@@ -34,8 +34,8 @@ import {
   MethodCallContext,
   MethodNameContext,
   MultDivModExpressionContext,
-  NegateLogicalContext,
-  NegateNumericContext,
+  NegateLogicalExpressionContext,
+  NegateNumericExpressionContext,
   NewInstanceContext,
   OrExpressionContext,
   ParamDefContext,
@@ -43,7 +43,7 @@ import {
   PowerExpressionContext,
   TestNameContext,
   ThisAssignableContext,
-  ThisInstanceContext,
+  ThisInstanceTermContext,
   TupleContext,
   TypeContext,
   TypeFuncContext,
@@ -206,13 +206,14 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
   override visitOrExpression = (ctx: OrExpressionContext) =>
     `${this.visit(ctx._left!)}<el-kw> or </el-kw>${this.visit(ctx._right!)}`;
 
-  override visitNegateNumeric = (ctx: NegateNumericContext) => `-${this.visit(ctx.expression())}`;
+  override visitNegateNumericExpression = (ctx: NegateNumericExpressionContext) =>
+    `-${this.visit(ctx.expression())}`;
 
-  override visitNegateLogical = (ctx: NegateLogicalContext) => {
+  override visitNegateLogicalExpression = (ctx: NegateLogicalExpressionContext) => {
     return `<el-kw>not </el-kw>${this.visit(ctx.expression())}`;
   };
 
-  override visitBracketedExpression = (ctx: BracketedExpressionContext) =>
+  override visitBracketedExpressionTerm = (ctx: BracketedExpressionTermContext) =>
     `(${this.visit(ctx.expression())})`;
 
   override visitLambda = (ctx: LambdaContext) => {
@@ -249,7 +250,7 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
   override visitChainableTerm = (ctx: ChainableTermContext) =>
     `${this.visit(ctx.term())}.${this.visit(ctx.chainable())}`;
 
-  override visitThisInstance = (_ctx: ThisInstanceContext) =>
+  override visitThisInstanceTerm = (_ctx: ThisInstanceTermContext) =>
     `<el-kw>${this.language.mapTerminalSymbol(TerminalSymbol.ThisInstance)}</el-kw>`;
 
   override visitThisAssignable = (ctx: ThisAssignableContext) =>

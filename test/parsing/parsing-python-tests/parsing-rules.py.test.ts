@@ -579,7 +579,7 @@ suite("Parsing Rules Python", () => {
       "(3 + 4)",
     );
     testAntlrParse(expression, "", false);
-    testAntlrParse(expression, "(3)", true, "(3)", "(3)", "(<el-lit>3</el-lit>)", "(3)");
+    testAntlrParse(expression, "(3)", true, "(3)", "", "(<el-lit>3</el-lit>)", "(3)");
     testAntlrParse(
       expression,
       "(a and not b)",

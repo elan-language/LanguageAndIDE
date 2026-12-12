@@ -63,12 +63,13 @@ import { ListTypeNameContext } from "./PythonParser.js";
 import { DictTypeNameContext } from "./PythonParser.js";
 import { UdtTypeNameContext } from "./PythonParser.js";
 import { ConstantValueContext } from "./PythonParser.js";
-import { ArgListContext } from "./PythonParser.js";
-import { ArgumentContext } from "./PythonParser.js";
 import { ParamListContext } from "./PythonParser.js";
 import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
+import { ArgListContext } from "./PythonParser.js";
+import { ArgumentContext } from "./PythonParser.js";
+import { LambdaContext } from "./PythonParser.js";
 import { EnumMemberDefContext } from "./PythonParser.js";
 import { EnumMemberNameContext } from "./PythonParser.js";
 import { TypeContext } from "./PythonParser.js";
@@ -90,26 +91,24 @@ import { EnumMemberUseContext } from "./PythonParser.js";
 import { OrExpressionContext } from "./PythonParser.js";
 import { PowerExpressionContext } from "./PythonParser.js";
 import { AndExpressionContext } from "./PythonParser.js";
-import { NegateLogicalContext } from "./PythonParser.js";
 import { AddSubtractExpressionContext } from "./PythonParser.js";
 import { ComparisonExpressionContext } from "./PythonParser.js";
-import { NegateNumericContext } from "./PythonParser.js";
+import { NegateNumericExpressionContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
+import { NegateLogicalExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
 import { MultDivModExpressionContext } from "./PythonParser.js";
 import { MethodCallTermContext } from "./PythonParser.js";
 import { IdentifierUseTermContext } from "./PythonParser.js";
 import { IndexedTermContext } from "./PythonParser.js";
+import { NewInstanceTermContext } from "./PythonParser.js";
 import { LitValueTermContext } from "./PythonParser.js";
 import { DictionaryTermContext } from "./PythonParser.js";
-import { ThisInstanceContext } from "./PythonParser.js";
-import { BracketedExpressionContext } from "./PythonParser.js";
+import { BracketedExpressionTermContext } from "./PythonParser.js";
 import { ChainableTermContext } from "./PythonParser.js";
 import { TupleTermContext } from "./PythonParser.js";
-import { NewInstanceExpressionContext } from "./PythonParser.js";
+import { ThisInstanceTermContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
-import { IndexContext } from "./PythonParser.js";
-import { ChainableContext } from "./PythonParser.js";
 import { ListContext } from "./PythonParser.js";
 import { TupleContext } from "./PythonParser.js";
 import { DictionaryContext } from "./PythonParser.js";
@@ -117,11 +116,12 @@ import { KvpListContext } from "./PythonParser.js";
 import { KvpContext } from "./PythonParser.js";
 import { MethodCallContext } from "./PythonParser.js";
 import { NewInstanceContext } from "./PythonParser.js";
+import { IndexContext } from "./PythonParser.js";
+import { ChainableContext } from "./PythonParser.js";
 import { ParamDefContext } from "./PythonParser.js";
 import { TypeGenericContext } from "./PythonParser.js";
 import { TypeFuncContext } from "./PythonParser.js";
 import { TypeTupleContext } from "./PythonParser.js";
-import { LambdaContext } from "./PythonParser.js";
 import { KeyWordsContext } from "./PythonParser.js";
 
 /**
@@ -509,18 +509,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitConstantValue?: (ctx: ConstantValueContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.argList`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitArgList?: (ctx: ArgListContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.argument`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitArgument?: (ctx: ArgumentContext) => Result;
-  /**
    * Visit a parse tree produced by `PythonParser.paramList`.
    * @param ctx the parse tree
    * @return the visitor result
@@ -544,6 +532,24 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitExpressionList?: (ctx: ExpressionListContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.argList`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitArgList?: (ctx: ArgListContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.argument`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitArgument?: (ctx: ArgumentContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.lambda`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitLambda?: (ctx: LambdaContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.enumMemberDef`.
    * @param ctx the parse tree
@@ -679,13 +685,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitAndExpression?: (ctx: AndExpressionContext) => Result;
   /**
-   * Visit a parse tree produced by the `negateLogical`
-   * labeled alternative in `PythonParser.expression`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitNegateLogical?: (ctx: NegateLogicalContext) => Result;
-  /**
    * Visit a parse tree produced by the `addSubtractExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
@@ -700,12 +699,12 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitComparisonExpression?: (ctx: ComparisonExpressionContext) => Result;
   /**
-   * Visit a parse tree produced by the `negateNumeric`
+   * Visit a parse tree produced by the `negateNumericExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitNegateNumeric?: (ctx: NegateNumericContext) => Result;
+  visitNegateNumericExpression?: (ctx: NegateNumericExpressionContext) => Result;
   /**
    * Visit a parse tree produced by the `ifExpression`
    * labeled alternative in `PythonParser.expression`.
@@ -713,6 +712,13 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitIfExpression?: (ctx: IfExpressionContext) => Result;
+  /**
+   * Visit a parse tree produced by the `negateLogicalExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitNegateLogicalExpression?: (ctx: NegateLogicalExpressionContext) => Result;
   /**
    * Visit a parse tree produced by the `termExpression`
    * labeled alternative in `PythonParser.expression`.
@@ -749,6 +755,13 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitIndexedTerm?: (ctx: IndexedTermContext) => Result;
   /**
+   * Visit a parse tree produced by the `newInstanceTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitNewInstanceTerm?: (ctx: NewInstanceTermContext) => Result;
+  /**
    * Visit a parse tree produced by the `litValueTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
@@ -763,19 +776,12 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitDictionaryTerm?: (ctx: DictionaryTermContext) => Result;
   /**
-   * Visit a parse tree produced by the `thisInstance`
+   * Visit a parse tree produced by the `bracketedExpressionTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitThisInstance?: (ctx: ThisInstanceContext) => Result;
-  /**
-   * Visit a parse tree produced by the `bracketedExpression`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitBracketedExpression?: (ctx: BracketedExpressionContext) => Result;
+  visitBracketedExpressionTerm?: (ctx: BracketedExpressionTermContext) => Result;
   /**
    * Visit a parse tree produced by the `chainableTerm`
    * labeled alternative in `PythonParser.term`.
@@ -791,12 +797,12 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitTupleTerm?: (ctx: TupleTermContext) => Result;
   /**
-   * Visit a parse tree produced by the `newInstanceExpression`
+   * Visit a parse tree produced by the `thisInstanceTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => Result;
+  visitThisInstanceTerm?: (ctx: ThisInstanceTermContext) => Result;
   /**
    * Visit a parse tree produced by the `listTerm`
    * labeled alternative in `PythonParser.term`.
@@ -804,18 +810,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitListTerm?: (ctx: ListTermContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.index`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitIndex?: (ctx: IndexContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.chainable`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitChainable?: (ctx: ChainableContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.list`.
    * @param ctx the parse tree
@@ -859,6 +853,18 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitNewInstance?: (ctx: NewInstanceContext) => Result;
   /**
+   * Visit a parse tree produced by `PythonParser.index`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitIndex?: (ctx: IndexContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.chainable`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitChainable?: (ctx: ChainableContext) => Result;
+  /**
    * Visit a parse tree produced by `PythonParser.paramDef`.
    * @param ctx the parse tree
    * @return the visitor result
@@ -882,12 +888,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitTypeTuple?: (ctx: TypeTupleContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.lambda`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitLambda?: (ctx: LambdaContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.keyWords`.
    * @param ctx the parse tree

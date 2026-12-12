@@ -249,12 +249,13 @@ typeName:
 
 constantValue: litBoolean | litInt | litFloat | litString;
 
-argList: argument (COMMA argument)*;
-argument: lambda | expression;
 paramList: paramDef (COMMA paramDef)*;
 memberParamList: THIS_INSTANCE COLON type (COMMA paramList)?;
 identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
+argList: argument (COMMA argument)*;
+argument: lambda | expression;
+  lambda: LAMBDA identifierList COLON expression;
 
 enumMemberDef: GHOSTED_LINE? enumMemberName SINGLE_EQUALS litInt NL;
 enumMemberName: NAME_STARTING_LC | NAME_ALL_CAPS ;
@@ -298,12 +299,12 @@ enumMemberUse: typeName DOT enumMemberName;
 
 expression:
      term             # termExpression
-    | MINUS expression     # negateNumeric
+    | MINUS expression     # negateNumericExpression
     | left = expression POWER right = expression # powerExpression
     | left = expression (MULT | DIVIDE | MOD) right = expression # multDivModExpression
     | left = expression (PLUS | MINUS) right = expression # addSubtractExpression
     | left = expression (EQUAL | NOT_EQUAL | GT | LT | GE | LE) right = expression # comparisonExpression
-    | NOT expression # negateLogical
+    | NOT expression # negateLogicalExpression
     | left = expression AND right = expression # andExpression
     | left = expression OR right = expression # orExpression
     | trueExpr = expression IF condition = expression (
@@ -312,32 +313,29 @@ expression:
 ;
 
 term:
-     OPEN_BRACKET expression CLOSE_BRACKET # bracketedExpression
+     OPEN_BRACKET expression CLOSE_BRACKET # bracketedExpressionTerm
     | list                # listTerm
-    | dictionary          # dictionaryTerm
     | tuple               # tupleTerm
+    | dictionary          # dictionaryTerm
     | methodCall          # methodCallTerm
-    | newInstance         # newInstanceExpression
+    | newInstance         # newInstanceTerm
     | term index          # indexedTerm
     | term DOT chainable  # chainableTerm
     | identifierUse       # identifierUseTerm
     | litValue            # litValueTerm
-    | THIS_INSTANCE       # thisInstance
+    | THIS_INSTANCE       # thisInstanceTerm
 ;
 
-index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
-chainable: identifierUse | methodCall;
 
 list: OPEN_SQ_BRACKET expressionList CLOSE_SQ_BRACKET;
 tuple: OPEN_BRACKET expressionList CLOSE_BRACKET;
 dictionary: OPEN_BRACE kvpList CLOSE_BRACE;
 kvpList: kvp (COMMA kvp)*;
 kvp: key = expression COLON value = expression;
-
 methodCall: methodName OPEN_BRACKET argList? CLOSE_BRACKET;
-
 newInstance: type OPEN_BRACKET argList? CLOSE_BRACKET;
-
+index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
+chainable: identifierUse | methodCall;
 paramDef: (identifierDef | THIS_INSTANCE) COLON type;
 
 typeGeneric:
@@ -352,8 +350,6 @@ typeFunc:
 typeTuple:
     TUPLE OPEN_SQ_BRACKET type (COMMA type)+ CLOSE_SQ_BRACKET
 ;
-
-lambda: LAMBDA identifierList COLON expression;
 
 // END SubNodes
 
