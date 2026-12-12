@@ -446,26 +446,6 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(expression, `not(a+b)`, true, `not(a+b)`, `not (a + b)`);
   });
 
-  test("BinaryOperator", () => {
-    const binaryOperator: [Language, rule: (parser: Parser) => ParserRuleContext] = [
-      LanguageRefLang.Instance,
-      (p: Parser) => p.binaryOperator(),
-    ];
-    testAntlrParse(binaryOperator, "is", true, "is", " is ", "<el-kw> is </el-kw>");
-    testAntlrParse(binaryOperator, "isnt", true, "isnt", " isnt ", "<el-kw> isnt </el-kw>");
-    testAntlrParse(binaryOperator, ">", true, ">", " > ", " > ");
-    testAntlrParse(binaryOperator, "<", true, "<", " < ", " < ");
-    testAntlrParse(binaryOperator, ">=", true, ">=", " >= ", " >= ");
-    testAntlrParse(binaryOperator, "<=", true, "<=", " <= ", " <= ");
-    testAntlrParse(binaryOperator, "*", true, "*", "*", "*");
-    testAntlrParse(binaryOperator, "/", true, "/", "/", "/");
-    testAntlrParse(binaryOperator, "+", true, "+", " + ", " + ");
-    testAntlrParse(binaryOperator, "-", true, "-", " - ", " - ");
-    testAntlrParse(binaryOperator, "and", true, "and", " and ", "<el-kw> and </el-kw>");
-    testAntlrParse(binaryOperator, "or", true, "or", " or ", "<el-kw> or </el-kw>");
-    testAntlrParse(binaryOperator, "mod", true, "mod", " mod ", "<el-kw> mod </el-kw>");
-  });
-
   test("BinaryExpression", () => {
     const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguageRefLang.Instance,

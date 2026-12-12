@@ -110,22 +110,6 @@ import { NewInstanceExpressionContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
 import { IndexContext } from "./PythonParser.js";
 import { ChainableContext } from "./PythonParser.js";
-import { OpPOWERContext } from "./PythonParser.js";
-import { OpMULTContext } from "./PythonParser.js";
-import { OpMODContext } from "./PythonParser.js";
-import { OpDIVIDEContext } from "./PythonParser.js";
-import { OpPLUSContext } from "./PythonParser.js";
-import { OpMINUSContext } from "./PythonParser.js";
-import { OpEQUALContext } from "./PythonParser.js";
-import { OpNOT_EQUALContext } from "./PythonParser.js";
-import { OpGTContext } from "./PythonParser.js";
-import { OpLTContext } from "./PythonParser.js";
-import { OpGEContext } from "./PythonParser.js";
-import { OpLEContext } from "./PythonParser.js";
-import { OpANDContext } from "./PythonParser.js";
-import { OpORContext } from "./PythonParser.js";
-import { OpREF_EQUALContext } from "./PythonParser.js";
-import { OpREF_NOT_EQUALContext } from "./PythonParser.js";
 import { ListContext } from "./PythonParser.js";
 import { TupleContext } from "./PythonParser.js";
 import { DictionaryContext } from "./PythonParser.js";
@@ -832,104 +816,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitChainable?: (ctx: ChainableContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opPOWER`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpPOWER?: (ctx: OpPOWERContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opMULT`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpMULT?: (ctx: OpMULTContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opMOD`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpMOD?: (ctx: OpMODContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opDIVIDE`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpDIVIDE?: (ctx: OpDIVIDEContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opPLUS`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpPLUS?: (ctx: OpPLUSContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opMINUS`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpMINUS?: (ctx: OpMINUSContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opEQUAL`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpEQUAL?: (ctx: OpEQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opNOT_EQUAL`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpNOT_EQUAL?: (ctx: OpNOT_EQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opGT`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpGT?: (ctx: OpGTContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opLT`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpLT?: (ctx: OpLTContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opGE`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpGE?: (ctx: OpGEContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opLE`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpLE?: (ctx: OpLEContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opAND`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpAND?: (ctx: OpANDContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.opOR`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpOR?: (ctx: OpORContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opREF_EQUAL`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpREF_EQUAL?: (ctx: OpREF_EQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opREF_NOT_EQUAL`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpREF_NOT_EQUAL?: (ctx: OpREF_NOT_EQUALContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.list`.
    * @param ctx the parse tree

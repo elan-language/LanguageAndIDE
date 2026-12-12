@@ -328,26 +328,6 @@ term:
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 chainable: identifierUse | methodCall;
 
-opPOWER: POWER;
-opMULT: MULT;
-opMOD: MOD;
-opDIVIDE: DIVIDE;
-opPLUS: PLUS;
-opMINUS: MINUS;
-opEQUAL:  EQUAL;
-opNOT_EQUAL: NOT_EQUAL;
-opGT: GT;
-opLT: LT;
-opGE: GE;
-opLE: LE;
-opAND: AND;
-opOR: OR;
-
-binaryOperator:
-      REF_EQUAL     # opREF_EQUAL
-    | REF_NOT_EQUAL # opREF_NOT_EQUAL
-;
-
 list: OPEN_SQ_BRACKET expressionList CLOSE_SQ_BRACKET;
 tuple: OPEN_BRACKET expressionList CLOSE_BRACKET;
 dictionary: OPEN_BRACE kvpList CLOSE_BRACE;

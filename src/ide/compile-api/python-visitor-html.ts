@@ -1,11 +1,9 @@
 import { TerminalNode } from "antlr4ng";
-import { OperationSymbol } from "../../compiler/syntax-nodes/operation-symbol";
 import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import {
   AddSubtractExpressionContext,
   AndExpressionContext,
   ArgListContext,
-  BinaryOperatorContext,
   BracketedExpressionContext,
   ChainableTermContext,
   CommentTextContext,
@@ -163,39 +161,6 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
     }
     return html;
   }
-
-  override visitOpEQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Equals));
-  override visitOpNOT_EQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.NotEquals));
-  override visitOpREF_EQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.RefEquals));
-  override visitOpREF_NOT_EQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.RefNotEquals));
-  override visitOpGT = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.GT));
-  override visitOpLT = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.LT));
-  override visitOpGE = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.GTE));
-  override visitOpLE = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.LTE));
-  override visitOpMULT = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Multiply));
-  override visitOpDIVIDE = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Divide));
-  override visitOpPLUS = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Add));
-  override visitOpMINUS = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Minus));
-  override visitOpAND = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.And));
-  override visitOpOR = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Or));
-  override visitOpMOD = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Mod));
-  override visitOpPOWER = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Power));
 
   override visitPowerExpression = (ctx: PowerExpressionContext) =>
     `${this.visit(ctx._left!)}**${this.visit(ctx._right!)}`;
