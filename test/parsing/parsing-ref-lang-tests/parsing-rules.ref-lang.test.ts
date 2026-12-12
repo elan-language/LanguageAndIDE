@@ -628,12 +628,12 @@ suite("Parsing Rules RefLang", () => {
   });
 
   test("BracketedExpression", () => {
-    const bracketedExpression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguageRefLang.Instance,
-      (p: Parser) => p.bracketedExpression(),
+      (p: Parser) => p.expression(),
     ];
     testAntlrParse(
-      bracketedExpression,
+      expression,
       "(3 + 4)",
       true,
       "(3 + 4)",
@@ -641,10 +641,10 @@ suite("Parsing Rules RefLang", () => {
       "(<el-lit>3</el-lit> + <el-lit>4</el-lit>)",
       "(3 + 4)",
     );
-    testAntlrParse(bracketedExpression, "", false);
-    testAntlrParse(bracketedExpression, "(3)", true, "(3)", "(3)", "(<el-lit>3</el-lit>)", "(3)");
+    testAntlrParse(expression, "", false);
+    testAntlrParse(expression, "(3)", true, "(3)", "(3)", "(<el-lit>3</el-lit>)", "(3)");
     testAntlrParse(
-      bracketedExpression,
+      expression,
       "(a and not b)",
       true,
       "(a and not b)",
@@ -653,19 +653,19 @@ suite("Parsing Rules RefLang", () => {
       "(a and not b)",
       "(a && !b)",
     );
-    testAntlrParse(bracketedExpression, "(3 * 4 + x)", true, "(3 * 4 + x)", "(3*4 + x)");
-    testAntlrParse(bracketedExpression, "(3 * (4 + x))", true, "(3 * (4 + x))", "(3*(4 + x))");
+    testAntlrParse(expression, "(3 * 4 + x)", true, "(3 * 4 + x)", "(3*4 + x)");
+    testAntlrParse(expression, "(3 * (4 + x))", true, "(3 * (4 + x))", "(3*(4 + x))");
     testAntlrParse(
-      bracketedExpression,
+      expression,
       "(a and not b)",
       true,
       "(a and not b)",
       "(a and not b)",
       "(<el-id>a</el-id><el-kw> and </el-kw><el-kw>not </el-kw><el-id>b</el-id>)",
     );
-    testAntlrParse(bracketedExpression, "(", false);
-    testAntlrParse(bracketedExpression, "()", false);
-    testAntlrParse(bracketedExpression, `((((((3))))))`, true, `((((((3))))))`);
+    testAntlrParse(expression, "(", false);
+    testAntlrParse(expression, "()", false);
+    testAntlrParse(expression, `((((((3))))))`, true, `((((((3))))))`);
   });
 
   test("Type", () => {

@@ -98,6 +98,19 @@ import { NegateNumericContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
 import { MultDivModExpressionContext } from "./PythonParser.js";
+import { IdentifierUseTermContext } from "./PythonParser.js";
+import { MethodCallTermContext } from "./PythonParser.js";
+import { IndexedTermContext } from "./PythonParser.js";
+import { LitValueTermContext } from "./PythonParser.js";
+import { DictionaryTermContext } from "./PythonParser.js";
+import { BracketedExpressionContext } from "./PythonParser.js";
+import { ChainableTermContext } from "./PythonParser.js";
+import { TupleTermContext } from "./PythonParser.js";
+import { NewInstanceExpressionContext } from "./PythonParser.js";
+import { ThisInstanceTermContext } from "./PythonParser.js";
+import { ListTermContext } from "./PythonParser.js";
+import { ChainableContext } from "./PythonParser.js";
+import { ThisInstanceContext } from "./PythonParser.js";
 import { OpPOWERContext } from "./PythonParser.js";
 import { OpMULTContext } from "./PythonParser.js";
 import { OpMODContext } from "./PythonParser.js";
@@ -114,20 +127,6 @@ import { OpANDContext } from "./PythonParser.js";
 import { OpORContext } from "./PythonParser.js";
 import { OpREF_EQUALContext } from "./PythonParser.js";
 import { OpREF_NOT_EQUALContext } from "./PythonParser.js";
-import { IdentifierUseTermContext } from "./PythonParser.js";
-import { MethodCallTermContext } from "./PythonParser.js";
-import { IndexedTermContext } from "./PythonParser.js";
-import { LitValueTermContext } from "./PythonParser.js";
-import { DictionaryTermContext } from "./PythonParser.js";
-import { BracketedExpressionTermContext } from "./PythonParser.js";
-import { ChainableTermContext } from "./PythonParser.js";
-import { NewInstanceExpressionContext } from "./PythonParser.js";
-import { TupleTermContext } from "./PythonParser.js";
-import { ThisInstanceTermContext } from "./PythonParser.js";
-import { ListTermContext } from "./PythonParser.js";
-import { ChainableContext } from "./PythonParser.js";
-import { ThisInstanceContext } from "./PythonParser.js";
-import { BracketedExpressionContext } from "./PythonParser.js";
 import { ListContext } from "./PythonParser.js";
 import { TupleContext } from "./PythonParser.js";
 import { DictionaryContext } from "./PythonParser.js";
@@ -752,6 +751,95 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitMultDivModExpression?: (ctx: MultDivModExpressionContext) => Result;
   /**
+   * Visit a parse tree produced by the `identifierUseTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitIdentifierUseTerm?: (ctx: IdentifierUseTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `methodCallTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitMethodCallTerm?: (ctx: MethodCallTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `indexedTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitIndexedTerm?: (ctx: IndexedTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `litValueTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitLitValueTerm?: (ctx: LitValueTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `dictionaryTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitDictionaryTerm?: (ctx: DictionaryTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `bracketedExpression`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitBracketedExpression?: (ctx: BracketedExpressionContext) => Result;
+  /**
+   * Visit a parse tree produced by the `chainableTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitChainableTerm?: (ctx: ChainableTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `tupleTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitTupleTerm?: (ctx: TupleTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `newInstanceExpression`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => Result;
+  /**
+   * Visit a parse tree produced by the `thisInstanceTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitThisInstanceTerm?: (ctx: ThisInstanceTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `listTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitListTerm?: (ctx: ListTermContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.chainable`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitChainable?: (ctx: ChainableContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.thisInstance`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitThisInstance?: (ctx: ThisInstanceContext) => Result;
+  /**
    * Visit a parse tree produced by `PythonParser.opPOWER`.
    * @param ctx the parse tree
    * @return the visitor result
@@ -849,101 +937,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitOpREF_NOT_EQUAL?: (ctx: OpREF_NOT_EQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by the `identifierUseTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitIdentifierUseTerm?: (ctx: IdentifierUseTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `methodCallTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitMethodCallTerm?: (ctx: MethodCallTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `indexedTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitIndexedTerm?: (ctx: IndexedTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `litValueTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitLitValueTerm?: (ctx: LitValueTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `dictionaryTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitDictionaryTerm?: (ctx: DictionaryTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `bracketedExpressionTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitBracketedExpressionTerm?: (ctx: BracketedExpressionTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `chainableTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitChainableTerm?: (ctx: ChainableTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `newInstanceExpression`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => Result;
-  /**
-   * Visit a parse tree produced by the `tupleTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitTupleTerm?: (ctx: TupleTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `thisInstanceTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitThisInstanceTerm?: (ctx: ThisInstanceTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `listTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitListTerm?: (ctx: ListTermContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.chainable`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitChainable?: (ctx: ChainableContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.thisInstance`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitThisInstance?: (ctx: ThisInstanceContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.bracketedExpression`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitBracketedExpression?: (ctx: BracketedExpressionContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.list`.
    * @param ctx the parse tree

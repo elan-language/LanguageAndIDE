@@ -313,6 +313,23 @@ expression:
     )* ELSE falseExpr = expression # ifExpression
 ;
 
+term:
+     OPEN_BRACKET expression CLOSE_BRACKET # bracketedExpression
+    | list                # listTerm
+    | dictionary          # dictionaryTerm
+    | tuple               # tupleTerm
+    | newInstance         # newInstanceExpression
+    | thisInstance        # thisInstanceTerm
+    | litValue            # litValueTerm
+    | identifierUse       # identifierUseTerm
+    | methodCall          # methodCallTerm
+    | term index          # indexedTerm
+    | term DOT chainable  # chainableTerm
+;
+
+chainable: identifierUse | methodCall;
+thisInstance: THIS_INSTANCE;
+
 opPOWER: POWER;
 opMULT: MULT;
 opMOD: MOD;
@@ -332,25 +349,6 @@ binaryOperator:
       REF_EQUAL     # opREF_EQUAL
     | REF_NOT_EQUAL # opREF_NOT_EQUAL
 ;
-
-term:
-     bracketedExpression # bracketedExpressionTerm
-    | newInstance        # newInstanceExpression
-    | thisInstance          # thisInstanceTerm
-    | litValue            # litValueTerm
-    | list                # listTerm
-    | dictionary          # dictionaryTerm
-    | tuple               # tupleTerm
-    | identifierUse       # identifierUseTerm
-    | methodCall          # methodCallTerm
-    | term index          # indexedTerm
-    | term DOT chainable  # chainableTerm
-;
-
-chainable: identifierUse | methodCall;
-
-thisInstance: THIS_INSTANCE;
-bracketedExpression: OPEN_BRACKET expression CLOSE_BRACKET;
 
 list: OPEN_SQ_BRACKET expressionList CLOSE_SQ_BRACKET;
 tuple: OPEN_BRACKET expressionList CLOSE_BRACKET;
