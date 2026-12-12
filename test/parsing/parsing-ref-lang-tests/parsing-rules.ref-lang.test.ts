@@ -416,34 +416,34 @@ suite("Parsing Rules RefLang", () => {
   });
 
   test("Unary Expression", () => {
-    const unaryExpression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguageRefLang.Instance,
-      (p: Parser) => p.unaryExpression(),
+      (p: Parser) => p.expression(),
     ];
-    testAntlrParse(unaryExpression, "", false);
-    testAntlrParse(unaryExpression, "-3", true, "-3", "-3", "-<el-lit>3</el-lit>", "-3", "(-3)");
-    testAntlrParse(unaryExpression, `-345`, true, "-345");
+    testAntlrParse(expression, "", false);
+    testAntlrParse(expression, "-3", true, "-3", "-3", "-<el-lit>3</el-lit>", "-3", "(-3)");
+    testAntlrParse(expression, `-345`, true, "-345");
     testAntlrParse(
-      unaryExpression,
+      expression,
       " not foo",
       true,
       " not foo",
-      "not foo",
+      "",
       "<el-kw>not </el-kw><el-id>foo</el-id>",
       "not foo",
       "!foo",
     );
-    testAntlrParse(unaryExpression, "-", false);
-    testAntlrParse(unaryExpression, "+4", false);
+    testAntlrParse(expression, "-", false);
+    testAntlrParse(expression, "+4", false);
     testAntlrParse(
-      unaryExpression,
+      expression,
       `not (a+b)`,
       true,
       `not (a+b)`,
-      "not (a + b)",
+      "",
       `<el-kw>not </el-kw>(<el-id>a</el-id> + <el-id>b</el-id>)`,
     );
-    testAntlrParse(unaryExpression, `not(a+b)`, true, `not(a+b)`, `not (a + b)`);
+    testAntlrParse(expression, `not(a+b)`, true, `not(a+b)`, `not (a + b)`);
   });
 
   test("BinaryOperator", () => {

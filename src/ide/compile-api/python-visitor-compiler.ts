@@ -393,7 +393,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     );
   };
 
-    override visitAndExpression = (ctx: AndExpressionContext) =>
+  override visitAndExpression = (ctx: AndExpressionContext) =>
     new BinaryExpressionAsn(
       ctx.opAND().getText(),
       this.visit(ctx._left!)!,
@@ -403,7 +403,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       this.language,
     );
 
-    override visitOrExpression = (ctx: OrExpressionContext) =>
+  override visitOrExpression = (ctx: OrExpressionContext) =>
     new BinaryExpressionAsn(
       ctx.opOR().getText(),
       this.visit(ctx._left!)!,

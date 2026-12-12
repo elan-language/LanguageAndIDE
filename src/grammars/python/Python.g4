@@ -301,10 +301,12 @@ index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 expression:
     newInstance        # newInstanceExpression
     | term             # termExpression
+    | MINUS expression     # negateNumeric
     | left = expression opPOWER right = expression # powerExpression
     | left = expression (opMULT | opDIVIDE | opMOD) right = expression # multDivModExpression
     | left = expression (opPLUS | opMINUS) right = expression # addSubtractExpression
     | left = expression (opEQUAL | opNOT_EQUAL | opGT | opLT | opGE | opLE) right = expression # comparisonExpression
+    | NOT expression # negateLogical
     | left = expression opAND right = expression # andExpression
     | left = expression opOR right = expression # orExpression
     | trueExpr = expression IF condition = expression (
@@ -335,7 +337,6 @@ binaryOperator:
 term:
     thisInstance          # thisInstanceTerm
     | bracketedExpression # bracketedExpressionTerm
-    | unaryExpression     # unaryExpressionTerm
     | litValue            # litValueTerm
     | list                # listTerm
     | dictionary          # dictionaryTerm
@@ -350,9 +351,6 @@ chainable: identifierUse | methodCall;
 
 thisInstance: THIS_INSTANCE;
 bracketedExpression: OPEN_BRACKET expression CLOSE_BRACKET;
-unaryExpression: negateNumeric | negateLogical;
-negateNumeric: MINUS expression;
-negateLogical: NOT expression;
 
 list: OPEN_SQ_BRACKET expressionList CLOSE_SQ_BRACKET;
 tuple: OPEN_BRACKET expressionList CLOSE_BRACKET;

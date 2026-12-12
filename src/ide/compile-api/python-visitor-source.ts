@@ -212,7 +212,7 @@ export class PythonVisitorSource extends PythonVisitor<string> {
   override visitAndExpression = (ctx: AndExpressionContext) =>
     `${this.visit(ctx._left!)}${this.visit(ctx.opAND())}${this.visit(ctx._right!)}`;
 
-   override visitOrExpression = (ctx: OrExpressionContext) =>
+  override visitOrExpression = (ctx: OrExpressionContext) =>
     `${this.visit(ctx._left!)}${this.visit(ctx.opOR())}${this.visit(ctx._right!)}`;
 
   override visitNegateNumeric = (ctx: NegateNumericContext) =>
