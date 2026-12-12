@@ -1053,13 +1053,11 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(term, `this.a[1].b().c(d)[e]`, true, `this.a[1].b().c(d)[e]`);
   });
   test("ThisInstance", () => {
-    const thisInstance: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.thisInstance(),
+      (p: Parser) => p.expression(),
     ];
-    testAntlrParse(thisInstance, `self`, true, `self`, ``, "<el-kw>self</el-kw>");
-    testAntlrParse(thisInstance, `Self`, false);
-    testAntlrParse(thisInstance, `se`, false);
-    testAntlrParse(thisInstance, `this`, false);
+    testAntlrParse(expression, `self`, true, `self`, ``, "<el-kw>self</el-kw>");
+    testAntlrParse(expression, `Self`, false);
   });
 });

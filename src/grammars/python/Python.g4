@@ -322,13 +322,12 @@ term:
     | newInstance         # newInstanceExpression
     | term index          # indexedTerm
     | term DOT chainable  # chainableTerm
-    | thisInstance        # thisInstanceTerm
-    | litValue            # litValueTerm
     | identifierUse       # identifierUseTerm
+    | litValue            # litValueTerm
+    | THIS_INSTANCE       # thisInstance
 ;
 
 chainable: identifierUse | methodCall;
-thisInstance: THIS_INSTANCE;
 
 opPOWER: POWER;
 opMULT: MULT;

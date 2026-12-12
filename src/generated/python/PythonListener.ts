@@ -103,14 +103,13 @@ import { IdentifierUseTermContext } from "./PythonParser.js";
 import { IndexedTermContext } from "./PythonParser.js";
 import { LitValueTermContext } from "./PythonParser.js";
 import { DictionaryTermContext } from "./PythonParser.js";
+import { ThisInstanceContext } from "./PythonParser.js";
 import { BracketedExpressionContext } from "./PythonParser.js";
 import { ChainableTermContext } from "./PythonParser.js";
 import { TupleTermContext } from "./PythonParser.js";
 import { NewInstanceExpressionContext } from "./PythonParser.js";
-import { ThisInstanceTermContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
 import { ChainableContext } from "./PythonParser.js";
-import { ThisInstanceContext } from "./PythonParser.js";
 import { OpPOWERContext } from "./PythonParser.js";
 import { OpMULTContext } from "./PythonParser.js";
 import { OpMODContext } from "./PythonParser.js";
@@ -1217,6 +1216,18 @@ export class PythonListener implements ParseTreeListener {
    */
   exitDictionaryTerm?: (ctx: DictionaryTermContext) => void;
   /**
+   * Enter a parse tree produced by the `thisInstance`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   */
+  enterThisInstance?: (ctx: ThisInstanceContext) => void;
+  /**
+   * Exit a parse tree produced by the `thisInstance`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   */
+  exitThisInstance?: (ctx: ThisInstanceContext) => void;
+  /**
    * Enter a parse tree produced by the `bracketedExpression`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
@@ -1265,18 +1276,6 @@ export class PythonListener implements ParseTreeListener {
    */
   exitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => void;
   /**
-   * Enter a parse tree produced by the `thisInstanceTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   */
-  enterThisInstanceTerm?: (ctx: ThisInstanceTermContext) => void;
-  /**
-   * Exit a parse tree produced by the `thisInstanceTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   */
-  exitThisInstanceTerm?: (ctx: ThisInstanceTermContext) => void;
-  /**
    * Enter a parse tree produced by the `listTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
@@ -1298,16 +1297,6 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitChainable?: (ctx: ChainableContext) => void;
-  /**
-   * Enter a parse tree produced by `PythonParser.thisInstance`.
-   * @param ctx the parse tree
-   */
-  enterThisInstance?: (ctx: ThisInstanceContext) => void;
-  /**
-   * Exit a parse tree produced by `PythonParser.thisInstance`.
-   * @param ctx the parse tree
-   */
-  exitThisInstance?: (ctx: ThisInstanceContext) => void;
   /**
    * Enter a parse tree produced by `PythonParser.opPOWER`.
    * @param ctx the parse tree

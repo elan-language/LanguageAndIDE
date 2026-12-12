@@ -1089,14 +1089,12 @@ suite("Parsing Rules RefLang", () => {
     testAntlrParse(term, `this.a[1].b().c(d)[e]`, true, `this.a[1].b().c(d)[e]`);
   });
   test("ThisInstance", () => {
-    const thisInstance: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguageRefLang.Instance,
-      (p: Parser) => p.thisInstance(),
+      (p: Parser) => p.expression(),
     ];
-    testAntlrParse(thisInstance, `this`, true, `this`, `this`, "<el-kw>this</el-kw>", `this`);
-    testAntlrParse(thisInstance, `This`, false);
-    testAntlrParse(thisInstance, `th`, false);
-    testAntlrParse(thisInstance, `Th`, false);
+    testAntlrParse(expression, `this`, true, `this`, `this`, "<el-kw>this</el-kw>", `this`);
+    testAntlrParse(expression, `This`, false);
   });
 
   ignore_test("InstanceProcRef", () => {
