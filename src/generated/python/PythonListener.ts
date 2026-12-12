@@ -95,7 +95,6 @@ import { NegateLogicalContext } from "./PythonParser.js";
 import { AddSubtractExpressionContext } from "./PythonParser.js";
 import { ComparisonExpressionContext } from "./PythonParser.js";
 import { NegateNumericContext } from "./PythonParser.js";
-import { NewInstanceExpressionContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
 import { MultDivModExpressionContext } from "./PythonParser.js";
@@ -122,6 +121,7 @@ import { LitValueTermContext } from "./PythonParser.js";
 import { DictionaryTermContext } from "./PythonParser.js";
 import { BracketedExpressionTermContext } from "./PythonParser.js";
 import { ChainableTermContext } from "./PythonParser.js";
+import { NewInstanceExpressionContext } from "./PythonParser.js";
 import { TupleTermContext } from "./PythonParser.js";
 import { ThisInstanceTermContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
@@ -1122,18 +1122,6 @@ export class PythonListener implements ParseTreeListener {
    */
   exitNegateNumeric?: (ctx: NegateNumericContext) => void;
   /**
-   * Enter a parse tree produced by the `newInstanceExpression`
-   * labeled alternative in `PythonParser.expression`.
-   * @param ctx the parse tree
-   */
-  enterNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => void;
-  /**
-   * Exit a parse tree produced by the `newInstanceExpression`
-   * labeled alternative in `PythonParser.expression`.
-   * @param ctx the parse tree
-   */
-  exitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => void;
-  /**
    * Enter a parse tree produced by the `ifExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
@@ -1417,6 +1405,18 @@ export class PythonListener implements ParseTreeListener {
    * @param ctx the parse tree
    */
   exitChainableTerm?: (ctx: ChainableTermContext) => void;
+  /**
+   * Enter a parse tree produced by the `newInstanceExpression`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   */
+  enterNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => void;
+  /**
+   * Exit a parse tree produced by the `newInstanceExpression`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   */
+  exitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => void;
   /**
    * Enter a parse tree produced by the `tupleTerm`
    * labeled alternative in `PythonParser.term`.

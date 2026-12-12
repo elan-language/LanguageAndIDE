@@ -5952,13 +5952,6 @@ public class PythonParser extends Parser {
 		public NegateNumericContext(ExpressionContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class NewInstanceExpressionContext extends ExpressionContext {
-		public NewInstanceContext newInstance() {
-			return getRuleContext(NewInstanceContext.class,0);
-		}
-		public NewInstanceExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
-	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class IfExpressionContext extends ExpressionContext {
 		public ExpressionContext trueExpr;
 		public ExpressionContext condition;
@@ -6023,53 +6016,68 @@ public class PythonParser extends Parser {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1071);
+			setState(1070);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,127,_ctx) ) {
-			case 1:
-				{
-				_localctx = new NewInstanceExpressionContext(_localctx);
-				_ctx = _localctx;
-				_prevctx = _localctx;
-
-				setState(1065);
-				newInstance();
-				}
-				break;
-			case 2:
+			switch (_input.LA(1)) {
+			case TUPLE:
+			case INT_NAME:
+			case FLOAT_NAME:
+			case BOOL_NAME:
+			case STRING_NAME:
+			case LIST_NAME:
+			case DICT_NAME:
+			case FUNC_NAME:
+			case TRUE:
+			case FALSE:
+			case THIS_INSTANCE:
+			case OPEN_BRACE:
+			case OPEN_SQ_BRACKET:
+			case OPEN_BRACKET:
+			case NAME_STARTING_UNDERSCORE:
+			case NAME_STARTING_LC:
+			case NAME_STARTING_UC:
+			case LITERAL_BINARY:
+			case LITERAL_HEX:
+			case LITERAL_INTEGER:
+			case LITERAL_FLOAT:
+			case START_INTERPOLATED_STRING:
+			case LITERAL_STRING:
 				{
 				_localctx = new TermExpressionContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(1066);
+
+				setState(1065);
 				term(0);
 				}
 				break;
-			case 3:
+			case MINUS:
 				{
 				_localctx = new NegateNumericContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(1067);
+				setState(1066);
 				match(MINUS);
-				setState(1068);
+				setState(1067);
 				expression(9);
 				}
 				break;
-			case 4:
+			case NOT:
 				{
 				_localctx = new NegateLogicalContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(1069);
+				setState(1068);
 				match(NOT);
-				setState(1070);
+				setState(1069);
 				expression(4);
 				}
 				break;
+			default:
+				throw new NoViableAltException(this);
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(1126);
+			setState(1125);
 			_errHandler.sync(this);
 			_alt = getInterpreter().adaptivePredict(_input,133,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
@@ -6077,7 +6085,7 @@ public class PythonParser extends Parser {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					setState(1124);
+					setState(1123);
 					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,132,_ctx) ) {
 					case 1:
@@ -6085,11 +6093,11 @@ public class PythonParser extends Parser {
 						_localctx = new PowerExpressionContext(new ExpressionContext(_parentctx, _parentState));
 						((PowerExpressionContext)_localctx).left = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(1073);
+						setState(1072);
 						if (!(precpred(_ctx, 8))) throw new FailedPredicateException(this, "precpred(_ctx, 8)");
-						setState(1074);
+						setState(1073);
 						opPOWER();
-						setState(1075);
+						setState(1074);
 						((PowerExpressionContext)_localctx).right = expression(9);
 						}
 						break;
@@ -6098,33 +6106,33 @@ public class PythonParser extends Parser {
 						_localctx = new MultDivModExpressionContext(new ExpressionContext(_parentctx, _parentState));
 						((MultDivModExpressionContext)_localctx).left = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(1077);
+						setState(1076);
 						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
-						setState(1081);
+						setState(1080);
 						_errHandler.sync(this);
 						switch (_input.LA(1)) {
 						case MULT:
 							{
-							setState(1078);
+							setState(1077);
 							opMULT();
 							}
 							break;
 						case DIVIDE:
 							{
-							setState(1079);
+							setState(1078);
 							opDIVIDE();
 							}
 							break;
 						case MOD:
 							{
-							setState(1080);
+							setState(1079);
 							opMOD();
 							}
 							break;
 						default:
 							throw new NoViableAltException(this);
 						}
-						setState(1083);
+						setState(1082);
 						((MultDivModExpressionContext)_localctx).right = expression(8);
 						}
 						break;
@@ -6133,27 +6141,27 @@ public class PythonParser extends Parser {
 						_localctx = new AddSubtractExpressionContext(new ExpressionContext(_parentctx, _parentState));
 						((AddSubtractExpressionContext)_localctx).left = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(1085);
+						setState(1084);
 						if (!(precpred(_ctx, 6))) throw new FailedPredicateException(this, "precpred(_ctx, 6)");
-						setState(1088);
+						setState(1087);
 						_errHandler.sync(this);
 						switch (_input.LA(1)) {
 						case PLUS:
 							{
-							setState(1086);
+							setState(1085);
 							opPLUS();
 							}
 							break;
 						case MINUS:
 							{
-							setState(1087);
+							setState(1086);
 							opMINUS();
 							}
 							break;
 						default:
 							throw new NoViableAltException(this);
 						}
-						setState(1090);
+						setState(1089);
 						((AddSubtractExpressionContext)_localctx).right = expression(7);
 						}
 						break;
@@ -6162,51 +6170,51 @@ public class PythonParser extends Parser {
 						_localctx = new ComparisonExpressionContext(new ExpressionContext(_parentctx, _parentState));
 						((ComparisonExpressionContext)_localctx).left = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(1092);
+						setState(1091);
 						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
-						setState(1099);
+						setState(1098);
 						_errHandler.sync(this);
 						switch (_input.LA(1)) {
 						case EQUAL:
 							{
-							setState(1093);
+							setState(1092);
 							opEQUAL();
 							}
 							break;
 						case NOT_EQUAL:
 							{
-							setState(1094);
+							setState(1093);
 							opNOT_EQUAL();
 							}
 							break;
 						case GT:
 							{
-							setState(1095);
+							setState(1094);
 							opGT();
 							}
 							break;
 						case LT:
 							{
-							setState(1096);
+							setState(1095);
 							opLT();
 							}
 							break;
 						case GE:
 							{
-							setState(1097);
+							setState(1096);
 							opGE();
 							}
 							break;
 						case LE:
 							{
-							setState(1098);
+							setState(1097);
 							opLE();
 							}
 							break;
 						default:
 							throw new NoViableAltException(this);
 						}
-						setState(1101);
+						setState(1100);
 						((ComparisonExpressionContext)_localctx).right = expression(6);
 						}
 						break;
@@ -6215,11 +6223,11 @@ public class PythonParser extends Parser {
 						_localctx = new AndExpressionContext(new ExpressionContext(_parentctx, _parentState));
 						((AndExpressionContext)_localctx).left = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(1103);
+						setState(1102);
 						if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
-						setState(1104);
+						setState(1103);
 						opAND();
-						setState(1105);
+						setState(1104);
 						((AndExpressionContext)_localctx).right = expression(4);
 						}
 						break;
@@ -6228,11 +6236,11 @@ public class PythonParser extends Parser {
 						_localctx = new OrExpressionContext(new ExpressionContext(_parentctx, _parentState));
 						((OrExpressionContext)_localctx).left = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(1107);
+						setState(1106);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
-						setState(1108);
+						setState(1107);
 						opOR();
-						setState(1109);
+						setState(1108);
 						((OrExpressionContext)_localctx).right = expression(3);
 						}
 						break;
@@ -6241,38 +6249,38 @@ public class PythonParser extends Parser {
 						_localctx = new IfExpressionContext(new ExpressionContext(_parentctx, _parentState));
 						((IfExpressionContext)_localctx).trueExpr = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expression);
-						setState(1111);
+						setState(1110);
 						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
-						setState(1112);
+						setState(1111);
 						match(IF);
-						setState(1113);
+						setState(1112);
 						((IfExpressionContext)_localctx).condition = expression(0);
-						setState(1118);
+						setState(1117);
 						_errHandler.sync(this);
 						_la = _input.LA(1);
 						while (_la==ELIF) {
 							{
 							{
-							setState(1114);
+							setState(1113);
 							match(ELIF);
-							setState(1115);
+							setState(1114);
 							((IfExpressionContext)_localctx).elifCondition = expression(0);
 							}
 							}
-							setState(1120);
+							setState(1119);
 							_errHandler.sync(this);
 							_la = _input.LA(1);
 						}
-						setState(1121);
+						setState(1120);
 						match(ELSE);
-						setState(1122);
+						setState(1121);
 						((IfExpressionContext)_localctx).falseExpr = expression(2);
 						}
 						break;
 					}
 					} 
 				}
-				setState(1128);
+				setState(1127);
 				_errHandler.sync(this);
 				_alt = getInterpreter().adaptivePredict(_input,133,_ctx);
 			}
@@ -6304,7 +6312,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1129);
+			setState(1128);
 			match(POWER);
 			}
 		}
@@ -6334,7 +6342,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1131);
+			setState(1130);
 			match(MULT);
 			}
 		}
@@ -6364,7 +6372,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1133);
+			setState(1132);
 			match(MOD);
 			}
 		}
@@ -6394,7 +6402,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1135);
+			setState(1134);
 			match(DIVIDE);
 			}
 		}
@@ -6424,7 +6432,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1137);
+			setState(1136);
 			match(PLUS);
 			}
 		}
@@ -6454,7 +6462,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1139);
+			setState(1138);
 			match(MINUS);
 			}
 		}
@@ -6484,7 +6492,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1141);
+			setState(1140);
 			match(EQUAL);
 			}
 		}
@@ -6514,7 +6522,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1143);
+			setState(1142);
 			match(NOT_EQUAL);
 			}
 		}
@@ -6544,7 +6552,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1145);
+			setState(1144);
 			match(GT);
 			}
 		}
@@ -6574,7 +6582,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1147);
+			setState(1146);
 			match(LT);
 			}
 		}
@@ -6604,7 +6612,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1149);
+			setState(1148);
 			match(GE);
 			}
 		}
@@ -6634,7 +6642,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1151);
+			setState(1150);
 			match(LE);
 			}
 		}
@@ -6664,7 +6672,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1153);
+			setState(1152);
 			match(AND);
 			}
 		}
@@ -6694,7 +6702,7 @@ public class PythonParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(1155);
+			setState(1154);
 			match(OR);
 			}
 		}
@@ -6736,14 +6744,14 @@ public class PythonParser extends Parser {
 		BinaryOperatorContext _localctx = new BinaryOperatorContext(_ctx, getState());
 		enterRule(_localctx, 180, RULE_binaryOperator);
 		try {
-			setState(1159);
+			setState(1158);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case REF_EQUAL:
 				_localctx = new OpREF_EQUALContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(1157);
+				setState(1156);
 				match(REF_EQUAL);
 				}
 				break;
@@ -6751,7 +6759,7 @@ public class PythonParser extends Parser {
 				_localctx = new OpREF_NOT_EQUALContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(1158);
+				setState(1157);
 				match(REF_NOT_EQUAL);
 				}
 				break;
@@ -6839,6 +6847,13 @@ public class PythonParser extends Parser {
 		public ChainableTermContext(TermContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
+	public static class NewInstanceExpressionContext extends TermContext {
+		public NewInstanceContext newInstance() {
+			return getRuleContext(NewInstanceContext.class,0);
+		}
+		public NewInstanceExpressionContext(TermContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class TupleTermContext extends TermContext {
 		public TupleContext tuple() {
 			return getRuleContext(TupleContext.class,0);
@@ -6880,24 +6895,33 @@ public class PythonParser extends Parser {
 			switch ( getInterpreter().adaptivePredict(_input,135,_ctx) ) {
 			case 1:
 				{
-				_localctx = new ThisInstanceTermContext(_localctx);
+				_localctx = new BracketedExpressionTermContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 
-				setState(1162);
-				thisInstance();
+				setState(1161);
+				bracketedExpression();
 				}
 				break;
 			case 2:
 				{
-				_localctx = new BracketedExpressionTermContext(_localctx);
+				_localctx = new NewInstanceExpressionContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(1163);
-				bracketedExpression();
+				setState(1162);
+				newInstance();
 				}
 				break;
 			case 3:
+				{
+				_localctx = new ThisInstanceTermContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(1163);
+				thisInstance();
+				}
+				break;
+			case 4:
 				{
 				_localctx = new LitValueTermContext(_localctx);
 				_ctx = _localctx;
@@ -6906,7 +6930,7 @@ public class PythonParser extends Parser {
 				litValue();
 				}
 				break;
-			case 4:
+			case 5:
 				{
 				_localctx = new ListTermContext(_localctx);
 				_ctx = _localctx;
@@ -6915,7 +6939,7 @@ public class PythonParser extends Parser {
 				list();
 				}
 				break;
-			case 5:
+			case 6:
 				{
 				_localctx = new DictionaryTermContext(_localctx);
 				_ctx = _localctx;
@@ -6924,7 +6948,7 @@ public class PythonParser extends Parser {
 				dictionary();
 				}
 				break;
-			case 6:
+			case 7:
 				{
 				_localctx = new TupleTermContext(_localctx);
 				_ctx = _localctx;
@@ -6933,7 +6957,7 @@ public class PythonParser extends Parser {
 				tuple();
 				}
 				break;
-			case 7:
+			case 8:
 				{
 				_localctx = new IdentifierUseTermContext(_localctx);
 				_ctx = _localctx;
@@ -6942,7 +6966,7 @@ public class PythonParser extends Parser {
 				identifierUse();
 				}
 				break;
-			case 8:
+			case 9:
 				{
 				_localctx = new MethodCallTermContext(_localctx);
 				_ctx = _localctx;
@@ -7986,16 +8010,16 @@ public class PythonParser extends Parser {
 		"\bE\nE\fE\u0410\tE\u0001E\u0001E\u0001F\u0001F\u0003F\u0416\bF\u0001G"+
 		"\u0004G\u0419\bG\u000bG\fG\u041a\u0001H\u0001H\u0001H\u0001H\u0001I\u0001"+
 		"I\u0001I\u0001I\u0001J\u0001J\u0001J\u0001J\u0001K\u0001K\u0001K\u0001"+
-		"K\u0001K\u0001K\u0001K\u0003K\u0430\bK\u0001K\u0001K\u0001K\u0001K\u0001"+
-		"K\u0001K\u0001K\u0001K\u0003K\u043a\bK\u0001K\u0001K\u0001K\u0001K\u0001"+
-		"K\u0003K\u0441\bK\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001"+
-		"K\u0001K\u0003K\u044c\bK\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001"+
-		"K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0005K\u045d"+
-		"\bK\nK\fK\u0460\tK\u0001K\u0001K\u0001K\u0005K\u0465\bK\nK\fK\u0468\t"+
-		"K\u0001L\u0001L\u0001M\u0001M\u0001N\u0001N\u0001O\u0001O\u0001P\u0001"+
-		"P\u0001Q\u0001Q\u0001R\u0001R\u0001S\u0001S\u0001T\u0001T\u0001U\u0001"+
-		"U\u0001V\u0001V\u0001W\u0001W\u0001X\u0001X\u0001Y\u0001Y\u0001Z\u0001"+
-		"Z\u0003Z\u0488\bZ\u0001[\u0001[\u0001[\u0001[\u0001[\u0001[\u0001[\u0001"+
+		"K\u0001K\u0001K\u0003K\u042f\bK\u0001K\u0001K\u0001K\u0001K\u0001K\u0001"+
+		"K\u0001K\u0001K\u0003K\u0439\bK\u0001K\u0001K\u0001K\u0001K\u0001K\u0003"+
+		"K\u0440\bK\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001"+
+		"K\u0003K\u044b\bK\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001"+
+		"K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0001K\u0005K\u045c\bK\nK"+
+		"\fK\u045f\tK\u0001K\u0001K\u0001K\u0005K\u0464\bK\nK\fK\u0467\tK\u0001"+
+		"L\u0001L\u0001M\u0001M\u0001N\u0001N\u0001O\u0001O\u0001P\u0001P\u0001"+
+		"Q\u0001Q\u0001R\u0001R\u0001S\u0001S\u0001T\u0001T\u0001U\u0001U\u0001"+
+		"V\u0001V\u0001W\u0001W\u0001X\u0001X\u0001Y\u0001Y\u0001Z\u0001Z\u0003"+
+		"Z\u0487\bZ\u0001[\u0001[\u0001[\u0001[\u0001[\u0001[\u0001[\u0001[\u0001"+
 		"[\u0001[\u0003[\u0493\b[\u0001[\u0001[\u0001[\u0001[\u0001[\u0005[\u049a"+
 		"\b[\n[\f[\u049d\t[\u0001\\\u0001\\\u0003\\\u04a1\b\\\u0001]\u0001]\u0001"+
 		"^\u0001^\u0001^\u0001^\u0001_\u0001_\u0001_\u0001_\u0001`\u0001`\u0001"+
@@ -8048,14 +8072,14 @@ public class PythonParser extends Parser {
 		"\u008a\u040a\u0001\u0000\u0000\u0000\u008c\u0415\u0001\u0000\u0000\u0000"+
 		"\u008e\u0418\u0001\u0000\u0000\u0000\u0090\u041c\u0001\u0000\u0000\u0000"+
 		"\u0092\u0420\u0001\u0000\u0000\u0000\u0094\u0424\u0001\u0000\u0000\u0000"+
-		"\u0096\u042f\u0001\u0000\u0000\u0000\u0098\u0469\u0001\u0000\u0000\u0000"+
-		"\u009a\u046b\u0001\u0000\u0000\u0000\u009c\u046d\u0001\u0000\u0000\u0000"+
-		"\u009e\u046f\u0001\u0000\u0000\u0000\u00a0\u0471\u0001\u0000\u0000\u0000"+
-		"\u00a2\u0473\u0001\u0000\u0000\u0000\u00a4\u0475\u0001\u0000\u0000\u0000"+
-		"\u00a6\u0477\u0001\u0000\u0000\u0000\u00a8\u0479\u0001\u0000\u0000\u0000"+
-		"\u00aa\u047b\u0001\u0000\u0000\u0000\u00ac\u047d\u0001\u0000\u0000\u0000"+
-		"\u00ae\u047f\u0001\u0000\u0000\u0000\u00b0\u0481\u0001\u0000\u0000\u0000"+
-		"\u00b2\u0483\u0001\u0000\u0000\u0000\u00b4\u0487\u0001\u0000\u0000\u0000"+
+		"\u0096\u042e\u0001\u0000\u0000\u0000\u0098\u0468\u0001\u0000\u0000\u0000"+
+		"\u009a\u046a\u0001\u0000\u0000\u0000\u009c\u046c\u0001\u0000\u0000\u0000"+
+		"\u009e\u046e\u0001\u0000\u0000\u0000\u00a0\u0470\u0001\u0000\u0000\u0000"+
+		"\u00a2\u0472\u0001\u0000\u0000\u0000\u00a4\u0474\u0001\u0000\u0000\u0000"+
+		"\u00a6\u0476\u0001\u0000\u0000\u0000\u00a8\u0478\u0001\u0000\u0000\u0000"+
+		"\u00aa\u047a\u0001\u0000\u0000\u0000\u00ac\u047c\u0001\u0000\u0000\u0000"+
+		"\u00ae\u047e\u0001\u0000\u0000\u0000\u00b0\u0480\u0001\u0000\u0000\u0000"+
+		"\u00b2\u0482\u0001\u0000\u0000\u0000\u00b4\u0486\u0001\u0000\u0000\u0000"+
 		"\u00b6\u0492\u0001\u0000\u0000\u0000\u00b8\u04a0\u0001\u0000\u0000\u0000"+
 		"\u00ba\u04a2\u0001\u0000\u0000\u0000\u00bc\u04a4\u0001\u0000\u0000\u0000"+
 		"\u00be\u04a8\u0001\u0000\u0000\u0000\u00c0\u04ac\u0001\u0000\u0000\u0000"+
@@ -8538,71 +8562,71 @@ public class PythonParser extends Parser {
 		"\u0003f3\u0000\u0421\u0422\u0005Q\u0000\u0000\u0422\u0423\u0003x<\u0000"+
 		"\u0423\u0093\u0001\u0000\u0000\u0000\u0424\u0425\u0005M\u0000\u0000\u0425"+
 		"\u0426\u0003\u0096K\u0000\u0426\u0427\u0005N\u0000\u0000\u0427\u0095\u0001"+
-		"\u0000\u0000\u0000\u0428\u0429\u0006K\uffff\uffff\u0000\u0429\u0430\u0003"+
-		"\u00cae\u0000\u042a\u0430\u0003\u00b6[\u0000\u042b\u042c\u0005U\u0000"+
-		"\u0000\u042c\u0430\u0003\u0096K\t\u042d\u042e\u0005?\u0000\u0000\u042e"+
-		"\u0430\u0003\u0096K\u0004\u042f\u0428\u0001\u0000\u0000\u0000\u042f\u042a"+
-		"\u0001\u0000\u0000\u0000\u042f\u042b\u0001\u0000\u0000\u0000\u042f\u042d"+
-		"\u0001\u0000\u0000\u0000\u0430\u0466\u0001\u0000\u0000\u0000\u0431\u0432"+
-		"\n\b\u0000\u0000\u0432\u0433\u0003\u0098L\u0000\u0433\u0434\u0003\u0096"+
-		"K\t\u0434\u0465\u0001\u0000\u0000\u0000\u0435\u0439\n\u0007\u0000\u0000"+
-		"\u0436\u043a\u0003\u009aM\u0000\u0437\u043a\u0003\u009eO\u0000\u0438\u043a"+
-		"\u0003\u009cN\u0000\u0439\u0436\u0001\u0000\u0000\u0000\u0439\u0437\u0001"+
-		"\u0000\u0000\u0000\u0439\u0438\u0001\u0000\u0000\u0000\u043a\u043b\u0001"+
-		"\u0000\u0000\u0000\u043b\u043c\u0003\u0096K\b\u043c\u0465\u0001\u0000"+
-		"\u0000\u0000\u043d\u0440\n\u0006\u0000\u0000\u043e\u0441\u0003\u00a0P"+
-		"\u0000\u043f\u0441\u0003\u00a2Q\u0000\u0440\u043e\u0001\u0000\u0000\u0000"+
-		"\u0440\u043f\u0001\u0000\u0000\u0000\u0441\u0442\u0001\u0000\u0000\u0000"+
-		"\u0442\u0443\u0003\u0096K\u0007\u0443\u0465\u0001\u0000\u0000\u0000\u0444"+
-		"\u044b\n\u0005\u0000\u0000\u0445\u044c\u0003\u00a4R\u0000\u0446\u044c"+
-		"\u0003\u00a6S\u0000\u0447\u044c\u0003\u00a8T\u0000\u0448\u044c\u0003\u00aa"+
-		"U\u0000\u0449\u044c\u0003\u00acV\u0000\u044a\u044c\u0003\u00aeW\u0000"+
-		"\u044b\u0445\u0001\u0000\u0000\u0000\u044b\u0446\u0001\u0000\u0000\u0000"+
-		"\u044b\u0447\u0001\u0000\u0000\u0000\u044b\u0448\u0001\u0000\u0000\u0000"+
-		"\u044b\u0449\u0001\u0000\u0000\u0000\u044b\u044a\u0001\u0000\u0000\u0000"+
-		"\u044c\u044d\u0001\u0000\u0000\u0000\u044d\u044e\u0003\u0096K\u0006\u044e"+
-		"\u0465\u0001\u0000\u0000\u0000\u044f\u0450\n\u0003\u0000\u0000\u0450\u0451"+
-		"\u0003\u00b0X\u0000\u0451\u0452\u0003\u0096K\u0004\u0452\u0465\u0001\u0000"+
-		"\u0000\u0000\u0453\u0454\n\u0002\u0000\u0000\u0454\u0455\u0003\u00b2Y"+
-		"\u0000\u0455\u0456\u0003\u0096K\u0003\u0456\u0465\u0001\u0000\u0000\u0000"+
-		"\u0457\u0458\n\u0001\u0000\u0000\u0458\u0459\u0005\u0005\u0000\u0000\u0459"+
-		"\u045e\u0003\u0096K\u0000\u045a\u045b\u0005\u0002\u0000\u0000\u045b\u045d"+
-		"\u0003\u0096K\u0000\u045c\u045a\u0001\u0000\u0000\u0000\u045d\u0460\u0001"+
-		"\u0000\u0000\u0000\u045e\u045c\u0001\u0000\u0000\u0000\u045e\u045f\u0001"+
-		"\u0000\u0000\u0000\u045f\u0461\u0001\u0000\u0000\u0000\u0460\u045e\u0001"+
-		"\u0000\u0000\u0000\u0461\u0462\u0005\u0003\u0000\u0000\u0462\u0463\u0003"+
-		"\u0096K\u0002\u0463\u0465\u0001\u0000\u0000\u0000\u0464\u0431\u0001\u0000"+
-		"\u0000\u0000\u0464\u0435\u0001\u0000\u0000\u0000\u0464\u043d\u0001\u0000"+
-		"\u0000\u0000\u0464\u0444\u0001\u0000\u0000\u0000\u0464\u044f\u0001\u0000"+
-		"\u0000\u0000\u0464\u0453\u0001\u0000\u0000\u0000\u0464\u0457\u0001\u0000"+
-		"\u0000\u0000\u0465\u0468\u0001\u0000\u0000\u0000\u0466\u0464\u0001\u0000"+
-		"\u0000\u0000\u0466\u0467\u0001\u0000\u0000\u0000\u0467\u0097\u0001\u0000"+
-		"\u0000\u0000\u0468\u0466\u0001\u0000\u0000\u0000\u0469\u046a\u0005F\u0000"+
-		"\u0000\u046a\u0099\u0001\u0000\u0000\u0000\u046b\u046c\u0005V\u0000\u0000"+
-		"\u046c\u009b\u0001\u0000\u0000\u0000\u046d\u046e\u0005D\u0000\u0000\u046e"+
-		"\u009d\u0001\u0000\u0000\u0000\u046f\u0470\u0005W\u0000\u0000\u0470\u009f"+
-		"\u0001\u0000\u0000\u0000\u0471\u0472\u0005T\u0000\u0000\u0472\u00a1\u0001"+
-		"\u0000\u0000\u0000\u0473\u0474\u0005U\u0000\u0000\u0474\u00a3\u0001\u0000"+
-		"\u0000\u0000\u0475\u0476\u0005@\u0000\u0000\u0476\u00a5\u0001\u0000\u0000"+
-		"\u0000\u0477\u0478\u0005A\u0000\u0000\u0478\u00a7\u0001\u0000\u0000\u0000"+
-		"\u0479\u047a\u0005Y\u0000\u0000\u047a\u00a9\u0001\u0000\u0000\u0000\u047b"+
-		"\u047c\u0005X\u0000\u0000\u047c\u00ab\u0001\u0000\u0000\u0000\u047d\u047e"+
-		"\u0005[\u0000\u0000\u047e\u00ad\u0001\u0000\u0000\u0000\u047f\u0480\u0005"+
-		"Z\u0000\u0000\u0480\u00af\u0001\u0000\u0000\u0000\u0481\u0482\u0005=\u0000"+
-		"\u0000\u0482\u00b1\u0001\u0000\u0000\u0000\u0483\u0484\u0005>\u0000\u0000"+
-		"\u0484\u00b3\u0001\u0000\u0000\u0000\u0485\u0488\u0005B\u0000\u0000\u0486"+
-		"\u0488\u0005C\u0000\u0000\u0487\u0485\u0001\u0000\u0000\u0000\u0487\u0486"+
-		"\u0001\u0000\u0000\u0000\u0488\u00b5\u0001\u0000\u0000\u0000\u0489\u048a"+
-		"\u0006[\uffff\uffff\u0000\u048a\u0493\u0003\u00ba]\u0000\u048b\u0493\u0003"+
-		"\u00bc^\u0000\u048c\u0493\u0003\u0080@\u0000\u048d\u0493\u0003\u00be_"+
-		"\u0000\u048e\u0493\u0003\u00c2a\u0000\u048f\u0493\u0003\u00c0`\u0000\u0490"+
-		"\u0493\u0003\\.\u0000\u0491\u0493\u0003\u00c8d\u0000\u0492\u0489\u0001"+
-		"\u0000\u0000\u0000\u0492\u048b\u0001\u0000\u0000\u0000\u0492\u048c\u0001"+
-		"\u0000\u0000\u0000\u0492\u048d\u0001\u0000\u0000\u0000\u0492\u048e\u0001"+
-		"\u0000\u0000\u0000\u0492\u048f\u0001\u0000\u0000\u0000\u0492\u0490\u0001"+
-		"\u0000\u0000\u0000\u0492\u0491\u0001\u0000\u0000\u0000\u0493\u049b\u0001"+
-		"\u0000\u0000\u0000\u0494\u0495\n\u0002\u0000\u0000\u0495\u049a\u0003\u0094"+
-		"J\u0000\u0496\u0497\n\u0001\u0000\u0000\u0497\u0498\u0005Q\u0000\u0000"+
+		"\u0000\u0000\u0000\u0428\u0429\u0006K\uffff\uffff\u0000\u0429\u042f\u0003"+
+		"\u00b6[\u0000\u042a\u042b\u0005U\u0000\u0000\u042b\u042f\u0003\u0096K"+
+		"\t\u042c\u042d\u0005?\u0000\u0000\u042d\u042f\u0003\u0096K\u0004\u042e"+
+		"\u0428\u0001\u0000\u0000\u0000\u042e\u042a\u0001\u0000\u0000\u0000\u042e"+
+		"\u042c\u0001\u0000\u0000\u0000\u042f\u0465\u0001\u0000\u0000\u0000\u0430"+
+		"\u0431\n\b\u0000\u0000\u0431\u0432\u0003\u0098L\u0000\u0432\u0433\u0003"+
+		"\u0096K\t\u0433\u0464\u0001\u0000\u0000\u0000\u0434\u0438\n\u0007\u0000"+
+		"\u0000\u0435\u0439\u0003\u009aM\u0000\u0436\u0439\u0003\u009eO\u0000\u0437"+
+		"\u0439\u0003\u009cN\u0000\u0438\u0435\u0001\u0000\u0000\u0000\u0438\u0436"+
+		"\u0001\u0000\u0000\u0000\u0438\u0437\u0001\u0000\u0000\u0000\u0439\u043a"+
+		"\u0001\u0000\u0000\u0000\u043a\u043b\u0003\u0096K\b\u043b\u0464\u0001"+
+		"\u0000\u0000\u0000\u043c\u043f\n\u0006\u0000\u0000\u043d\u0440\u0003\u00a0"+
+		"P\u0000\u043e\u0440\u0003\u00a2Q\u0000\u043f\u043d\u0001\u0000\u0000\u0000"+
+		"\u043f\u043e\u0001\u0000\u0000\u0000\u0440\u0441\u0001\u0000\u0000\u0000"+
+		"\u0441\u0442\u0003\u0096K\u0007\u0442\u0464\u0001\u0000\u0000\u0000\u0443"+
+		"\u044a\n\u0005\u0000\u0000\u0444\u044b\u0003\u00a4R\u0000\u0445\u044b"+
+		"\u0003\u00a6S\u0000\u0446\u044b\u0003\u00a8T\u0000\u0447\u044b\u0003\u00aa"+
+		"U\u0000\u0448\u044b\u0003\u00acV\u0000\u0449\u044b\u0003\u00aeW\u0000"+
+		"\u044a\u0444\u0001\u0000\u0000\u0000\u044a\u0445\u0001\u0000\u0000\u0000"+
+		"\u044a\u0446\u0001\u0000\u0000\u0000\u044a\u0447\u0001\u0000\u0000\u0000"+
+		"\u044a\u0448\u0001\u0000\u0000\u0000\u044a\u0449\u0001\u0000\u0000\u0000"+
+		"\u044b\u044c\u0001\u0000\u0000\u0000\u044c\u044d\u0003\u0096K\u0006\u044d"+
+		"\u0464\u0001\u0000\u0000\u0000\u044e\u044f\n\u0003\u0000\u0000\u044f\u0450"+
+		"\u0003\u00b0X\u0000\u0450\u0451\u0003\u0096K\u0004\u0451\u0464\u0001\u0000"+
+		"\u0000\u0000\u0452\u0453\n\u0002\u0000\u0000\u0453\u0454\u0003\u00b2Y"+
+		"\u0000\u0454\u0455\u0003\u0096K\u0003\u0455\u0464\u0001\u0000\u0000\u0000"+
+		"\u0456\u0457\n\u0001\u0000\u0000\u0457\u0458\u0005\u0005\u0000\u0000\u0458"+
+		"\u045d\u0003\u0096K\u0000\u0459\u045a\u0005\u0002\u0000\u0000\u045a\u045c"+
+		"\u0003\u0096K\u0000\u045b\u0459\u0001\u0000\u0000\u0000\u045c\u045f\u0001"+
+		"\u0000\u0000\u0000\u045d\u045b\u0001\u0000\u0000\u0000\u045d\u045e\u0001"+
+		"\u0000\u0000\u0000\u045e\u0460\u0001\u0000\u0000\u0000\u045f\u045d\u0001"+
+		"\u0000\u0000\u0000\u0460\u0461\u0005\u0003\u0000\u0000\u0461\u0462\u0003"+
+		"\u0096K\u0002\u0462\u0464\u0001\u0000\u0000\u0000\u0463\u0430\u0001\u0000"+
+		"\u0000\u0000\u0463\u0434\u0001\u0000\u0000\u0000\u0463\u043c\u0001\u0000"+
+		"\u0000\u0000\u0463\u0443\u0001\u0000\u0000\u0000\u0463\u044e\u0001\u0000"+
+		"\u0000\u0000\u0463\u0452\u0001\u0000\u0000\u0000\u0463\u0456\u0001\u0000"+
+		"\u0000\u0000\u0464\u0467\u0001\u0000\u0000\u0000\u0465\u0463\u0001\u0000"+
+		"\u0000\u0000\u0465\u0466\u0001\u0000\u0000\u0000\u0466\u0097\u0001\u0000"+
+		"\u0000\u0000\u0467\u0465\u0001\u0000\u0000\u0000\u0468\u0469\u0005F\u0000"+
+		"\u0000\u0469\u0099\u0001\u0000\u0000\u0000\u046a\u046b\u0005V\u0000\u0000"+
+		"\u046b\u009b\u0001\u0000\u0000\u0000\u046c\u046d\u0005D\u0000\u0000\u046d"+
+		"\u009d\u0001\u0000\u0000\u0000\u046e\u046f\u0005W\u0000\u0000\u046f\u009f"+
+		"\u0001\u0000\u0000\u0000\u0470\u0471\u0005T\u0000\u0000\u0471\u00a1\u0001"+
+		"\u0000\u0000\u0000\u0472\u0473\u0005U\u0000\u0000\u0473\u00a3\u0001\u0000"+
+		"\u0000\u0000\u0474\u0475\u0005@\u0000\u0000\u0475\u00a5\u0001\u0000\u0000"+
+		"\u0000\u0476\u0477\u0005A\u0000\u0000\u0477\u00a7\u0001\u0000\u0000\u0000"+
+		"\u0478\u0479\u0005Y\u0000\u0000\u0479\u00a9\u0001\u0000\u0000\u0000\u047a"+
+		"\u047b\u0005X\u0000\u0000\u047b\u00ab\u0001\u0000\u0000\u0000\u047c\u047d"+
+		"\u0005[\u0000\u0000\u047d\u00ad\u0001\u0000\u0000\u0000\u047e\u047f\u0005"+
+		"Z\u0000\u0000\u047f\u00af\u0001\u0000\u0000\u0000\u0480\u0481\u0005=\u0000"+
+		"\u0000\u0481\u00b1\u0001\u0000\u0000\u0000\u0482\u0483\u0005>\u0000\u0000"+
+		"\u0483\u00b3\u0001\u0000\u0000\u0000\u0484\u0487\u0005B\u0000\u0000\u0485"+
+		"\u0487\u0005C\u0000\u0000\u0486\u0484\u0001\u0000\u0000\u0000\u0486\u0485"+
+		"\u0001\u0000\u0000\u0000\u0487\u00b5\u0001\u0000\u0000\u0000\u0488\u0489"+
+		"\u0006[\uffff\uffff\u0000\u0489\u0493\u0003\u00bc^\u0000\u048a\u0493\u0003"+
+		"\u00cae\u0000\u048b\u0493\u0003\u00ba]\u0000\u048c\u0493\u0003\u0080@"+
+		"\u0000\u048d\u0493\u0003\u00be_\u0000\u048e\u0493\u0003\u00c2a\u0000\u048f"+
+		"\u0493\u0003\u00c0`\u0000\u0490\u0493\u0003\\.\u0000\u0491\u0493\u0003"+
+		"\u00c8d\u0000\u0492\u0488\u0001\u0000\u0000\u0000\u0492\u048a\u0001\u0000"+
+		"\u0000\u0000\u0492\u048b\u0001\u0000\u0000\u0000\u0492\u048c\u0001\u0000"+
+		"\u0000\u0000\u0492\u048d\u0001\u0000\u0000\u0000\u0492\u048e\u0001\u0000"+
+		"\u0000\u0000\u0492\u048f\u0001\u0000\u0000\u0000\u0492\u0490\u0001\u0000"+
+		"\u0000\u0000\u0492\u0491\u0001\u0000\u0000\u0000\u0493\u049b\u0001\u0000"+
+		"\u0000\u0000\u0494\u0495\n\u0002\u0000\u0000\u0495\u049a\u0003\u0094J"+
+		"\u0000\u0496\u0497\n\u0001\u0000\u0000\u0497\u0498\u0005Q\u0000\u0000"+
 		"\u0498\u049a\u0003\u00b8\\\u0000\u0499\u0494\u0001\u0000\u0000\u0000\u0499"+
 		"\u0496\u0001\u0000\u0000\u0000\u049a\u049d\u0001\u0000\u0000\u0000\u049b"+
 		"\u0499\u0001\u0000\u0000\u0000\u049b\u049c\u0001\u0000\u0000\u0000\u049c"+
@@ -8666,8 +8690,8 @@ public class PythonParser extends Parser {
 		"\u02d2\u02d9\u02dc\u02e7\u02ee\u02f5\u02fc\u02ff\u030a\u030d\u0313\u031a"+
 		"\u0321\u0324\u0327\u032c\u0337\u033d\u0343\u0348\u0353\u0359\u035e\u0363"+
 		"\u0372\u0377\u0384\u0389\u0398\u039e\u03ae\u03b4\u03bb\u03c0\u03c7\u03cf"+
-		"\u03d6\u03de\u03e2\u03ef\u03fb\u03ff\u0404\u040e\u0415\u041a\u042f\u0439"+
-		"\u0440\u044b\u045e\u0464\u0466\u0487\u0492\u0499\u049b\u04a0\u04b9\u04c3"+
+		"\u03d6\u03de\u03e2\u03ef\u03fb\u03ff\u0404\u040e\u0415\u041a\u042e\u0438"+
+		"\u043f\u044a\u045d\u0463\u0465\u0486\u0492\u0499\u049b\u04a0\u04b9\u04c3"+
 		"\u04ca\u04d0\u04dc\u04e9\u04f8";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());

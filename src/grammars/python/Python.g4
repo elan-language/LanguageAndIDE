@@ -299,8 +299,7 @@ enumMemberUse: typeName DOT enumMemberName;
 index: OPEN_SQ_BRACKET expression CLOSE_SQ_BRACKET;
 
 expression:
-    newInstance        # newInstanceExpression
-    | term             # termExpression
+     term             # termExpression
     | MINUS expression     # negateNumeric
     | left = expression opPOWER right = expression # powerExpression
     | left = expression (opMULT | opDIVIDE | opMOD) right = expression # multDivModExpression
@@ -335,8 +334,9 @@ binaryOperator:
 ;
 
 term:
-    thisInstance          # thisInstanceTerm
-    | bracketedExpression # bracketedExpressionTerm
+     bracketedExpression # bracketedExpressionTerm
+    | newInstance        # newInstanceExpression
+    | thisInstance          # thisInstanceTerm
     | litValue            # litValueTerm
     | list                # listTerm
     | dictionary          # dictionaryTerm

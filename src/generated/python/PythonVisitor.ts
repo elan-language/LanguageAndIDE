@@ -95,7 +95,6 @@ import { NegateLogicalContext } from "./PythonParser.js";
 import { AddSubtractExpressionContext } from "./PythonParser.js";
 import { ComparisonExpressionContext } from "./PythonParser.js";
 import { NegateNumericContext } from "./PythonParser.js";
-import { NewInstanceExpressionContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
 import { MultDivModExpressionContext } from "./PythonParser.js";
@@ -122,6 +121,7 @@ import { LitValueTermContext } from "./PythonParser.js";
 import { DictionaryTermContext } from "./PythonParser.js";
 import { BracketedExpressionTermContext } from "./PythonParser.js";
 import { ChainableTermContext } from "./PythonParser.js";
+import { NewInstanceExpressionContext } from "./PythonParser.js";
 import { TupleTermContext } from "./PythonParser.js";
 import { ThisInstanceTermContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
@@ -731,13 +731,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitNegateNumeric?: (ctx: NegateNumericContext) => Result;
   /**
-   * Visit a parse tree produced by the `newInstanceExpression`
-   * labeled alternative in `PythonParser.expression`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => Result;
-  /**
    * Visit a parse tree produced by the `ifExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
@@ -905,6 +898,13 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitChainableTerm?: (ctx: ChainableTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `newInstanceExpression`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => Result;
   /**
    * Visit a parse tree produced by the `tupleTerm`
    * labeled alternative in `PythonParser.term`.
