@@ -98,8 +98,8 @@ import { NegateNumericContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
 import { MultDivModExpressionContext } from "./PythonParser.js";
-import { IdentifierUseTermContext } from "./PythonParser.js";
 import { MethodCallTermContext } from "./PythonParser.js";
+import { IdentifierUseTermContext } from "./PythonParser.js";
 import { IndexedTermContext } from "./PythonParser.js";
 import { LitValueTermContext } from "./PythonParser.js";
 import { DictionaryTermContext } from "./PythonParser.js";
@@ -751,19 +751,19 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitMultDivModExpression?: (ctx: MultDivModExpressionContext) => Result;
   /**
-   * Visit a parse tree produced by the `identifierUseTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitIdentifierUseTerm?: (ctx: IdentifierUseTermContext) => Result;
-  /**
    * Visit a parse tree produced by the `methodCallTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    * @return the visitor result
    */
   visitMethodCallTerm?: (ctx: MethodCallTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `identifierUseTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitIdentifierUseTerm?: (ctx: IdentifierUseTermContext) => Result;
   /**
    * Visit a parse tree produced by the `indexedTerm`
    * labeled alternative in `PythonParser.term`.

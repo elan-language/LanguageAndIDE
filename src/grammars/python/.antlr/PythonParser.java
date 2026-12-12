@@ -6310,18 +6310,18 @@ public class PythonParser extends Parser {
 		}
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class IdentifierUseTermContext extends TermContext {
-		public IdentifierUseContext identifierUse() {
-			return getRuleContext(IdentifierUseContext.class,0);
-		}
-		public IdentifierUseTermContext(TermContext ctx) { copyFrom(ctx); }
-	}
-	@SuppressWarnings("CheckReturnValue")
 	public static class MethodCallTermContext extends TermContext {
 		public MethodCallContext methodCall() {
 			return getRuleContext(MethodCallContext.class,0);
 		}
 		public MethodCallTermContext(TermContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class IdentifierUseTermContext extends TermContext {
+		public IdentifierUseContext identifierUse() {
+			return getRuleContext(IdentifierUseContext.class,0);
+		}
+		public IdentifierUseTermContext(TermContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class IndexedTermContext extends TermContext {
@@ -6457,47 +6457,47 @@ public class PythonParser extends Parser {
 				break;
 			case 5:
 				{
-				_localctx = new NewInstanceExpressionContext(_localctx);
+				_localctx = new MethodCallTermContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 				setState(1134);
-				newInstance();
+				methodCall();
 				}
 				break;
 			case 6:
 				{
-				_localctx = new ThisInstanceTermContext(_localctx);
+				_localctx = new NewInstanceExpressionContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 				setState(1135);
-				thisInstance();
+				newInstance();
 				}
 				break;
 			case 7:
 				{
-				_localctx = new LitValueTermContext(_localctx);
+				_localctx = new ThisInstanceTermContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 				setState(1136);
-				litValue();
+				thisInstance();
 				}
 				break;
 			case 8:
 				{
-				_localctx = new IdentifierUseTermContext(_localctx);
+				_localctx = new LitValueTermContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 				setState(1137);
-				identifierUse();
+				litValue();
 				}
 				break;
 			case 9:
 				{
-				_localctx = new MethodCallTermContext(_localctx);
+				_localctx = new IdentifierUseTermContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 				setState(1138);
-				methodCall();
+				identifierUse();
 				}
 				break;
 			}
@@ -6518,7 +6518,7 @@ public class PythonParser extends Parser {
 						_localctx = new IndexedTermContext(new TermContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_term);
 						setState(1141);
-						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
+						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
 						setState(1142);
 						index();
 						}
@@ -6528,7 +6528,7 @@ public class PythonParser extends Parser {
 						_localctx = new ChainableTermContext(new TermContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_term);
 						setState(1143);
-						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
+						if (!(precpred(_ctx, 4))) throw new FailedPredicateException(this, "precpred(_ctx, 4)");
 						setState(1144);
 						match(DOT);
 						setState(1145);
@@ -7831,9 +7831,9 @@ public class PythonParser extends Parser {
 	private boolean term_sempred(TermContext _localctx, int predIndex) {
 		switch (predIndex) {
 		case 8:
-			return precpred(_ctx, 2);
+			return precpred(_ctx, 5);
 		case 9:
-			return precpred(_ctx, 1);
+			return precpred(_ctx, 4);
 		}
 		return true;
 	}
@@ -8571,15 +8571,15 @@ public class PythonParser extends Parser {
 		"\uffff\u0000\u0467\u0468\u0005O\u0000\u0000\u0468\u0469\u0003\u0096K\u0000"+
 		"\u0469\u046a\u0005P\u0000\u0000\u046a\u0474\u0001\u0000\u0000\u0000\u046b"+
 		"\u0474\u0003\u00bc^\u0000\u046c\u0474\u0003\u00c0`\u0000\u046d\u0474\u0003"+
-		"\u00be_\u0000\u046e\u0474\u0003\u00c8d\u0000\u046f\u0474\u0003\u009cN"+
-		"\u0000\u0470\u0474\u0003\u0080@\u0000\u0471\u0474\u0003\\.\u0000\u0472"+
-		"\u0474\u0003\u00c6c\u0000\u0473\u0466\u0001\u0000\u0000\u0000\u0473\u046b"+
+		"\u00be_\u0000\u046e\u0474\u0003\u00c6c\u0000\u046f\u0474\u0003\u00c8d"+
+		"\u0000\u0470\u0474\u0003\u009cN\u0000\u0471\u0474\u0003\u0080@\u0000\u0472"+
+		"\u0474\u0003\\.\u0000\u0473\u0466\u0001\u0000\u0000\u0000\u0473\u046b"+
 		"\u0001\u0000\u0000\u0000\u0473\u046c\u0001\u0000\u0000\u0000\u0473\u046d"+
 		"\u0001\u0000\u0000\u0000\u0473\u046e\u0001\u0000\u0000\u0000\u0473\u046f"+
 		"\u0001\u0000\u0000\u0000\u0473\u0470\u0001\u0000\u0000\u0000\u0473\u0471"+
 		"\u0001\u0000\u0000\u0000\u0473\u0472\u0001\u0000\u0000\u0000\u0474\u047c"+
-		"\u0001\u0000\u0000\u0000\u0475\u0476\n\u0002\u0000\u0000\u0476\u047b\u0003"+
-		"\u0094J\u0000\u0477\u0478\n\u0001\u0000\u0000\u0478\u0479\u0005Q\u0000"+
+		"\u0001\u0000\u0000\u0000\u0475\u0476\n\u0005\u0000\u0000\u0476\u047b\u0003"+
+		"\u0094J\u0000\u0477\u0478\n\u0004\u0000\u0000\u0478\u0479\u0005Q\u0000"+
 		"\u0000\u0479\u047b\u0003\u009aM\u0000\u047a\u0475\u0001\u0000\u0000\u0000"+
 		"\u047a\u0477\u0001\u0000\u0000\u0000\u047b\u047e\u0001\u0000\u0000\u0000"+
 		"\u047c\u047a\u0001\u0000\u0000\u0000\u047c\u047d\u0001\u0000\u0000\u0000"+

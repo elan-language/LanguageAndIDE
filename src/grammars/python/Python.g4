@@ -318,13 +318,13 @@ term:
     | list                # listTerm
     | dictionary          # dictionaryTerm
     | tuple               # tupleTerm
+    | methodCall          # methodCallTerm
     | newInstance         # newInstanceExpression
+    | term index          # indexedTerm
+    | term DOT chainable  # chainableTerm
     | thisInstance        # thisInstanceTerm
     | litValue            # litValueTerm
     | identifierUse       # identifierUseTerm
-    | methodCall          # methodCallTerm
-    | term index          # indexedTerm
-    | term DOT chainable  # chainableTerm
 ;
 
 chainable: identifierUse | methodCall;

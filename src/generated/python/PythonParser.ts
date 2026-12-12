@@ -5132,47 +5132,47 @@ export class PythonParser extends antlr.Parser {
             break;
           case 5:
             {
-              localContext = new NewInstanceExpressionContext(localContext);
+              localContext = new MethodCallTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
               this.state = 1134;
-              this.newInstance();
+              this.methodCall();
             }
             break;
           case 6:
             {
-              localContext = new ThisInstanceTermContext(localContext);
+              localContext = new NewInstanceExpressionContext(localContext);
               this.context = localContext;
               previousContext = localContext;
               this.state = 1135;
-              this.thisInstance();
+              this.newInstance();
             }
             break;
           case 7:
             {
-              localContext = new LitValueTermContext(localContext);
+              localContext = new ThisInstanceTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
               this.state = 1136;
-              this.litValue();
+              this.thisInstance();
             }
             break;
           case 8:
             {
-              localContext = new IdentifierUseTermContext(localContext);
+              localContext = new LitValueTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
               this.state = 1137;
-              this.identifierUse();
+              this.litValue();
             }
             break;
           case 9:
             {
-              localContext = new MethodCallTermContext(localContext);
+              localContext = new IdentifierUseTermContext(localContext);
               this.context = localContext;
               previousContext = localContext;
               this.state = 1138;
-              this.methodCall();
+              this.identifierUse();
             }
             break;
         }
@@ -5197,8 +5197,8 @@ export class PythonParser extends antlr.Parser {
                     );
                     this.pushNewRecursionContext(localContext, _startState, PythonParser.RULE_term);
                     this.state = 1141;
-                    if (!this.precpred(this.context, 2)) {
-                      throw this.createFailedPredicateException("this.precpred(this.context, 2)");
+                    if (!this.precpred(this.context, 5)) {
+                      throw this.createFailedPredicateException("this.precpred(this.context, 5)");
                     }
                     this.state = 1142;
                     this.index();
@@ -5211,8 +5211,8 @@ export class PythonParser extends antlr.Parser {
                     );
                     this.pushNewRecursionContext(localContext, _startState, PythonParser.RULE_term);
                     this.state = 1143;
-                    if (!this.precpred(this.context, 1)) {
-                      throw this.createFailedPredicateException("this.precpred(this.context, 1)");
+                    if (!this.precpred(this.context, 4)) {
+                      throw this.createFailedPredicateException("this.precpred(this.context, 4)");
                     }
                     this.state = 1144;
                     this.match(PythonParser.DOT);
@@ -6127,9 +6127,9 @@ export class PythonParser extends antlr.Parser {
   private term_sempred(localContext: TermContext | null, predIndex: number): boolean {
     switch (predIndex) {
       case 8:
-        return this.precpred(this.context, 2);
+        return this.precpred(this.context, 5);
       case 9:
-        return this.precpred(this.context, 1);
+        return this.precpred(this.context, 4);
     }
     return true;
   }
@@ -6539,11 +6539,11 @@ export class PythonParser extends antlr.Parser {
     0, 0, 0, 1123, 1124, 1, 0, 0, 0, 1124, 151, 1, 0, 0, 0, 1125, 1123, 1, 0, 0, 0, 1126, 1127, 6,
     76, -1, 0, 1127, 1128, 5, 79, 0, 0, 1128, 1129, 3, 150, 75, 0, 1129, 1130, 5, 80, 0, 0, 1130,
     1140, 1, 0, 0, 0, 1131, 1140, 3, 188, 94, 0, 1132, 1140, 3, 192, 96, 0, 1133, 1140, 3, 190, 95,
-    0, 1134, 1140, 3, 200, 100, 0, 1135, 1140, 3, 156, 78, 0, 1136, 1140, 3, 128, 64, 0, 1137, 1140,
-    3, 92, 46, 0, 1138, 1140, 3, 198, 99, 0, 1139, 1126, 1, 0, 0, 0, 1139, 1131, 1, 0, 0, 0, 1139,
+    0, 1134, 1140, 3, 198, 99, 0, 1135, 1140, 3, 200, 100, 0, 1136, 1140, 3, 156, 78, 0, 1137, 1140,
+    3, 128, 64, 0, 1138, 1140, 3, 92, 46, 0, 1139, 1126, 1, 0, 0, 0, 1139, 1131, 1, 0, 0, 0, 1139,
     1132, 1, 0, 0, 0, 1139, 1133, 1, 0, 0, 0, 1139, 1134, 1, 0, 0, 0, 1139, 1135, 1, 0, 0, 0, 1139,
     1136, 1, 0, 0, 0, 1139, 1137, 1, 0, 0, 0, 1139, 1138, 1, 0, 0, 0, 1140, 1148, 1, 0, 0, 0, 1141,
-    1142, 10, 2, 0, 0, 1142, 1147, 3, 148, 74, 0, 1143, 1144, 10, 1, 0, 0, 1144, 1145, 5, 81, 0, 0,
+    1142, 10, 5, 0, 0, 1142, 1147, 3, 148, 74, 0, 1143, 1144, 10, 4, 0, 0, 1144, 1145, 5, 81, 0, 0,
     1145, 1147, 3, 154, 77, 0, 1146, 1141, 1, 0, 0, 0, 1146, 1143, 1, 0, 0, 0, 1147, 1150, 1, 0, 0,
     0, 1148, 1146, 1, 0, 0, 0, 1148, 1149, 1, 0, 0, 0, 1149, 153, 1, 0, 0, 0, 1150, 1148, 1, 0, 0,
     0, 1151, 1154, 3, 92, 46, 0, 1152, 1154, 3, 198, 99, 0, 1153, 1151, 1, 0, 0, 0, 1153, 1152, 1,
@@ -10925,32 +10925,6 @@ export class TermContext extends antlr.ParserRuleContext {
     super.copyFrom(ctx);
   }
 }
-export class IdentifierUseTermContext extends TermContext {
-  public constructor(ctx: TermContext) {
-    super(ctx.parent, ctx.invokingState);
-    super.copyFrom(ctx);
-  }
-  public identifierUse(): IdentifierUseContext {
-    return this.getRuleContext(0, IdentifierUseContext)!;
-  }
-  public override enterRule(listener: PythonListener): void {
-    if (listener.enterIdentifierUseTerm) {
-      listener.enterIdentifierUseTerm(this);
-    }
-  }
-  public override exitRule(listener: PythonListener): void {
-    if (listener.exitIdentifierUseTerm) {
-      listener.exitIdentifierUseTerm(this);
-    }
-  }
-  public override accept<Result>(visitor: PythonVisitor<Result>): Result | null {
-    if (visitor.visitIdentifierUseTerm) {
-      return visitor.visitIdentifierUseTerm(this);
-    } else {
-      return visitor.visitChildren(this);
-    }
-  }
-}
 export class MethodCallTermContext extends TermContext {
   public constructor(ctx: TermContext) {
     super(ctx.parent, ctx.invokingState);
@@ -10972,6 +10946,32 @@ export class MethodCallTermContext extends TermContext {
   public override accept<Result>(visitor: PythonVisitor<Result>): Result | null {
     if (visitor.visitMethodCallTerm) {
       return visitor.visitMethodCallTerm(this);
+    } else {
+      return visitor.visitChildren(this);
+    }
+  }
+}
+export class IdentifierUseTermContext extends TermContext {
+  public constructor(ctx: TermContext) {
+    super(ctx.parent, ctx.invokingState);
+    super.copyFrom(ctx);
+  }
+  public identifierUse(): IdentifierUseContext {
+    return this.getRuleContext(0, IdentifierUseContext)!;
+  }
+  public override enterRule(listener: PythonListener): void {
+    if (listener.enterIdentifierUseTerm) {
+      listener.enterIdentifierUseTerm(this);
+    }
+  }
+  public override exitRule(listener: PythonListener): void {
+    if (listener.exitIdentifierUseTerm) {
+      listener.exitIdentifierUseTerm(this);
+    }
+  }
+  public override accept<Result>(visitor: PythonVisitor<Result>): Result | null {
+    if (visitor.visitIdentifierUseTerm) {
+      return visitor.visitIdentifierUseTerm(this);
     } else {
       return visitor.visitChildren(this);
     }
