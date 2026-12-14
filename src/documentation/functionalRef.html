@@ -36,7 +36,7 @@ This changes two things: </p>
 </li>
 <li>It will change some of the options available on the <b>new code</b> menus in the editor:
     <ul>
-        <li>Within a function, the only type of instruction that you may add (above the fixed <code>return</code> instruction) is a <b>variable definition</b> (plus, of course, comments).
+        <li>Within a function, the only type of instruction that you may add (above the fixed <code class="python">return</code> instruction) is a <b>variable definition</b> (plus, of course, comments).
         Variables may be used to evaluate parts of the final expression returned by the function - to improve readbility and/or eliminate duplication within the final expression.
       However, you may not assign a different value to a variable defined within a function - hence the <b>assign</b> instruction is not available within this context.</li>
         <li>Within a concrete or abstract class, you may add function methods, but not procedure methods.</li>
@@ -192,20 +192,20 @@ functionality. Without unit tests, bugs might go unnoticed and surface only late
 
 <h2>The function body should consists of a 'return', plus optional variable definitions only</h2>
 
-<p>In the FP demos you will see that a significant number of functions  that simply <code>return</code> an expression to be evaluated, for example:</p>
-<codeblock>
-function gameOver(g as Game) returns Boolean
+<p>In the FP demos you will see that a significant number of functions  that simply <code class="python">return</code> an expression to be evaluated, for example:</p>
+<codeblock class="python">
+def gameOver(g: Game) -> bool: # function
   return g.body.contains(g.head) or hasHitEdge(g)
-end function
+# end function
 </codeblock>
 
-<p>Other functions precede the <code>return</code> by one or more <b>variable definitions</b>s, for example</p>
-<codeblock>
-function hasHitEdge(g as Game) returns Boolean
-  variable x set to g.head.x
-  variable y set to g.head.y
-  return (x is -1) or (y is -1) or (x is 40) or (y is 30)
-end function
+<p>Other functions precede the <code class="python">return</code> by one or more <b>variable definitions</b>s, for example</p>
+<codeblock class="python">
+def hasHitEdge(g: Game) -> bool: # function
+  x = g.head.x # variable definition
+  y = g.head.y # variable definition
+  return (x == -1) or (y == -1) or (x == 40) or (y == 30)
+# end function
 </codeblock>
 
 <p>In this context, a variable defines a 'sub-expression' that will be used in another expression, for one (or more) of these reasons:</p>
@@ -229,27 +229,27 @@ the initial definition, be assigned to a different value.</p>
   (Incidentally, the  <el-method>if</el-method> function works the same way as it does in an Excel spreadsheet).
   Here are some examples of conditional expressions from the demo programs:
 </p>
-<codeblock>
-function betterOf(wc1 as WordCount, wc2 as WordCount, possAnswers as List&lt;of String&gt;) returns WordCount
-  variable isBetter set to wc2.count < wc1.count
-  variable isEqualAndPossAnswer set to (wc2.count is wc1.count) and possAnswers.contains(wc2.word)
-  return if_(isBetter or isEqualAndPossAnswer, wc2, wc1)
-end function
+<codeblock class="python">
+def betterOf(wc1: WordCount, wc2: WordCount, possAnswers: list[str]) -> WordCount: # function
+  isBetter = wc2.count < wc1.count # variable definition
+  isEqualAndPossAnswer = (wc2.count == wc1.count) and possAnswers.contains(wc2.word) # variable definition
+  return wc2 if isBetter or isEqualAndPossAnswer else wc1
+# end function
 </codeblock>
 
-<codeblock>
-function nextCellValue(grid as List&lt;of List&lt;of Int&gt;&gt;, x as Int, y as Int) returns Int
-  variable live set to willLive(grid[x][y], liveNeighbours(grid, x, y))
-  return if_(live, black, white)
-end function
+<codeblock class="python">
+def nextCellValue(grid: list[list[int]], x: int, y: int) -> int: # function
+  live = willLive(grid[x][y], liveNeighbours(grid, x, y)) # variable definition
+  return black if live else white
+# end function
 </codeblock>
 
 <p>The <el-method>if</el-method> function requires three arguments to be provided, in the following order:</p>
 
 <ol>
   <li>The condition, which may compare two values, or it may call another function that returns a Boolean value</li>
-  <li>The value to be returned by the <el-method>if</el-method> function when the condition evaluates to <code>true</code></li>
-  <li>The value to be returned by the <el-method>if</el-method> function when the condition evaluates to <code>false</code></li>
+  <li>The value to be returned by the <el-method>if</el-method> function when the condition evaluates to <code class="python">True</code></li>
+  <li>The value to be returned by the <el-method>if</el-method> function when the condition evaluates to <code class="python">False</code></li>
 </ol>
 
 <p>Thus the <el-method>if</el-method> function performs a role somewhat similar to an <b>if statement</b>,
@@ -272,23 +272,23 @@ When required, it is often better to delegate to a new function to perform part 
 <p>A recursive function is one that at some point evaluates <i>itself</i>, and is best understood by example.
   In the <b>Recursive functions</b> demo, the <el-method>factorial</el-method> function is a good place to start:</p>
 
-<codeblock>
-function factorial(n as Int) returns Int
-  return if_(n < 2, 1, n*factorial(n - 1))
-end function
+<codeblock class="python">
+def factorial(n: int) -> int: # function
+  return 1 if n < 2 else n*factorial(n - 1)
+# end function
 </codeblock>
 
 <p>It shows these important aspects of designing a recursive function:</p>
 <ul>
   <li>When the function is called within the function body it is typically with a <i>smaller</i> version of the original problem:
-  in this case <code>factorial(n)</code> calculates <code>factorial(n - 1)</code> and multiplies it by <code>n</code>.</li>
+  in this case <code class="python">factorial(n)</code> calculates <code class="python">factorial(n - 1)</code> and multiplies it by <code class="python">n</code>.</li>
   <li>The recursion must 'bottom out' eventually, and this must be explicitly checked for. In this case it bottoms out when
-    <code>n</code> is less than <code>2</code>, because 0! and 1! are both 1. The most common error when writing a recursive function
+    <code class="python">n</code> is less than <code class="python">2</code>, because 0! and 1! are both 1. The most common error when writing a recursive function
     is forgetting to define and check for the bottoming-out condition. If you fail to do this, for example by writing
-<codeblock>
-function factorial(n as Int) returns Int
+<codeblock class="python">
+def factorial(n: int) -> int: # function
   return n*factorial(n - 1)
-end function
+# end function
 </codeblock>
 
     &ndash; or you get the condition wrong &ndash; the
@@ -299,57 +299,57 @@ end function
 
 <h2 id="ListMutation">Lists and other data structures are never mutated</h2>
 
-<p>In procedural programming a <code>List</code> may be mutated either by reassigning an indexed value, for example:
+<p>In procedural programming a <code class="python">list</code> may be mutated either by reassigning an indexed value, for example:
 
-<codeblock>
-  assign mySubjects[3] to "Geography"
+<codeblock class="python">
+mySubjects[3] = "Geography" # assignment
 </codeblock>
 
 or by calling one of the available procedure methods on on it such as:
 
-<codeblock>
-  call mySubjects.append("Music")
+<codeblock class="python">
+mySubjects.append("Music")
 </codeblock>
 
 but in FP this is not permitted. Data structures are never to be mutated. Instead, you may call a function that returns
 a <i>copy</i> of a data structure with specified differences from the original. For example, you may write:</p>
 
-<codeblock>
-  variable myNewSubjects set to mySubjects.withPut(3, "Geography")
+<codeblock class="python">
+myNewSubjects = mySubjects.withPut(3, "Geography") # variable definition
 </codeblock>
 <p>or</p>
-<codeblock>
-  variable myNewSubjects set to mySubjects.withAppend("Music")
+<codeblock class="python">
+myNewSubjects = mySubjects.withAppend("Music") # variable definition
 </codeblock>
 
 
 <p>At first sight this may seem awkward, strange and certainly inefficient.
-  But though you might never have thought about it in these terms, this is what you have always done when manipulating a <code>String</code>.
+  But though you might never have thought about it in these terms, this is what you have always done when manipulating a <code class="python">str</code>.
   You can never actually mutate a string, such as converting it to upper case or trimming off the leading spaces. You have to write, for example:</p>
 
-<codeblock>
-  variable myNewString set to myString.upperCase()
+<codeblock class="python">
+myNewString = myString.upperCase() # variable definition
 </codeblock>
 
-<p>When you want to apply operations to all items in a <code>List</code> you need to use iteration, which means using
+<p>When you want to apply operations to all items in a <code class="python">list</code> you need to use iteration, which means using
   either <a href="#Recursion">recursion <i class="fa">&#xf14c;</i></a> or <a href="#HoFs">Higher-order Functions <i class="fa">&#xf14c;</i></a>
   and within that technique make use of the various <el-method>with..</el-method> methods. The <el-method>sum</el-method> function in the
-   <b>Recursive functions</b> demo calculates the sum of all items in any <code>List</code> of floating point numbers (the tests included in the demo show example results):</p>
-<codeblock>
-function sum(li as List&lt;of Float&gt;) returns Float
-  return if_(li.length() is 0, 0.0, li.head() + sum(li.tail()))
-end function
+   <b>Recursive functions</b> demo calculates the sum of all items in any <code class="python">list</code> of floating point numbers (the tests included in the demo show example results):</p>
+<codeblock class="python">
+def sum(li: list[float]) -> float: # function
+  return 0.0 if li.length() == 0 else li.head() + sum(li.tail())
+# end function
 </codeblock>
 
-<p>Note the use of these two dot function calls on the Li<br>st <code>li</code>(see <a href="LangRef.html#DotSyntax" target="_blank">Dot syntax <i class="fa">&#xf08e;</i></a> in Language Reference):</p>
+<p>Note the use of these two dot function calls on the Li<br>st <code class="python">li</code>(see <a href="LangRef.html#DotSyntax" target="_blank">Dot syntax <i class="fa">&#xf08e;</i></a> in Language Reference):</p>
 
 <ul>
- <li><el-method>head</el-method> returns only the first item in the <code>List</code>,</li>
- <li><el-method>tail</el-method> returns all the items of the <code>List</code> <i>except</i> the first.</li>
+ <li><el-method>head</el-method> returns only the first item in the <code class="python">list</code>,</li>
+ <li><el-method>tail</el-method> returns all the items of the <code class="python">list</code> <i>except</i> the first.</li>
 </ul>
 
 <p>In FP, algorithms to process lists are often written in terms of the 'head' and 'tail' of the List.
-You could just write e.g. <code>li[0]</code> and <code>li.substring(1, li.length())</code> instead, with the same result.
+You could just write e.g. <code class="python">li[0]</code> and <code class="python">li.substring(1, li.length())</code> instead, with the same result.
   But using the <el-method>head</el-method> and <el-method>tail</el-method> methods
    makes your code easier to read and may make your intention clearer.
 </p>
@@ -357,16 +357,16 @@ You could just write e.g. <code>li[0]</code> and <code>li.substring(1, li.length
 <p>The next example combines the previous two ideas:</p>
 
 <ul>
-  <li>updating a <code>List</code> by using a <el-method>with..</el-method> method to create a copy of the original <code>List</code> with specified differences,</li>
-  <li>using recursion to iterate over the items in the <code>List</code>.</li>
+  <li>updating a <code class="python">list</code> by using a <el-method>with..</el-method> method to create a copy of the original <code class="python">list</code> with specified differences,</li>
+  <li>using recursion to iterate over the items in the <code class="python">list</code>.</li>
 </ul>
 
-in a function to reverse the order or items in a <code>List</code>:
+in a function to reverse the order or items in a <code class="python">list</code>:
 
-<codeblock>
-function reverse(li as List&lt;of Float&gt;) returns List&lt;of Float&gt;
-  return if_(li.length() < 2, li, reverse(li.tail()).withAppend(li.head()))
-end function
+<codeblock class="python">
+def reverse(li: list[float]) -> list[float]: # function
+  return li if li.length() < 2 else reverse(li.tail()).withAppend(li.head())
+# end function
 </codeblock>
 
 <p>A more advanced example is the <b>Merge Sort</b> demo, where:</p>
@@ -379,7 +379,7 @@ end function
   <li>At first glance, none of the functions <i>appears</i> to be recursive because none of them calls <i>itself</i> directly. However,
   as you study the code you will see that <el-method>sort</el-method> calls <el-method>sortedFrontHalf</el-method>
   and <el-method>sortedBackHalf</el-method> both of which call
-back into <el-method>sort</el-method> again &ndash; crucially with approximately half of the original <code>List</code>.
+back into <el-method>sort</el-method> again &ndash; crucially with approximately half of the original <code class="python">list</code>.
 The same pattern exists between <el-method>merge</el-method> and <el-method>mergeNonEmpty</el-method>.</li>
 </ul>
 
@@ -400,47 +400,48 @@ which work the same way in each language.</p>
 
 <p>Start by loading and running the demo program <b>Map, Filter, Reduce</b>, and look at the <b>test</b>:</p>
 
-<codeblock>
-test test_Map_Filter_Reduce
-  variable nums set to [2.22, 5.37, 8.97, 7.53, 8.2, 9.43, 7.74, 7.03, 9.62, 2.5]
-  assert nums.filter(lessThan5) evaluates to [2.22, 2.5]
-  assert nums.map(cube) evaluates to [10.94, 154.85, 721.73, 426.96, 551.37, 838.56, 463.68, 347.43, 890.28, 15.63]
-  assert nums.reduce(1.0, product).floor() evaluates to 81480107
-  assert nums.filter(lessThan5).map(inverse) evaluates to [0.45, 0.4]
-  assert nums.filter(lessThan5).map(inverse).map(toString).reduce("results: ", concat) evaluates to "results: 0.45|0.4|"
-end test
+<codeblock class="python">
+class Test_Map_Filter_Reduce(unittest.TestCase):
+ def test_Map_Filter_Reduce(self: Test_Map_Filter_Reduce) -> None:
+  nums = [2.22, 5.37, 8.97, 7.53, 8.2, 9.43, 7.74, 7.03, 9.62, 2.5] # variable definition
+  self.assertEqual(nums.filter(lessThan5), [2.22, 2.5])
+  self.assertEqual(nums.map(cube), [10.94, 154.85, 721.73, 426.96, 551.37, 838.56, 463.68, 347.43, 890.28, 15.63])
+  self.assertEqual(nums.reduce(1.0, product).floor(), 81480107)
+  self.assertEqual(nums.filter(lessThan5).map(inverse), [0.45, 0.4])
+  self.assertEqual(nums.filter(lessThan5).map(inverse).map(toString).reduce("results: ", concat), "results: 0.45|0.4|")
+# end test
 </codeblock>
-<p>Each of the three HoFs is applied to a <code>List</code> by a 'dot method call'. In this example each is applied to the same <code>List</code> (of floating point numbers),
-    though the subject <code>List</code> may be of any type.  Because they are all dot methods, they can easily be chained in dot sequences, as shown.</p>
+<p>Each of the three HoFs is applied to a <code class="python">list</code> by a 'dot method call'. In this example each is applied to the same <code class="python">list</code> (of floating point numbers),
+    though the subject <code class="python">list</code> may be of any type.  Because they are all dot methods, they can easily be chained in dot sequences, as shown.</p>
 <p>Each HoF is passed the <i>name</i> of a function that is defined elsewhere in the program.
     The function name is given as an argument, without brackets or arguments, e.g. <el-method>lessThan5</el-method>.
     For <el-method>filter</el-method> and <el-method>map</el-method>, this is the only argument; for <el-method>reduce</el-method>
   there is another argument. Taking each HoF in turn:</p>
   <p><el-method>filter</el-method></p>
 <ul>
- <li>returns a <code>List</code> that is made up of selected items from the original <code>List</code>. The function passed into
-    <el-method>filter</el-method> is applied to <i>each</i> of the <code>List</code>'s items in turn,
-    and determines whether or not each should 'pass' through the filter into the resulting <code>List</code>.
-    In the first example the function passes only those values from the original <code>List</code> that are less than 5.</li>
+ <li>returns a <code class="python">list</code> that is made up of selected items from the original <code class="python">list</code>. The function passed into
+    <el-method>filter</el-method> is applied to <i>each</i> of the <code class="python">list</code>'s items in turn,
+    and determines whether or not each should 'pass' through the filter into the resulting <code class="python">list</code>.
+    In the first example the function passes only those values from the original <code class="python">list</code> that are less than 5.</li>
  <li>the definition of the function <el-method>lessThan5</el-method> (lower down in the code)
-    includes a parameter of type <code>Float</code> (the same type as of the item in the <code>List</code>) but returns a <code>Boolean</code>
+    includes a parameter of type <code class="python">float</code> (the same type as of the item in the <code class="python">list</code>) but returns a <code class="python">bool</code>
     specifying whether or not a specific item should pass the filter.
     Making sure that types match up as expected can be the trickiest part of learning to use HoFs.</li>
 </ul>
 <p><el-method>map</el-method></p>
 <ul>
-  <li>returns a <code>List</code> that will have the same <i>number</i> of items as in the original <code>List</code>.
-    They might be of the same type as the in the original <code>List</code> (though typically different values) or, depending on the return type of the function
-    passed in, the items in the resulting <code>List</code> might be of a type different from those in the original <code>List</code>.
-    But each item in the resulting <code>List</code> <i>corresponds</i> ('maps') to an item of the
-    original <code>List</code> at the same position</li>
+  <li>returns a <code class="python">list</code> that will have the same <i>number</i> of items as in the original <code class="python">list</code>.
+    They might be of the same type as the in the original <code class="python">list</code> (though typically different values) or, depending on the return type of the function
+    passed in, the items in the resulting <code class="python">list</code> might be of a type different from those in the original <code class="python">list</code>.
+    But each item in the resulting <code class="python">list</code> <i>corresponds</i> ('maps') to an item of the
+    original <code class="python">list</code> at the same position</li>
    <li>as with <el-method>filter</el-method>, the function passed into <el-method>map</el-method> must
-    have a single parameter of the same type as the items in the <code>List</code>, though its return value may be of any type.
+    have a single parameter of the same type as the items in the <code class="python">list</code>, though its return value may be of any type.
   </li>
  </ul>
 <p><el-method>reduce</el-method></p>
-<ul><li> returns a <i>single</i> value, that is derived by combining all of the item values in the original <code>List</code> according to the function passed in. That derived value can be of the same
-type as the items of the <code>List</code> (for example when used to combine a <code>List</code> of numbers by addition or multiplication),
+<ul><li> returns a <i>single</i> value, that is derived by combining all of the item values in the original <code class="python">list</code> according to the function passed in. That derived value can be of the same
+type as the items of the <code class="python">list</code> (for example when used to combine a <code class="python">list</code> of numbers by addition or multiplication),
 but can be of a different type including a data structure.</li>
 <li>Unlike <el-method>filter</el-method> and <el-method>map</el-method>, <el-method>reduce</el-method> requires two arguments:
 <ol><li>the <i>initial</i> value (sometimes called the 'seed') that will be progressively refined and eventually returned.
@@ -448,16 +449,16 @@ This initial value must therefore have the type of the desired final value.</li>
 <li>the <i>function</i> passed into <el-method>reduce</el-method> must define two parameters:
 <ol>
 <li>the accumulating value, therefore of the same type as the initial 'seed' value.</li>
-<li>the item to which the function is applied, therefore of the same type as the items in the <code>List</code>.</li>
+<li>the item to which the function is applied, therefore of the same type as the items in the <code class="python">list</code>.</li>
 </ol>
 </ol>
 <li>The return type of the function must have the same type as the 'seed' value.</li>
-<li>Each item of the <code>List</code> is passed in turn into the function (as second argument), the first argument being the <i>latest</i> value that has
+<li>Each item of the <code class="python">list</code> is passed in turn into the function (as second argument), the first argument being the <i>latest</i> value that has
 developed from the seed.</li>
 </ul>
 <p><el-method>filter</el-method> and <el-method>map</el-method> methods may be chained, and in any order, provided that the item type of each resulting
-<code>List</code> is of the type expected by the next one.</p>
-<p>Because <el-method>reduce</el-method> transforms a <code>List</code> into a single value, it is <i>typically</i>
+<code class="python">list</code> is of the type expected by the next one.</p>
+<p>Because <el-method>reduce</el-method> transforms a <code class="python">list</code> into a single value, it is <i>typically</i>
 used in isolation or as the last of a chain. It can, of course, be followed in the chain by a simpler function (such as <el-method>round</el-method>).
 </p>
 
@@ -472,9 +473,13 @@ used in isolation or as the last of a chain. It can, of course, be followed in t
   <p>However, there are many circumstances where the function you need to pass into a HoF, is unlikely to be used in any different context,
     and where the function is so simple that it hardly warrants its own test &ndash; especially if the whole expression that uses the HoF is being tested.</p>
 <p>A <b>lambda</b> is a function that is defined 'inline' as an argument in a function call. For example, the expression from the example above:</p>
-  <codeblock>nums.filter(lessThan5)</codeblock>
+  <codeblock class="python">
+nums.filter(lessThan5)
+</codeblock>
   could be written as:
-  <codeblock>nums.filter(lambda x => x < 5)</codeblock>
+  <codeblock class="python">
+nums.filter(lambda x : x < 5)
+</codeblock>
 <p> thereby eliminating the need to define the <el-method>lessThan5</el-method> function for one use only.</p>
 
 <p>There is a whole branch of <i>mathematics</i> devoted to 'lambda calculus', which in turn provided the theoretical underpinning for the concept
@@ -490,9 +495,9 @@ used in isolation or as the last of a chain. It can, of course, be followed in t
 
 <h3 class="no-TOC">Using HoFs to iterate over a 2D List</h3>
 
-<p>If you are using Elan's Block Graphics, or have another need to process a 2D <code>List</code> (such as working with matrices or tabular data), and you
+<p>If you are using Elan's Block Graphics, or have another need to process a 2D <code class="python">list</code> (such as working with matrices or tabular data), and you
   want to do this in pure functions, you have the challenge of how to iterate over two dimensions &ndash; something that is straightforward in
-  <i>procedural</i> programming by means of 'nested loops'. It is certainly possible to iterate over two dimensions of a <code>List</code> using HoFs within a
+  <i>procedural</i> programming by means of 'nested loops'. It is certainly possible to iterate over two dimensions of a <code class="python">list</code> using HoFs within a
   single expression, but until you are <i>fluent</i> in such programming, the recommended approach is to break up the task into an 'inner' function
   that processes just a single <i>column</i> (or row, if preferred) of the 2D structure and an 'outer' function that processes each of the columns
   (or rows).</p>
@@ -500,24 +505,24 @@ used in isolation or as the last of a chain. It can, of course, be followed in t
 <p>This is exemplified in the following functions, taken from the <b>Life - functional</b> demo, which together perform a role equivalent to the
   <el-method>nextGeneration</el-method> <i>procedure</i> in the <b>Life - procedural</b> demo:</p>
 
-<codeblock>
-function nextGeneration(grid as List&lt;of List&lt;of Int&gt;&gt;) returns List&lt;of List&lt;of Int&gt;&gt;
-  variable cols set to range(0, 40)
-  return cols.map(lambda x => nextCol(grid, x))
-end function
+<codeblock class="python">
+def nextGeneration(grid: list[list[int]]) -> list[list[int]]: # function
+  cols = range(0, 40) # variable definition
+  return cols.map(lambda x : nextCol(grid, x))
+# end function
 </codeblock>
 
-<codeblock>
-function nextCol(grid as List&lt;of List&lt;of Int&gt;&gt;, x as Int) returns List&lt;of Int&gt;
-  variable col set to grid[x]
-  variable rows set to range(0, 30)
-  return rows.map(lambda y => nextCellValue(grid, x, y))
-end function
+<codeblock class="python">
+def nextCol(grid: list[list[int]], x: int) -> list[int]: # function
+  col = grid[x] # variable definition
+  rows = range(0, 30) # variable definition
+  return rows.map(lambda y : nextCellValue(grid, x, y))
+# end function
 </codeblock>
 
-<p>Note the use of <el-method>range</el-method> in both functions to create <code>cols</code> and <code>rows</code> respectively, which are
+<p>Note the use of <el-method>range</el-method> in both functions to create <code class="python">cols</code> and <code class="python">rows</code> respectively, which are
 just lists of numbers e.g. [0, 1, 2, .. , 39]. The <el-method>map</el-method> HoFs iterate over these column and row <i>numbers</i>
-using them to access the appropriate portions of the <code>grid</code>, which is a 2D <code>List&lt;of List&lt;of Int&gt;&gt;</code>.</p>
+using them to access the appropriate portions of the <code class="python">grid</code>, which is a 2D <code class="python">list[list[int]]</code>.</p>
 
 <h2>User-defined classes should be immutable</h2>
 
@@ -528,7 +533,7 @@ using them to access the appropriate portions of the <code>grid</code>, which is
 
 <div id="copyWith"></div>
 <p>But this raises a question: how <i>are we to make changes to an instance of a class?</i>.
-  The answer is similar to that for updating a <code>List</code>, String, or other standard data structure within a function
+  The answer is similar to that for updating a <code class="python">list</code>, String, or other standard data structure within a function
   (described in <a href="#ListMutation">earlier<i class="fa">&#xf14c;</i></a>): you need ,ake a copy of the instance with specified changes.
   This is best achieved with the aid of the library function: <el-method>copyWith</el-method>, which requires three arguments:
 
@@ -542,20 +547,20 @@ using them to access the appropriate portions of the <code>grid</code>, which is
  
   <p>The <el-method>copyWith</el-method> may be used anywhere, but it is often convenient to use it within one or more 'with...' methods
   defined on the class. 
-  For example, in the <b>Snake - functional</b> demo, the class <code>Game</code>
+  For example, in the <b>Snake - functional</b> demo, the class <code class="python">Game</code>
   has several <el-method>with..</el-method> methods, one of which is shown here:</p>
 
-<codeblock>
-function with_head(head as Square) returns Game
-  return copyWith(this, "head", head)
-end function
+<codeblock class="python">
+def with_head(head: Square) -> Game: # function
+  return copyWith(self, "head", head)
+# end function
 </codeblock>
 
 <p>Note that:</p>
 <ul>
   <li>The function can be given any valid function name, but <el-method>with_head</el-method> follows a recommended <i>convention</i> -
   making the intent of the function clear.</li>
-  <li>The function returns a <code>Game</code> i.e. the same as the class on which the function is defined.</li>
+  <li>The function returns a <code class="python">Game</code> i.e. the same as the class on which the function is defined.</li>
   <li>The function defined a paramater of the same type as the property being updated, and this paramater is passed into the <el-method>copyWith</el-method>.</li>
   <li>Most 'with...' methods are as simple as this, but there is nothing to stop you from performing more work within such a method, if needed.</li>
 </ul>
@@ -563,15 +568,15 @@ end function
 <p>Defining 'with...' methods on the class, rather than just using <el-method>copyWith</el-method> elsewhere to do the update, offers several advantages:</p>
 
 <ul>
-  <li>Safety. <el-method>with_head</el-method> enforces the correct type for the new value to be given to the <code>head</code> property on the copy.</li>
+  <li>Safety. <el-method>with_head</el-method> enforces the correct type for the new value to be given to the <code class="python">head</code> property on the copy.</li>
   <li>Simplicity. You are providing fewer parameters to make the update.</li>
   <li>Chaining. Because 'with...' methods are instance methods, and because they return a new instance of the same type, they may be 'dot-chained'.
-    So you can update multiple propertied on a single instance in one line. An example may be seen in <b>snake &ndash; functional</b> here: <code>g.with_body(g.body.withAppend(g.head)).with_head(new Square(newX, newY))</code>
+    So you can update multiple propertied on a single instance in one line. An example may be seen in <b>snake &ndash; functional</b> here: <code class="python">g.with_body(g.body.withAppend(g.head)).with_head(Square(newX, newY))</code>
   </li>
 </ul>
 
-<p>Note, in the same demo, that the class <code>Square</code> does not define any <el-method>with..</el-method> methods because there is no need
-  within the program to update any instance of Square &ndash; instead, a new instance is created, specifying the <code>x</code> and <code>y</code> coordinates
+<p>Note, in the same demo, that the class <code class="python">Square</code> does not define any <el-method>with..</el-method> methods because there is no need
+  within the program to update any instance of Square &ndash; instead, a new instance is created, specifying the <code class="python">x</code> and <code class="python">y</code> coordinates
   as needed.</p>
 
 <h2 id="Random">Generating Random numbers within a function requires a special pattern</h2>
@@ -602,36 +607,44 @@ understand the following:</p>
 
 <p>The 'functional Random' pattern, works within these constraints. If you want to <i>generate</i> one or more random numbers within a function,
 you must pass in the 'state' needed to derive that next random value, and you must pass the <i>updated</i> state to the next place where
-a new random is required, either inside or outside the function. This is done using an instance of the type <code>Random</code> (note the capital R,
+a new random is required, either inside or outside the function. This is done using an instance of the type <code class="python">Random</code> (note the capital R,
 which distinguishes this from the procedural methods) which may be thought of as an instance of a 'Random Number Generator'.</p>
 
-<p>To see how <code>Random</code> works, we will first explore it within a tiny program intended to show the result of rolling a dice 10 times:</p>
+<p>To see how <code class="python">Random</code> works, we will first explore it within a tiny program intended to show the result of rolling a dice 10 times:</p>
 
-<codeblock>
-main
-  variable rng set to new Random()
-  for i in range(1, 10)
-    call print(rollDice(rng))
-  end for
-end main
+<codeblock class="python">
+def main() -> None:
+  rng = Random() # variable definition
+  for i in range(1, 10):
+    print(rollDice(rng))
+  # end for
+# end main
 
-function rollDice(rng as Random) returns Int
+def rollDice(rng: Random) -> int: # function
   return rng.asInt(1, 6)
-end function
+# end function
+
+main()
 </codeblock>
 
 If you run this program you will see that it generates the same value (namely 3) each time! We need to change it so that after each roll
-the variable <code>rng</code> is updated to the <i>next</i> value of the Random number generator. So changing just the main routine to
+the variable <code class="python">rng</code> is updated to the <i>next</i> value of the Random number generator. So changing just the main routine to
 the following will generate a more random looking sequence:
 
-<codeblock>
-main
-  variable rng set to new Random()
-  for i in range(1, 10)
-    call print(rollDice(rng))
-    assign rng to rng.nextGen()
-  end for
-end main
+<codeblock class="python">
+def rollDice(rng: Random) -> int: # function
+  return rng.asInt(1, 6)
+# end function
+
+def main() -> None:
+  rng = Random() # variable definition
+  for i in range(1, 10):
+    print(rollDice(rng))
+    rng = rng.nextGen() # assignment
+  # end for
+# end main
+
+main()
 </codeblock>
 
 <p>Now when you run the same program it produces random looking values, but always in the same sequence.
@@ -639,38 +652,59 @@ This effect can be very useful for <i>testing</i> code, but it makes for very pr
 <p>To overcome this predictability, initialise the random generator from the system clock (given that it changes 1,000 times per second)
 which will make it almost impossible to predict the sequence:</p>
 
-<codeblock>
-main
-  variable rng set to new Random()
-  call rng.initialiseFromClock()
-  for i in range(1, 10)
-    call print(rollDice(rng))
-    assign rng to rng.nextGen()
-  end for
-end main
+<codeblock class="python">
+def main() -> None:
+  rng = Random() # variable definition
+  for i in range(1, 10):
+    print(rollDice(rng))
+    rng = rng.nextGen() # assignment
+  # end for
+# end main
+
+def main() -> None:
+  rng = Random() # variable definition
+  rng.initialiseFromClock()
+  for i in range(1, 10):
+    print(rollDice(rng))
+    rng = rng.nextGen() # assignment
+  # end for
+# end main
+
+main()
 </codeblock>
 
-<p>This now works well. But if we are going to have to go back out to the main routine between each use of <code>Random</code>, we might
+<p>This now works well. But if we are going to have to go back out to the main routine between each use of <code class="python">Random</code>, we might
 as well have used the procedural methods in the first place. The following example shows something that could not be done that way:
-creating a <code>List</code> of random dice-throws entirely within a function:</p>
-<codeblock>
-main
-  variable rng set to new Random()
-  call rng.initialiseFromClock()
-  call print(randomList(rng).item_0)
-end main
+creating a <code class="python">list</code> of random dice-throws entirely within a function:</p>
+<codeblock class="python">
+def main() -> None:
+  rng = Random() # variable definition
+  rng.initialiseFromClock()
+  for i in range(1, 10):
+    print(rollDice(rng))
+    rng = rng.nextGen() # assignment
+  # end for
+# end main
 
-function randomList(rng as Random) returns (List&lt;of Int&gt;, Random)
-  variable li set to new List&lt;of Int&gt;()
-  variable items set to range(0, 10)
+def main() -> None:
+  rng = Random() # variable definition
+  rng.initialiseFromClock()
+  print(randomList(rng).item_0)
+# end main
+
+def randomList(rng: Random) -> tuple[list[int], Random]: # function
+  li = list[int]() # variable definition
+  items = range(0, 10) # variable definition
   return items.reduce((li, rng), appendDiceThrow)
-end function
+# end function
 
-function appendDiceThrow(tup as (List&lt;of Int&gt;, Random), row as Int) returns (List&lt;of Int&gt;, Random)
-  variable col set to tup.item_0
-  variable rng set to tup.item_1
+def appendDiceThrow(tup: tuple[list[int], Random], row: int) -> tuple[list[int], Random]: # function
+  col = tup.item_0 # variable definition
+  rng = tup.item_1 # variable definition
   return (col.withAppend(rng.asInt(1, 6)), rng.nextGen())
-end function
+# end function
+
+main()
 </codeblock>
 
 <p>In <b>Life - functional</b> you can find this pattern employed to create a randomised initial grid of random black or white blocks.</p>
