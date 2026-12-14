@@ -8,9 +8,6 @@ import { cannotLoadUnparseableFile, fileErrorPrefix, parseErrorPrefix } from "..
 import { editorEvent, toDebugString } from "../frames/frame-interfaces/editor-event";
 import { ParseMode } from "../frames/frame-interfaces/file";
 import { Language } from "../frames/frame-interfaces/language";
-import { LanguageCSharp } from "../frames/language-c-sharp";
-import { LanguagePython } from "../frames/language-python";
-import { LanguageRefLang } from "../frames/language-ref-lang";
 import { Paradigm } from "../frames/paradigm";
 import { CompileStatus, ParseStatus, RunStatus } from "../frames/status-enums";
 import { CodeEditorViewModel } from "./code-editor-view-model";
@@ -27,7 +24,6 @@ import {
   confirmContinueOnNonChromeBrowser,
   cursorWait,
   domEventType,
-  getAllLanguages,
   getLanguageByClass,
   handleClickDropDownButton,
   handleKeyDropDownButton,
@@ -58,10 +54,6 @@ const demosButton = document.getElementById("demos") as HTMLButtonElement;
 const demosMenu = document.getElementById("demos-menu") as HTMLDivElement;
 const fileMenu = document.getElementById("file-menu") as HTMLDivElement;
 const worksheetMenu = document.getElementById("worksheet-menu") as HTMLDivElement;
-
-const pythonButton = document.querySelectorAll(".python-language") as NodeListOf<HTMLDivElement>;
-const csButton = document.querySelectorAll(".cs-language") as NodeListOf<HTMLDivElement>;
-const elanButton = document.querySelectorAll(".ref-language") as NodeListOf<HTMLDivElement>;
 
 const paradigmMenu = document.getElementById("paradigm-menu") as HTMLDivElement;
 const proceduralButton = document.getElementById("paradigm-procedural") as HTMLDivElement;
@@ -830,48 +822,6 @@ newButton?.addEventListener("click", async (event: Event) => {
   }
 });
 
-async function setLanguage(ll: Language, pane: number) {
-  const labels = document.querySelectorAll(".editor-label") as NodeListOf<HTMLDivElement>;
-
-  const cl = codeContainers[pane].classList;
-  const className = ll.languageHtmlClass;
-  const fullName = ll.languageFullName;
-  cl.remove(...getAllLanguages().map((l) => l.languageHtmlClass));
-  cl.add(className);
-  labels[pane].textContent = fullName;
-
-  const dd = document.getElementById(`language${pane}`) as HTMLButtonElement;
-  dd.innerText = fullName;
-
-  if (pane === 0) {
-    await codeViewModel.changeLanguage(ll, ideViewModel, testRunner, false);
-    setUrl();
-  } else {
-    await codeViewModel.refreshAndDisplay(ideViewModel, testRunner, true, false);
-  }
-}
-
-pythonButton.forEach((b) =>
-  b.addEventListener("click", async (_event: Event) => {
-    const pane = parseInt(b.id.slice(-1));
-    await setLanguage(LanguagePython.Instance, pane);
-  }),
-);
-
-csButton.forEach((b) =>
-  b.addEventListener("click", async (_event: Event) => {
-    const pane = parseInt(b.id.slice(-1));
-    await setLanguage(LanguageCSharp.Instance, pane);
-  }),
-);
-
-elanButton.forEach((b) =>
-  b.addEventListener("click", async (_event: Event) => {
-    const pane = parseInt(b.id.slice(-1));
-    await setLanguage(LanguageRefLang.Instance, pane);
-  }),
-);
-
 async function paradigmEventHandler(this: HTMLDivElement, _event: MouseEvent) {
   const oldParadigmName = codeViewModel.getParadigm()?.name || "";
   const paradigmName = this.id.replace("paradigm-", "");
@@ -1098,16 +1048,12 @@ function setUrl() {
   const langClass = codeViewModel.getLanguage().languageHtmlClass;
   const cvdClass = codeViewModel.getCss();
   const stateObj = { paradigm: paraClass, lang: langClass, cvd: cvdClass };
-  window.history.replaceState(
-    stateObj,
-    "",
-    `index.html?paradigm=${paraClass}&lang=${langClass}&cvd=${cvdClass}`,
-  );
+  window.history.replaceState(stateObj, "", `index.html?paradigm=${paraClass}&cvd=${cvdClass}`);
 }
 
 async function setup() {
   const sp = new URL(window.location.href).searchParams;
-  const lang = sp.get("lang") ?? "python";
+  const lang = "python";
   const paradigm = new Paradigm(sp.get("paradigm") ?? undefined);
   let cvd = sp.get("cvd") ?? "colourScheme";
   const code = sp.get("code");
