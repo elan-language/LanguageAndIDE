@@ -86,68 +86,9 @@
                         </div>
                     </form>
                 </dialog>
-                <dialog id="languages-dialog">
-                    <div>
-                        <label for="quad-view">Quad View:</label>
-                        <input type="checkbox" id="quad-view" name="quad-view" value="quad-view">
-                    </div>
-                    <div class="panes">
-                            <div class="dropdown">
-                                <button id="language0" class="plain" tabindex="0" aria-haspopup="true"
-                                    aria-expanded="false" aria-controls="language0-menu">primary language</button>
-                                <div id="language0-menu" class="dropdown-content" hidden>
-                                    <div class="plain menu-item python-language" tabindex="-1" id="python-language0">Python</div>
-                                    <div class="plain menu-item cs-language" tabindex="-1" id="cs-language0">C#</div>
-                                    <div class="plain menu-item ref-language" tabindex="-1" id="ref-language0">RefLang</div>
-                                </div>
-                                <div id="active">Active editor</div>
-                            </div>
-                          
-                            <div class="dropdown other-pane">
-                                <button id="language1" class="plain" tabindex="0" aria-haspopup="true" aria-expanded="false"
-                                    aria-controls="language1-menu">second language</button>
-                                <div id="language1-menu" class="dropdown-content" hidden>
-                                    <div class="plain menu-item python-language" tabindex="-1" id="python-language1">Python</div>
-                                    <div class="plain menu-item cs-language" tabindex="-1" id="cs-language1">C#</div>
-                                    <div class="plain menu-item ref-language" tabindex="-1" id="ref-language1">RefLang</div>
-                                </div>
-                            </div>
-                            <div class="dropdown other-pane">
-                                <button id="language2" class="plain" tabindex="0" aria-haspopup="true" aria-expanded="false"
-                                    aria-controls="language2-menu">third language</button>
-                                <div id="language2-menu" class="dropdown-content" hidden>
-                                    <div class="plain menu-item python-language" tabindex="-1" id="python-language2">Python</div>
-                                    <div class="plain menu-item cs-language" tabindex="-1" id="cs-language2">C#</div>
-                                    <div class="plain menu-item ref-language" tabindex="-1" id="ref-language2">RefLang</div>
-                                </div>
-                            </div>
-                            <div class="dropdown other-pane">
-                                <button id="language3" class="plain" tabindex="0" aria-haspopup="true" aria-expanded="false"
-                                    aria-controls="language3-menu">fourth language</button>
-                                <div id="language3-menu" class="dropdown-content" hidden>
-                                    <div class="plain menu-item python-language" tabindex="-1" id="python-language3">Python</div>
-                                    <div class="plain menu-item cs-language" tabindex="-1" id="cs-language3">C#</div>
-                                    <div class="plain menu-item ref-language" tabindex="-1" id="ref-language3">RefLang</div>
-                                </div>
-                            </div>
-                    </div>
-                    <div>
-                        <button id="confirmLanguagesBtn" type="button">close</button>
-                    </div>
-                </dialog>
-                <button id="logout" class="plain" tabindex="0" hidden="hidden">logout</button>
                 <div id="code-title"></div>
             </div>
-            <div class="quad">
-                <div class="editor-label" tabindex="-1" id="ed-lab-1">Python</div>
-                <div class="editor-label" tabindex="-1" id="ed-lab-2">C#</div>
-                <div class="code python" data-code="" tabindex="-1" id="ed-1"></div>
-                <div class="code cs" data-code="" tabindex="-1" id="ed-2"></div>
-                <div class="editor-label" tabindex="-1" id = "ed-lab-4">RefLang</div>
-                <div class="editor-label" tabindex="-1" id = "ed-lab-3">RefLang</div>
-                <div class="code elan" data-code="" tabindex="-1" id="ed-4"></div>
-                <div class="code elan" data-code="" tabindex="-1" id="ed-3"></div>
-            </div>
+            <div class="code python" data-code="" tabindex="-1" id="ed-1"></div>
         </div>
         <div id="rhs">
             <div id="rh-header">

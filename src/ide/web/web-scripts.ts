@@ -59,16 +59,6 @@ const demosMenu = document.getElementById("demos-menu") as HTMLDivElement;
 const fileMenu = document.getElementById("file-menu") as HTMLDivElement;
 const worksheetMenu = document.getElementById("worksheet-menu") as HTMLDivElement;
 
-const language0Button = document.getElementById("language0") as HTMLButtonElement;
-const language1Button = document.getElementById("language1") as HTMLButtonElement;
-const language2Button = document.getElementById("language2") as HTMLButtonElement;
-const language3Button = document.getElementById("language3") as HTMLButtonElement;
-
-const language0Menu = document.getElementById("language0-menu") as HTMLDivElement;
-const language1Menu = document.getElementById("language1-menu") as HTMLDivElement;
-const language2Menu = document.getElementById("language2-menu") as HTMLDivElement;
-const language3Menu = document.getElementById("language3-menu") as HTMLDivElement;
-
 const pythonButton = document.querySelectorAll(".python-language") as NodeListOf<HTMLDivElement>;
 const csButton = document.querySelectorAll(".cs-language") as NodeListOf<HTMLDivElement>;
 const elanButton = document.querySelectorAll(".ref-language") as NodeListOf<HTMLDivElement>;
@@ -91,8 +81,6 @@ const paradigmButton = document.getElementById("paradigm") as HTMLButtonElement;
 const saveAsStandaloneButton = document.getElementById("save-as-standalone") as HTMLDivElement;
 const preferencesButton = document.getElementById("preferences") as HTMLDivElement;
 const copyAsUrlButton = document.getElementById("copy-as-url") as HTMLDivElement;
-
-const languagesButton = document.getElementById("languages") as HTMLButtonElement;
 
 const codeTitle = document.getElementById("code-title") as HTMLDivElement;
 const parseStatus = document.getElementById("parse") as HTMLDivElement;
@@ -134,14 +122,9 @@ const helpTab = document.getElementById("help-tab");
 const worksheetTab = document.getElementById("worksheet-tab");
 
 const preferencesDialog = document.getElementById("preferences-dialog") as HTMLDialogElement;
-const languagesDialog = document.getElementById("languages-dialog") as HTMLDialogElement;
-const closePreferencesDialogButton = document.getElementById("confirmPreferencesBtn");
-const closeLanguagesDialogButton = document.getElementById("confirmLanguagesBtn");
 const useCvdTickbox = document.getElementById("use-cvd") as HTMLInputElement;
 
 const docBody = document.getElementsByTagName("body")[0] as HTMLBodyElement;
-
-const quadEditorCheckBox = document.getElementById("quad-view") as HTMLInputElement;
 
 const elanInputOutput = new WebInputOutput();
 
@@ -277,7 +260,6 @@ class IDEViewModel implements IIDEViewModel {
           loadButton,
           saveAsStandaloneButton,
           preferencesButton,
-          languagesButton,
         ],
         msg,
       );
@@ -303,7 +285,6 @@ class IDEViewModel implements IIDEViewModel {
       );
       this.enable(expandCollapseButton, "Expand / Collapse all code regions");
       this.enable(preferencesButton, "Set preferences");
-      this.enable(languagesButton, "Set languages");
       this.enable(clearDisplayButton, "Clear display");
 
       for (const elem of demoFiles) {
@@ -962,91 +943,6 @@ preferencesButton.addEventListener("click", (event: Event) => {
   }
 });
 
-function enable(button: HTMLButtonElement, text: string) {
-  button.removeAttribute("disabled");
-  button.innerHTML = text;
-}
-
-function disable(button: HTMLButtonElement, text: string) {
-  button.setAttribute("disabled", "");
-  button.innerText = text;
-}
-
-languagesButton.addEventListener("click", (event: Event) => {
-  if (!isDisabled(event)) {
-    const containers = Array.from(document.querySelectorAll(".code")) as HTMLElement[];
-    const classNames = containers.map((c) => c.className);
-    const languages = classNames.map((cn) => getLanguageByClass(cn));
-
-    enable(language0Button, languages[0].languageFullName);
-
-    const quadView = document.querySelector("body")!.classList.contains("quad-editor");
-
-    quadEditorCheckBox.checked = quadView;
-
-    if (quadView) {
-      enable(language1Button, languages[1].languageFullName);
-      enable(language2Button, languages[2].languageFullName);
-      enable(language3Button, languages[3].languageFullName);
-    } else {
-      disable(language1Button, languages[1].languageFullName);
-      disable(language2Button, languages[2].languageFullName);
-      disable(language3Button, languages[3].languageFullName);
-    }
-
-    setTimeout(() => languagesDialog.showModal(), 1);
-  }
-});
-
-quadEditorCheckBox?.addEventListener("click", async (_event: Event) => {
-  document.querySelector("body")!.classList.toggle("quad-editor");
-  document.getElementById("languages-dialog")!.classList.toggle("quad-view");
-  const quadView = document.querySelector("body")!.classList.contains("quad-editor");
-  quadEditorCheckBox.checked = quadView;
-  const classNames = Array.from(codeContainers).map((c) => c.className);
-  const languages = classNames.map((cn) => getLanguageByClass(cn));
-
-  if (quadView) {
-    const labels = document.querySelectorAll(".editor-label") as NodeListOf<HTMLDivElement>;
-    for (let i = 0; i < 4; i++) {
-      const code = codeContainers[i];
-      const cl = code.classList;
-
-      const className = languages[i].languageHtmlClass;
-      const fullName = languages[i].languageFullName;
-      cl.remove(...getAllLanguages().map((l) => l.languageHtmlClass));
-      cl.add(className);
-      labels[i].textContent = fullName;
-    }
-
-    enable(language1Button, languages[1].languageFullName);
-    enable(language2Button, languages[2].languageFullName);
-    enable(language3Button, languages[3].languageFullName);
-  } else {
-    disable(language1Button, languages[1].languageFullName);
-    disable(language2Button, languages[2].languageFullName);
-    disable(language3Button, languages[3].languageFullName);
-  }
-
-  await ideViewModel.renderAsHtml(false);
-});
-
-closePreferencesDialogButton?.addEventListener("click", (event: Event) => {
-  if (!isDisabled(event)) {
-    const newCss = useCvdTickbox.checked ? "cvd-colourScheme" : "colourScheme";
-    changeCss(newCss);
-    codeViewModel.setCss(newCss);
-    setUrl();
-    preferencesDialog.close();
-  }
-});
-
-closeLanguagesDialogButton?.addEventListener("click", (event: Event) => {
-  if (!isDisabled(event)) {
-    languagesDialog.close();
-  }
-});
-
 helpTabLabel.addEventListener("click", tabViewModel.showHelpTab);
 
 helpHomeButton.addEventListener("click", () => {
@@ -1122,19 +1018,11 @@ window.addEventListener("keydown", ideViewModel.globalHandler);
 demosButton.addEventListener("click", handleClickDropDownButton);
 fileButton.addEventListener("click", handleClickDropDownButton);
 standardWorksheetButton.addEventListener("click", handleClickDropDownButton);
-language0Button.addEventListener("click", handleClickDropDownButton);
-language1Button.addEventListener("click", handleClickDropDownButton);
-language2Button.addEventListener("click", handleClickDropDownButton);
-language3Button.addEventListener("click", handleClickDropDownButton);
 paradigmButton.addEventListener("click", handleClickDropDownButton);
 
 demosButton.addEventListener("keydown", handleKeyDropDownButton);
 fileButton.addEventListener("keydown", handleKeyDropDownButton);
 standardWorksheetButton.addEventListener("keydown", handleKeyDropDownButton);
-language0Button.addEventListener("keydown", handleKeyDropDownButton);
-language1Button.addEventListener("keydown", handleKeyDropDownButton);
-language2Button.addEventListener("keydown", handleKeyDropDownButton);
-language3Button.addEventListener("keydown", handleKeyDropDownButton);
 paradigmButton.addEventListener("keydown", handleKeyDropDownButton);
 
 demosMenu.addEventListener("keydown", (e) =>
@@ -1147,22 +1035,6 @@ worksheetMenu.addEventListener("keydown", (e) =>
   handleMenuKey(e, codeViewModel, ideViewModel, testRunner),
 );
 
-language0Menu.addEventListener("keydown", (e) =>
-  handleMenuKey(e, codeViewModel, ideViewModel, testRunner),
-);
-
-language1Menu.addEventListener("keydown", (e) =>
-  handleMenuKey(e, codeViewModel, ideViewModel, testRunner),
-);
-
-language2Menu.addEventListener("keydown", (e) =>
-  handleMenuKey(e, codeViewModel, ideViewModel, testRunner),
-);
-
-language3Menu.addEventListener("keydown", (e) =>
-  handleMenuKey(e, codeViewModel, ideViewModel, testRunner),
-);
-
 paradigmMenu.addEventListener("keydown", (e) =>
   handleMenuKey(e, codeViewModel, ideViewModel, testRunner),
 );
@@ -1170,11 +1042,6 @@ paradigmMenu.addEventListener("keydown", (e) =>
 demosMenu.addEventListener("click", () => collapseMenu(demosButton, false));
 fileMenu.addEventListener("click", () => collapseMenu(fileButton, false));
 worksheetMenu.addEventListener("click", () => collapseMenu(standardWorksheetButton, false));
-
-language0Menu.addEventListener("click", () => collapseMenu(language0Button, false));
-language1Menu.addEventListener("click", () => collapseMenu(language1Button, false));
-language2Menu.addEventListener("click", () => collapseMenu(language2Button, false));
-language3Menu.addEventListener("click", () => collapseMenu(language3Button, false));
 
 paradigmMenu.addEventListener("click", () => collapseMenu(paradigmButton, false));
 
