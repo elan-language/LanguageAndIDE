@@ -17,6 +17,16 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitFile(PythonParser.FileContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link PythonParser#pasteableGlobals}.
+	 * @param ctx the parse tree
+	 */
+	void enterPasteableGlobals(PythonParser.PasteableGlobalsContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#pasteableGlobals}.
+	 * @param ctx the parse tree
+	 */
+	void exitPasteableGlobals(PythonParser.PasteableGlobalsContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link PythonParser#global}.
 	 * @param ctx the parse tree
 	 */
@@ -166,6 +176,26 @@ public interface PythonListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitCommentText(PythonParser.CommentTextContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#pasteableStatements}.
+	 * @param ctx the parse tree
+	 */
+	void enterPasteableStatements(PythonParser.PasteableStatementsContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#pasteableStatements}.
+	 * @param ctx the parse tree
+	 */
+	void exitPasteableStatements(PythonParser.PasteableStatementsContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#selectableStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterSelectableStatement(PythonParser.SelectableStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#selectableStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitSelectableStatement(PythonParser.SelectableStatementContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#ordinaryStatement}.
 	 * @param ctx the parse tree
@@ -337,15 +367,25 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitReturnStatement(PythonParser.ReturnStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#catchStatement}.
+	 * Enter a parse tree produced by {@link PythonParser#pasteableMembers}.
 	 * @param ctx the parse tree
 	 */
-	void enterCatchStatement(PythonParser.CatchStatementContext ctx);
+	void enterPasteableMembers(PythonParser.PasteableMembersContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#catchStatement}.
+	 * Exit a parse tree produced by {@link PythonParser#pasteableMembers}.
 	 * @param ctx the parse tree
 	 */
-	void exitCatchStatement(PythonParser.CatchStatementContext ctx);
+	void exitPasteableMembers(PythonParser.PasteableMembersContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#selectableMember}.
+	 * @param ctx the parse tree
+	 */
+	void enterSelectableMember(PythonParser.SelectableMemberContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#selectableMember}.
+	 * @param ctx the parse tree
+	 */
+	void exitSelectableMember(PythonParser.SelectableMemberContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#constructorMember}.
 	 * @param ctx the parse tree
@@ -406,6 +446,16 @@ public interface PythonListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitAbstractProcedure(PythonParser.AbstractProcedureContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#standardName}.
+	 * @param ctx the parse tree
+	 */
+	void enterStandardName(PythonParser.StandardNameContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#standardName}.
+	 * @param ctx the parse tree
+	 */
+	void exitStandardName(PythonParser.StandardNameContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#identifierDef}.
 	 * @param ctx the parse tree
@@ -483,6 +533,16 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitTestName(PythonParser.TestNameContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link PythonParser#testClassName}.
+	 * @param ctx the parse tree
+	 */
+	void enterTestClassName(PythonParser.TestClassNameContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#testClassName}.
+	 * @param ctx the parse tree
+	 */
+	void exitTestClassName(PythonParser.TestClassNameContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code intTypeName}
 	 * labeled alternative in {@link PythonParser#typeName}.
 	 * @param ctx the parse tree
@@ -543,6 +603,18 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitListTypeName(PythonParser.ListTypeNameContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code dictTypeName}
+	 * labeled alternative in {@link PythonParser#typeName}.
+	 * @param ctx the parse tree
+	 */
+	void enterDictTypeName(PythonParser.DictTypeNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code dictTypeName}
+	 * labeled alternative in {@link PythonParser#typeName}.
+	 * @param ctx the parse tree
+	 */
+	void exitDictTypeName(PythonParser.DictTypeNameContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code udtTypeName}
 	 * labeled alternative in {@link PythonParser#typeName}.
 	 * @param ctx the parse tree
@@ -565,26 +637,6 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitConstantValue(PythonParser.ConstantValueContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#argList}.
-	 * @param ctx the parse tree
-	 */
-	void enterArgList(PythonParser.ArgListContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#argList}.
-	 * @param ctx the parse tree
-	 */
-	void exitArgList(PythonParser.ArgListContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#argument}.
-	 * @param ctx the parse tree
-	 */
-	void enterArgument(PythonParser.ArgumentContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#argument}.
-	 * @param ctx the parse tree
-	 */
-	void exitArgument(PythonParser.ArgumentContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link PythonParser#paramList}.
 	 * @param ctx the parse tree
 	 */
@@ -594,6 +646,16 @@ public interface PythonListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitParamList(PythonParser.ParamListContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#memberParamList}.
+	 * @param ctx the parse tree
+	 */
+	void enterMemberParamList(PythonParser.MemberParamListContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#memberParamList}.
+	 * @param ctx the parse tree
+	 */
+	void exitMemberParamList(PythonParser.MemberParamListContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#identifierList}.
 	 * @param ctx the parse tree
@@ -615,25 +677,55 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitExpressionList(PythonParser.ExpressionListContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#enumDefValue}.
+	 * Enter a parse tree produced by {@link PythonParser#argList}.
 	 * @param ctx the parse tree
 	 */
-	void enterEnumDefValue(PythonParser.EnumDefValueContext ctx);
+	void enterArgList(PythonParser.ArgListContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#enumDefValue}.
+	 * Exit a parse tree produced by {@link PythonParser#argList}.
 	 * @param ctx the parse tree
 	 */
-	void exitEnumDefValue(PythonParser.EnumDefValueContext ctx);
+	void exitArgList(PythonParser.ArgListContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#enumList}.
+	 * Enter a parse tree produced by {@link PythonParser#argument}.
 	 * @param ctx the parse tree
 	 */
-	void enterEnumList(PythonParser.EnumListContext ctx);
+	void enterArgument(PythonParser.ArgumentContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#enumList}.
+	 * Exit a parse tree produced by {@link PythonParser#argument}.
 	 * @param ctx the parse tree
 	 */
-	void exitEnumList(PythonParser.EnumListContext ctx);
+	void exitArgument(PythonParser.ArgumentContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#lambda}.
+	 * @param ctx the parse tree
+	 */
+	void enterLambda(PythonParser.LambdaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#lambda}.
+	 * @param ctx the parse tree
+	 */
+	void exitLambda(PythonParser.LambdaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#enumMemberDef}.
+	 * @param ctx the parse tree
+	 */
+	void enterEnumMemberDef(PythonParser.EnumMemberDefContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#enumMemberDef}.
+	 * @param ctx the parse tree
+	 */
+	void exitEnumMemberDef(PythonParser.EnumMemberDefContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#enumMemberName}.
+	 * @param ctx the parse tree
+	 */
+	void enterEnumMemberName(PythonParser.EnumMemberNameContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#enumMemberName}.
+	 * @param ctx the parse tree
+	 */
+	void exitEnumMemberName(PythonParser.EnumMemberNameContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#type}.
 	 * @param ctx the parse tree
@@ -675,15 +767,29 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitLitValue(PythonParser.LitValueContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#litBoolean}.
+	 * Enter a parse tree produced by the {@code litBooleanTrue}
+	 * labeled alternative in {@link PythonParser#litBoolean}.
 	 * @param ctx the parse tree
 	 */
-	void enterLitBoolean(PythonParser.LitBooleanContext ctx);
+	void enterLitBooleanTrue(PythonParser.LitBooleanTrueContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#litBoolean}.
+	 * Exit a parse tree produced by the {@code litBooleanTrue}
+	 * labeled alternative in {@link PythonParser#litBoolean}.
 	 * @param ctx the parse tree
 	 */
-	void exitLitBoolean(PythonParser.LitBooleanContext ctx);
+	void exitLitBooleanTrue(PythonParser.LitBooleanTrueContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code litBooleanFalse}
+	 * labeled alternative in {@link PythonParser#litBoolean}.
+	 * @param ctx the parse tree
+	 */
+	void enterLitBooleanFalse(PythonParser.LitBooleanFalseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code litBooleanFalse}
+	 * labeled alternative in {@link PythonParser#litBoolean}.
+	 * @param ctx the parse tree
+	 */
+	void exitLitBooleanFalse(PythonParser.LitBooleanFalseContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code litInteger}
 	 * labeled alternative in {@link PythonParser#litInt}.
@@ -741,61 +847,127 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitLitString(PythonParser.LitStringContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#enumValue}.
+	 * Enter a parse tree produced by {@link PythonParser#interpolatedString}.
 	 * @param ctx the parse tree
 	 */
-	void enterEnumValue(PythonParser.EnumValueContext ctx);
+	void enterInterpolatedString(PythonParser.InterpolatedStringContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#enumValue}.
+	 * Exit a parse tree produced by {@link PythonParser#interpolatedString}.
 	 * @param ctx the parse tree
 	 */
-	void exitEnumValue(PythonParser.EnumValueContext ctx);
+	void exitInterpolatedString(PythonParser.InterpolatedStringContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#index}.
+	 * Enter a parse tree produced by {@link PythonParser#segment}.
 	 * @param ctx the parse tree
 	 */
-	void enterIndex(PythonParser.IndexContext ctx);
+	void enterSegment(PythonParser.SegmentContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#index}.
+	 * Exit a parse tree produced by {@link PythonParser#segment}.
 	 * @param ctx the parse tree
 	 */
-	void exitIndex(PythonParser.IndexContext ctx);
+	void exitSegment(PythonParser.SegmentContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code unaryExpressionLabel}
+	 * Enter a parse tree produced by {@link PythonParser#interpolatedStringText}.
+	 * @param ctx the parse tree
+	 */
+	void enterInterpolatedStringText(PythonParser.InterpolatedStringTextContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#interpolatedStringText}.
+	 * @param ctx the parse tree
+	 */
+	void exitInterpolatedStringText(PythonParser.InterpolatedStringTextContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#interpolatedStringExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterInterpolatedStringExpression(PythonParser.InterpolatedStringExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#interpolatedStringExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitInterpolatedStringExpression(PythonParser.InterpolatedStringExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#enumMemberUse}.
+	 * @param ctx the parse tree
+	 */
+	void enterEnumMemberUse(PythonParser.EnumMemberUseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#enumMemberUse}.
+	 * @param ctx the parse tree
+	 */
+	void exitEnumMemberUse(PythonParser.EnumMemberUseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code orExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterUnaryExpressionLabel(PythonParser.UnaryExpressionLabelContext ctx);
+	void enterOrExpression(PythonParser.OrExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code unaryExpressionLabel}
+	 * Exit a parse tree produced by the {@code orExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitUnaryExpressionLabel(PythonParser.UnaryExpressionLabelContext ctx);
+	void exitOrExpression(PythonParser.OrExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code binaryExpressionLabel}
+	 * Enter a parse tree produced by the {@code powerExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterBinaryExpressionLabel(PythonParser.BinaryExpressionLabelContext ctx);
+	void enterPowerExpression(PythonParser.PowerExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code binaryExpressionLabel}
+	 * Exit a parse tree produced by the {@code powerExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitBinaryExpressionLabel(PythonParser.BinaryExpressionLabelContext ctx);
+	void exitPowerExpression(PythonParser.PowerExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code newInstanceExpression}
+	 * Enter a parse tree produced by the {@code andExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterNewInstanceExpression(PythonParser.NewInstanceExpressionContext ctx);
+	void enterAndExpression(PythonParser.AndExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code newInstanceExpression}
+	 * Exit a parse tree produced by the {@code andExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitNewInstanceExpression(PythonParser.NewInstanceExpressionContext ctx);
+	void exitAndExpression(PythonParser.AndExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code addSubtractExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterAddSubtractExpression(PythonParser.AddSubtractExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code addSubtractExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitAddSubtractExpression(PythonParser.AddSubtractExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code comparisonExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterComparisonExpression(PythonParser.ComparisonExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code comparisonExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitComparisonExpression(PythonParser.ComparisonExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code negateNumericExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterNegateNumericExpression(PythonParser.NegateNumericExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code negateNumericExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitNegateNumericExpression(PythonParser.NegateNumericExpressionContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code ifExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
@@ -809,6 +981,18 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitIfExpression(PythonParser.IfExpressionContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code negateLogicalExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterNegateLogicalExpression(PythonParser.NegateLogicalExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code negateLogicalExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitNegateLogicalExpression(PythonParser.NegateLogicalExpressionContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code termExpression}
 	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
@@ -821,17 +1005,17 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitTermExpression(PythonParser.TermExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code identifierUseTerm}
-	 * labeled alternative in {@link PythonParser#term}.
+	 * Enter a parse tree produced by the {@code multDivModExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterIdentifierUseTerm(PythonParser.IdentifierUseTermContext ctx);
+	void enterMultDivModExpression(PythonParser.MultDivModExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code identifierUseTerm}
-	 * labeled alternative in {@link PythonParser#term}.
+	 * Exit a parse tree produced by the {@code multDivModExpression}
+	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitIdentifierUseTerm(PythonParser.IdentifierUseTermContext ctx);
+	void exitMultDivModExpression(PythonParser.MultDivModExpressionContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code methodCallTerm}
 	 * labeled alternative in {@link PythonParser#term}.
@@ -845,6 +1029,18 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitMethodCallTerm(PythonParser.MethodCallTermContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code identifierUseTerm}
+	 * labeled alternative in {@link PythonParser#term}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdentifierUseTerm(PythonParser.IdentifierUseTermContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code identifierUseTerm}
+	 * labeled alternative in {@link PythonParser#term}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdentifierUseTerm(PythonParser.IdentifierUseTermContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code indexedTerm}
 	 * labeled alternative in {@link PythonParser#term}.
 	 * @param ctx the parse tree
@@ -856,6 +1052,18 @@ public interface PythonListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitIndexedTerm(PythonParser.IndexedTermContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code newInstanceTerm}
+	 * labeled alternative in {@link PythonParser#term}.
+	 * @param ctx the parse tree
+	 */
+	void enterNewInstanceTerm(PythonParser.NewInstanceTermContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code newInstanceTerm}
+	 * labeled alternative in {@link PythonParser#term}.
+	 * @param ctx the parse tree
+	 */
+	void exitNewInstanceTerm(PythonParser.NewInstanceTermContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code litValueTerm}
 	 * labeled alternative in {@link PythonParser#term}.
@@ -941,76 +1149,6 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitListTerm(PythonParser.ListTermContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#chainable}.
-	 * @param ctx the parse tree
-	 */
-	void enterChainable(PythonParser.ChainableContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#chainable}.
-	 * @param ctx the parse tree
-	 */
-	void exitChainable(PythonParser.ChainableContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#thisInstance}.
-	 * @param ctx the parse tree
-	 */
-	void enterThisInstance(PythonParser.ThisInstanceContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#thisInstance}.
-	 * @param ctx the parse tree
-	 */
-	void exitThisInstance(PythonParser.ThisInstanceContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#bracketedExpression}.
-	 * @param ctx the parse tree
-	 */
-	void enterBracketedExpression(PythonParser.BracketedExpressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#bracketedExpression}.
-	 * @param ctx the parse tree
-	 */
-	void exitBracketedExpression(PythonParser.BracketedExpressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#unaryExpression}.
-	 * @param ctx the parse tree
-	 */
-	void enterUnaryExpression(PythonParser.UnaryExpressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#unaryExpression}.
-	 * @param ctx the parse tree
-	 */
-	void exitUnaryExpression(PythonParser.UnaryExpressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#negateNumeric}.
-	 * @param ctx the parse tree
-	 */
-	void enterNegateNumeric(PythonParser.NegateNumericContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#negateNumeric}.
-	 * @param ctx the parse tree
-	 */
-	void exitNegateNumeric(PythonParser.NegateNumericContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#negateLogical}.
-	 * @param ctx the parse tree
-	 */
-	void enterNegateLogical(PythonParser.NegateLogicalContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#negateLogical}.
-	 * @param ctx the parse tree
-	 */
-	void exitNegateLogical(PythonParser.NegateLogicalContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#binaryExpression}.
-	 * @param ctx the parse tree
-	 */
-	void enterBinaryExpression(PythonParser.BinaryExpressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#binaryExpression}.
-	 * @param ctx the parse tree
-	 */
-	void exitBinaryExpression(PythonParser.BinaryExpressionContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link PythonParser#list}.
 	 * @param ctx the parse tree
 	 */
@@ -1071,16 +1209,6 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitMethodCall(PythonParser.MethodCallContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#binaryOperator}.
-	 * @param ctx the parse tree
-	 */
-	void enterBinaryOperator(PythonParser.BinaryOperatorContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#binaryOperator}.
-	 * @param ctx the parse tree
-	 */
-	void exitBinaryOperator(PythonParser.BinaryOperatorContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link PythonParser#newInstance}.
 	 * @param ctx the parse tree
 	 */
@@ -1090,6 +1218,26 @@ public interface PythonListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitNewInstance(PythonParser.NewInstanceContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#index}.
+	 * @param ctx the parse tree
+	 */
+	void enterIndex(PythonParser.IndexContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#index}.
+	 * @param ctx the parse tree
+	 */
+	void exitIndex(PythonParser.IndexContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#chainable}.
+	 * @param ctx the parse tree
+	 */
+	void enterChainable(PythonParser.ChainableContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#chainable}.
+	 * @param ctx the parse tree
+	 */
+	void exitChainable(PythonParser.ChainableContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#paramDef}.
 	 * @param ctx the parse tree
@@ -1131,23 +1279,13 @@ public interface PythonListener extends ParseTreeListener {
 	 */
 	void exitTypeTuple(PythonParser.TypeTupleContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#lambda}.
+	 * Enter a parse tree produced by {@link PythonParser#keyWords}.
 	 * @param ctx the parse tree
 	 */
-	void enterLambda(PythonParser.LambdaContext ctx);
+	void enterKeyWords(PythonParser.KeyWordsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#lambda}.
+	 * Exit a parse tree produced by {@link PythonParser#keyWords}.
 	 * @param ctx the parse tree
 	 */
-	void exitLambda(PythonParser.LambdaContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link PythonParser#interpolatedString}.
-	 * @param ctx the parse tree
-	 */
-	void enterInterpolatedString(PythonParser.InterpolatedStringContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link PythonParser#interpolatedString}.
-	 * @param ctx the parse tree
-	 */
-	void exitInterpolatedString(PythonParser.InterpolatedStringContext ctx);
+	void exitKeyWords(PythonParser.KeyWordsContext ctx);
 }

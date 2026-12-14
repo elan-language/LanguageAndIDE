@@ -1,4 +1,4 @@
-# c680e9b87d39e1a7cb5c9df319f80d7a24d4b4044ce0e5c87edddfe11000aadd Python with Elan 3.0.0-alpha valid
+# b23fc597bcadc180546c2fc7123bbbb2f7dd139251aabab93e3213da75fe325d Python with Elan 3.0.0-alpha valid
 
 # Acknowledgements:
 
@@ -41,7 +41,7 @@ def onepoint(x: float, y: float, maxnum: int, p: Coords) -> int: # function
     a = (a*a - b*b) + p.jx # assignment
     b = c + p.jy # assignment
     i = i + 1 # assignment
-    if (i >= maxnum) or ((a*a + b*b) > 4):
+    if i >= maxnum or a*a + b*b > 4:
       done = True # assignment
     # end if
   # end while

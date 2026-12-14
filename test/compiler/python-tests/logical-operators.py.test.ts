@@ -9,6 +9,7 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
+  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -561,5 +562,63 @@ main()
     assertDoesNotCompile(fileImpl, [
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
     ]);
+  });
+
+  test("Pass_comparisonAndLogicalPrecedence", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  printNoLine(3 > 4 and 5 < 6) 
+  printNoLine(3 > 4 or 5 < 6) 
+  printNoLine(3 < 4 and 5 < 6) 
+  printNoLine(True and False == True or False)
+  printNoLine(not False and not True) 
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetruefalsefalse");
+  });
+
+  ignore_test("Pass_ifExpressionPrecedence", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  printNoLine(1 + 2 if False else 4)
+  printNoLine(" ")
+  printNoLine(11 if True else 22 if False else 33)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "4 11");
   });
 });

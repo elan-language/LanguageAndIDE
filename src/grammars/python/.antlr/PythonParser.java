@@ -212,6 +212,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_file; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterFile(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitFile(this);
+		}
 	}
 
 	public final FileContext file() throws RecognitionException {
@@ -286,6 +294,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_pasteableGlobals; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterPasteableGlobals(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitPasteableGlobals(this);
+		}
 	}
 
 	public final PasteableGlobalsContext pasteableGlobals() throws RecognitionException {
@@ -355,6 +371,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_global; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterGlobal(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitGlobal(this);
+		}
 	}
 
 	public final GlobalContext global() throws RecognitionException {
@@ -466,6 +490,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_main; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterMain(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitMain(this);
+		}
 	}
 
 	public final MainContext main() throws RecognitionException {
@@ -551,6 +583,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_mainCall; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterMainCall(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitMainCall(this);
+		}
 	}
 
 	public final MainCallContext mainCall() throws RecognitionException {
@@ -617,6 +657,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_function; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterFunction(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitFunction(this);
+		}
 	}
 
 	public final FunctionContext function() throws RecognitionException {
@@ -764,6 +812,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_test; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTest(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTest(this);
+		}
 	}
 
 	public final TestContext test() throws RecognitionException {
@@ -885,6 +941,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_testStatement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTestStatement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTestStatement(this);
+		}
 	}
 
 	public final TestStatementContext testStatement() throws RecognitionException {
@@ -962,6 +1026,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_procedure; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterProcedure(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitProcedure(this);
+		}
 	}
 
 	public final ProcedureContext procedure() throws RecognitionException {
@@ -1076,6 +1148,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_constant; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterConstant(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitConstant(this);
+		}
 	}
 
 	public final ConstantContext constant() throws RecognitionException {
@@ -1156,6 +1236,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_enum; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterEnum(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitEnum(this);
+		}
 	}
 
 	public final EnumContext enum_() throws RecognitionException {
@@ -1277,6 +1365,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_concreteClass; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterConcreteClass(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitConcreteClass(this);
+		}
 	}
 
 	public final ConcreteClassContext concreteClass() throws RecognitionException {
@@ -1389,6 +1485,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_concreteClassMember; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterConcreteClassMember(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitConcreteClassMember(this);
+		}
 	}
 
 	public final ConcreteClassMemberContext concreteClassMember() throws RecognitionException {
@@ -1474,6 +1578,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_abstractClass; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAbstractClass(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAbstractClass(this);
+		}
 	}
 
 	public final AbstractClassContext abstractClass() throws RecognitionException {
@@ -1606,6 +1718,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_abstractClassMember; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAbstractClassMember(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAbstractClassMember(this);
+		}
 	}
 
 	public final AbstractClassMemberContext abstractClassMember() throws RecognitionException {
@@ -1681,6 +1801,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_comment; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterComment(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitComment(this);
+		}
 	}
 
 	public final CommentContext comment() throws RecognitionException {
@@ -1724,6 +1852,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_commentText; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterCommentText(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitCommentText(this);
+		}
 	}
 
 	public final CommentTextContext commentText() throws RecognitionException {
@@ -1759,6 +1895,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_pasteableStatements; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterPasteableStatements(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitPasteableStatements(this);
+		}
 	}
 
 	public final PasteableStatementsContext pasteableStatements() throws RecognitionException {
@@ -1840,6 +1984,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_selectableStatement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterSelectableStatement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitSelectableStatement(this);
+		}
 	}
 
 	public final SelectableStatementContext selectableStatement() throws RecognitionException {
@@ -1986,6 +2138,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_ordinaryStatement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterOrdinaryStatement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitOrdinaryStatement(this);
+		}
 	}
 
 	public final OrdinaryStatementContext ordinaryStatement() throws RecognitionException {
@@ -2087,6 +2247,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_variableDefinition; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterVariableDefinition(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitVariableDefinition(this);
+		}
 	}
 
 	public final VariableDefinitionContext variableDefinition() throws RecognitionException {
@@ -2145,6 +2313,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_assignment; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAssignment(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAssignment(this);
+		}
 	}
 
 	public final AssignmentContext assignment() throws RecognitionException {
@@ -2221,6 +2397,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_ifStatement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIfStatement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIfStatement(this);
+		}
 	}
 
 	public final IfStatementContext ifStatement() throws RecognitionException {
@@ -2326,6 +2510,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_thenClause; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterThenClause(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitThenClause(this);
+		}
 	}
 
 	public final ThenClauseContext thenClause() throws RecognitionException {
@@ -2387,6 +2579,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_elseIfClause; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterElseIfClause(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitElseIfClause(this);
+		}
 	}
 
 	public final ElseIfClauseContext elseIfClause() throws RecognitionException {
@@ -2484,6 +2684,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_elseClause; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterElseClause(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitElseClause(this);
+		}
 	}
 
 	public final ElseClauseContext elseClause() throws RecognitionException {
@@ -2586,6 +2794,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_whileLoop; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterWhileLoop(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitWhileLoop(this);
+		}
 	}
 
 	public final WhileLoopContext whileLoop() throws RecognitionException {
@@ -2695,6 +2911,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_forLoop; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterForLoop(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitForLoop(this);
+		}
 	}
 
 	public final ForLoopContext forLoop() throws RecognitionException {
@@ -2791,6 +3015,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_procedureCall; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterProcedureCall(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitProcedureCall(this);
+		}
 	}
 
 	public final ProcedureCallContext procedureCall() throws RecognitionException {
@@ -2864,6 +3096,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_tryStatement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTryStatement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTryStatement(this);
+		}
 	}
 
 	public final TryStatementContext tryStatement() throws RecognitionException {
@@ -2954,6 +3194,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_tryClause; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTryClause(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTryClause(this);
+		}
 	}
 
 	public final TryClauseContext tryClause() throws RecognitionException {
@@ -3019,6 +3267,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_catchClause; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterCatchClause(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitCatchClause(this);
+		}
 	}
 
 	public final CatchClauseContext catchClause() throws RecognitionException {
@@ -3120,6 +3376,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_throwStatement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterThrowStatement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitThrowStatement(this);
+		}
 	}
 
 	public final ThrowStatementContext throwStatement() throws RecognitionException {
@@ -3189,6 +3453,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_errorMessage; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterErrorMessage(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitErrorMessage(this);
+		}
 	}
 
 	public final ErrorMessageContext errorMessage() throws RecognitionException {
@@ -3258,6 +3530,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_assert; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAssert(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAssert(this);
+		}
 	}
 
 	public final AssertContext assert_() throws RecognitionException {
@@ -3332,6 +3612,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_returnStatement; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterReturnStatement(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitReturnStatement(this);
+		}
 	}
 
 	public final ReturnStatementContext returnStatement() throws RecognitionException {
@@ -3382,6 +3670,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_pasteableMembers; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterPasteableMembers(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitPasteableMembers(this);
+		}
 	}
 
 	public final PasteableMembersContext pasteableMembers() throws RecognitionException {
@@ -3439,6 +3735,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_selectableMember; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterSelectableMember(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitSelectableMember(this);
+		}
 	}
 
 	public final SelectableMemberContext selectableMember() throws RecognitionException {
@@ -3528,6 +3832,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_constructorMember; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterConstructorMember(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitConstructorMember(this);
+		}
 	}
 
 	public final ConstructorMemberContext constructorMember() throws RecognitionException {
@@ -3639,6 +3951,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_property; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterProperty(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitProperty(this);
+		}
 	}
 
 	public final PropertyContext property() throws RecognitionException {
@@ -3748,6 +4068,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_functionMethod; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterFunctionMethod(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitFunctionMethod(this);
+		}
 	}
 
 	public final FunctionMethodContext functionMethod() throws RecognitionException {
@@ -3870,6 +4198,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_procedureMethod; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterProcedureMethod(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitProcedureMethod(this);
+		}
 	}
 
 	public final ProcedureMethodContext procedureMethod() throws RecognitionException {
@@ -3988,6 +4324,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_abstractFunction; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAbstractFunction(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAbstractFunction(this);
+		}
 	}
 
 	public final AbstractFunctionContext abstractFunction() throws RecognitionException {
@@ -4085,6 +4429,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_abstractProcedure; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAbstractProcedure(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAbstractProcedure(this);
+		}
 	}
 
 	public final AbstractProcedureContext abstractProcedure() throws RecognitionException {
@@ -4171,6 +4523,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_standardName; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterStandardName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitStandardName(this);
+		}
 	}
 
 	public final StandardNameContext standardName() throws RecognitionException {
@@ -4212,6 +4572,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_identifierDef; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIdentifierDef(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIdentifierDef(this);
+		}
 	}
 
 	public final IdentifierDefContext identifierDef() throws RecognitionException {
@@ -4244,6 +4612,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_identifierUse; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIdentifierUse(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIdentifierUse(this);
+		}
 	}
 
 	public final IdentifierUseContext identifierUse() throws RecognitionException {
@@ -4285,6 +4661,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(IdentifierUseContext.class,0);
 		}
 		public SimpleAssignableContext(AssignableContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterSimpleAssignable(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitSimpleAssignable(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class IndexedAssignableContext extends AssignableContext {
@@ -4295,6 +4679,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(IndexContext.class,0);
 		}
 		public IndexedAssignableContext(AssignableContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIndexedAssignable(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIndexedAssignable(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class ThisAssignableContext extends AssignableContext {
@@ -4304,6 +4696,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(IdentifierUseContext.class,0);
 		}
 		public ThisAssignableContext(AssignableContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterThisAssignable(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitThisAssignable(this);
+		}
 	}
 
 	public final AssignableContext assignable() throws RecognitionException {
@@ -4396,6 +4796,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_methodName; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterMethodName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitMethodName(this);
+		}
 	}
 
 	public final MethodNameContext methodName() throws RecognitionException {
@@ -4426,6 +4834,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_testName; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTestName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTestName(this);
+		}
 	}
 
 	public final TestNameContext testName() throws RecognitionException {
@@ -4456,6 +4872,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_testClassName; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTestClassName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTestClassName(this);
+		}
 	}
 
 	public final TestClassNameContext testClassName() throws RecognitionException {
@@ -4495,36 +4919,92 @@ public class PythonParser extends Parser {
 	public static class IntTypeNameContext extends TypeNameContext {
 		public TerminalNode INT_NAME() { return getToken(PythonParser.INT_NAME, 0); }
 		public IntTypeNameContext(TypeNameContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIntTypeName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIntTypeName(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class ListTypeNameContext extends TypeNameContext {
 		public TerminalNode LIST_NAME() { return getToken(PythonParser.LIST_NAME, 0); }
 		public ListTypeNameContext(TypeNameContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterListTypeName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitListTypeName(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class UdtTypeNameContext extends TypeNameContext {
 		public TerminalNode NAME_STARTING_UC() { return getToken(PythonParser.NAME_STARTING_UC, 0); }
 		public UdtTypeNameContext(TypeNameContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterUdtTypeName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitUdtTypeName(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class BoolTypeNameContext extends TypeNameContext {
 		public TerminalNode BOOL_NAME() { return getToken(PythonParser.BOOL_NAME, 0); }
 		public BoolTypeNameContext(TypeNameContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterBoolTypeName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitBoolTypeName(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class DictTypeNameContext extends TypeNameContext {
 		public TerminalNode DICT_NAME() { return getToken(PythonParser.DICT_NAME, 0); }
 		public DictTypeNameContext(TypeNameContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterDictTypeName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitDictTypeName(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class FloatTypeNameContext extends TypeNameContext {
 		public TerminalNode FLOAT_NAME() { return getToken(PythonParser.FLOAT_NAME, 0); }
 		public FloatTypeNameContext(TypeNameContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterFloatTypeName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitFloatTypeName(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class StringTypeNameContext extends TypeNameContext {
 		public TerminalNode STRING_NAME() { return getToken(PythonParser.STRING_NAME, 0); }
 		public StringTypeNameContext(TypeNameContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterStringTypeName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitStringTypeName(this);
+		}
 	}
 
 	public final TypeNameContext typeName() throws RecognitionException {
@@ -4623,6 +5103,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_constantValue; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterConstantValue(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitConstantValue(this);
+		}
 	}
 
 	public final ConstantValueContext constantValue() throws RecognitionException {
@@ -4694,6 +5182,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_paramList; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterParamList(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitParamList(this);
+		}
 	}
 
 	public final ParamListContext paramList() throws RecognitionException {
@@ -4749,6 +5245,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_memberParamList; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterMemberParamList(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitMemberParamList(this);
+		}
 	}
 
 	public final MemberParamListContext memberParamList() throws RecognitionException {
@@ -4805,6 +5309,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_identifierList; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIdentifierList(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIdentifierList(this);
+		}
 	}
 
 	public final IdentifierListContext identifierList() throws RecognitionException {
@@ -4861,6 +5373,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_expressionList; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterExpressionList(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitExpressionList(this);
+		}
 	}
 
 	public final ExpressionListContext expressionList() throws RecognitionException {
@@ -4917,6 +5437,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_argList; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterArgList(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitArgList(this);
+		}
 	}
 
 	public final ArgListContext argList() throws RecognitionException {
@@ -4969,6 +5497,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_argument; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterArgument(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitArgument(this);
+		}
 	}
 
 	public final ArgumentContext argument() throws RecognitionException {
@@ -5045,6 +5581,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_lambda; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLambda(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLambda(this);
+		}
 	}
 
 	public final LambdaContext lambda() throws RecognitionException {
@@ -5089,6 +5633,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_enumMemberDef; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterEnumMemberDef(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitEnumMemberDef(this);
+		}
 	}
 
 	public final EnumMemberDefContext enumMemberDef() throws RecognitionException {
@@ -5137,6 +5689,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_enumMemberName; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterEnumMemberName(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitEnumMemberName(this);
+		}
 	}
 
 	public final EnumMemberNameContext enumMemberName() throws RecognitionException {
@@ -5187,6 +5747,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_type; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterType(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitType(this);
+		}
 	}
 
 	public final TypeContext type() throws RecognitionException {
@@ -5246,6 +5814,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_assertActual; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAssertActual(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAssertActual(this);
+		}
 	}
 
 	public final AssertActualContext assertActual() throws RecognitionException {
@@ -5278,6 +5854,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_assertExpected; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAssertExpected(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAssertExpected(this);
+		}
 	}
 
 	public final AssertExpectedContext assertExpected() throws RecognitionException {
@@ -5325,6 +5909,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_litValue; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitValue(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitValue(this);
+		}
 	}
 
 	public final LitValueContext litValue() throws RecognitionException {
@@ -5416,11 +6008,27 @@ public class PythonParser extends Parser {
 	public static class LitBooleanFalseContext extends LitBooleanContext {
 		public TerminalNode FALSE() { return getToken(PythonParser.FALSE, 0); }
 		public LitBooleanFalseContext(LitBooleanContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitBooleanFalse(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitBooleanFalse(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class LitBooleanTrueContext extends LitBooleanContext {
 		public TerminalNode TRUE() { return getToken(PythonParser.TRUE, 0); }
 		public LitBooleanTrueContext(LitBooleanContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitBooleanTrue(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitBooleanTrue(this);
+		}
 	}
 
 	public final LitBooleanContext litBoolean() throws RecognitionException {
@@ -5477,16 +6085,40 @@ public class PythonParser extends Parser {
 	public static class LitBinaryContext extends LitIntContext {
 		public TerminalNode LITERAL_BINARY() { return getToken(PythonParser.LITERAL_BINARY, 0); }
 		public LitBinaryContext(LitIntContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitBinary(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitBinary(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class LitIntegerContext extends LitIntContext {
 		public TerminalNode LITERAL_INTEGER() { return getToken(PythonParser.LITERAL_INTEGER, 0); }
 		public LitIntegerContext(LitIntContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitInteger(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitInteger(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class LitHexContext extends LitIntContext {
 		public TerminalNode LITERAL_HEX() { return getToken(PythonParser.LITERAL_HEX, 0); }
 		public LitHexContext(LitIntContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitHex(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitHex(this);
+		}
 	}
 
 	public final LitIntContext litInt() throws RecognitionException {
@@ -5542,6 +6174,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_litFloat; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitFloat(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitFloat(this);
+		}
 	}
 
 	public final LitFloatContext litFloat() throws RecognitionException {
@@ -5572,6 +6212,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_litString; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitString(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitString(this);
+		}
 	}
 
 	public final LitStringContext litString() throws RecognitionException {
@@ -5609,6 +6257,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_interpolatedString; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterInterpolatedString(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitInterpolatedString(this);
+		}
 	}
 
 	public final InterpolatedStringContext interpolatedString() throws RecognitionException {
@@ -5661,6 +6317,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_segment; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterSegment(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitSegment(this);
+		}
 	}
 
 	public final SegmentContext segment() throws RecognitionException {
@@ -5709,6 +6373,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_interpolatedStringText; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterInterpolatedStringText(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitInterpolatedStringText(this);
+		}
 	}
 
 	public final InterpolatedStringTextContext interpolatedStringText() throws RecognitionException {
@@ -5762,6 +6434,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_interpolatedStringExpression; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterInterpolatedStringExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitInterpolatedStringExpression(this);
+		}
 	}
 
 	public final InterpolatedStringExpressionContext interpolatedStringExpression() throws RecognitionException {
@@ -5802,6 +6482,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_enumMemberUse; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterEnumMemberUse(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitEnumMemberUse(this);
+		}
 	}
 
 	public final EnumMemberUseContext enumMemberUse() throws RecognitionException {
@@ -5853,6 +6541,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(ExpressionContext.class,i);
 		}
 		public OrExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterOrExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitOrExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class PowerExpressionContext extends ExpressionContext {
@@ -5866,6 +6562,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(ExpressionContext.class,i);
 		}
 		public PowerExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterPowerExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitPowerExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class AndExpressionContext extends ExpressionContext {
@@ -5879,6 +6583,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(ExpressionContext.class,i);
 		}
 		public AndExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAndExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAndExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class AddSubtractExpressionContext extends ExpressionContext {
@@ -5893,6 +6605,14 @@ public class PythonParser extends Parser {
 		public TerminalNode PLUS() { return getToken(PythonParser.PLUS, 0); }
 		public TerminalNode MINUS() { return getToken(PythonParser.MINUS, 0); }
 		public AddSubtractExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterAddSubtractExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitAddSubtractExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class ComparisonExpressionContext extends ExpressionContext {
@@ -5911,6 +6631,14 @@ public class PythonParser extends Parser {
 		public TerminalNode GE() { return getToken(PythonParser.GE, 0); }
 		public TerminalNode LE() { return getToken(PythonParser.LE, 0); }
 		public ComparisonExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterComparisonExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitComparisonExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class NegateNumericExpressionContext extends ExpressionContext {
@@ -5919,6 +6647,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(ExpressionContext.class,0);
 		}
 		public NegateNumericExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterNegateNumericExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitNegateNumericExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class IfExpressionContext extends ExpressionContext {
@@ -5939,6 +6675,14 @@ public class PythonParser extends Parser {
 			return getToken(PythonParser.ELIF, i);
 		}
 		public IfExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIfExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIfExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class NegateLogicalExpressionContext extends ExpressionContext {
@@ -5947,6 +6691,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(ExpressionContext.class,0);
 		}
 		public NegateLogicalExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterNegateLogicalExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitNegateLogicalExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class TermExpressionContext extends ExpressionContext {
@@ -5954,6 +6706,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(TermContext.class,0);
 		}
 		public TermExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTermExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTermExpression(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class MultDivModExpressionContext extends ExpressionContext {
@@ -5969,6 +6729,14 @@ public class PythonParser extends Parser {
 		public TerminalNode DIVIDE() { return getToken(PythonParser.DIVIDE, 0); }
 		public TerminalNode MOD() { return getToken(PythonParser.MOD, 0); }
 		public MultDivModExpressionContext(ExpressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterMultDivModExpression(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitMultDivModExpression(this);
+		}
 	}
 
 	public final ExpressionContext expression() throws RecognitionException {
@@ -6232,6 +7000,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(MethodCallContext.class,0);
 		}
 		public MethodCallTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterMethodCallTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitMethodCallTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class IdentifierUseTermContext extends TermContext {
@@ -6239,6 +7015,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(IdentifierUseContext.class,0);
 		}
 		public IdentifierUseTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIdentifierUseTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIdentifierUseTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class IndexedTermContext extends TermContext {
@@ -6249,6 +7033,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(IndexContext.class,0);
 		}
 		public IndexedTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIndexedTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIndexedTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class NewInstanceTermContext extends TermContext {
@@ -6256,6 +7048,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(NewInstanceContext.class,0);
 		}
 		public NewInstanceTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterNewInstanceTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitNewInstanceTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class LitValueTermContext extends TermContext {
@@ -6263,6 +7063,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(LitValueContext.class,0);
 		}
 		public LitValueTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterLitValueTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitLitValueTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class DictionaryTermContext extends TermContext {
@@ -6270,6 +7078,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(DictionaryContext.class,0);
 		}
 		public DictionaryTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterDictionaryTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitDictionaryTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class BracketedExpressionTermContext extends TermContext {
@@ -6279,6 +7095,14 @@ public class PythonParser extends Parser {
 		}
 		public TerminalNode CLOSE_BRACKET() { return getToken(PythonParser.CLOSE_BRACKET, 0); }
 		public BracketedExpressionTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterBracketedExpressionTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitBracketedExpressionTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class ChainableTermContext extends TermContext {
@@ -6290,6 +7114,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(ChainableContext.class,0);
 		}
 		public ChainableTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterChainableTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitChainableTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class TupleTermContext extends TermContext {
@@ -6297,11 +7129,27 @@ public class PythonParser extends Parser {
 			return getRuleContext(TupleContext.class,0);
 		}
 		public TupleTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTupleTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTupleTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class ThisInstanceTermContext extends TermContext {
 		public TerminalNode THIS_INSTANCE() { return getToken(PythonParser.THIS_INSTANCE, 0); }
 		public ThisInstanceTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterThisInstanceTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitThisInstanceTerm(this);
+		}
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class ListTermContext extends TermContext {
@@ -6309,6 +7157,14 @@ public class PythonParser extends Parser {
 			return getRuleContext(ListContext.class,0);
 		}
 		public ListTermContext(TermContext ctx) { copyFrom(ctx); }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterListTerm(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitListTerm(this);
+		}
 	}
 
 	public final TermContext term() throws RecognitionException {
@@ -6481,6 +7337,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_list; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterList(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitList(this);
+		}
 	}
 
 	public final ListContext list() throws RecognitionException {
@@ -6519,6 +7383,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_tuple; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTuple(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTuple(this);
+		}
 	}
 
 	public final TupleContext tuple() throws RecognitionException {
@@ -6557,6 +7429,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_dictionary; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterDictionary(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitDictionary(this);
+		}
 	}
 
 	public final DictionaryContext dictionary() throws RecognitionException {
@@ -6600,6 +7480,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_kvpList; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterKvpList(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitKvpList(this);
+		}
 	}
 
 	public final KvpListContext kvpList() throws RecognitionException {
@@ -6655,6 +7543,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_kvp; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterKvp(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitKvp(this);
+		}
 	}
 
 	public final KvpContext kvp() throws RecognitionException {
@@ -6696,6 +7592,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_methodCall; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterMethodCall(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitMethodCall(this);
+		}
 	}
 
 	public final MethodCallContext methodCall() throws RecognitionException {
@@ -6748,6 +7652,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_newInstance; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterNewInstance(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitNewInstance(this);
+		}
 	}
 
 	public final NewInstanceContext newInstance() throws RecognitionException {
@@ -6797,6 +7709,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_index; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterIndex(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitIndex(this);
+		}
 	}
 
 	public final IndexContext index() throws RecognitionException {
@@ -6836,6 +7756,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_chainable; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterChainable(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitChainable(this);
+		}
 	}
 
 	public final ChainableContext chainable() throws RecognitionException {
@@ -6886,6 +7814,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_paramDef; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterParamDef(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitParamDef(this);
+		}
 	}
 
 	public final ParamDefContext paramDef() throws RecognitionException {
@@ -6951,6 +7887,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_typeGeneric; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTypeGeneric(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTypeGeneric(this);
+		}
 	}
 
 	public final TypeGenericContext typeGeneric() throws RecognitionException {
@@ -7022,6 +7966,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_typeFunc; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTypeFunc(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTypeFunc(this);
+		}
 	}
 
 	public final TypeFuncContext typeFunc() throws RecognitionException {
@@ -7095,6 +8047,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_typeTuple; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterTypeTuple(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitTypeTuple(this);
+		}
 	}
 
 	public final TypeTupleContext typeTuple() throws RecognitionException {
@@ -7158,6 +8118,14 @@ public class PythonParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_keyWords; }
+		@Override
+		public void enterRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).enterKeyWords(this);
+		}
+		@Override
+		public void exitRule(ParseTreeListener listener) {
+			if ( listener instanceof PythonListener ) ((PythonListener)listener).exitKeyWords(this);
+		}
 	}
 
 	public final KeyWordsContext keyWords() throws RecognitionException {
