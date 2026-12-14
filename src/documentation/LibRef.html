@@ -27,22 +27,22 @@
 <h2 id="Int">Integer</h2>
 <p>An <b>integer</b> is a whole number, i.e. one that has no fractional part. It may be represented in decimal, hexadecimal or binary:</p>
 <p><code>100</code> (decimal), <code>0x64</code> (hexadecimal) and <code>0b1100100</code> (binary) all have the same value.</p>
-<p>Its type is <code>Int</code>.</p>
+<p>Its type is <code>int</code>.</p>
 
 <table class="tableType">
  <tr>
   <th>name<br>of type</th>
   <th>examples of defining<br>a literal value</th>
 </tr><tr>
-  <td><code>Int</code></td>
-  <td><code>constant maxNumber set to 10</code></td>
+  <td><code>int</code></td>
+  <td><code>maxNumber = 10</code></td>
 </tr><tr>
-  <td><code>Int</code></td>
-  <td><code>variable flags set to 0b1100100</code></td>
+  <td><code>int</code></td>
+  <td><code>flags = 0b1100100 # variable definition</code></td>
 </tr>
 </table>
 
-<h3 class="no-TOC">Function dot methods on an <code>Int</code></h3>
+<h3 class="no-TOC">Function dot methods on an <code>int</code></h3>
 <table class="tableMethod">
  <tr>
   <th>function<br>dot method</th>
@@ -52,31 +52,31 @@
  </tr><tr id="asBinary">
   <td><el-method>asBinary</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>string of binary digits representing the argument's integer value</td>
  </tr><tr id="equals_Int">
   <td><el-method>equals</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if integer and argument values are equal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>int</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if integer and argument values are equal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_Int">
   <td><el-method>notEqualTo</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if integer and argument values are unequal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>int</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if integer and argument values are unequal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="toString_Int">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a string of decimal digits representing the argument's integer value</td>
  </tr>
 </table>
 
 <h4 class="no-TOC">Notes</h4>
 <ul>
- <li>A literal integer or a named value of type <code>Int</code> may
-always be passed into a <b>function</b> or <b>procedure</b> that is expecting a <code>Float</code>.</li>
- <li>The <code>Int</code> type is <i>intended</i> to represent whole numbers
+ <li>A literal integer or a named value of type <code>int</code> may
+always be passed into a <b>function</b> or <b>procedure</b> that is expecting a <code>float</code>.</li>
+ <li>The <code>int</code> type is <i>intended</i> to represent whole numbers
 in the range:</li>
   <li><ul>
    <li>Maximum: 2<sup>53</sup> &minus; 1 (which is 9,007,199,254,740,991)</li>
@@ -91,22 +91,24 @@ in the range:</li>
 <h4 class="no-TOC acc-title" tabindex="0">Example of base conversion</h4>
 <div class="acc-body">
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Functions to return an integer value as a hexadecimal string:</p>
-<codeblock>function hex(n as Int) returns String
-  variable h set to ""
-  if (n &lt; 1) then
-    assign h to "0"
-  else
-    variable m set to n
-    while m &gt; 0
-      assign h to hexDigit(m mod 16) + h
-      assign m to divAsInt(m, 16)
-    end while
-  end if
+<codeblock>
+def hex(n: int) -> str: # function
+  h = "" # variable definition
+  if (n < 1):
+    h = "0" # assignment
+  else:
+    m = n # variable definition
+    while m > 0:
+      h = hexDigit(m % 16) + h # assignment
+      m = divAsInt(m, 16) # assignment
+    # end while
+  # end if
   return h
-end function
-function hexDigit(i as Int) returns String
+# end function
+
+def hexDigit(i: int) -> str: # function
   return "0123456789abcdef".subString(i, i + 1)
-end function
+# end function
 </codeblock>
 <hr>
 </div></div>
@@ -115,13 +117,20 @@ end function
 <h4 class="no-TOC acc-title" tabindex="0">Example of large numbers</h4>
 <div class="acc-body">
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; This code calculates 2 raised to the power of 50 through 72, and its output is shown below:</p>
-<codeblock>main
-  for n in range(50, 73)
-    variable np set to pow(2, n).floor()
-    call printTab(n.toString().length(), $"{n}")
-    call printTab(30 - np.toString().length(), $"{np}\n")
-  end for
-end main
+<codeblock>
+def hexDigit(i: int) -> str: # function
+  return "0123456789abcdef".subString(i, i + 1)
+# end function
+
+def main() -> None:
+  for n in range(50, 73):
+    np = pow(2, n).floor() # variable definition
+    printTab(n.toString().length(), f"{n}")
+    printTab(30 - np.toString().length(), f"{np}\n")
+  # end for
+# end main
+
+main()
 </codeblock>
 <p>The results are correct up to 54, thereafter they are approximate.</p>
 <pre style="font-family:monospace;">
@@ -154,7 +163,7 @@ end main
 
 <h2 id="Float">Floating point</h2>
 <p>A <b>floating point number</b> is a decimal number (also known as a <b>Real number</b>) that may have both integer and fractional parts.</p>
-Its type is <code>Float</code>.
+Its type is <code>float</code>.
 <p>It may be written using exponential (scientific) notation, e.g.
  <code>120.0</code> can be written as  <code>1.20e2</code>, and
  <code>0.012</code> as <code>1.20e-2</code></p>
@@ -163,15 +172,15 @@ Its type is <code>Float</code>.
   <th>name<br>of type</th>
   <th>examples of defining<br>a literal value</th>
 </tr><tr>
-  <td><code>Float</code></td>
-  <td><code>constant phi set to 1.618033988749895</code></td>
+  <td><code>float</code></td>
+  <td><code>phi = 1.618033988749895</code></td>
 </tr><tr>
-  <td><code>Float</code></td>
-  <td><code>variable reading set to 1.1e-10</code></td>
+  <td><code>float</code></td>
+  <td><code>reading = 1.1e-10 # variable definition</code></td>
 </tr>
 </table>
 
-<h3 class="no-TOC" id="DotMethods_Float">Function dot methods on a <code>Float</code></h3>
+<h3 class="no-TOC" id="DotMethods_Float">Function dot methods on a <code>float</code></h3>
 <table class="tableMethod">
  <tr>
   <th>function<br>dot method</th>
@@ -181,42 +190,42 @@ Its type is <code>Float</code>.
  </tr><tr id="ceiling_Float">
   <td><el-method>ceiling</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the first integral value larger than or equal to the argument's<br>floating point value</td>
  </tr><tr id="equals_Float">
   <td><el-method>equals</el-method></td>
-  <td><code>Float</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if floating point number and argument values are equal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>float</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if floating point number and argument values are equal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="floor_Float">
   <td><el-method>floor</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the first integral value smaller than or equal to the argument's<br>floating point value</td>
  </tr><tr id="isInfinite_Float">
   <td><el-method>isInfinite</el-method></td>
   <td>(none)</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if value would be infinite, e.g. after division by zero<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if value would be infinite, e.g. after division by zero<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="isNaN">
   <td><el-method>isNaN</el-method></td>
   <td>(none)</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if value is 'NaN', i.e. Not a Number, e.g. 0/0<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if value is 'NaN', i.e. Not a Number, e.g. 0/0<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_Float">
   <td><el-method>notEqualTo</el-method></td>
-  <td><code>Float</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if floating point number and argument values are unequal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>float</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if floating point number and argument values are unequal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="round_Float">
   <td><el-method>round</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>Float</code></td>
+  <td><code>int</code></td>
+  <td><code>float</code></td>
   <td>the value rounded (up or down as appropriate) to the<br>number of decimal places specified in the argument</td>
  </tr><tr id="toString_Float">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a string of decimal digits and decimal point representing the argument's floating point value</td>
  </tr>
 </table>
@@ -228,50 +237,62 @@ Its type is <code>Float</code>.
    <li>Maximum value: just over 1.0 &times; 10<sup>308</sup></li>
    <li>Minimum value: approximately 5.0 &times; 10<sup>-324</sup></li>
   </ul></li>
- <li>A variable that has been defined as being of type <code>Float</code> may not be passed as an argument into a method that requires an <code>Int</code>,
-    nor as an index into a <code>List</code>  even if the variable contains no fractional part.
-    It may, however, be converted into an <code>Int</code> before passing, using the <b>function</b> <el-method>floor</el-method> or <el-method>ceiling</el-method>.</li>
- <li>If you wish to define a variable to be of type <code>Float</code>, but initialise it with an integer value, then add <b>.0</b> on the end of the whole number, as in:
-  <code>variable hoursWorked set to 3.0</code></li>
- <li>Any variable or expression that evaluates to an <code>Int</code> may always be used where a <code>Float</code> is expected.</li>
+ <li>A variable that has been defined as being of type <code>float</code> may not be passed as an argument into a method that requires an <code>int</code>,
+    nor as an index into a <code>list</code>  even if the variable contains no fractional part.
+    It may, however, be converted into an <code>int</code> before passing, using the <b>function</b> <el-method>floor</el-method> or <el-method>ceiling</el-method>.</li>
+ <li>If you wish to define a variable to be of type <code>float</code>, but initialise it with an integer value, then add <b>.0</b> on the end of the whole number, as in:
+  <code>hoursWorked = 3.0 # variable definition</code></li>
+ <li>Any variable or expression that evaluates to an <code>int</code> may always be used where a <code>float</code> is expected.</li>
 </ul>
 
 <div class="accordion">
-<h4 class="no-TOC acc-title" tabindex="0">Examples of standalone dot methods on a <code>Float</code></h4>
+<h4 class="no-TOC acc-title" tabindex="0">Examples of standalone dot methods on a <code>float</code></h4>
 <div class="acc-body">
-<p>Test assertions using dot methods on a <code>Float</code>:</p>
-<codeblock>test test_floor
-  variable p set to pi
-  variable mp set to -pi
-  assert p.floor() evaluates to 3
-  assert mp.floor() evaluates to -4
-  assert p.ceiling() evaluates to 4
-  assert mp.ceiling() evaluates to -3
-  assert p.round(3) evaluates to 3.142
-  assert mp.round(2) evaluates to -3.14
-  assert sqrt(-p).isNaN() evaluates to true
-  variable q set to divAsInt(1, 0).floor()
-  assert q.isInfinite() evaluates to true
-end test
+<p>Test assertions using dot methods on a <code>float</code>:</p>
+<codeblock>
+def main() -> None:
+  for n in range(50, 73):
+    np = pow(2, n).floor() # variable definition
+    printTab(n.toString().length(), f"{n}")
+    printTab(30 - np.toString().length(), f"{np}\n")
+  # end for
+# end main
+
+class Test_floor(unittest.TestCase):
+ def test_floor(self: Test_floor) -> None:
+  p = pi # variable definition
+  mp = -pi # variable definition
+  self.assertEqual(p.floor(), 3)
+  self.assertEqual(mp.floor(), -4)
+  self.assertEqual(p.ceiling(), 4)
+  self.assertEqual(mp.ceiling(), -3)
+  self.assertEqual(p.round(3), 3.142)
+  self.assertEqual(mp.round(2), -3.14)
+  self.assertEqual(sqrt(-p).isNaN(), True)
+  q = divAsInt(1, 0).floor() # variable definition
+  self.assertEqual(q.isInfinite(), True)
+# end test
+
+main()
 </codeblock>
 <hr>
 </div></div>
 
 <h2 id="Boolean">Boolean</h2>
-<p>A <b>Boolean</b> value is either <code>true</code> or <code>false</code>.</p>
-<p>Its type is <code>Boolean</code>.</p>
-<p>The words <code>true</code> and <code>false</code> must be written in lower case.</p>
+<p>A <b>Boolean</b> value is either <code>True</code> or <code>False</code>.</p>
+<p>Its type is <code>bool</code>.</p>
+<p>The words <code>True</code> and <code>False</code> must be written in lower case.</p>
 <table class="tableType">
  <tr>
   <th>name<br>of type</th>
   <th>examples of defining<br>a literal value</th>
 </tr><tr>
-  <td><code>Boolean</code></td>
-  <td><code>variable done set to true</code></td>
+  <td><code>bool</code></td>
+  <td><code>done = True # variable definition</code></td>
 </tr>
 </table>
 
-<h3 class="no-TOC">Function dot methods on a <code>Boolean</code></h3>
+<h3 class="no-TOC">Function dot methods on a <code>bool</code></h3>
 <table class="tableMethod">
  <tr>
   <th>function<br>dot methods</th>
@@ -280,42 +301,42 @@ end test
   <th>returns</th>
  </tr><tr id="equals_Boolean">
   <td><el-method>equals</el-method></td>
-  <td><code>Boolean</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the truth value and argument are equal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the truth value and argument are equal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_Boolean">
   <td><el-method>notEqualTo</el-method></td>
-  <td><code>Boolean</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the truth value and argument are unequal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the truth value and argument are unequal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="toString_Boolean">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
-  <td>String "true" if <code>true</code>,<br>"false" if <code>false</code></td>
+  <td><code>str</code></td>
+  <td>String "true" if <code>True</code>,<br>"false" if <code>False</code></td>
  </tr>
  </table>
 
 <h1 id="ReferenceTypes">Reference data types</h1>
 
 <h2 id="String">String</h2>
-<p>The data type <code>String</code> represents text, i.e. a sequence of zero or more characters.</p>
+<p>The data type <code>str</code> represents text, i.e. a sequence of zero or more characters.</p>
 <table class="tableType">
  <tr>
   <th>name<br>of type</th>
   <th>examples of defining<br>a literal value</th>
   <th>details</th>
 </tr><tr>
-  <td><code>String</code></td>
-  <td><code>constant title set to "Ulysses"</code></td>
+  <td><code>str</code></td>
+  <td><code>title = "Ulysses"</code></td>
   <td>delimited by double quotes</td>
 </tr><tr>
-  <td><code>String</code></td>
-  <td><code>variable quote set to "'Hello', she said"</code></td>
+  <td><code>str</code></td>
+  <td><code>quote = "'Hello', she said" # variable definition</code></td>
   <td>' may be used in a string delimited by &quot;</td>
 </tr><tr>
-  <td><code>String</code></td>
-  <td><code>variable emptyString set to ""</code></td>
+  <td><code>str</code></td>
+  <td><code>emptyString = "" # variable definition</code></td>
   <td>a zero-length, or 'empty', string</td>
 </tr>
 </table>
@@ -329,12 +350,12 @@ end test
 <table class="tablePlain">
 <tr>
  <td>
-  <code> call print($"Spanish introduces a question with {unicode(191)}")</code>
+  <code>print(f"Spanish introduces a question with {unicode(191)}")</code>
 </td>
 <td>&#x27f6;</td><td>Spanish introduces a question with &#191;</td>
 </tr><tr>
  <td>
-  <code>call print($"This is an up arrow: {unicode(0x2191)}")</code>
+  <code>print(f"This is an up arrow: {unicode(0x2191)}")</code>
   </td>
   <td>&#x27f6;</td><td>This is an up arrow: &#x2191;
  </td>
@@ -349,7 +370,7 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <p>Strings can be built from other strings by concatenation using the plus operator, for example:</p>
 <table class="tablePlain">
 <tr>
- <td><code>call print("Hello " + "world")</code>
+ <td><code>print("Hello " + "world")</code>
 </td><td>&#x27f6;</td><td>Hello world</td>
 </tr>
 </table>
@@ -357,13 +378,13 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <p>A newline may be inserted within a string with <b>\n</b>:
 <table class="tablePlain">
 <tr>
- <td><code>call print("Hello\nworld")</code></td><td>&#x27f6;</td><td>Hello<br>world</td>
+ <td><code>print("Hello\nworld")</code></td><td>&#x27f6;</td><td>Hello<br>world</td>
 </tr>
 </table>
 
 <p>When editing and you leave the field, the newline will be implicitly applied in your code.</p>
-<p>As in most languages, strings are <i>immutable</i>. When you apply any operation or <b>function</b> with the intent of modifying an existing <code>String</code>, the existing <code>String</code> is never changed. Instead, the operation or <b>function</b> will return a new <code>String</code> that is based on the original, but with the specified differences.</p>
-<p>You can loop through a <code>String</code> picking each of its characters sequentially using the <a href="LangRef.html#for"><b>for loop</b> <i class="fa">&#xf08e;</i></a>.</p>
+<p>As in most languages, strings are <i>immutable</i>. When you apply any operation or <b>function</b> with the intent of modifying an existing <code>str</code>, the existing <code>str</code> is never changed. Instead, the operation or <b>function</b> will return a new <code>str</code> that is based on the original, but with the specified differences.</p>
+<p>You can loop through a <code>str</code> picking each of its characters sequentially using the <a href="LangRef.html#for"><b>for loop</b> <i class="fa">&#xf08e;</i></a>.</p>
 
 <h3 class="no-TOC" id="DotMethods_String">Function dot methods on a String</h3>
 <table class="tableMethod">
@@ -380,79 +401,79 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
  </tr><tr id="asUnicode">
   <td><el-method>asUnicode</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the Unicode value of the <i>first</i> character of the string<br>
    (To convert a Unicode value into a string, use <b>function</b> <a href="#unicode"><el-method>unicode</el-method> <i class="fa">&#xf14c;</i></a>)</td>
  </tr><tr id="contains_String">
   <td><el-method>contains</el-method></td>
   <td>(none)</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the string contains the substring specified as the argument<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the string contains the substring specified as the argument<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="equals_String">
   <td><el-method>equals</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the string and argument are equal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>str</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the string and argument are equal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_String">
   <td><el-method>notEqualTo</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the string and argument are unequal<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>str</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the string and argument are unequal<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="indexOf_String">
   <td><el-method>indexOf</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Int</code></td>
+  <td><code>str</code></td>
+  <td><code>int</code></td>
   <td>index of the first instance of the argument (substring) within the string<br>If it is not present, -1 is returned</td>
  </tr><tr id="isAfter">
   <td><el-method>isAfter</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if alphabetic comparison finds the string comes strictly 'after' the argument string<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>str</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if alphabetic comparison finds the string comes strictly 'after' the argument string<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="isAfterOrSameAs">
   <td><el-method>isAfterOrSameAs</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if alphabetic comparison finds the string comes 'after' or equals the argument string<br> &ndash; <code>false</code> otherwise</td>
+  <td><code>str</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if alphabetic comparison finds the string comes 'after' or equals the argument string<br> &ndash; <code>False</code> otherwise</td>
  </tr><tr id="isBefore">
   <td><el-method>isBefore</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if alphabetic comparison finds the string comes strictly 'before' the argument string<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>str</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if alphabetic comparison finds the string comes strictly 'before' the argument string<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="isBeforeOrSameAs">
   <td><el-method>isBeforeOrSameAs</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if alphabetic comparison finds the string comes 'before' or equals the argument string<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>str</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if alphabetic comparison finds the string comes 'before' or equals the argument string<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="length_String">
   <td><el-method>length</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the number of characters in the string</td>
  </tr><tr id="lowerCase">
   <td><el-method>lowerCase</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a new string with the original rendered in lower case</td>
  </tr><tr id="matchesRegExp">
   <td><el-method>matchesRegExp</el-method></td>
   <td><code>RegExp</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the string matches the regular expression<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the string matches the regular expression<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="replace">
   <td><el-method>replace</el-method></td>
-  <td><code>String</code>, <code>String</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code>, <code>str</code></td>
+  <td><code>str</code></td>
   <td>a new string with <i>all</i> occurrences of the first argument string replaced by the second argument string </td>
  </tr><tr id="split">
   <td><el-method>split</el-method></td>
-  <td><code>String</code></td>
-  <td><code>List&lt;of String&gt;</code></td>
-  <td>a <code>List</code> of the substrings found between occurrences of the argument string<br>
-  if the argument is the empty string then the <code>List</code> is of all the individual characters</td>
+  <td><code>str</code></td>
+  <td><code>list[str]</code></td>
+  <td>a <code>list</code> of the substrings found between occurrences of the argument string<br>
+  if the argument is the empty string then the <code>list</code> is of all the individual characters</td>
  </tr><tr id="subString">
   <td><el-method>subString</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>String</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>str</code></td>
   <td>a new string that is the substring specified by the two positive integers (<i>m,n</i>) where<br>
   <i>m</i> indexes the first character of the substring required (counting from 0) and<br>
   <i>n</i> indexes the character <i>after</i> the last character required (exclusive index)<br>
@@ -461,17 +482,17 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
  </tr><tr id="toString_String">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td> the string itself</td>
  </tr><tr id="trim">
   <td><el-method>trim</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a new string with leading and trailing spaces removed</td>
  </tr><tr id="upperCase">
   <td><el-method>upperCase</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a new string with the original rendered in upper case</td>
  </tr>
  </table>
@@ -484,7 +505,7 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <p>If <code>a</code> and <code>b</code> have values 3 and 17:</p>
 <table class="tablePlain">
 <tr>
- <td><code>print($"{a} times {b} equals {a*b}")</code></td>
+ <td><code>print(f"{a} times {b} equals {a*b}")</code></td>
  <td>&#x27f6;</td><td>3 times 17 equals 51</td>
 </tr>
 </table>
@@ -492,8 +513,8 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <p>If <code>velocity</code> and <code>fuel</code> have values 3.0 and 50.4:</p>
 <table class="tablePlain">
 <tr>
- <td><code>assign message to $"LANDED SAFELY AT SPEED {(velocity*100).floor()} FUEL {fuel.floor()}" </code>
-  <code>call print(message) </code>
+ <td><code>message = f"LANDED SAFELY AT SPEED {(velocity*100).floor()} FUEL {fuel.floor()}" # assignment</code>
+  <code>print(message)</code>
  </td>
  <td><br><br><br>&#x27f6;</td><td><br>LANDED SAFELY AT SPEED 300 FUEL 50</td>
 </tr>
@@ -501,10 +522,28 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <p>And for the area of a circle:</p>
 <table class="tablePlain">
 <tr><td>
-<codeblock>main
-  variable r set to 2.0
-  call print($"area = {(pi*r*r).round(2)}")
-end main
+<codeblock>
+class Test_floor(unittest.TestCase):
+ def test_floor(self: Test_floor) -> None:
+  p = pi # variable definition
+  mp = -pi # variable definition
+  self.assertEqual(p.floor(), 3)
+  self.assertEqual(mp.floor(), -4)
+  self.assertEqual(p.ceiling(), 4)
+  self.assertEqual(mp.ceiling(), -3)
+  self.assertEqual(p.round(3), 3.142)
+  self.assertEqual(mp.round(2), -3.14)
+  self.assertEqual(sqrt(-p).isNaN(), True)
+  q = divAsInt(1, 0).floor() # variable definition
+  self.assertEqual(q.isInfinite(), True)
+# end test
+
+def main() -> None:
+  r = 2.0 # variable definition
+  print(f"area = {(pi*r*r).round(2)}")
+# end main
+
+main()
 </codeblock>
  </td><td><br><br>&#x27f6;</td><td><br><br>area = 12.57<br></td>
  </tr>
@@ -512,7 +551,7 @@ end main
 
 <h2 id="StandardDataStructures">Standard data structures</h2>
 
-<p>Elan has two mutable data structure types <code>List</code> and <code>Dictionary</code>, and
+<p>Elan has two mutable data structure types <code>list</code> and <code>dict</code>, and
 three immutable data structure types <code>HashSet</code>, <code>Stack</code> and <code>Queue</code>.</p>
 <p>The contents of these structures are referred to as items (or sometimes elements).</p>
 <p>The values of items in a <i>mutable</i> structure may be changed directly by calling the various procedure dot methods defined for each structure type.</p>
@@ -523,8 +562,8 @@ it is also possible to make changes via <b>function</b> dot methods, which retur
 with specified changes: that is why all such methods have names starting '<el-method>with</el-method>'.</p>
 <p>Immutable data structures are intended specifically to facilitate the functional programming paradigm,
  but some are also useful within other programming paradigms.</p>
-<p id="of">All six  contain values (and keys in the case of a <code>Dictionary</code>) of only a single type, that type being specified either explicitly
- (as in &lt;of <code>Int</code>&gt;), or implicitly if the structure is created using a literal definition.</p>
+<p id="of">All six  contain values (and keys in the case of a <code>dict</code>) of only a single type, that type being specified either explicitly
+ (as in &lt;of <code>int</code>&gt;), or implicitly if the structure is created using a literal definition.</p>
 <p>This table summarises the creation and reference to these structures. Details of their methods follow.</p>
 
 <table class="tableStructure">
@@ -546,13 +585,13 @@ with specified changes: that is why all such methods have names starting '<el-me
  </tr>
  <tr>
   <td>type form</td>
-  <td><code>List&lt;of Type&gt;</code><br>The type of item can be any, including <code>List</code> for 'jagged' data</td>
-  <td><code>Dictionary&lt;of KeyType, ValueType&gt;</code><br>
-  <code>keyType</code> is <code>Int</code>, <code>Float</code>, <code>String</code> or <code>Boolean</code><br>
+  <td><code>list[Type]</code><br>The type of item can be any, including <code>list</code> for 'jagged' data</td>
+  <td><code>dict[KeyType, ValueType]</code><br>
+  <code>keyType</code> is <code>int</code>, <code>float</code>, <code>str</code> or <code>bool</code><br>
   <code>valueType</code> may be any type</td>
-  <td><code>HashSet&lt;of Type&gt;</code><br>The type of the item must be immutable</td>
-  <td><code>Stack&lt;of Type&gt;</code><br>The type of the item must be immutable</td>
-  <td><code>Queue&lt;of Type&gt;</code><br>The type of the item must be immutable</td>
+  <td><code>HashSet[Type]</code><br>The type of the item must be immutable</td>
+  <td><code>Stack[Type]</code><br>The type of the item must be immutable</td>
+  <td><code>Queue[Type]</code><br>The type of the item must be immutable</td>
  </tr>
  <tr>
   <td>size</td><td>Dynamic</td><td>Dynamic</td><td>Dynamic</td><td>Dynamic</td><td>Dynamic</td>
@@ -561,16 +600,16 @@ with specified changes: that is why all such methods have names starting '<el-me
   <td>literal definition</td>
   <td><code>[2, 3, 5, 7, 11]</code></td>
   <td>Not available</td>
-  <td>Only as converted from a literal <code>List</code><br>e.g. <code>["a","b","c"].asHashSet()</code></td>
+  <td>Only as converted from a literal <code>list</code><br>e.g. <code>["a", "b", "c"].asHashSet()</code></td>
   <td>Not available</td>
   <td>Not available</td>
  </tr><tr>
   <td>create empty</td>
-  <td><code>new List&lt;of Type&gt;()</code></td>
-  <td><code>new Dictionary&lt;of KeyType, ValueType&gt;()</code></td>
-  <td><code>new HashSet&lt;of Type&gt;()</code></td>
-  <td><code>new Stack&lt;of Type&gt;()</code></td>
-  <td><code>new Queue&lt;of Type&gt;()</code></td>
+  <td><code>list[Type]()</code></td>
+  <td><code>dict[KeyType, ValueType]()</code></td>
+  <td><code>HashSet[Type]()</code></td>
+  <td><code>Stack[Type]()</code></td>
+  <td><code>Queue[Type]()</code></td>
  </tr><tr>
   <td>create initialised</td>
   <td><code>createPopulatedList(number, value)</code><br>
@@ -595,14 +634,14 @@ with specified changes: that is why all such methods have names starting '<el-me
   <td>not available</td>
  </tr><tr>
   <td>procedure methods to mutate contents</td>
-  <td>see <a href="#ListProcedures">Procedure methods on a <code>List</code> <i class="fa">&#xf14c;</i></a></td>
+  <td>see <a href="#ListProcedures">Procedure methods on a <code>list</code> <i class="fa">&#xf14c;</i></a></td>
   <td>see <a href="#DictionaryProcedures">Procedure methods on a Dictionary <i class="fa">&#xf14c;</i></a></td>
   <td>not available</td>
   <td>not available</td>
   <td>not available</td>
  </tr><tr>
   <td>function dot methods</td>
-  <td>see <a href="#ListFunctions">Function dot methods on a <code>List</code> <i class="fa">&#xf14c;</i></a></td>
+  <td>see <a href="#ListFunctions">Function dot methods on a <code>list</code> <i class="fa">&#xf14c;</i></a></td>
   <td>see <a href="#DictionaryFunctions">Function dot methods on a Dictionary <i class="fa">&#xf14c;</i></a></td>
   <td>see <a href="#HashSetFunctions">Function dot methods on a HashSet <i class="fa">&#xf14c;</i></a></td>
   <td>see <a href="#StackFunctions">Function dot methods on a Stack <i class="fa">&#xf14c;</i></a></td>
@@ -611,71 +650,71 @@ with specified changes: that is why all such methods have names starting '<el-me
 </table>
 
 <h2 id="List">List</h2>
-<p>The <code>List</code> type defines a data structure containing <i>n</i> items of any single type,
- including basic value types, structure types such as <code>List</code>,
+<p>The <code>list</code> type defines a data structure containing <i>n</i> items of any single type,
+ including basic value types, structure types such as <code>list</code>,
  and user-defined types such as a class.</p>
-<p>Items in a <code>List</code> of <i>n</i> items are indexed from <i>0</i> to <i>n-1</i>.</p>
-<p>To create a <code>List</code>, use either of:</p>
+<p>Items in a <code>list</code> of <i>n</i> items are indexed from <i>0</i> to <i>n-1</i>.</p>
+<p>To create a <code>list</code>, use either of:</p>
 <ul>
  <li>Method <a href="#createPopulatedList"><el-method>createPopulatedList</el-method> <i class="fa">&#xf14c;</i></a> to define its length and the initial value (and implicitly the type) of its items:<br>
-  <code>variable aList set to createPopulatedList(10, "no one")</code></li>
- <li>Define an empty <code>List</code> of the required type, and use the procedure methods listed below to populate it:<br>
- <code>variable aList set to new List&lt;of String&gt;()</code><br>
- <code>call aList.initialise(10, "no one")</code><br>
- <code>call aList.append("4")</code></li>
+  <code>aList = createPopulatedList(10, "no one") # variable definition</code></li>
+ <li>Define an empty <code>list</code> of the required type, and use the procedure methods listed below to populate it:<br>
+ <code>aList = list[str]() # variable definition</code><br>
+ <code>aList.initialise(10, "no one")</code><br>
+ <code>aList.append("4")</code></li>
 </ul>
-<p>The item at index <code>ix</code> in <code>List</code> <code>aList</code> can then be changed using an <b>assign variable</b> instruction and a valid index value in square brackets:</p>
+<p>The item at index <code>ix</code> in <code>list</code> <code>aList</code> can then be changed using an <b>assign variable</b> instruction and a valid index value in square brackets:</p>
 <ul>
- <li><code>assign aList[ix] to "Smith"</code></li>
+ <li><code>aList[ix] = "Smith" # assignment</code></li>
 </ul>
-<p>A <code>List</code>'s size can be dynamically changed using the procedure methods listed below.</p>
+<p>A <code>list</code>'s size can be dynamically changed using the procedure methods listed below.</p>
 
 <h3 class="no-TOC" id="DeconstructList">Deconstructing a List</h3>
-<p>A <code>List</code> may be split (deconstructed) into new named values using indexes and
+<p>A <code>list</code> may be split (deconstructed) into new named values using indexes and
  the methods <el-method>head</el-method>, <a href="#tail"><el-method>tail</el-method> <i class="fa">&#xf14c;</i></a> and <a href="#subList"><el-method>subList</el-method> <i class="fa">&#xf14c;</i></a>:</p>
 <ul>
- <li>To extract the first item in a <code>List</code>:<br>
- <code>variable headItem set to myList[0]</code><br>
+ <li>To extract the first item in a <code>list</code>:<br>
+ <code>headItem = myList[0] # variable definition</code><br>
  or<br>
- <code>assign headItem to myList.head()</code>
- </li><li>To form a new <code>List</code> of all but the first item in a <code>List</code>:<br>
- <code>variable  tailList set to myList.tail()</code><br>
- If the original <code>List</code> contains only one item, the new <code>List</code> will be the empty <code>List</code>.
- </li><li>To get some other portion of a <code>List</code>, use the method <el-method>subList</el-method>:<br>
- <code>assign shortList to myList.subList(1,5)</code>
+ <code>headItem = myList.head() # assignment</code>
+ </li><li>To form a new <code>list</code> of all but the first item in a <code>list</code>:<br>
+ <code>tailList = myList.tail() # variable definition</code><br>
+ If the original <code>list</code> contains only one item, the new <code>list</code> will be the empty <code>list</code>.
+ </li><li>To get some other portion of a <code>list</code>, use the method <el-method>subList</el-method>:<br>
+ <code>shortList = myList.subList(1, 5) # assignment</code>
 </li>
 </ul>
 <p>In all these cases the items indexed must exist, else a runtime error will stop the program.</p>
 
 <h3 class="no-TOC" id="ListsOfLists">Lists of lists</h3>
 <h4 class="no-TOC">Two dimensional arrays</h4>
-<p>Understood as a grid, a 2D array is a <code>List</code> of 'columns' each of which is a <code>List</code> of 'row' items, i.e. it is a <code>List</code> of <code>List</code>s in which the column number is the <i>x</i> coordinate, and the row number is the <i>y</i> coordinate.</p>
-<p>To create a 2D array that holds a value of a single type in every cell, you define such a <code>List</code> of <code>List</code>s thus:</p>
+<p>Understood as a grid, a 2D array is a <code>list</code> of 'columns' each of which is a <code>list</code> of 'row' items, i.e. it is a <code>list</code> of <code>list</code>s in which the column number is the <i>x</i> coordinate, and the row number is the <i>y</i> coordinate.</p>
+<p>To create a 2D array that holds a value of a single type in every cell, you define such a <code>list</code> of <code>list</code>s thus:</p>
 <ul>
  <li>Use method <a href="#createPopulatedListofLists"><el-method>createPopulatedListofLists</el-method> <i class="fa">&#xf14c;</i></a> to set the size of, and initial value in, every <i>x,y</i> position:<br>
-   <code>variable array2D set to  createPopulatedListofLists(cols, rows, value)</code></li>
+   <code>array2D = createPopulatedListofLists(cols, rows, value) # variable definition</code></li>
 <li>For the special case of <a href="#BlockGraphics">Block graphics <i class="fa">&#xf14c;</i></a>, use 40 columns and 30 rows or (more simply):<br>
-   <code>variable grid set to new BlockGraphics()</code></li>
+   <code>grid = BlockGraphics() # variable definition</code></li>
 </ul>
 
 <p>The item at index <code>ix</code>,<code>iy</code> in a 2D array can be accessed and changed
  using its two coordinates in square brackets:</p>
 <ul>
-  <li><code>variable value set to array2D[ix][iy]</code></li>
-  <li><code>assign array2D[ix][iy] to 7</code></li>
+  <li><code>value = array2D[ix][iy] # variable definition</code></li>
+  <li><code>array2D[ix][iy] = 7 # assignment</code></li>
 </ul>
 
 <h4 class="no-TOC">Higher dimensional arrays</h4>
 <p>For a 3D array, you can, for example, define:</p>
 <ul>
 <li>
-<code>variable array3D set to new List&lt;of List&lt;of List&lt;of Float&gt;&gt;&gt;()</code>
+<code>array3D = list[list[list[float]]]() # variable definition</code>
 </li>
 </ul>
 <p>and refer to a cell using three indexes in square brackets.
 
-<h3 class="no-TOC" id="ListProcedures">Procedure methods on a <code>List</code></h3>
-<p>Where an argument provides a new value for an item in a <code>List</code>, that value must be of the same type as defined for the <code>List</code>'s items.</p>
+<h3 class="no-TOC" id="ListProcedures">Procedure methods on a <code>list</code></h3>
+<p>Where an argument provides a new value for an item in a <code>list</code>, that value must be of the same type as defined for the <code>list</code>'s items.</p>
 <table class="tableMethod">
  <tr>
   <th>procedure<br>method</th>
@@ -683,47 +722,47 @@ with specified changes: that is why all such methods have names starting '<el-me
   <th>action</th>
  </tr><tr id="append">
   <td><el-method>append</el-method></td>
-  <td>value of <code>List</code> item's type</td>
-  <td>the item is added to the end of the <code>List</code></td>
+  <td>value of <code>list</code> item's type</td>
+  <td>the item is added to the end of the <code>list</code></td>
  </tr><tr id="appendList">
   <td><el-method>appendList</el-method></td>
-  <td><code>List</code></td>
-  <td>the argument <code>List</code> is added to the end of the <code>List</code></td>
+  <td><code>list</code></td>
+  <td>the argument <code>list</code> is added to the end of the <code>list</code></td>
  </tr><tr id="initialise">
   <td><el-method>initialise</el-method></td>
-  <td><code>Int</code>,<br>value of <code>List</code> item's type</td>
-  <td>specify the number (&gt; 0) of items in the <code>List</code>,<br>and an initial value for every item.<br>
-      May be called at any time to redefine the <code>List</code>'s size and initial values.</td>
+  <td><code>int</code>,<br>value of <code>list</code> item's type</td>
+  <td>specify the number (&gt; 0) of items in the <code>list</code>,<br>and an initial value for every item.<br>
+      May be called at any time to redefine the <code>list</code>'s size and initial values.</td>
  </tr><tr id="insert">
   <td><el-method>insert</el-method></td>
-  <td><code>Int</code>,<br>value of <code>List</code> item's type</td>
+  <td><code>int</code>,<br>value of <code>list</code> item's type</td>
   <td>the item is inserted at the index given.<br>
   If the index is negative it is counted from the end<br>
-  If the index is greater than the <code>List</code>'s length, the item is inserted at the end</td>
+  If the index is greater than the <code>list</code>'s length, the item is inserted at the end</td>
  </tr><tr id="prepend">
   <td><el-method>prepend</el-method></td>
-  <td>value of <code>List</code> item's type</td>
-  <td>the item is is added to the start of the <code>List</code></td>
+  <td>value of <code>list</code> item's type</td>
+  <td>the item is is added to the start of the <code>list</code></td>
  </tr><tr id="prependList">
   <td><el-method>prependList</el-method></td>
-  <td><code>List</code></td>
-  <td>the argument <code>List</code> is added to the start of the <code>List</code></td>
+  <td><code>list</code></td>
+  <td>the argument <code>list</code> is added to the start of the <code>list</code></td>
  </tr><tr id="removeAll">
   <td><el-method>removeAll</el-method></td>
-  <td>value of <code>List</code> item's type</td>
+  <td>value of <code>list</code> item's type</td>
   <td>delete all items equal to the given item</td>
  </tr><tr id="removeAt_List">
   <td><el-method>removeAt</el-method></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>delete the item at the argument index</td>
  </tr><tr id="removeFirst">
   <td><el-method>removeFirst</el-method></td>
-  <td>value of <code>List</code> item's type</td>
+  <td>value of <code>list</code> item's type</td>
   <td>delete the first item equal to the given value</td>
  </tr>
 </table>
 
-<h3 class="no-TOC" id="ListFunctions">Function dot methods on a <code>List</code></h3>
+<h3 class="no-TOC" id="ListFunctions">Function dot methods on a <code>list</code></h3>
 <table class="tableMethod">
  <tr>
   <th>function<br>dot method</th>
@@ -734,188 +773,196 @@ with specified changes: that is why all such methods have names starting '<el-me
   <td><el-method>asHashSet</el-method></td>
   <td>(none)</td>
   <td><code>HashSet</code></td>
-  <td>a new HashSet containing all the <i>unique</i> items in the <code>List</code></td>
+  <td>a new HashSet containing all the <i>unique</i> items in the <code>list</code></td>
  </tr><tr id="contains_List">
   <td><el-method>contains</el-method></td>
   <td>value</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the <code>List</code> contains the specified item<br>
-  &ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the <code>list</code> contains the specified item<br>
+  &ndash; <code>False</code> otherwise</td>
  </tr><tr id="equals_List">
   <td><el-method>equals</el-method></td>
-  <td><code>List</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if <code>List</code> and argument are identical<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>list</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if <code>list</code> and argument are identical<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="filter_List">
   <td><el-method>filter</el-method></td>
   <td><code>lambda</code></td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> obtained from applying a lambda to the input <code>List</code><br>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> obtained from applying a lambda to the input <code>list</code><br>
   see <a href="#filter"><el-method>filter</el-method> <i class="fa">&#xf14c;</i></a> in <a href="#HoFs">HoFs <i class="fa">&#xf14c;</i></a></td>
  </tr><tr id="head">
   <td><el-method>head</el-method></td>
   <td>(none)</td>
-  <td><code>List</code> item's type</td>
-  <td>the first item of the <code>List</code> (i.e. index = 0, which must exist)</td>
+  <td><code>list</code> item's type</td>
+  <td>the first item of the <code>list</code> (i.e. index = 0, which must exist)</td>
  </tr><tr id="indexOf_List">
   <td><el-method>indexOf</el-method></td>
-  <td>value of <code>List</code> item's type</td>
-  <td><code>Int</code></td>
-  <td>the index of the first occurrence of the argument value in the <code>List</code>,<br>or -1 if no match is found</td>
+  <td>value of <code>list</code> item's type</td>
+  <td><code>int</code></td>
+  <td>the index of the first occurrence of the argument value in the <code>list</code>,<br>or -1 if no match is found</td>
  </tr><tr id="join">
   <td><el-method>join</el-method></td>
-  <td><code>List&lt;of String&gt;</code></td>
-  <td><code>String</code></td>
-  <td>a single String that joins all the items in the <code>List</code>,<br>with the specified String (which can be empty) inserted between the items</td>
+  <td><code>list[str]</code></td>
+  <td><code>str</code></td>
+  <td>a single String that joins all the items in the <code>list</code>,<br>with the specified String (which can be empty) inserted between the items</td>
  </tr><tr id="length_List">
   <td><el-method>length</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
-  <td>the number of items in the <code>List</code></td>
+  <td><code>int</code></td>
+  <td>the number of items in the <code>list</code></td>
  </tr><tr id="map_List">
   <td><el-method>map</el-method></td>
   <td><code>lambda</code></td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> obtained from applying a lambda to the input <code>List</code><br>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> obtained from applying a lambda to the input <code>list</code><br>
   see <a href="#map"><el-method>map</el-method> <i class="fa">&#xf14c;</i></a> in <a href="#HoFs">HoFs <i class="fa">&#xf14c;</i></a></td>
  </tr><tr id="maxBy_List">
   <td><el-method>maxBy</el-method></td>
   <td><code>lambda</code></td>
-  <td><code>List</code> item's type</td>
-  <td>the <code>List</code> item corresponding to the maximum of the values returned by a lambda<br>
+  <td><code>list</code> item's type</td>
+  <td>the <code>list</code> item corresponding to the maximum of the values returned by a lambda<br>
   see <a href="#maxBy"><el-method>maxBy</el-method> <i class="fa">&#xf14c;</i></a> in <a href="#HoFs">HoFs <i class="fa">&#xf14c;</i></a></td>
  </tr><tr id="minBy_List">
   <td><el-method>minBy</el-method></td>
   <td><code>lambda</code></td>
-  <td><code>List</code> item's type</td>
-  <td>the <code>List</code> item corresponding to the minimum of the values returned by a lambda<br>
+  <td><code>list</code> item's type</td>
+  <td>the <code>list</code> item corresponding to the minimum of the values returned by a lambda<br>
   see <a href="#minBy"><el-method>minBy</el-method> <i class="fa">&#xf14c;</i></a> in <a href="#HoFs">HoFs <i class="fa">&#xf14c;</i></a></td>
  </tr><tr id="notEqualTo_List">
   <td><el-method>notEqualTo</el-method></td>
-  <td><code>List</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if <code>List</code> and argument differ l<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>list</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if <code>list</code> and argument differ l<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="orderBy_List">
   <td><el-method>orderBy</el-method></td>
   <td><code>lambda</code></td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> with the items ordered according to the value returned by a lambda</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> with the items ordered according to the value returned by a lambda</td>
  </tr><tr id="reduce_List">
   <td><el-method>reduce</el-method></td>
-  <td>item of <code>List</code> item's type,<br><code>lambda</code></td>
+  <td>item of <code>list</code> item's type,<br><code>lambda</code></td>
   <td>return type of lambda</td>
-  <td>the final value obtained by applying a lambda cumulatively to each item in the input <code>List</code><br>
+  <td>the final value obtained by applying a lambda cumulatively to each item in the input <code>list</code><br>
   taking account of the first argument as an initial (and default return) value<br>
   see <a href="#reduce"><el-method>reduce</el-method> <i class="fa">&#xf14c;</i></a> in <a href="#HoFs">HoFs <i class="fa">&#xf14c;</i></a></td>
  </tr><tr id="subList">
   <td><el-method>subList</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> that contains the items specified by the two positive integers (<i>m,n</i>) where<br>
-  <i>m</i> indexes the first item of the <code>List</code> required (counting from 0) and<br>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> that contains the items specified by the two positive integers (<i>m,n</i>) where<br>
+  <i>m</i> indexes the first item of the <code>list</code> required (counting from 0) and<br>
   <i>n</i> indexes the item <i>after</i> the last item required (exclusive index)<br>
-  if <i>m</i> &ge; <i>n</i> the result is the empty <code>List</code>
+  if <i>m</i> &ge; <i>n</i> the result is the empty <code>list</code>
   </td><tr id="tail">
   <td><el-method>tail</el-method></td>
   <td>(none)</td>
-  <td><code>List</code> item's type</td>
-  <td>all items except the first item in the <code>List</code> (i.e. index = 1..n, which must exist)</td>
+  <td><code>list</code> item's type</td>
+  <td>all items except the first item in the <code>list</code> (i.e. index = 1..n, which must exist)</td>
  </tr><tr id="toString_List">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
-  <td>a String that is a comma+space-separated list of the <code>List</code>'s items, enclosed in square brackets</td>
+  <td><code>str</code></td>
+  <td>a String that is a comma+space-separated list of the <code>list</code>'s items, enclosed in square brackets</td>
  </tr><tr id="withAppend">
   <td><el-method>withAppend</el-method></td>
-  <td>item of <code>List</code> item's type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> lengthened with the item added after the end</td>
+  <td>item of <code>list</code> item's type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> lengthened with the item added after the end</td>
  </tr><tr id="withAppendList">
   <td><el-method>withAppendList</el-method></td>
-  <td><code>List</code> of same type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> lengthened by appending the given <code>List</code></td>
+  <td><code>list</code> of same type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> lengthened by appending the given <code>list</code></td>
  </tr><tr id="withInsert">
   <td><el-method>withInsert</el-method></td>
-  <td><code>Int</code>,<br>value of <code>List</code> item's type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> with the item inserted after the item at the given index position</td>
+  <td><code>int</code>,<br>value of <code>list</code> item's type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> with the item inserted after the item at the given index position</td>
 </tr><tr id="withPrepend">
   <td><el-method>withPrepend</el-method></td>
-  <td>value of <code>List</code> item's type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> lengthened with the item added before the beginning</td>
+  <td>value of <code>list</code> item's type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> lengthened with the item added before the beginning</td>
  </tr><tr id="withPrepend_List">
   <td><el-method>withPrependList</el-method></td>
-  <td><code>List</code> of same type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> lengthened by prepending the given <code>List</code></td>
+  <td><code>list</code> of same type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> lengthened by prepending the given <code>list</code></td>
  </tr><tr id="withRemoveAll">
   <td><el-method>withRemoveAll</el-method></td>
-  <td>value of <code>List</code> item's type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> with items equal to the given item removed</td>
+  <td>value of <code>list</code> item's type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> with items equal to the given item removed</td>
  </tr><tr id="withRemoveAt_List">
   <td><el-method>withRemoveAt</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> with the item at the given index removed</td>
+  <td><code>int</code></td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> with the item at the given index removed</td>
  </tr><tr id="withRemoveFirst">
   <td><el-method>withRemoveFirst</el-method></td>
-  <td>value of <code>List</code> item's type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> with the first item equal to the given item removed</td>
+  <td>value of <code>list</code> item's type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> with the first item equal to the given item removed</td>
  </tr><tr id="withPut_List">
   <td><el-method>withPut</el-method></td>
-  <td><code>Int</code>,<br>value of <code>List</code> item's type</td>
-  <td><code>List</code></td>
-  <td>a new <code>List</code> with the item replacing that at the given index</td>
+  <td><code>int</code>,<br>value of <code>list</code> item's type</td>
+  <td><code>list</code></td>
+  <td>a new <code>list</code> with the item replacing that at the given index</td>
  </tr>
 </table>
 
 <h2 id="Dictionary">Dictionary</h2>
-<p>A <code>Dictionary</code> is like a <code>List</code> whose items are pairs but, instead of having a numeric index, each item has a <i>key</i> plus  an  associated <i>value</i>,
+<p>A <code>dict</code> is like a <code>list</code> whose items are pairs but, instead of having a numeric index, each item has a <i>key</i> plus  an  associated <i>value</i>,
 i.e. a Dictionary is a set of <i>key:value</i> pairs.</p>
-<p>The key's type must be one of <code>Int</code>, <code>Float</code>, <code>String</code> or <code>Boolean</code>.
+<p>The key's type must be one of <code>int</code>, <code>float</code>, <code>str</code> or <code>bool</code>.
  The values may be of any type. The types of both keys and values are fixed when the Dictionary is created.</p>
-<p>You refer to a dictionary item using one of its (unique) keys, e.g. in a <code>Dictionary&lt;of String, Int&gt;</code> named <code>birthdays</code>
+<p>You refer to a dictionary item using one of its (unique) keys, e.g. in a <code>dict[str, int]</code> named <code>birthdays</code>
 whose keys are names and whose values are birth year, you might refer to <code>birthdays["Shakespeare"]</code> and retrieve the value 1564.</p>
 
 <div class="accordion">
-<h4 class="no-TOC acc-title" tabindex="0">Example using <code>Dictionary</code></h4>
+<h4 class="no-TOC acc-title" tabindex="0">Example using <code>dict</code></h4>
 <div class="acc-body">
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Define a constant dictionary for reference throughout the program:</p>
 <p>Procedure greekLetters sets up the key:value pairs, procedure <el-method>printD</el-method> shows how a procedure can use the dictionary,
 and function <el-method>getDItem</el-method> retrieves a value given a key.</p>
-<codeblock>main
-  variable dL set to new Dictionary&lt;of String, Int&gt;()
-  variable dLRef set to new AsRef&lt;of Dictionary&lt;of String, Int&gt;&gt;(dL)
-  call greekLetters(dLRef)
-  assign dL to dLRef.value()
-  call print(dL)
-  call printD(dL)
-  call print(getDItem(dL, "alpha"))
-end main
+<codeblock>
+def main() -> None:
+  r = 2.0 # variable definition
+  print(f"area = {(pi*r*r).round(2)}")
+# end main
 
-procedure printD(dL as Dictionary&lt;of String, Int&gt;)
-  call print(dL)
-end procedure
+def main() -> None:
+  dL = dict[str, int]() # variable definition
+  dLRef = AsRef[dict[str, int]](dL) # variable definition
+  greekLetters(dLRef)
+  dL = dLRef.value() # assignment
+  print(dL)
+  printD(dL)
+  print(getDItem(dL, "alpha"))
+# end main
 
-function getDItem(dL as Dictionary&lt;of String, Int&gt;, k as String) returns Int
+def printD(dL: dict[str, int]) -> None: # procedure
+  print(dL)
+# end procedure
+
+def getDItem(dL: dict[str, int], k: str) -> int: # function
   return dL[k]
-end function
+# end function
 
-procedure printDItem(dL as Dictionary&lt;of String, Int&gt;, k as String)
-  call print(dL[k])
-end procedure
+def printDItem(dL: dict[str, int], k: str) -> None: # procedure
+  print(dL[k])
+# end procedure
 
-procedure greekLetters(d as AsRef&lt;of Dictionary&lt;of String, Int&gt;&gt;)
-  variable di set to new Dictionary&lt;of String, Int&gt;()
-  assign di["alpha"] to 1
-  assign di["beta"] to 2
-  assign di["gamma"] to 3
-  call d.put(di)
-end procedure
+def greekLetters(d: AsRef[dict[str, int]]) -> None: # procedure
+  di = dict[str, int]() # variable definition
+  di["alpha"] = 1 # assignment
+  di["beta"] = 2 # assignment
+  di["gamma"] = 3 # assignment
+  d.put(di)
+# end procedure
+
+main()
 </codeblock>
 <hr>
 
@@ -923,20 +970,45 @@ end procedure
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Define a constant Dictionary for reference throughout the program
 in a way suitable for functional programming, by using the HoF <el-method>reduce</el-method> in a function
 that creates the Dictionary from a List of key:value pairs as Tuples:</p>
-<codeblock>main
-  variable di set to createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)])
-  call print(di["beta"])
-end main
+<codeblock>
+def main() -> None:
+  dL = dict[str, int]() # variable definition
+  dLRef = AsRef[dict[str, int]](dL) # variable definition
+  greekLetters(dLRef)
+  dL = dLRef.value() # assignment
+  print(dL)
+  printD(dL)
+  print(getDItem(dL, "alpha"))
+# end main
 
-function createDictionary(kvps as List&lt;of (String, Int)&gt;) returns Dictionary&lt;of String, Int&gt;
-  variable d set to new Dictionary&lt;of String, Int&gt;()
-  return kvps.reduce(d, lambda d, kvp => d.withPut(kvp.item_0, kvp.item_1))
-end function
+def getDItem(dL: dict[str, int], k: str) -> int: # function
+  return dL[k]
+# end function
+
+def greekLetters(d: AsRef[dict[str, int]]) -> None: # procedure
+  di = dict[str, int]() # variable definition
+  di["alpha"] = 1 # assignment
+  di["beta"] = 2 # assignment
+  di["gamma"] = 3 # assignment
+  d.put(di)
+# end procedure
+
+def main() -> None:
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  print(di["beta"])
+# end main
+
+def createDictionary(kvps: list[tuple[str, int]]) -> dict[str, int]: # function
+  d = dict[str, int]() # variable definition
+  return kvps.reduce(d, lambda d, kvp : d.withPut(kvp.item_0, kvp.item_1))
+# end function
+
+main()
 </codeblock>
 </div>
 </div></div>
 
-<h3 class="no-TOC" id="DictionaryProcedures">Procedure method on a <code>Dictionary</code></h3>
+<h3 class="no-TOC" id="DictionaryProcedures">Procedure method on a <code>dict</code></h3>
 <table class="tableMethod">
  <tr>
   <th>procedure<br>method</th>
@@ -949,7 +1021,7 @@ end function
  </tr>
 </table>
 
-<h3 class="no-TOC" id="DictionaryFunctions">Function dot methods on a <code>Dictionary</code></h3>
+<h3 class="no-TOC" id="DictionaryFunctions">Function dot methods on a <code>dict</code></h3>
 <table class="tableMethod">
  <tr>
   <th>function<br>dot method</th>
@@ -958,49 +1030,49 @@ end function
   <th>returns</th>
  </tr><tr id="equals_Dictionary">
   <td><el-method>equals</el-method></td>
-  <td><code>Dictionary</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if dictionary and argument are identical<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>dict</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if dictionary and argument are identical<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="hasKey">
   <td><el-method>hasKey</el-method></td>
   <td>item of Dictionary key's type</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the Dictionary contains the given key<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the Dictionary contains the given key<br>&ndash; <code>False</code> otherwise</td>
 </tr><tr id="keys_Dictionary">
   <td><el-method>keys</el-method></td>
   <td>(none)</td>
-  <td><code>List</code></td>
-  <td>a <code>List</code> containing the keys</td>
+  <td><code>list</code></td>
+  <td>a <code>list</code> containing the keys</td>
 </tr><tr id="notEqualTo_Dictionary">
   <td><el-method>notEqualTo</el-method></td>
-  <td><code>Dictionary</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if dictionary and argument differ <br>&ndash; <code>false</code> otherwise</td>
+  <td><code>dict</code></td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if dictionary and argument differ <br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="toString_Dictionary">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a string that is a comma+space-separated list of the Dictionary's <i>key:value</i> pairs, enclosed in square brackets</td>
  </tr><tr id="values_Dictionary">
   <td><el-method>values</el-method></td>
   <td>(none)</td>
-  <td><code>List</code></td>
-  <td>a <code>List</code> containing the values</td>
+  <td><code>list</code></td>
+  <td>a <code>list</code> containing the values</td>
 </tr><tr id="withPut_Dictionary">
   <td><el-method>withPut</el-method></td>
   <td>item of Dictionary key's type,<br>item of Dictionary value's type</td>
-  <td><code>Dictionary</code></td>
+  <td><code>dict</code></td>
   <td>a new Dictionary with the value replacing what was at the specified key</td>
  </tr><tr id="withRemoveAt_Dictionary">
   <td><el-method>withRemoveAt</el-method></td>
   <td>item of Dictionary key's type</td>
-  <td><code>Dictionary</code></td>
+  <td><code>dict</code></td>
   <td>a new Dictionary with the <i>key:value</i> pair removed from the specified key</td>
  </tr>
 </table>
 
 <h2 id="HashSet">HashSet</h2>
-<p>A <code>HashSet</code> is a standard data structure containing set members, that works somewhat like a <code>List</code> with two important differences:</p>
+<p>A <code>HashSet</code> is a standard data structure containing set members, that works somewhat like a <code>list</code> with two important differences:</p>
 <ul>
  <li>The value of a <code>HashSet</code> member may appear only once: if a member being added to a <code>HashSet</code> has the same value as an existing member in the <code>HashSet</code> then the <code>HashSet</code> remains the same as before.</li>
  <li>The values in a <code>HashSet</code> are not indexed: two HashSets with the same contents but defined in a different sequence, can still be compared correctly with methods <el-method>equals</el-method> and <el-method>notEqualTo</el-method>.</li>
@@ -1009,25 +1081,37 @@ end function
 </ul>
 <p>This enables a HashSet to work like a mathematical set so that it is possible to perform standard set operations such as <el-method>union</el-method> and <el-method>intersection</el-method>.</p>
 <p>When creating a <code>HashSet</code>, the type of its members must be specified in the form
- <code>HashSet&lt;of String&gt;</code></p>
+ <code>HashSet[str]</code></p>
 <p>You can add members: either individually with <el-method>add</el-method>, or many with <el-method>addFromList</el-method>.
-And you can create a new <code>HashSet</code> from an existing <code>List</code> by calling <el-method>asHashSet</el-method> on it.</p>
-<p>Example of creating a <code>HashSet</code> from a literal <code>List</code> and changing its content:</p>
+And you can create a new <code>HashSet</code> from an existing <code>list</code> by calling <el-method>asHashSet</el-method> on it.</p>
+<p>Example of creating a <code>HashSet</code> from a literal <code>list</code> and changing its content:</p>
 
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable st set to new HashSet&lt;of Int&gt;()
-  assign st to st.addFromList([3, 5, 7])
-  call print(st.length())
-  assign st to st.add(7)
-  assign st to st.remove(3)
-  call print(st.length())
-  assign st to st.remove(3)
-  call print(st.length())
-  call print(st)
-end main
+<codeblock>
+def getDItem(dL: dict[str, int], k: str) -> int: # function
+  return dL[k]
+# end function
+
+def main() -> None:
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  print(di["beta"])
+# end main
+
+def main() -> None:
+  st = HashSet[int]() # variable definition
+  st = st.addFromList([3, 5, 7]) # assignment
+  print(st.length())
+  st = st.add(7) # assignment
+  st = st.remove(3) # assignment
+  print(st.length())
+  st = st.remove(3) # assignment
+  print(st.length())
+  print(st)
+# end main
+
+main()
 </codeblock>
   </td><td>
   <br><br>&#x27f6;<br><br><br>&#x27f6;<br><br>&#x27f6;<br>&#x27f6;
@@ -1050,19 +1134,19 @@ end main
   <td>a new HashSet extended with the item, provided it differs from all of the HashSet's current members</td>
  </tr><tr id="addFromList">
   <td><el-method>addFromList</el-method></td>
-  <td><code>List</code></td>
+  <td><code>list</code></td>
   <td><code>HashSet</code></td>
-  <td>a new HashSet extended with those items from the <code>List</code> that are not already in the HashSet</td>
+  <td>a new HashSet extended with those items from the <code>list</code> that are not already in the HashSet</td>
  </tr><tr id="asList">
   <td><el-method>asList</el-method></td>
   <td>(none)</td>
-  <td><code>List</code></td>
-  <td>a <code>List</code> containing the HashSet's members as <code>List</code> items</td>
+  <td><code>list</code></td>
+  <td>a <code>list</code> containing the HashSet's members as <code>list</code> items</td>
  </tr><tr id="contains_HashSet">
   <td><el-method>contains</el-method></td>
   <td>value<br>(of <code>HashSet</code> members' type)</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the HashSet contains the item<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the HashSet contains the item<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="difference">
   <td><el-method>difference</el-method></td>
   <td><code>HashSet</code></td>
@@ -1071,13 +1155,13 @@ end main
  </tr><tr id="equals_HashSet">
   <td><el-method>equals</el-method></td>
   <td><code>HashSet</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if HashSet and argument HashSet contain identical values<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if HashSet and argument HashSet contain identical values<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_HashSet">
   <td><el-method>notEqualTo</el-method></td>
   <td><code>HashSet</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if HashSet and argument HashSet differ in their values<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if HashSet and argument HashSet differ in their values<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="intersection">
   <td><el-method>intersection</el-method></td>
   <td><code>HashSet</code></td>
@@ -1086,22 +1170,22 @@ end main
  </tr><tr id="isDisjointFrom">
   <td><el-method>isDisjointFrom</el-method></td>
   <td><code>HashSet</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the HashSet has no items in common with the argument HashSet<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the HashSet has no items in common with the argument HashSet<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="isSubsetOf">
   <td><el-method>isSubsetOf</el-method></td>
   <td><code>HashSet</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if all the HashSet's items are also in the argument HashSet<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if all the HashSet's items are also in the argument HashSet<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="isSupersetOf">
   <td><el-method>isSupersetOf</el-method></td>
   <td><code>HashSet</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the HashSet contains all the  items that are in the argument HashSet<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the HashSet contains all the  items that are in the argument HashSet<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="length_HashSet">
   <td><el-method>length</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the number of members of the HashSet</td>
  </tr><tr id="remove">
   <td><el-method>remove</el-method></td>
@@ -1111,8 +1195,8 @@ end main
  </tr><tr id="toString_HashSet">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
-  <td>a string that is a comma+space-separated <code>List</code> of the HashSet's members, enclosed in brackets</td>
+  <td><code>str</code></td>
+  <td>a string that is a comma+space-separated <code>list</code> of the HashSet's members, enclosed in brackets</td>
  </tr><tr id="union">
   <td><el-method>union</el-method></td>
   <td><code>HashSet</code></td>
@@ -1126,9 +1210,9 @@ end main
 <ul>
  <li><code>Stack</code> and <code>Queue</code> are similar data structures except that <code>Stack</code> is 'LIFO' (last in, first out), while <code>Queue</code> is FIFO (first in, first out).
  The names of the methods for adding and removing items are different, but there are also common methods.</li>
- <li>Both a <code>Stack</code> and a <code>Queue</code> are defined with the type of the items that they contain, similarly to how a <code>List</code> has a specified item type.
- The type is specified in the form shown below e.g. <code>Stack&lt;of String&gt;</code>, <code>Queue&lt;of Int&gt;</code>.</li>
- <li>Both structures are dynamically extensible (like a <code>List</code>). There is no need (or means) to specify a size limit
+ <li>Both a <code>Stack</code> and a <code>Queue</code> are defined with the type of the items that they contain, similarly to how a <code>list</code> has a specified item type.
+ The type is specified in the form shown below e.g. <code>Stack[str]</code>, <code>Queue[int]</code>.</li>
+ <li>Both structures are dynamically extensible (like a <code>list</code>). There is no need (or means) to specify a size limit
  as they can continue to expand (eventually until the computer's memory limit is reached).</li>
  <li>The same syntax is used to specify the type if you want to pass a <code>Stack</code> or <code>Queue</code> into a <b>function</b>, or specify it as the <b>return</b> type.</li>
  <li>As well as standard common dot methods, <code>Stack</code> and <code>Queue</code> also both have method <el-method>peek</el-method> to read respectively the last in and first in item without removing it.</li>
@@ -1164,13 +1248,13 @@ end main
  </tr><tr id="equals_Stack">
   <td><el-method>equals</el-method></td>
   <td><code>Stack</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if stack and argument are identical<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if stack and argument are identical<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_Stack">
   <td><el-method>notEqualTo</el-method></td>
   <td><code>Stack</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if stack and argument differ<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if stack and argument differ<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="pop">
   <td><el-method>pop</el-method></td>
   <td>(none)</td>
@@ -1184,12 +1268,12 @@ end main
  </tr><tr id="length_Stack">
   <td><el-method>length</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the number of items in the Stack</td>
  </tr><tr id="toString_Stack">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a String that is a comma+space-separated list of the Stack's items, enclosed in square brackets,<br>
    the last item pushed being the first in the String</td>
  </tr><tr id="withPop">
@@ -1228,13 +1312,13 @@ end main
  </tr><tr id="equals_Queue">
   <td><el-method>equals</el-method></td>
   <td><code>Queue</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if queue and argument are identical<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if queue and argument are identical<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_Queue">
   <td><el-method>notEqualTo</el-method></td>
   <td><code>Queue</code></td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if queue and argument differ<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if queue and argument differ<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="dequeue">
   <td><el-method>dequeue</el-method></td>
   <td>(none)</td>
@@ -1248,12 +1332,12 @@ end main
  </tr><tr id="length_Queue">
   <td><el-method>length</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the number of items in the Queue</td>
  </tr><tr id="toString_Queue">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>a String that is a comma+space-separated list of the Queue's items, enclosed in square brackets,<br>
    the first item enqueued being the first in the String</td>
 </tr><tr id="withDequeue">
@@ -1276,19 +1360,27 @@ end main
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Results of <el-method>push</el-method> and <el-method>pop</el-method> on strings in a <code>Stack</code> that starts empty:</p>
 <table class="tablePlain">
 <tr><td>
-<codeblock>procedure stackProc(sk as Stack&lt;of String&gt;)
-  call print(sk.length())
-  call sk.push("apple")
-  call sk.push("banana")
-  call sk.push("cherry")
-  call print(sk.length())
-  call print(sk)
-  call print(sk.peek())
-  call print(sk)
-  variable fruit set to sk.pop()
-  call print(fruit)
-  call print(sk)
-end procedure
+<codeblock>
+def main() -> None:
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  print(di["beta"])
+# end main
+
+def stackProc(sk: Stack[str]) -> None: # procedure
+  print(sk.length())
+  sk.push("apple")
+  sk.push("banana")
+  sk.push("cherry")
+  print(sk.length())
+  print(sk)
+  print(sk.peek())
+  print(sk)
+  fruit = sk.pop() # variable definition
+  print(fruit)
+  print(sk)
+# end procedure
+
+main()
 </codeblock>
 </td>
 <td><br>&#x27f6;<br><br><br><br>&#x27f6;<br>&#x27f6;<br>&#x27f6;<br>&#x27f6;<br><br>&#x27f6;<br>&#x27f6;</td>
@@ -1299,19 +1391,34 @@ end procedure
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Results of <el-method>enqueue</el-method> and <el-method>dequeue</el-method> on strings in a <code>Queue</code> that starts empty:</p>
 <table class="tablePlain">
 <tr><td>
-<codeblock>procedure queueProc(qu as Queue&lt;of String&gt;)
-  call print(qu.length())
-  call qu.enqueue("apple")
-  call qu.enqueue("banana")
-  call qu.enqueue("cherry")
-  call print(qu.length())
-  call print(qu)
-  call print(qu.peek())
-  call print(qu)
-  variable fruit set to qu.dequeue()
-  call print(fruit)
-  call print(qu)
-end procedure
+<codeblock>
+def stackProc(sk: Stack[str]) -> None: # procedure
+  print(sk.length())
+  sk.push("apple")
+  sk.push("banana")
+  sk.push("cherry")
+  print(sk.length())
+  print(sk)
+  print(sk.peek())
+  print(sk)
+  fruit = sk.pop() # variable definition
+  print(fruit)
+  print(sk)
+# end procedure
+
+def queueProc(qu: Queue[str]) -> None: # procedure
+  print(qu.length())
+  qu.enqueue("apple")
+  qu.enqueue("banana")
+  qu.enqueue("cherry")
+  print(qu.length())
+  print(qu)
+  print(qu.peek())
+  print(qu)
+  fruit = qu.dequeue() # variable definition
+  print(fruit)
+  print(qu)
+# end procedure
 </codeblock>
 </td>
 <td><br>&#x27f6;<br><br><br><br>&#x27f6;<br>&#x27f6;<br>&#x27f6;<br>&#x27f6;<br><br>&#x27f6;<br>&#x27f6;</td>
@@ -1329,36 +1436,53 @@ of differing types held together and referenced by a single identifier.</p>
 <p>Tuples are referred to as 2-tuples, 3-tuples, etc. according to the number of values they hold.</p>
 <p>An item within a Tuple may be another Tuple, giving nested Tuples.</p>
 <p>A <b>function</b> may return a <b>Tuple</b>.</p>
-<p>A Tuple differs from a <code>List</code> in that:</p>
+<p>A Tuple differs from a <code>list</code> in that:</p>
 <ul>
  <li>A Tuple may hold items of <i>different</i> types.</li>
  <li>A Tuple is <i>immutable</i>: you may read, but not modify, the values it contains.
-  Once defined, Tuples are effectively read-only.<br>Nor, unlike a <code>List</code>, can you copy a Tuple
+  Once defined, Tuples are effectively read-only.<br>Nor, unlike a <code>list</code>, can you copy a Tuple
   from an existing one with specified differences except by referencing each of its items (see below).</li>
 </ul>
 <p>Common uses include:</p>
 <ul>
- <li>Holding a pair of <i>x,y</i> coordinates (each of type <code>Float</code>) as a single unit.</li>
- <li>Allowing a <b>function</b> to pass back a result comprised of both a message in a <code>String</code> and a <code>Boolean</code> indicating whether the operation was successful.</li>
+ <li>Holding a pair of <i>x,y</i> coordinates (each of type <code>float</code>) as a single unit.</li>
+ <li>Allowing a <b>function</b> to pass back a result comprised of both a message in a <code>str</code> and a <code>bool</code> indicating whether the operation was successful.</li>
 </ul>
 
 <h3 class="no-TOC">Defining a Tuple</h3>
 <p>A new Tuple is defined by a list of items separated by commas and  enclosed in brackets:</p>
 
-<code>variable point set to (3, 4)</code>
-<code>variable t set to (3, "apple", true)</code>
+<code>point = (3, 4) # variable definition</code>
+<code>t = (3, "apple", True) # variable definition</code>
 
 <h3 class="no-TOC" id="DeconstructTuple">Accessing items in a Tuple</h3>
 <p id="item_N">The items in a Tuple may be individually addressed by a dot reference and the special properties <code>item_</code>N, thus:</p>
 <table class="tablePlain">
 <tr><td>
-<codeblock>main
-  variable t set to (3, "apple", true)
-  call print(t)
-  call print(t.item_0)
-  call print(t.item_1)
-  call print(t.item_2)
-end main
+<codeblock>
+def queueProc(qu: Queue[str]) -> None: # procedure
+  print(qu.length())
+  qu.enqueue("apple")
+  qu.enqueue("banana")
+  qu.enqueue("cherry")
+  print(qu.length())
+  print(qu)
+  print(qu.peek())
+  print(qu)
+  fruit = qu.dequeue() # variable definition
+  print(fruit)
+  print(qu)
+# end procedure
+
+def main() -> None:
+  t = (3, "apple", True) # variable definition
+  print(t)
+  print(t.item_0)
+  print(t.item_1)
+  print(t.item_2)
+# end main
+
+main()
 </codeblock>
  </td>
  <td><br><br>&#x27f6;<br>&#x27f6;<br>&#x27f6;<br>&#x27f6;</td>
@@ -1366,10 +1490,21 @@ end main
 </tr>
 </table>
 
-<p>And where p1 and p2 represent points each with 2-tuples containing two <code>Float</code> values, this <b>function</b> returns the distance between them:</p>
-<codeblock>function distanceBetween(p1 as (Float, Float), p2 as (Float, Float)) returns Float
+<p>And where p1 and p2 represent points each with 2-tuples containing two <code>float</code> values, this <b>function</b> returns the distance between them:</p>
+<codeblock>
+def main() -> None:
+  t = (3, "apple", True) # variable definition
+  print(t)
+  print(t.item_0)
+  print(t.item_1)
+  print(t.item_2)
+# end main
+
+def distanceBetween(p1: tuple[float, float], p2: tuple[float, float]) -> float: # function
   return sqrt(pow(p2.item_0 - p1.item_0, 2) + pow(p2.item_1 - p1.item_1, 2))
-end function
+# end function
+
+main()
 </codeblock>
 <p>Note that the appropriate <code>item_</code>Ns will be listed in the Editor's drop-down menu options for the referenced Tuple.</p>
 
@@ -1383,17 +1518,17 @@ end function
  </tr><tr id="equals_Tuple">
   <td><el-method>equals</el-method></td>
   <td>Tuple</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if the types, item values and order all equal those of the argument,<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if the types, item values and order all equal those of the argument,<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="notEqualTo_Tuple">
   <td><el-method>notEqualTo</el-method></td>
   <td>Tuple</td>
-  <td><code>Boolean</code></td>
-  <td><code>true</code> if any of the types, item values and order differ from those of the argument,<br>&ndash; <code>false</code> otherwise</td>
+  <td><code>bool</code></td>
+  <td><code>True</code> if any of the types, item values and order differ from those of the argument,<br>&ndash; <code>False</code> otherwise</td>
  </tr><tr id="toString_Tuple">
   <td><el-method>toString</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>String containing Tuple's items surrounded by brackets</td>
  </tr>
 </table>
@@ -1412,16 +1547,23 @@ is shown below.)</p>
 you display it with procedure <el-method>displayBlockGraphics</el-method>, as in this example,
 which produces a rapidly changing pattern of coloured blocks:</p>
 
-<codeblock>main
-  variable grid set to new BlockGraphics()
-  while true
-    variable x set to randint(0, 39)
-    variable y set to randint(0, 29)
-    variable colour set to randint(0, white - 1)
-    call grid.put(x, y, colour)
-    call displayBlockGraphics(grid)
-  end while
-end main
+<codeblock>
+def distanceBetween(p1: tuple[float, float], p2: tuple[float, float]) -> float: # function
+  return sqrt(pow(p2.item_0 - p1.item_0, 2) + pow(p2.item_1 - p1.item_1, 2))
+# end function
+
+def main() -> None:
+  grid = BlockGraphics() # variable definition
+  while True:
+    x = randint(0, 39) # variable definition
+    y = randint(0, 29) # variable definition
+    colour = randint(0, white - 1) # variable definition
+    grid.put(x, y, colour)
+    displayBlockGraphics(grid)
+  # end while
+# end main
+
+main()
 </codeblock>
 
 <h4 class="no-TOC">Notes</h4>
@@ -1432,7 +1574,7 @@ end main
  <li>Alternatively, they may be referenced by 'block number' (<code>blockNo</code>), which ranges from 0 (top-left) to 1199 (bottom-right).</li>
  <li>You may create multiple instances of <code>BlockGraphics</code> holding different patterns of blocks, and switch between them
  just by calling the dot method <el-method>display</el-method> on the one to be displayed, automatically replacing any existing blocks shown in the display.</li>
- <li>A colour is specified as an <code>Int</code>, as described under <a href="#Colours">Colours <i class="fa">&#xf14c;</i></a>.</li>
+ <li>A colour is specified as an <code>int</code>, as described under <a href="#Colours">Colours <i class="fa">&#xf14c;</i></a>.</li>
 </ul>
 
 <h3 class="no-TOC">Procedure dot methods on a BlockGraphics</h3>
@@ -1444,17 +1586,17 @@ end main
  </tr>
  <tr id="put_BlockGraphics">
   <td><el-method>put</el-method></td>
-  <td><code>Int</code>, <code>Int</code>, <code>Int</code></td>
+  <td><code>int</code>, <code>int</code>, <code>int</code></td>
   <td>paints the block at the coordinates (column, row) specified by the first two arguments, with the colour specified as the third argument</td>
  </tr>
 <tr id="putBlockNo">
   <td><el-method>putBlockNo</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
   <td>paints the block specified by the first argument, with the colour specified as the second argument</td>
  </tr>
  <tr id="colourAll">
   <td><el-method>colourAll</el-method></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>paints all blocks the specified colour</td>
   </tr>
 </table>
@@ -1469,53 +1611,53 @@ end main
  </tr>
  <tr id="get">
   <td><el-method>get</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>colour of the block specified by the (column, row) coordinates in the two arguments</td>
  </tr>
   <tr id="getBlockNo">
   <td><el-method>getBlockNo</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
+  <td><code>int</code></td>
   <td>colour of the block specified by the the argument</td>
  </tr>
  <tr id="withPut">
   <td><el-method>withPut</el-method></td>
-  <td><code>Int</code>, <code>Int</code>, <code>Int</code></td>
+  <td><code>int</code>, <code>int</code>, <code>int</code></td>
   <td><code>BlockGraphics</code></td>
   <td>copy of the existing <code>BlockGraphics</code> with specified change to one block<br>
    (similar to procedure method <el-method>put</el-method>)</td>
  </tr>
   <tr id="withPutBlockNo">
   <td><el-method>withPutBlockNo</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
   <td><code>BlockGraphics</code></td>
   <td>copy of the existing <code>BlockGraphics</code> with specified change to one block<br>
    (similar to procedure method <el-method>putBlockNo</el-method>)</td>
  </tr>
  <tr id="withColourAll">
   <td><el-method>withColourAll</el-method></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td><code>BlockGraphics</code></td>
   <td>copy of the existing <code>BlockGraphics</code> with specified colour in all blocks<br>
    (similar to procedure method <el-method>colourAll</el-method>)</td>
  </tr>
   <tr id="calculateBlockNo">
   <td><el-method>calculateBlockNo</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>block number for the specified (column, row) coordinates in the two arguments</td>
  </tr>
    <tr id="col">
   <td><el-method>col</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
+  <td><code>int</code></td>
   <td>column number of the specified block number</td>
  </tr>
     <tr id="row">
   <td><el-method>row</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
+  <td><code>int</code></td>
   <td>row number of the specified block number</td>
  </tr>
 </table>
@@ -1545,16 +1687,16 @@ So the top left corner of the display is at (-100,75).</p>
   <td>makes the turtle invisible in the display</td>
  </tr><tr id="move">
   <td><el-method>move</el-method></td>
-  <td><code>Int</code> or <code>Float</code></td>
+  <td><code>int</code> or <code>float</code></td>
   <td>moves the turtle the specified number of turtle units in the direction of its heading or,<br>if negative, in the opposite direction</td>
  </tr><tr id="moveTo">
   <td><el-method>moveTo</el-method></td>
-  <td><code>Int</code> or <code>Float</code>,<br>
-      <code>Int</code> or <code>Float</code></td>
+  <td><code>int</code> or <code>float</code>,<br>
+      <code>int</code> or <code>float</code></td>
   <td>moves the turtle to the specified <i> x,y</i> position, drawing its path if its pen is down</td>
  </tr><tr id="penColour">
   <td><el-method>penColour</el-method></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>changes the <a href="#Colours">colour <i class="fa">&#xf14c;</i></a> of its path in the display to the literal or named value specified</td>
  </tr><tr id="penDown">
   <td><el-method>penDown</el-method></td>
@@ -1566,12 +1708,12 @@ So the top left corner of the display is at (-100,75).</p>
   <td>makes the turtle's subsequent moves leave no trace of its path in the display</td>
  </tr><tr id="penWidth">
   <td><el-method>penWidth</el-method></td>
-  <td><code>Int</code> or <code>Float</code></td>
+  <td><code>int</code> or <code>float</code></td>
   <td>changes the width of the line tracing the turtle's path in the display<br>default (and minimum) is 1 </td>
  </tr><tr id="placeAt">
   <td><el-method>placeAt</el-method></td>
-  <td><code>Int</code> or <code>Float</code>,<br>
-      <code>Int</code> or <code>Float</code></td>
+  <td><code>int</code> or <code>float</code>,<br>
+      <code>int</code> or <code>float</code></td>
   <td>places or repositions the turtle at the <i>x,y</i> position specified without drawing a path</td>
  </tr><tr id="show">
   <td><el-method>show</el-method></td>
@@ -1579,11 +1721,11 @@ So the top left corner of the display is at (-100,75).</p>
   <td>makes the turtle visible in the display as a green blob<br>marked with a black radius that indicates its heading</td>
  </tr><tr id="turn">
   <td><el-method>turn</el-method></td>
-  <td><code>Int</code> or <code>Float</code></td>
+  <td><code>int</code> or <code>float</code></td>
   <td>turns the turtle through the specified number of degrees clockwise or,<br>if negative, anticlockwise</td>
  </tr><tr id="turnToHeading">
   <td><el-method>turnToHeading</el-method></td>
-  <td><code>Int</code> or <code>Float</code></td>
+  <td><code>int</code> or <code>float</code></td>
   <td>turns the turtle to face in the direction specified in degrees<br>where 0 is upward and increasing values go clockwise from there</td>
  </tr>
 </table>
@@ -1601,12 +1743,12 @@ So the top left corner of the display is at (-100,75).</p>
   <th>default</th>
  </tr><tr id="heading">
   <td><code>heading</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td>the direction in which the turtle is pointing<br>in degrees clockwise from North</td>
   <td>0.0 degrees,<br>i.e. upward in the display</td>
  </tr><tr id="xy_Turtle">
   <td><code>x</code>, <code>y</code></td>
-  <td><code>Float</code>, <code>Float</code></td>
+  <td><code>float</code>, <code>float</code></td>
   <td>the <i>x,y</i> coordinates of the turtle's current position</td>
   <td>0.0, 0.0</td>
  </tr>
@@ -1617,45 +1759,75 @@ So the top left corner of the display is at (-100,75).</p>
 <div class="acc-body">
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To draw a square:</p>
-<codeblock>main
-  variable t set to new Turtle()
-  call t.placeAt(-75, 50)
-  call t.show()
-  for i in range(1, 5)
-    call t.turn(90)
-    call t.move(80)
-    call sleep(0.5)
-  end for
-end main
+<codeblock>
+def main() -> None:
+  grid = BlockGraphics() # variable definition
+  while True:
+    x = randint(0, 39) # variable definition
+    y = randint(0, 29) # variable definition
+    colour = randint(0, white - 1) # variable definition
+    grid.put(x, y, colour)
+    displayBlockGraphics(grid)
+  # end while
+# end main
+
+def main() -> None:
+  t = Turtle() # variable definition
+  t.placeAt(-75, 50)
+  t.show()
+  for i in range(1, 5):
+    t.turn(90)
+    t.move(80)
+    sleep(0.5)
+  # end for
+# end main
+
+main()
 </codeblock>
 <p><img src="images/turtleSquare.png" width="270" height="290" alt="Turtle square"></p>
 <hr>
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To draw a fractal snowflake, using a procedure and recursion:</p>
-<codeblock>main
-  variable t set to new Turtle()
-  call t.placeAt(-50, 30)
-  call t.turn(90)
-  call t.show()
-  for i in range(1, 4)
-    call drawSide(side, t)
-    call t.turn(120)
-  end for
-end main
-constant side set to 100
-procedure drawSide(length as Float, t as Turtle)
-  if (length &gt; 1) then
-    variable third set to length/3
-    call drawSide(third, t)
-    call t.turn(-60)
-    call drawSide(third, t)
-    call t.turn(120)
-    call drawSide(third, t)
-    call t.turn(-60)
-    call drawSide(third, t)
-  else
-    call t.move(length)
-  end if
-end procedure
+<codeblock>
+def main() -> None:
+  t = Turtle() # variable definition
+  t.placeAt(-75, 50)
+  t.show()
+  for i in range(1, 5):
+    t.turn(90)
+    t.move(80)
+    sleep(0.5)
+  # end for
+# end main
+
+def main() -> None:
+  t = Turtle() # variable definition
+  t.placeAt(-50, 30)
+  t.turn(90)
+  t.show()
+  for i in range(1, 4):
+    drawSide(side, t)
+    t.turn(120)
+  # end for
+# end main
+
+side = 100
+
+def drawSide(length: float, t: Turtle) -> None: # procedure
+  if (length > 1):
+    third = length/3 # variable definition
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+    t.turn(120)
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+  else:
+    t.move(length)
+  # end if
+# end procedure
+
+main()
 </codeblock>
 <p><img src="images/turtleSnowflake.png" width="270" height="295" alt="Turtle snowflake"></p>
 <hr>
@@ -1680,11 +1852,11 @@ Also <code>stroke</code> and <code>fill</code> are set by the properties <code>s
 <p>In addition, graphics may be displayed from any valid string of SVG tags, as described in <a href="#RawVG"><code>RawVG</code> <i class="fa">&#xf14c;</i></a>.</p>
 
 <h3 class="no-TOC" id="VectorGraphic">Defining Vector graphic shapes</h3>
-<p>A set of SVG shapes is defined in either a <code>List&lt;of VectorGraphic&gt;</code> or a <code>List</code> of any specific type of <code>VectorGraphic</code>
-  (e.g. <code>List&lt;of CircleVG&gt;</code>) by using the <code>List</code> <el-method>append</el-method> method.</p>
-<p><el-method>createVectorGraphics</el-method> is a convenience method that returns an empty <code>List&lt;of VectorGraphic&gt;</code></p>
-<p><code>VectorGraphic</code> is the abstract superclass of all ..VG shapes. You use it when you want to define a <code>List</code> holding different types of shape.</p>
-<p>Adding a shape returns a new instance of the <code>List</code> which must be assigned to a new or existing variable.</p>
+<p>A set of SVG shapes is defined in either a <code>list[VectorGraphic]</code> or a <code>list</code> of any specific type of <code>VectorGraphic</code>
+  (e.g. <code>list[CircleVG]</code>) by using the <code>list</code> <el-method>append</el-method> method.</p>
+<p><el-method>createVectorGraphics</el-method> is a convenience method that returns an empty <code>list[VectorGraphic]</code></p>
+<p><code>VectorGraphic</code> is the abstract superclass of all ..VG shapes. You use it when you want to define a <code>list</code> holding different types of shape.</p>
+<p>Adding a shape returns a new instance of the <code>list</code> which must be assigned to a new or existing variable.</p>
 <p>The constructors for the VG types require arguments defining the attributes of the relevant SVG tags, so defaults are supplied from the class properties,
 as shown in the table below.</p>
 <p>To change the value of property 'p..', call the <el-method>setP..</el-method> procedure method on the vector graphic or,
@@ -1694,7 +1866,7 @@ Only <code>fillColour</code> can be specified as <code>transparent</code>.</p>
 <p>Note that the <code>height</code> and <code>width</code> properties of an image are also dependent on the dimensions of the original graphic file.</p>
 
 <h3 class="no-TOC" id="displayVectorGraphics">Displaying Vector graphic shapes</h3>
-<p>As with <a href="#BlockGraphics">Block <i class="fa">&#xf14c;</i></a> graphics, the assembled <code>List</code> of shapes is not displayed until call procedure <el-method>displayVectorGraphics</el-method> with the <code>List</code> as its argument, thus allowing  you to make multiple changes before display.</p>
+<p>As with <a href="#BlockGraphics">Block <i class="fa">&#xf14c;</i></a> graphics, the assembled <code>list</code> of shapes is not displayed until call procedure <el-method>displayVectorGraphics</el-method> with the <code>list</code> as its argument, thus allowing  you to make multiple changes before display.</p>
 <p>And as with using SVG in Html, the shapes are drawn in the order in which they are added to the <code>VectorGraphic</code> instance.
 Later shapes are positioned in front of earlier ones.</p>
 
@@ -1711,31 +1883,31 @@ Later shapes are positioned in front of earlier ones.</p>
   <td><el-method>asHtml</el-method></td>
   <td><code>ImageVG</code></td>
   <td>none</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>string containing the Html &lt;img&gt; tag filled with the image's URL and attribute values</td>
  </tr><tr id="asSVG_Circle">
   <td><el-method>asSVG</el-method></td>
   <td><code>CircleVG</code></td>
   <td>none</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>string containing the SVG &lt;circle&gt; tag filled with the circle's attribute values</td>
  </tr><tr id="asSVG_Image">
   <td><el-method>asSVG</el-method></td>
   <td><code>ImageVG</code></td>
   <td>none</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>string containing the SVG &lt;image&gt; tag filled with the image's URL and attribute values</td>
  </tr><tr id="asSVG_Line">
   <td><el-method>asSVG</el-method></td>
   <td><code>LineVG</code></td>
   <td>none</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>string containing the SVG &lt;line&gt; tag filled with the line's attribute values</td>
  </tr><tr id="asSVG_Ractangle">
   <td><el-method>asSVG</el-method></td>
   <td><code>RectangleVG</code></td>
   <td>none</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>string containing the SVG &lt;rectangle&gt; tag filled with the rectangle's attribute values</td>
  </tr>
 </table>
@@ -1762,7 +1934,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <th>function</th>
  </tr><tr>
   <td id="alt"><code>alt</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td></td>
   <td>&#x2714;</td>
   <td></td>
@@ -1773,7 +1945,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withAlt</el-method></td>
  </tr><tr>
   <td id="centreX"><code>centreX</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td>&#x2714;</td>
   <td></td>
   <td></td>
@@ -1784,7 +1956,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withCentreX</el-method></td>
  </tr><tr>
   <td id="centreY"><code>centreY</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td>&#x2714;</td>
   <td></td>
   <td></td>
@@ -1795,7 +1967,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withCentreY</el-method></td>
  </tr><tr>
   <td id="fillColour"><code>fillColour</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>&#x2714;</td>
   <td></td>
   <td></td>
@@ -1806,7 +1978,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withFillColour</el-method></td>
  </tr><tr>
   <td id="height"><code>height</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td></td>
   <td>&#x2714;</td>
   <td></td>
@@ -1817,7 +1989,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withHeight</el-method></td>
  </tr><tr>
   <td id="radius"><code>radius</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td>&#x2714;</td>
   <td></td>
   <td></td>
@@ -1828,7 +2000,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td id="withRadius"><el-method>withRadius</el-method></td>
  </tr><tr>
   <td id="strokeColour"><code>strokeColour</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>&#x2714;</td>
   <td></td>
   <td>&#x2714;</td>
@@ -1839,7 +2011,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withStrokeColour</el-method></td>
  </tr><tr>
   <td id="strokeWidth"><code>strokeWidth</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>&#x2714;</td>
   <td></td>
   <td>&#x2714;</td>
@@ -1850,7 +2022,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withStrokeWidth</el-method></td>
  </tr><tr>
   <td id="title"><code>title</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td></td>
   <td>&#x2714;</td>
   <td></td>
@@ -1861,7 +2033,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withTitle</el-method></td>
  </tr><tr>
   <td id="width"><code>width</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td></td>
   <td>&#x2714;</td>
   <td></td>
@@ -1872,7 +2044,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withWidth</el-method></td>
  </tr><tr>
   <td id="xy_VG"><code>x</code>, <code>y</code></td>
-  <td><code>Float</code>, <code>Float</code></td>
+  <td><code>float</code>, <code>float</code></td>
   <td></td>
   <td>&#x2714; &#x2714;</td>
   <td></td>
@@ -1883,7 +2055,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withX</el-method>, <el-method>withY</el-method></td>
  </tr><tr>
   <td id="x1y1_VG"><code>x1</code>, <code>y1</code></td>
-  <td><code>Float</code>, <code>Float</code></td>
+  <td><code>float</code>, <code>float</code></td>
   <td></td>
   <td></td>
   <td>&#x2714; &#x2714;</td>
@@ -1894,7 +2066,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
   <td><el-method>withX1</el-method>, <el-method>withY1</el-method></td>
  </tr><tr>
   <td id="x2y2_VG"><code>x2</code>, <code>y2</code></td>
-  <td><code>Float</code>, <code>Float</code></td>
+  <td><code>float</code>, <code>float</code></td>
   <td></td>
   <td></td>
   <td>&#x2714; &#x2714;</td>
@@ -1911,41 +2083,88 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
 <div class="acc-body">
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To draw a circle with a coloured circumference:</p>
-<codeblock>main
-  variable vg set to createVectorGraphics()
-  variable circ set to new CircleVG()
-  call circ.setCentreX(20)
-  call circ.setCentreY(20)
-  call circ.setRadius(5)
-  call circ.setFillColour(green)
-  call circ.setStrokeColour(red)
-  call circ.setStrokeWidth(2)
-  call vg.append(circ)
-  call displayVectorGraphics(vg)
-end main
+<codeblock>
+def main() -> None:
+  t = Turtle() # variable definition
+  t.placeAt(-50, 30)
+  t.turn(90)
+  t.show()
+  for i in range(1, 4):
+    drawSide(side, t)
+    t.turn(120)
+  # end for
+# end main
+
+def drawSide(length: float, t: Turtle) -> None: # procedure
+  if (length > 1):
+    third = length/3 # variable definition
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+    t.turn(120)
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+  else:
+    t.move(length)
+  # end if
+# end procedure
+
+def main() -> None:
+  vg = createVectorGraphics() # variable definition
+  circ = CircleVG() # variable definition
+  circ.setCentreX(20)
+  circ.setCentreY(20)
+  circ.setRadius(5)
+  circ.setFillColour(green)
+  circ.setStrokeColour(red)
+  circ.setStrokeWidth(2)
+  vg.append(circ)
+  displayVectorGraphics(vg)
+# end main
+
+main()
 </codeblock>
 <p><img src="images/VG_circle.png" width="200" height="200" alt="circle"></p>
 <hr>
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To draw a circle that changes between red and green every second:</p>
-<codeblock>main
-  variable vg set to new List&lt;of VectorGraphic&gt;()
-  variable circ set to new CircleVG()
-  call circ.setCentreX(50)
-  call circ.setCentreY(37.5)
-  call circ.setRadius(30)
-  call circ.setFillColour(green)
-  call vg.append(circ)
-  while true
-    call displayVectorGraphics(vg)
-    call sleep(1)
-    call circ.setFillColour(red)
-    call displayVectorGraphics(vg)
-    call sleep(1)
-    call circ.setFillColour(green)
-  end while
-  call displayVectorGraphics(vg)
-end main
+<codeblock>
+def drawSide(length: float, t: Turtle) -> None: # procedure
+  if (length > 1):
+    third = length/3 # variable definition
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+    t.turn(120)
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+  else:
+    t.move(length)
+  # end if
+# end procedure
+
+def main() -> None:
+  vg = list[VectorGraphic]() # variable definition
+  circ = CircleVG() # variable definition
+  circ.setCentreX(50)
+  circ.setCentreY(37.5)
+  circ.setRadius(30)
+  circ.setFillColour(green)
+  vg.append(circ)
+  while True:
+    displayVectorGraphics(vg)
+    sleep(1)
+    circ.setFillColour(red)
+    displayVectorGraphics(vg)
+    sleep(1)
+    circ.setFillColour(green)
+  # end while
+  displayVectorGraphics(vg)
+# end main
+
+main()
 </codeblock>
 <hr>
 </div></div>
@@ -1968,11 +2187,33 @@ By this means features such as simple SVG animation can be defined.</p>
 <h4 class="no-TOC acc-title" tabindex="0">Example using <code>RawVG</code></h4>
 <div class="acc-body">
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To display a repeating movement of a circle:</p>
-<codeblock>main
-  variable movingCircle set to "<circle cx='50' cy='50' r='50' style='fill:red;'>\n<animate attributeName='cx' begin='0s' dur='2s' from='50' to='90%' repeatCount='indefinite' /></circle>"
-  variable raw set to (new RawVG()).withContent(movingCircle)
-  call displayVectorGraphics([raw])
-end main
+<codeblock>
+def main() -> None:
+  vg = list[VectorGraphic]() # variable definition
+  circ = CircleVG() # variable definition
+  circ.setCentreX(50)
+  circ.setCentreY(37.5)
+  circ.setRadius(30)
+  circ.setFillColour(green)
+  vg.append(circ)
+  while True:
+    displayVectorGraphics(vg)
+    sleep(1)
+    circ.setFillColour(red)
+    displayVectorGraphics(vg)
+    sleep(1)
+    circ.setFillColour(green)
+  # end while
+  displayVectorGraphics(vg)
+# end main
+
+def main() -> None:
+  movingCircle = "<circle cx='50' cy='50' r='50' style='fill:red;'>\n<animate attributeName='cx' begin='0s' dur='2s' from='50' to='90%' repeatCount='indefinite' /></circle>" # variable definition
+  raw = (RawVG()).withContent(movingCircle) # variable definition
+  displayVectorGraphics([raw])
+# end main
+
+main()
 </codeblock>
 <hr>
 </div></div>
@@ -1994,11 +2235,11 @@ end main
 
 <h2 id="Random">Random</h2>
 <h3 class="no-TOC">Generating random numbers within a function</h3>
-<p>It is <i>not</i> possible to use the <a href="#SystemMethods">system methods <i class="fa">&#xf14c;</i></a> <el-method>random</el-method> or <el-method>randint</el-method> within a <b>function</b> because they create unseen side effects. You <i>may</i> use those system methods outside the<b> function</b> and pass the resulting random number (as an <code>Int</code> or a <code>Float</code>) as an argument <i>into </i>a <b>function</b>.</p>
+<p>It is <i>not</i> possible to use the <a href="#SystemMethods">system methods <i class="fa">&#xf14c;</i></a> <el-method>random</el-method> or <el-method>randint</el-method> within a <b>function</b> because they create unseen side effects. You <i>may</i> use those system methods outside the<b> function</b> and pass the resulting random number (as an <code>int</code> or a <code>float</code>) as an argument <i>into </i>a <b>function</b>.</p>
 <p>It is, however, possible to create and use random numbers within a <b>function</b>, but it requires a different approach and is a little more complex. You use the special type <code>Random</code>. (Note the upper case R required for a type name).</p>
 <p>You start by getting a seed random number in your <b>main routine</b> or in a <b>procedure</b> using method <el-method>initialiseFromClock</el-method>:</p>
-<code>variable rnd set to new Random()</code><br>
-<code>call rnd.initialiseFromClock()</code>
+<code>rnd = Random() # variable definition</code><br>
+<code>rnd.initialiseFromClock()</code>
 <p>Then, in a <b>function</b>, apply dot method <el-method>asFloat</el-method> or <el-method>asInt</el-method> as appropriate to the <code>Random</code> passed in,
 and dot method <el-method>nextGen</el-method> to obtain a new instance of <code>Random</code> for generating the next random number.</p>
 <p>Avoid applying <el-method>nextGen</el-method> more than once on the same <code>Random</code> instance, because it will return the same values.</p>
@@ -2027,13 +2268,13 @@ and dot method <el-method>nextGen</el-method> to obtain a new instance of <code>
  </tr><tr id="asFloat_Random">
   <td><el-method>asFloat</el-method></td>
   <td>(none)</td>
-  <td><code>Float</code></td>
-  <td>random <code>Float</code> value in the range (0.0, 1.0)</td>
+  <td><code>float</code></td>
+  <td>random <code>float</code> value in the range (0.0, 1.0)</td>
  </tr><tr id="asInt_Random">
   <td><el-method>asInt</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
-  <td>random <code>Int</code> value in the range of the arguments</td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
+  <td>random <code>int</code> value in the range of the arguments</td>
  </tr><tr id="nextGen">
   <td><el-method>nextGen</el-method></td>
   <td>(none)</td>
@@ -2047,17 +2288,27 @@ and dot method <el-method>nextGen</el-method> to obtain a new instance of <code>
 <div class="acc-body">
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To roll a dice 20 times in a function that returns a 2-tuple of random value and a new instance of <code>Random</code>:</p>
-<codeblock>main
-  variable rnd set to new Random()
-  call rnd.initialiseFromClock()
-  for i in range(1, 20)
-    call print(randomThrow(rnd).item_0)
-    assign rnd to randomThrow(rnd).item_1
-  end for
-end main
-function randomThrow(rnd as Random) returns (Int, Random)
+<codeblock>
+def main() -> None:
+  movingCircle = "<circle cx='50' cy='50' r='50' style='fill:red;'>\n<animate attributeName='cx' begin='0s' dur='2s' from='50' to='90%' repeatCount='indefinite' /></circle>" # variable definition
+  raw = (RawVG()).withContent(movingCircle) # variable definition
+  displayVectorGraphics([raw])
+# end main
+
+def main() -> None:
+  rnd = Random() # variable definition
+  rnd.initialiseFromClock()
+  for i in range(1, 20):
+    print(randomThrow(rnd).item_0)
+    rnd = randomThrow(rnd).item_1 # assignment
+  # end for
+# end main
+
+def randomThrow(rnd: Random) -> tuple[int, Random]: # function
   return (rnd.asInt(1, 6), rnd.nextGen())
-end function
+# end function
+
+main()
 </codeblock>
 <hr>
 </div></div>
@@ -2083,66 +2334,66 @@ end function
  </tr><tr id="getKey">
   <td><el-method>getKey</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>returns the last character last pressed on the keyboard during program execution</td>
  </tr><tr id="getKeyWithModifier">
   <td><el-method>getKeyWithModifier</el-method></td>
   <td>(none)</td>
-  <td>2-tuple:<br>(<code>String</code>, <code>String</code>)</td>
+  <td>2-tuple:<br>(<code>str</code>, <code>str</code>)</td>
   <td>returns the last key combination pressed on the keyboard:<br>
       the key pressed and the modifier key's name (if also pressed)</td>
  </tr><tr id="getNumericKey">
   <td><el-method>getNumericKey</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>returns either the numeric key last pressed or, if the last pressed key was not numeric, then "-1"</td>
  </tr><tr id="input">
   <td><el-method>input</el-method></td>
-  <td><code>String</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
+  <td><code>str</code></td>
   <td>prints the string as a prompt, and returns the typed input when Enter is pressed, similar to the <b>input statement</b>.</td>
  </tr><tr id="inputStringWithLimits">
   <td><el-method>inputStringWithLimits</el-method></td>
-  <td><code>String</code>, <code>Int</code>, <code>Int</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code>, <code>int</code>, <code>int</code></td>
+  <td><code>str</code></td>
   <td>prints the string as a prompt and returns the typed input when Enter is pressed<br>
   provided the length of the response is within the minimum and maximum limits specified.<br>
   If it is not, the prompt is repeated with the relevant limit displayed</td>
  </tr><tr id="inputStringFromOptions">
   <td><el-method>inputStringFromOptions</el-method></td>
-  <td><code>String</code>, <code>List&lt;of String&gt;</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code>, <code>list[str]</code></td>
+  <td><code>str</code></td>
   <td>prints the string as a prompt and returns the typed input when Enter is pressed<br>
-  provided it is one of the options in the <code>List</code>.<br>
+  provided it is one of the options in the <code>list</code>.<br>
   If it is not, the prompt is repeated with the options displayed</td>
  </tr><tr id="inputInt">
   <td><el-method>inputInt</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Int</code></td>
+  <td><code>str</code></td>
+  <td><code>int</code></td>
   <td>prints the string as a prompt and returns the value of the typed input when Enter is pressed<br>
   provided that it is an integer.<br> If it is not, the prompt is repeated with an error message</td>
  </tr><tr id="inputIntBetween">
   <td><el-method>inputIntBetween</el-method></td>
-  <td><code>String</code>, <code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>str</code>, <code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>prints the string as a prompt and returns the value of the typed input when Enter is pressed<br>
   provided that it is an integer with a value in the (inclusive) range.<br> The first range value must be less than or equal to the second</td>
  </tr><tr id="inputFloat">
   <td><el-method>inputFloat</el-method></td>
-  <td><code>String</code></td>
-  <td><code>Float</code></td>
+  <td><code>str</code></td>
+  <td><code>float</code></td>
   <td>prints the string as a prompt and returns the value of the typed input when Enter is pressed<br>
   provided that it is a number.<br> If it is not, the prompt is repeated with an error message</td>
  </tr><tr id="inputFloatBetween">
   <td><el-method>inputFloatBetween</el-method></td>
-  <td><code>String</code>, <code>Int</code>, <code>Int</code></td>
-  <td><code>Float</code></td>
+  <td><code>str</code>, <code>int</code>, <code>int</code></td>
+  <td><code>float</code></td>
   <td>prints the string as a prompt and returns the value of the typed input when Enter is pressed<br>
   provided that it is a number with a value in the (inclusive) range.<br> The first range value must be less than or equal to the second</td>
  </tr><tr id="waitForKey">
   <td><el-method>waitForKey</el-method></td>
   <td>(none)</td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>pauses execution of the program until a key is pressed on the keyboard,<br>
   and returns either a character or the name of a non-character key</td>
  </tr>
@@ -2151,16 +2402,28 @@ end function
 <h3 class="no-TOC"> Reading keys 'on the fly'</h3>
 <p>In some applications &ndash; especially in games, for example &ndash; you want the program to react to a key pressed by the user, but without holding up the program to wait for value to be input. </p>
 <p>Whether your application makes use of graphics, or uses the display  just for text, reading keystrokes 'on the fly' is done via one of the three methods shown here:</p>
-<codeblock>main
-  variable key1 set to getKey()
-  variable key2 set to getNumericKey()
-  variable km set to getKeyWithModifier()
-  variable keyCap set to km.item_0
-  variable keyMod set to km.item_1
-end main
+<codeblock>
+def main() -> None:
+  rnd = Random() # variable definition
+  rnd.initialiseFromClock()
+  for i in range(1, 20):
+    print(randomThrow(rnd).item_0)
+    rnd = randomThrow(rnd).item_1 # assignment
+  # end for
+# end main
+
+def main() -> None:
+  key1 = getKey() # variable definition
+  key2 = getNumericKey() # variable definition
+  km = getKeyWithModifier() # variable definition
+  keyCap = km.item_0 # variable definition
+  keyMod = km.item_1 # variable definition
+# end main
+
+main()
 </codeblock>
 <ul>
- <li>When any of these functions (except<el-method> waitForKey</el-method>) is called, the system <i>does not wait for a response</i>, but immediately returns a <code>String</code> or Tuple.</li>
+ <li>When any of these functions (except<el-method> waitForKey</el-method>) is called, the system <i>does not wait for a response</i>, but immediately returns a <code>str</code> or Tuple.</li>
  <li><el-method>getKey</el-method> returns a string containing the keyboard character last pressed, possibly shifted, e.g. "z" or "@".</li>
  <li><el-method>getNumericKey</el-method> returns a string containing either a digit ("0".."9") or, if the last key pressed was not numeric, then "-1".
  A digit will be returned if the key pressed was either from the main keyboard, or from the numeric keypad when <b>NumLock</b> is on.</li>
@@ -2176,16 +2439,27 @@ end main
  <li>Use the procedure method <el-method>clearKeyBuffer</el-method> if you want to enforce that the user cannot get too far ahead of the program by hitting keys in rapid succession.</li>
  <li>Method <el-method>waitForKey</el-method> waits for a key to be pressed, and returns it.</li>
  <li>Procedure method<el-method>pressAnyKeyToContinue</el-method> gives an optional prompt and is used when you don't need to know which key was pressed. Its argument is a Boolean value:<br>
- if <code>true</code>, the prompt "Press any key to continue" appears,<br>
- if <code>false</code>, no prompt appears.
+ if <code>True</code>, the prompt "Press any key to continue" appears,<br>
+ if <code>False</code>, no prompt appears.
  </li>
 </ul>
-<codeblock>main
-  call pressAnyKeyToContinue()
-  call print("OK, press A or B")
-  variable key set to waitForKey()
-  call print($"That was {key}")
-end main
+<codeblock>
+def main() -> None:
+  key1 = getKey() # variable definition
+  key2 = getNumericKey() # variable definition
+  km = getKeyWithModifier() # variable definition
+  keyCap = km.item_0 # variable definition
+  keyMod = km.item_1 # variable definition
+# end main
+
+def main() -> None:
+  pressAnyKeyToContinue()
+  print("OK, press A or B")
+  key = waitForKey() # variable definition
+  print(f"That was {key}")
+# end main
+
+main()
 </codeblock>
 
 <h2 id="FileInputOutput">Text file input/output</h2>
@@ -2198,7 +2472,7 @@ end main
   <th>action</th>
  </tr><tr id="createFileForWriting">
   <td><el-method>createFileForWriting</el-method></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td><code>TextFileWriter</code></td>
   <td>sets up a buffer for the data to be output, and specifies a filename (or the empty string)
   with or without the default filetype of .txt, and returns a file handle<br>
@@ -2224,11 +2498,11 @@ end main
   <th>action</th>
  </tr><tr id="writeLine">
   <td><el-method>writeLine</el-method></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>writes the string to the buffer</td>
  </tr><tr id="writeWholeFile">
   <td><el-method>writeWholeFile</el-method></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>writes the string to the buffer and then outputs the buffer to the file system</td>
  </tr><tr id="saveAndClose">
   <td><el-method>saveAndClose</el-method></td>
@@ -2238,10 +2512,20 @@ end main
 </table>
 
 <p>These methods may be used to write a whole file in one go:</p>
-<codeblock>main
-  variable file set to createFileForWriting("myFile.txt")
-  call file.writeWholeFile("Text line 1\nText line 2")
-end main
+<codeblock>
+def main() -> None:
+  pressAnyKeyToContinue()
+  print("OK, press A or B")
+  key = waitForKey() # variable definition
+  print(f"That was {key}")
+# end main
+
+def main() -> None:
+  file = createFileForWriting("myFile.txt") # variable definition
+  file.writeWholeFile("Text line 1\nText line 2")
+# end main
+
+main()
 </codeblock>
 
 <h4 class="no-TOC">Notes</h4>
@@ -2252,17 +2536,25 @@ end main
 <li>Calling any method on a file that has already been closed (by calling either <code>saveAndClose</code> or by <code>writeWholeFile</code>) will result in a runtime error.</li>
 <li id="TryCatchOnFile">If the user were to click <b>Cancel</b> in the save dialogue, then the program will exit with an error.
 To guard against this possibility (it might mean the loss of important data), you should perform the save and close within a <b>try statement</b> like this (where <a href="LangRef.html#CustomError"><code>CustomError</code> <i class="fa">&#xf08e;</i></a> is a class provided by Elan for this purpose):
-<codeblock>main
-  variable file set to createFileForWriting("squares.txt")
-  for i in range(1, (101))
-    call file.writeLine($"{i*i}")
-  end for
-  try
-    call file.saveAndClose()
-  catch e as CustomError
-    call print("Save cancelled")
-  end try
-end main
+<codeblock>
+def main() -> None:
+  file = createFileForWriting("myFile.txt") # variable definition
+  file.writeWholeFile("Text line 1\nText line 2")
+# end main
+
+def main() -> None:
+  file = createFileForWriting("squares.txt") # variable definition
+  for i in range(1, (101)):
+    file.writeLine(f"{i*i}")
+  # end for
+  try:
+    file.saveAndClose()
+  except CustomError as e:
+    print("Save cancelled")
+  # end try
+# end main
+
+main()
 </codeblock>
 or you could make the code offer the user options: to save again, or to continue without saving.</li>
 </ul>
@@ -2287,8 +2579,8 @@ or you could make the code offer the user options: to save again, or to continue
  </tr><tr id="endOfFile">
   <td><el-method>endOfFile</el-method></td>
   <td>(none)</td>
-  <td>returns <code>true</code> after the last line has been read<br>
-  &ndash; otherwise <code>false</code></td>
+  <td>returns <code>True</code> after the last line has been read<br>
+  &ndash; otherwise <code>False</code></td>
  </tr><tr id="close">
   <td><el-method>close</el-method></td>
   <td>(none)</td>
@@ -2296,18 +2588,33 @@ or you could make the code offer the user options: to save again, or to continue
  </tr>
 </table>
 <p>These methods may be used to read a whole file in one go:</p>
-<codeblock>main
-  variable file set to openFileForReading()
-  variable text set to file.readWholeFile()
-  call print(text)
-end main
+<codeblock>
+def main() -> None:
+  file = createFileForWriting("squares.txt") # variable definition
+  for i in range(1, (101)):
+    file.writeLine(f"{i*i}")
+  # end for
+  try:
+    file.saveAndClose()
+  except CustomError as e:
+    print("Save cancelled")
+  # end try
+# end main
+
+def main() -> None:
+  file = openFileForReading() # variable definition
+  text = file.readWholeFile() # variable definition
+  print(text)
+# end main
+
+main()
 </codeblock>
 
 <h4 class="no-TOC">Notes</h4>
 <ul>
 <li><code>openFileForReading</code> will present the user with a dialog to select the file.</li>
-<li><code>readWholeFile</code> returns a <code>String</code> containing every character in the file, without any trimming. It automatically closes the file after the read.</li>
-<li><code>readLine</code> reads as far as the next newline character (\n) and then automatically trims the line to remove any spaces and/or carriage-returns (which some file systems insert after the newline automatically) from the resulting line returned as a <code>String</code>. If this behaviour is not desired, you can use <code>readWholeFile</code>, which does no trimming, and then parse the resulting <code>String</code> into separate lines.</li>
+<li><code>readWholeFile</code> returns a <code>str</code> containing every character in the file, without any trimming. It automatically closes the file after the read.</li>
+<li><code>readLine</code> reads as far as the next newline character (\n) and then automatically trims the line to remove any spaces and/or carriage-returns (which some file systems insert after the newline automatically) from the resulting line returned as a <code>str</code>. If this behaviour is not desired, you can use <code>readWholeFile</code>, which does no trimming, and then parse the resulting <code>str</code> into separate lines.</li>
 <li>Calling <code>file.close</code> after reading line by line is strongly recommended to avoid any risk of leaving the file locked. It is not necessary to call it after using <code>readWholeFile</code> because that method automatically closes the file.</li>
 <li>Calling any method on a file that is already closed will result in a runtime error.</li>
 </ul>
@@ -2318,7 +2625,8 @@ end main
     will not be recognised. This is for security reasons. However, it <i>is</i> possible to display formatted Html in the <b>display</b>.
     The following code:</p>
 
-<codeblock>call displayHtml("&lt;h1 style='color: blue;'&gt;A heading&lt;/h1&gt;&lt;p&gt;some text&lt;/p&gt;")
+<codeblock>
+displayHtml("<h1 style='color: blue;'>A heading</h1><p>some text</p>")
 </codeblock>
 
 <p>will produce:</p>
@@ -2337,10 +2645,13 @@ end main
 <h3 class="no-TOC">Using an embedded CSS stylesheet</h3>
 <p>You can also specify a &lt;style&gt; tag at the start of your Html string, to apply to the whole Html being displayed. In this case you would put
 the style definition into a named value as a literal but enclosed in <i>single</i> quotes, for example:</p>
-<codeblock>main
-  variable style set to "&lt;style&gt; h1 { color: Red; font-size: 24pt; } p { font-family: Serif; } &lt;/style&gt;"
-  call displayHtml($"{style}&lt;h1&gt;New heading&lt;/h1&gt;&lt;p&gt;some new text&lt;/p&gt;")
-end main
+<codeblock>
+def main() -> None:
+  style = "<style> h1 { color: Red; font-size: 24pt; } p { font-family: Serif; } </style>" # variable definition
+  displayHtml(f"{style}<h1>New heading</h1><p>some new text</p>")
+# end main
+
+main()
 </codeblock>
 
 <p>will produce:</p>
@@ -2353,22 +2664,28 @@ such as in <b>file://host/path</b> to access an image from your local file syste
 
 <ul>
  <li>put the Html <b>&lt;img&gt;</b> tag into a string and then call the <el-method>displayHtml</el-method> method on it, thus:
-<codeblock>main
-  variable pic set to "&lt;img src='https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_%2828225976491%29.jpg' width='400' height='200' title='shark' alt='shark'&gt;"
-  call displayHtml(pic)
-end main
+<codeblock>
+def main() -> None:
+  pic = "<img src='https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_%2828225976491%29.jpg' width='400' height='200' title='shark' alt='shark'>" # variable definition
+  displayHtml(pic)
+# end main
+
+main()
 </codeblock>
    <p>The usual &lt;img&gt; tag attributes are respected, though <code>alt</code> does not give the expected tooltip when hovering over the image, and <code>title</code> is only a descriptive comment.</p>
 
  <li>put the URL into a Vector Graphics <code>ImageVG</code> definition, set properties by calling <a href="#VGProperties">vector graphic procedures <i class="fa">&#xf14c;</i></a>, then call the method <el-method>displayVectorGraphics</el-method> on it, thus:
-<codeblock>main
-  variable sharkUrl set to "https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_(28225976491).jpg"
-  variable sharkVG set to new ImageVG(sharkUrl)
-  call sharkVG.setWidth(400)
-  call sharkVG.setHeight(200)
-  call sharkVG.setAlt("Shark")
-  call displayVectorGraphics([sharkVG])
-end main
+<codeblock>
+def main() -> None:
+  sharkUrl = "https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_(28225976491).jpg" # variable definition
+  sharkVG = ImageVG(sharkUrl) # variable definition
+  sharkVG.setWidth(400)
+  sharkVG.setHeight(200)
+  sharkVG.setAlt("Shark")
+  displayVectorGraphics([sharkVG])
+# end main
+
+main()
 </codeblock>
  </li>
 </ul>
@@ -2378,28 +2695,31 @@ end main
 
 <p>The <el-method>tone</el-method> procedure allows the generation of a simple tone. It requires three arguments to be provided:</p>
 <ul>
- <li>the duration of the generated tone specified in milliseconds (<code>Int</code>)</li>
- <li>the frequency of the generated tone in Hertz (<code>Int</code>)</li>
- <li>the volume of the tone (<code>Float</code>)</li>
+ <li>the duration of the generated tone specified in milliseconds (<code>int</code>)</li>
+ <li>the frequency of the generated tone in Hertz (<code>int</code>)</li>
+ <li>the volume of the tone (<code>float</code>)</li>
 </ul>
 <p>Note that the volume parameter is only relative in that the actual volume will be modified by the various sound settings on the output device, and may even be muted.</p>
 <div class="accordion">
 <h4 class="no-TOC acc-title" tabindex="0">Example using <el-method>tone</el-method></h4>
 <div class="acc-body">
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; An example that plays a C major scale first ascending then descending:</p>
-<codeblock>main
-  variable scale set to [262, 294, 330, 349, 392, 440, 494, 523]
-  variable scaleL set to scale.length()
-  variable quaver set to 250
-  variable volume set to 1.5
-  for i in range(0, scaleL)
-    call tone(quaver, scale[i], volume)
-  end for
-  call sleep(1)
-  for i in range(0, scaleL)
-    call tone(quaver, scale[scaleL - 1 - i], volume)
-  end for
-end main
+<codeblock>
+def main() -> None:
+  scale = [262, 294, 330, 349, 392, 440, 494, 523] # variable definition
+  scaleL = scale.length() # variable definition
+  quaver = 250 # variable definition
+  volume = 1.5 # variable definition
+  for i in range(0, scaleL):
+    tone(quaver, scale[i], volume)
+  # end for
+  sleep(1)
+  for i in range(0, scaleL):
+    tone(quaver, scale[scaleL - 1 - i], volume)
+  # end for
+# end main
+
+main()
 </codeblock>
 <hr>
 </div></div>
@@ -2417,12 +2737,12 @@ end main
   <th>Tuple</th>
  </tr><tr><!---->
   <td></td>
-  <td><a href="#Int"><code>Int</code> <i class="fa">&#xf14c;</i></a></td>
-  <td><a href="#Float"><code>Float</code> <i class="fa">&#xf14c;</i></a></td>
-  <td><a href="#Boolean"><code>Boolean</code> <i class="fa">&#xf14c;</i></a></td>
-  <td><a href="#String"><code>String</code> <i class="fa">&#xf14c;</i></a></td>
-  <td><a href="#List"><code>List</code> <i class="fa">&#xf14c;</i></a></td>
-  <td><a href="#Dictionary"><code>Dictionary</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="#Int"><code>int</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="#Float"><code>float</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="#Boolean"><code>bool</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="#String"><code>str</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="#List"><code>list</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="#Dictionary"><code>dict</code> <i class="fa">&#xf14c;</i></a></td>
   <td><a href="#HashSet"><code>HashSet</code> <i class="fa">&#xf14c;</i></a></td>
   <td><a href="#Stack"><code>Stack</code> <i class="fa">&#xf14c;</i></a></td>
   <td><a href="#Queue"><code>Queue</code> <i class="fa">&#xf14c;</i></a></td>
@@ -2617,16 +2937,16 @@ end main
 <ol>
  <li>The method <el-method>toString</el-method> is so widely applicable because it enables you to print
  all variables and data structures to the IDE's display pane for debugging purposes.</li>
- <li>methods <el-method>ceiling</el-method>, <el-method>floor</el-method>, <el-method>isInfinite</el-method>, <el-method>isNaN</el-method> and <el-method>round</el-method> are designed for use on <code>Float</code> values, but they can accept <code>Int</code> values without raising an error.</li>
- <li>The length of a <code>Dictionary</code> can be found by applying method <el-method>length</el-method> to the <code>List</code> returned by method <el-method>keys</el-method> on the dictionary:<br>
+ <li>methods <el-method>ceiling</el-method>, <el-method>floor</el-method>, <el-method>isInfinite</el-method>, <el-method>isNaN</el-method> and <el-method>round</el-method> are designed for use on <code>float</code> values, but they can accept <code>int</code> values without raising an error.</li>
+ <li>The length of a <code>dict</code> can be found by applying method <el-method>length</el-method> to the <code>list</code> returned by method <el-method>keys</el-method> on the dictionary:<br>
 <table class="tablePlain">
-  <tr><td><code>call print(di.keys().length())</code></td><td>&#x27f6;</td><td>15</tr>
+  <tr><td><code>print(di.keys().length())</code></td><td>&#x27f6;</td><td>15</tr>
 </table></li>
- <li>Checking whether an item is contained in a <code>Dictionary</code> can be
-  done by applying method <el-method>contains</el-method> to the <code>List</code> returned by methods <el-method>keys</el-method> and <el-method>values</el-method> on the dictionary:<br>
+ <li>Checking whether an item is contained in a <code>dict</code> can be
+  done by applying method <el-method>contains</el-method> to the <code>list</code> returned by methods <el-method>keys</el-method> and <el-method>values</el-method> on the dictionary:<br>
 <table class="tablePlain">
- <tr><td><code>call print(di.keys().contains("widget"))</code></td><td>&#x27f6;</td><td>true or false</td></tr>
- <tr><td><code>call print(di.values().contains(42))</code></td><td>&#x27f6;</td><td>true or false</td></tr>
+ <tr><td><code>print(di.keys().contains("widget"))</code></td><td>&#x27f6;</td><td>true or false</td></tr>
+ <tr><td><code>print(di.values().contains(42))</code></td><td>&#x27f6;</td><td>true or false</td></tr>
 </table></li>
 </ol>
 
@@ -2668,31 +2988,31 @@ end main
   <td>clears the IDE's keyboard input</td>
  </tr><tr id="pressAnyKeyToContinue">
   <td><el-method>pressAnyKeyToContinue</el-method></td>
-  <td><code>Boolean</code></td>
+  <td><code>bool</code></td>
   <td>(none)</td>
   <td>pauses execution of the program until a keyboard key is pressed<br>
-  if the argument is <code>true</code> 'Press any key to continue' is first displayed,<br>
-   if <code>false</code> nothing is displayed </td>
+  if the argument is <code>True</code> 'Press any key to continue' is first displayed,<br>
+   if <code>False</code> nothing is displayed </td>
  </tr><tr id="printNoLine">
   <td><el-method>printNoLine</el-method></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>(none)</td>
   <td>prints the string to the display without appending a newline so<br>
   a following call will output on the same line.<br>
   You can put your own <b>\n</b> newlines in the argument string</td>
  </tr><tr id="printTab">
   <td><el-method>printTab</el-method></td>
-  <td><code>Int</code>, <code>String</code></td>
+  <td><code>int</code>, <code>str</code></td>
   <td>(none)</td>
   <td>prints the string to the display starting at the tab position given (from 0)<br> without appending a newline</td>
  </tr><tr id="sleep">
   <td><el-method>sleep</el-method></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>(none)</td>
   <td>pauses the execution of the program for the specified number of seconds,<br> e.g. for a game <code>sleep(1.5)</code> delays execution for 1.5 seconds</td>
 </tr><tr id="sleep_ms">
   <td><el-method>sleep_ms</el-method></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>(none)</td>
   <td>pauses the execution of the  program for the specified number of milliseconds,<br> e.g. <code>sleep(100)</code> delays execution for one tenth of a second</td>
  </tr>
@@ -2705,16 +3025,19 @@ end main
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  call print("Hello")
-  variable a set to 3
-  variable b set to 4
-  call print(a*b)
-  call print($"{a} times {b}) equals {a*b}")
-  variable t set to (true, 42)
-  call print(t.item_0)
-  call print(t.item_1)
-end main
+<codeblock>
+def main() -> None:
+  print("Hello")
+  a = 3 # variable definition
+  b = 4 # variable definition
+  print(a*b)
+  print(f"{a} times {b}) equals {a*b}")
+  t = (True, 42) # variable definition
+  print(t.item_0)
+  print(t.item_1)
+# end main
+
+main()
 </codeblock>
  </td>
  <td>&#x27f6;<br><br><br>&#x27f6;<br>&#x27f6;<br><br>&#x27f6;<br>&#x27f6;</td>
@@ -2724,31 +3047,37 @@ end main
 <hr>
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Procedure <el-method>printTab</el-method> helps in the layout of information printed to the display, e.g. when printing columns of data:</p>
-<codeblock>main
-  call printTab(0, "Number")
-  call printTab(10, "Square")
-  call printTab(20, "Cube\n")
-  for i in range(1, 11)
-    call printTab(0, i.toString())
-    call printTab(10, $"{pow(i, 2)}")
-    call printTab(20, $"{pow(i, 3)}\n")
-  end for
-end main
+<codeblock>
+def main() -> None:
+  printTab(0, "Number")
+  printTab(10, "Square")
+  printTab(20, "Cube\n")
+  for i in range(1, 11):
+    printTab(0, i.toString())
+    printTab(10, f"{pow(i, 2)}")
+    printTab(20, f"{pow(i, 3)}\n")
+  # end for
+# end main
+
+main()
 </codeblock>
 <hr>
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; For numeric output, it is preferable to right-align the columns, e.g. when listing powers of 9:</p>
-<codeblock>main
-  variable tab set to 10
-  for i in range(1, tab)
-    variable j set to pow(9, i).floor()
-    call printTab(tab - strLen(j), $"{j}\n")
-  end for
-end main
+<codeblock>
+def main() -> None:
+  tab = 10 # variable definition
+  for i in range(1, tab):
+    j = pow(9, i).floor() # variable definition
+    printTab(tab - strLen(j), f"{j}\n")
+  # end for
+# end main
 
-function strLen(j as Int) returns Int
+def strLen(j: int) -> int: # function
   return j.toString().length()
-end function
+# end function
+
+main()
 </codeblock>
 <hr>
 </div></div>
@@ -2757,8 +3086,8 @@ end function
 
 <p>Procedures applicable to standard Reference types are linked from:</p>
 <ul>
- <li><a href="#ListProcedures">Procedure methods on a <code>List</code> <i class="fa">&#xf14c;</i></a></li>
- <li><a href="#DictionaryProcedures">Procedure methods on a <code>Dictionary</code> <i class="fa">&#xf14c;</i></a></li>
+ <li><a href="#ListProcedures">Procedure methods on a <code>list</code> <i class="fa">&#xf14c;</i></a></li>
+ <li><a href="#DictionaryProcedures">Procedure methods on a <code>dict</code> <i class="fa">&#xf14c;</i></a></li>
  <li><a href="#TurtleProcedures">Procedure methods on a <code>Turtle</code> <i class="fa">&#xf14c;</i></a></li>
 </ul>
 <p>User-defined classes may have procedures that can be applied to their class instances.
@@ -2779,13 +3108,13 @@ end function
   <th>returns</th>
  </tr><tr id="asFloat_Int">
   <td><el-method>asFloat</el-method></td>
-  <td><code>Int</code> or <code>Float</code></td>
-  <td><code>Float</code></td>
+  <td><code>int</code> or <code>float</code></td>
+  <td><code>float</code></td>
   <td>value as floating point</td>
  </tr><tr id="asInt_Float">
   <td><el-method>asInt</el-method></td>
-  <td><code>Int</code> or <code>Float</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code> or <code>float</code></td>
+  <td><code>int</code></td>
   <td>value as integer</td>
  </tr><tr id="copy">
   <td><el-method>copy</el-method></td>
@@ -2794,49 +3123,49 @@ end function
   <td>a copy of the named value</td>
  </tr><tr id="createDictionary">
   <td><el-method>createDictionary</el-method></td>
-  <td><code>List</code> of 2-tuples, each containg a key:value pair</td>
-  <td><code>Dictionary&lt;of KeyType, ValueType&gt;</code></td>
+  <td><code>list</code> of 2-tuples, each containg a key:value pair</td>
+  <td><code>dict[KeyType, ValueType]</code></td>
   <td>a Dictionary containing the specified key:value pairs</td>
  </tr><tr id="createPopulatedList">
   <td><el-method>createPopulatedList</el-method></td>
-  <td><code>Int</code>,<br> value of <code>List</code> item's type</td>
-  <td><code>List&lt;of ItemType&gt;</code></td>
-  <td>a <code>List</code> containing the specified number of items each initialised to the value in the second argument</td>
+  <td><code>int</code>,<br> value of <code>list</code> item's type</td>
+  <td><code>list[ItemType]</code></td>
+  <td>a <code>list</code> containing the specified number of items each initialised to the value in the second argument</td>
  </tr><tr id="createPopulatedListofLists">
   <td><el-method>createPopulatedListofLists</el-method></td>
-  <td><code>Int</code>, <code>Int</code>,<br> value of <code>List</code> item's type</td>
-  <td><code>List&lt;of List&lt;of ItemType&gt;&gt;</code></td>
-  <td>a <code>List</code> of length the first argument containing that number of <code>List</code>s<br>
-  each initialised to a <code>List</code> of length the second argument<br>
+  <td><code>int</code>, <code>int</code>,<br> value of <code>list</code> item's type</td>
+  <td><code>list[list[ItemType]]</code></td>
+  <td>a <code>list</code> of length the first argument containing that number of <code>list</code>s<br>
+  each initialised to a <code>list</code> of length the second argument<br>
   with each item therein initialised to the value in the third argument</td>
  </tr><tr id="max">
   <td><el-method>max</el-method></td>
-  <td><code>List&lt;of Int&gt;</code> or<br> <code>List&lt;of Float&gt;</code></td>
-  <td><code>Int</code> or<br> <code>Float</code></td>
-  <td>the maximum value found in the <code>List</code></td>
+  <td><code>list[int]</code> or<br> <code>list[float]</code></td>
+  <td><code>int</code> or<br> <code>float</code></td>
+  <td>the maximum value found in the <code>list</code></td>
  </tr><tr id="min">
   <td><el-method>min</el-method></td>
-  <td><code>List&lt;of Int&gt;</code> or<br> <code>List&lt;of Float&gt;</code></td>
-  <td><code>Int</code> or<br> <code>Float</code></td>
-  <td>the minimum value found in the <code>List</code></td>
+  <td><code>list[int]</code> or<br> <code>list[float]</code></td>
+  <td><code>int</code> or<br> <code>float</code></td>
+  <td>the minimum value found in the <code>list</code></td>
  </tr><tr id="range">
   <td><el-method>range</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>List</code></td>
-  <td>a <code>List</code> containing the integers from the first argument to one <i>less</i> than the second argument.<br>
-  If the second argument is not greater than the first, then the empty <code>List</code> is returned</td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>list</code></td>
+  <td>a <code>list</code> containing the integers from the first argument to one <i>less</i> than the second argument.<br>
+  If the second argument is not greater than the first, then the empty <code>list</code> is returned</td>
  </tr><tr id="rangeInSteps">
   <td><el-method>rangeInSteps</el-method></td>
-  <td><code>Int</code>, <code>Int</code>, <code>Int</code></td>
-  <td><code>List</code></td>
-  <td>a <code>List</code> containing the integers from the first argument to one <i>less</i> than the second argument<br>
+  <td><code>int</code>, <code>int</code>, <code>int</code></td>
+  <td><code>list</code></td>
+  <td>a <code>list</code> containing the integers from the first argument to one <i>less</i> than the second argument<br>
    in increments specified by the third argument.<br>
    If the third argument is negative, the second argument must be less than the first,<br>
     and the integers returned will run from the first to one <i>more</i> than the second</td>
  </tr><tr id="unicode">
   <td><el-method>unicode</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>String</code></td>
+  <td><code>int</code></td>
+  <td><code>str</code></td>
   <td>a string containing the one character defined at the given Unicode code point</td>
  </tr>
 </table>
@@ -2846,98 +3175,135 @@ end function
 <div class="acc-body">
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Test assertions that use methods <el-method>asInt</el-method> and <el-method>asFloat</el-method>:</p>
-<codeblock>test test_parse
-  assert asInt("31") evaluates to 31
-  assert asInt("0") evaluates to 0
-  assert asFloat("31") evaluates to 31
-  assert asFloat("0") evaluates to 0
-  assert asFloat("3.1") evaluates to 3.1
-end test
+<codeblock>
+def strLen(j: int) -> int: # function
+  return j.toString().length()
+# end function
+
+class Test_parse(unittest.TestCase):
+ def test_parse(self: Test_parse) -> None:
+  self.assertEqual(asInt("31"), 31)
+  self.assertEqual(asInt("0"), 0)
+  self.assertEqual(asFloat("31"), 31)
+  self.assertEqual(asFloat("0"), 0)
+  self.assertEqual(asFloat("3.1"), 3.1)
+# end test
 </codeblock>
 <h5 class="no-TOC">Notes</h5>
 <ul>
- <li>Any string that parses as an <code>Int</code> will also parse as a <code>Float</code>.</li>
+ <li>Any string that parses as an <code>int</code> will also parse as a <code>float</code>.</li>
  <li>When validating user input,it may be easier to use the various <a href="#SystemMethods">input methods <i class="fa">&#xf14c;</i></a>.</li>
 </ul>
 <hr>
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Using method <el-method>unicode</el-method>:</p>
 <table class="tablePlain">
  <tr>
-  <td><code>call print(unicode(0x2665))</code></td><td>&#x27f6;</td><td>&#x2665</td>
+  <td><code>print(unicode(0x2665))</code></td><td>&#x27f6;</td><td>&#x2665</td>
  </tr>
 </table>
 
 <hr>
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; Print every second item in a <code>List</code>:</p>
-<codeblock>main
-  variable numbers set to ["zero", "one", "two", "three", "four", "five", "six"]
-  for n in rangeInSteps(0, numbers.length() + 1, 2)
-    call print(numbers[n])
-  end for
-end main
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; Print every second item in a <code>list</code>:</p>
+<codeblock>
+class Test_parse(unittest.TestCase):
+ def test_parse(self: Test_parse) -> None:
+  self.assertEqual(asInt("31"), 31)
+  self.assertEqual(asInt("0"), 0)
+  self.assertEqual(asFloat("31"), 31)
+  self.assertEqual(asFloat("0"), 0)
+  self.assertEqual(asFloat("3.1"), 3.1)
+# end test
+
+def main() -> None:
+  numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable definition
+  for n in rangeInSteps(0, numbers.length() + 1, 2):
+    print(numbers[n])
+  # end for
+# end main
+
+main()
 </codeblock>
 <hr>
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Using the <a href="#filter">Higher-order Function <el-method>filter</el-method> <i class="fa">&#xf14c;</i></a> to print the prime numbers less than a given limit:</p>
-<codeblock>main
-  call print(primesFromList(range(2, 100)))
-end main
-function primesFromList(li as List&lt;of Int&gt;) returns List&lt;of Int&gt;
+<codeblock>
+def main() -> None:
+  numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable definition
+  for n in rangeInSteps(0, numbers.length() + 1, 2):
+    print(numbers[n])
+  # end for
+# end main
+
+def main() -> None:
+  print(primesFromList(range(2, 100)))
+# end main
+
+def primesFromList(li: list[int]) -> list[int]: # function
   # returns primes from the list assuming it starts with a prime (e.g. 2)
-  return if_(li.length() is 0, li, [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n => (n mod li.head()) &gt; 0))))
-end function
+  return li if li.length() == 0 else [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n : (n % li.head()) > 0)))
+# end function
+
+main()
 </codeblock>
 <hr>
 </div></div>
 
 <h2 id="MathsFunctions">Maths functions</h2>
-<p>All the maths functions expect <code>Float</code> arguments, but <code>Int</code> arguments are accepted.
-They all return a value of type <code>Float</code>, except for <el-method>divAsInt</el-method> which returns an <code>Int</code>.
+<p>All the maths functions expect <code>float</code> arguments, but <code>int</code> arguments are accepted.
+They all return a value of type <code>float</code>, except for <el-method>divAsInt</el-method> which returns an <code>int</code>.
 <table class="tableMethod">
 <tr><th>function</th><th>argument<br>type</th><th>input<br>unit</th><th>returns</th><th>output<br>unit</th></tr>
-<tr id="abs"><td><el-method>abs</el-method></td><td><code>Float</code></td><td></td><td>absolute value of the input</td><td></td></tr>
-<tr id="divAsFloat"><td><el-method>divAsFloat</el-method></td><td><code>Float</code>, <code>Float</code></td><td></td><td>first input value divided by second input value</td><td></td></tr>
-<tr id="divAsInt"><td><el-method>divAsInt</el-method></td><td><code>Float</code>, <code>Float</code></td><td></td><td>first input value divided by second input value<br>and result rounded down to integer</td><td></td></tr>
-<tr id="pow"><td><el-method>pow</el-method></td><td><code>Float</code>, <code>Float</code></td><td></td><td>result of raising first input to the power of the second</td><td></td></tr>
-<tr id="sqrt"><td><el-method>sqrt</el-method></td><td><code>Float</code></td><td></td><td>positive square root of the input</td><td></td></tr>
+<tr id="abs"><td><el-method>abs</el-method></td><td><code>float</code></td><td></td><td>absolute value of the input</td><td></td></tr>
+<tr id="divAsFloat"><td><el-method>divAsFloat</el-method></td><td><code>float</code>, <code>float</code></td><td></td><td>first input value divided by second input value</td><td></td></tr>
+<tr id="divAsInt"><td><el-method>divAsInt</el-method></td><td><code>float</code>, <code>float</code></td><td></td><td>first input value divided by second input value<br>and result rounded down to integer</td><td></td></tr>
+<tr id="pow"><td><el-method>pow</el-method></td><td><code>float</code>, <code>float</code></td><td></td><td>result of raising first input to the power of the second</td><td></td></tr>
+<tr id="sqrt"><td><el-method>sqrt</el-method></td><td><code>float</code></td><td></td><td>positive square root of the input</td><td></td></tr>
 <tr>
   <td id="exp"><el-method>exp</el-method></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td></td>
   <td>&#x1d452<sup>&#x1d465</sup> where &#x1d465 is the argument and<br>&#x1d452 is Euler's number 2.718281828459045..<br>the base of natural logarithms</td>
   <td></td>
 </tr>
-<tr id="logE"><td><el-method>logE</el-method></td><td><code>Float</code></td><td></td><td>natural logarithm of the input</td><td></td></tr>
-<tr id="log10"><td><el-method>log10</el-method></td><td><code>Float</code></td><td></td><td>base-10 logarithm of the input</td><td></td></tr>
-<tr id="log2"><td><el-method>log2</el-method></td><td><code>Float</code></td><td></td><td>base-2 logarithm of the input</td><td></td></tr>
-<tr id="sin"><td><el-method>sin</el-method></td><td><code>Float</code></td><td>radians</td><td>sine of the input</td><td></td></tr>
-<tr id="cos"><td><el-method>cos</el-method></td><td><code>Float</code></td><td>radians</td><td>cosine of the input</td><td></td></tr>
-<tr id="tan"><td><el-method>tan</el-method></td><td><code>Float</code></td><td>radians</td><td>tangent of the input</td><td></td></tr>
-<tr id="asin"><td><el-method>asin</el-method></td><td><code>Float</code></td><td></td><td>arcsine of the input</td><td>radians</td></tr>
-<tr id="acos"><td><el-method>acos</el-method></td><td><code>Float</code></td><td></td><td>arccosine of the input</td><td>radians</td></tr>
-<tr id="atan"><td><el-method>atan</el-method></td><td><code>Float</code></td><td></td><td>arctangent of the input</td><td>radians</td></tr>
-<tr id="radians"><td><el-method>radians</el-method></td><td><code>Float</code></td><td>degrees</td><td>converts input from degrees to radians</td><td>radians</td></tr>
-<tr id="degrees"><td><el-method>degrees</el-method></td><td><code>Float</code></td><td>radians</td><td>converts input from radians to degrees</td><td>degrees</td></tr>
+<tr id="logE"><td><el-method>logE</el-method></td><td><code>float</code></td><td></td><td>natural logarithm of the input</td><td></td></tr>
+<tr id="log10"><td><el-method>log10</el-method></td><td><code>float</code></td><td></td><td>base-10 logarithm of the input</td><td></td></tr>
+<tr id="log2"><td><el-method>log2</el-method></td><td><code>float</code></td><td></td><td>base-2 logarithm of the input</td><td></td></tr>
+<tr id="sin"><td><el-method>sin</el-method></td><td><code>float</code></td><td>radians</td><td>sine of the input</td><td></td></tr>
+<tr id="cos"><td><el-method>cos</el-method></td><td><code>float</code></td><td>radians</td><td>cosine of the input</td><td></td></tr>
+<tr id="tan"><td><el-method>tan</el-method></td><td><code>float</code></td><td>radians</td><td>tangent of the input</td><td></td></tr>
+<tr id="asin"><td><el-method>asin</el-method></td><td><code>float</code></td><td></td><td>arcsine of the input</td><td>radians</td></tr>
+<tr id="acos"><td><el-method>acos</el-method></td><td><code>float</code></td><td></td><td>arccosine of the input</td><td>radians</td></tr>
+<tr id="atan"><td><el-method>atan</el-method></td><td><code>float</code></td><td></td><td>arctangent of the input</td><td>radians</td></tr>
+<tr id="radians"><td><el-method>radians</el-method></td><td><code>float</code></td><td>degrees</td><td>converts input from degrees to radians</td><td>radians</td></tr>
+<tr id="degrees"><td><el-method>degrees</el-method></td><td><code>float</code></td><td>radians</td><td>converts input from radians to degrees</td><td>degrees</td></tr>
 </table>
 
 <p>Examples of some maths functions and constants being tested:</p>
-<codeblock>test test_maths
-  assert pi evaluates to 3.141592653589793
-  assert abs(-3.7) evaluates to 3.7
-  assert pow(2, 10) evaluates to 1024
-  assert sqrt(2).round(3) evaluates to 1.414
-  assert asin(0.5).round(3) evaluates to 0.524
-  assert acos(0.5).round(3) evaluates to 1.047
-  assert atan(1).round(2) evaluates to 0.79
-  assert sin(pi/6).round(2) evaluates to 0.5
-  assert cos(pi/4).round(3) evaluates to 0.707
-  assert tan(pi/4).round(2) evaluates to 1
-  assert exp(2).round(3) evaluates to 7.389
-  assert logE(7.389).round(2) evaluates to 2
-  assert log10(1000) evaluates to 3
-  assert log2(65536) evaluates to 16
-  assert log2(0x10000) evaluates to 16
-end test
+<codeblock>
+def main() -> None:
+  print(primesFromList(range(2, 100)))
+# end main
+
+class Test_maths(unittest.TestCase):
+ def test_maths(self: Test_maths) -> None:
+  self.assertEqual(pi, 3.141592653589793)
+  self.assertEqual(abs(-3.7), 3.7)
+  self.assertEqual(pow(2, 10), 1024)
+  self.assertEqual(sqrt(2).round(3), 1.414)
+  self.assertEqual(asin(0.5).round(3), 0.524)
+  self.assertEqual(acos(0.5).round(3), 1.047)
+  self.assertEqual(atan(1).round(2), 0.79)
+  self.assertEqual(sin(pi/6).round(2), 0.5)
+  self.assertEqual(cos(pi/4).round(3), 0.707)
+  self.assertEqual(tan(pi/4).round(2), 1)
+  self.assertEqual(exp(2).round(3), 7.389)
+  self.assertEqual(logE(7.389).round(2), 2)
+  self.assertEqual(log10(1000), 3)
+  self.assertEqual(log2(65536), 16)
+  self.assertEqual(log2(0x10000), 16)
+# end test
+
+main()
 </codeblock>
 
 <h2 id="BitwiseFunctions">Bitwise functions</h2>
@@ -2957,33 +3323,33 @@ end test
   <th>returns</th>
  </tr><tr id="bitAnd">
   <td><el-method>bitAnd</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>integer whose binary representation is the bitwise AND of the inputs</td>
  </tr><tr id="bitOr">
   <td><el-method>bitOr</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>integer whose binary representation is the bitwise OR of the inputs</td>
  </tr><tr id="bitNot">
   <td><el-method>bitNot</el-method></td>
-  <td><code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
+  <td><code>int</code></td>
   <td>integer whose binary representation is the bitwise complement of the input</td>
  </tr><tr id="bitXor">
   <td><el-method>bitXor</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>integer whose binary representation is the bitwise XOR of the inputs</td>
  </tr><tr id="bitShiftL">
   <td><el-method>bitShiftL</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>integer bit shifted to the left by the value of the second argument,<br>i.e. multiplied by 2 to the power of the second argument</td>
  </tr><tr id="bitShiftR">
   <td><el-method>bitShiftR</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>integer bit shifted to the right by the value of the second argument,<br>i.e.  divided by 2 to the power of the second argument</td>
  </tr>
 </table>
@@ -2993,27 +3359,48 @@ end test
 <div class="acc-body">
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Examples of the bitwise functions being tested</p>
 
-<codeblock>test test_bitwise
-  variable a set to 13
-  assert a evaluates to 0xd
-  assert a evaluates to 0b1101
-  assert a.asBinary() evaluates to "1101"
-  variable b set to 30
-  assert b evaluates to 0b11110
-  assert bitAnd(a, b) evaluates to 0b1100
-  variable aob set to bitOr(a, b)
-  assert aob evaluates to 0b11111
-  variable axb set to bitXor(a, b)
-  assert axb evaluates to 0b10011
-  variable nota set to bitNot(a)
-  assert nota evaluates to -14
-  variable aL set to bitShiftL(a, 2)
-  assert aL evaluates to 0b110100
-  assert bitShiftR(a, 2) evaluates to 0b11
-end test
+<codeblock>
+class Test_maths(unittest.TestCase):
+ def test_maths(self: Test_maths) -> None:
+  self.assertEqual(pi, 3.141592653589793)
+  self.assertEqual(abs(-3.7), 3.7)
+  self.assertEqual(pow(2, 10), 1024)
+  self.assertEqual(sqrt(2).round(3), 1.414)
+  self.assertEqual(asin(0.5).round(3), 0.524)
+  self.assertEqual(acos(0.5).round(3), 1.047)
+  self.assertEqual(atan(1).round(2), 0.79)
+  self.assertEqual(sin(pi/6).round(2), 0.5)
+  self.assertEqual(cos(pi/4).round(3), 0.707)
+  self.assertEqual(tan(pi/4).round(2), 1)
+  self.assertEqual(exp(2).round(3), 7.389)
+  self.assertEqual(logE(7.389).round(2), 2)
+  self.assertEqual(log10(1000), 3)
+  self.assertEqual(log2(65536), 16)
+  self.assertEqual(log2(0x10000), 16)
+# end test
+
+class Test_bitwise(unittest.TestCase):
+ def test_bitwise(self: Test_bitwise) -> None:
+  a = 13 # variable definition
+  self.assertEqual(a, 0xd)
+  self.assertEqual(a, 0b1101)
+  self.assertEqual(a.asBinary(), "1101")
+  b = 30 # variable definition
+  self.assertEqual(b, 0b11110)
+  self.assertEqual(bitAnd(a, b), 0b1100)
+  aob = bitOr(a, b) # variable definition
+  self.assertEqual(aob, 0b11111)
+  axb = bitXor(a, b) # variable definition
+  self.assertEqual(axb, 0b10011)
+  nota = bitNot(a) # variable definition
+  self.assertEqual(nota, -14)
+  aL = bitShiftL(a, 2) # variable definition
+  self.assertEqual(aL, 0b110100)
+  self.assertEqual(bitShiftR(a, 2), 0b11)
+# end test
 </codeblock>
 
-<p>The result of <el-method>bitNot</el-method>(<code>a</code>) being <code>-14</code> , when a is <code>13</code>, might be a surprise. But this is because the bitwise functions assume that the arguments are represented as 32-bit signed binary integers. So 13 is represented as<br><code>00000000000000000000000000001101</code>, and applying <el-method>bitNot</el-method> gives<br><code>11111111111111111111111111110010 </code>which is the value <code>-14 </code>in signed two's complement format,<br>
+<p>The result of <el-method>bitNot</el-method>(<code>a</code>) being <code>-14</code> , when a is <code>13</code>, might be a surprise. But this is because the bitwise functions assume that the arguments are represented as 32-bit signed binary integers. So 13 is represented as<br><code>00000000000000000000000000001101</code>, and applying <el-method>bitNot</el-method> gives<br><code>11111111111111111111111111110010</code>which is the value <code>-14</code>in signed two's complement format,<br>
  the leftmost bit being the sign (<code>0</code> positive, <code>1</code> negative).</p>
 <hr>
 </div></div>
@@ -3023,28 +3410,54 @@ end test
 <h2 id="RegExp">RegExp functions</h2>
     <p>Elan's regular expressions are modelled on those of JavaScript, including the syntax for literal regular expressions. See, for example this <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions">Guide to Regular Expressions <i class="fa">&#xf14c;</i></a>.</p>
     <p>More functions for using regular expressions will be added in a future release of Elan. For now:</p>
-    <p>The method <el-method>matchesRegExp</el-method> is applied to a <code>String</code> using <a href="LangRef.html#DotSyntax">dot syntax <i class="fa">&#xf08e;</i></a> and requires a <code>RegExp</code> parameter specified as a literal or as variable. It returns a <code>Boolean</code>. For example:</p>
+    <p>The method <el-method>matchesRegExp</el-method> is applied to a <code>str</code> using <a href="LangRef.html#DotSyntax">dot syntax <i class="fa">&#xf08e;</i></a> and requires a <code>RegExp</code> parameter specified as a literal or as variable. It returns a <code>bool</code>. For example:</p>
 
-<codeblock>test test_matchesRegExp
+<codeblock>
+DOES NOT PARSE test test_matchesRegExp
   variable s1 set to "hello"
   variable s2 set to "World"
   variable r set to /^[a-z]*$/
   assert s1.matchesRegExp(r) evaluates to true
   assert s2.matchesRegExp(r) evaluates to false
 end test
+
 </codeblock>
 
-<p>You can convert a valid string without <code>/../</code> delimiters to a <code>RegExp</code> using function <el-method>asRegExp</el-method>:</p>
-<codeblock>test test_matchesRegExp
-  variable s1 set to "hello"
-  variable s2 set to "World"
-  variable r set to "^[a-z]*$".asRegExp()
-  assert s1.matchesRegExp(r) evaluates to true
-  assert s2.matchesRegExp(r) evaluates to false
-end test
+<p>You can convert a valid string without <code>DOES NOT PARSE /../
+</code> delimiters to a <code>RegExp</code> using function <el-method>asRegExp</el-method>:</p>
+<codeblock>
+class Test_bitwise(unittest.TestCase):
+ def test_bitwise(self: Test_bitwise) -> None:
+  a = 13 # variable definition
+  self.assertEqual(a, 0xd)
+  self.assertEqual(a, 0b1101)
+  self.assertEqual(a.asBinary(), "1101")
+  b = 30 # variable definition
+  self.assertEqual(b, 0b11110)
+  self.assertEqual(bitAnd(a, b), 0b1100)
+  aob = bitOr(a, b) # variable definition
+  self.assertEqual(aob, 0b11111)
+  axb = bitXor(a, b) # variable definition
+  self.assertEqual(axb, 0b10011)
+  nota = bitNot(a) # variable definition
+  self.assertEqual(nota, -14)
+  aL = bitShiftL(a, 2) # variable definition
+  self.assertEqual(aL, 0b110100)
+  self.assertEqual(bitShiftR(a, 2), 0b11)
+# end test
+
+class Test_matchesRegExp(unittest.TestCase):
+ def test_matchesRegExp(self: Test_matchesRegExp) -> None:
+  s1 = "hello" # variable definition
+  s2 = "World" # variable definition
+  r = "^[a-z]*$".asRegExp() # variable definition
+  self.assertEqual(s1.matchesRegExp(r), True)
+  self.assertEqual(s2.matchesRegExp(r), False)
+# end test
 </codeblock>
 
-<p>Although it is recommended that literal regular expressions are written with <code>/../</code> delimiters, the ability to convert a <code>string</code> allows you to input a regular expression into a running program.</p>
+<p>Although it is recommended that literal regular expressions are written with <code>DOES NOT PARSE /../
+</code> delimiters, the ability to convert a <code>string</code> allows you to input a regular expression into a running program.</p>
 
 <h1 id="SystemMethods">System methods</h1>
 
@@ -3081,7 +3494,7 @@ This can be useful for measuring elapsed time by comparing the values returned b
  </tr><tr id="clock">
   <td><el-method>clock</el-method></td>
   <td>(none)</td>
-  <td><code>Int</code></td>
+  <td><code>int</code></td>
   <td>the current value (in  milliseconds) of the system clock</td>
  </tr>
 </table>
@@ -3101,12 +3514,12 @@ Methods <el-method>random</el-method> and <el-method>randint</el-method> cannot 
  </tr><tr id="random">
   <td><el-method>random</el-method></td>
   <td>(none)</td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td>a random number in the range [0..1]</td>
  </tr><tr id="randint">
   <td><el-method>randint</el-method></td>
-  <td><code>Int</code>, <code>Int</code></td>
-  <td><code>Int</code></td>
+  <td><code>int</code>, <code>int</code></td>
+  <td><code>int</code></td>
   <td>a random number in the (inclusive) range between the two arguments</td>
  </tr>
 </table>
@@ -3128,41 +3541,52 @@ Methods <el-method>random</el-method> and <el-method>randint</el-method> cannot 
 <p>You cannot define your own Higher-order Functions.</p>
 
 <h2 id="libraryHoFs">Library functions that process Lists</h2>
-<p>These dot methods may be called on any <code>List</code> or <code>String</code>. As Higher-order Functions they take either a <code>lambda</code> or a <b>function</b> reference as one of their arguments.</p>
+<p>These dot methods may be called on any <code>list</code> or <code>str</code>. As Higher-order Functions they take either a <code>lambda</code> or a <b>function</b> reference as one of their arguments.</p>
 <p>These are not yet fully documented but, for readers familiar with HoFs from another programming language, some examples are shown below.</p>
 
 <h3 class="no-TOC" id="filter">filter </h3>
 
-<p>You give a <code>List</code> to the Higher-order Function <el-method>filter</el-method> in order to return a new <code>List</code> containing a subset of items.
-The subset is chosen by a <code>lambda</code> that tests <code>List</code> item values and returns a Boolean to specify filtering in or out.</p>
+<p>You give a <code>list</code> to the Higher-order Function <el-method>filter</el-method> in order to return a new <code>list</code> containing a subset of items.
+The subset is chosen by a <code>lambda</code> that tests <code>list</code> item values and returns a Boolean to specify filtering in or out.</p>
 
 <div class="accordion">
 <h4 class="no-TOC acc-title" tabindex="0">Example using <el-method>filter</el-method></h4>
 <div class="acc-body">
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Example from demo program <b>pathfinder</b> in which <el-method>filter</el-method> applies the <code>lambda</code> to the <code>nodes</code> (of class <code>Node</code>) to find one that contains <code>p</code> (of class <code>Point</code>):</p>
-<codeblock>function getNodeFor(p as Point) returns Node
-  variable matches set to this.nodes.filter(lambda n => n.point.equals(p))
-  return if_(matches.length() is 1,  matches.head(), emptyNode())
-end function
+<codeblock>
+class Test_matchesRegExp(unittest.TestCase):
+ def test_matchesRegExp(self: Test_matchesRegExp) -> None:
+  s1 = "hello" # variable definition
+  s2 = "World" # variable definition
+  r = "^[a-z]*$".asRegExp() # variable definition
+  self.assertEqual(s1.matchesRegExp(r), True)
+  self.assertEqual(s2.matchesRegExp(r), False)
+# end test
+
+def getNodeFor(p: Point) -> Node: # function
+  matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable definition
+  return matches.head() if matches.length() == 1 else emptyNode()
+# end function
 </codeblock>
 <hr>
 </div></div>
 
 <h3 class="no-TOC" id="map">map</h3>
-<p>The function <el-method>map</el-method> is used to apply a <b>function</b> to every item in a <code>List</code>, and return a new <code>List</code>.
-The <b>function</b> to be applied is usually specified as a <code>lambda</code> having a single argument of the type of the <code>List</code>'s items, as in these examples:</p>
+<p>The function <el-method>map</el-method> is used to apply a <b>function</b> to every item in a <code>list</code>, and return a new <code>list</code>.
+The <b>function</b> to be applied is usually specified as a <code>lambda</code> having a single argument of the type of the <code>list</code>'s items, as in these examples:</p>
 
 <div class="accordion">
 <h4 class="no-TOC acc-title" tabindex="0">Examples using <el-method>map</el-method></h4>
 <div class="acc-body">
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To cube each integer value in a <code>List</code>:</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To cube each integer value in a <code>list</code>:</p>
 
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
+<codeblock>
+REQUIRES MANUAL TRANSLATION main
   variable li set to [1, 2, 3, 4, 5]
   call print(li.map(lambda n => pow(n, 3)))
 end main
@@ -3172,34 +3596,41 @@ end main
 </tr>
 </table>
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To change each string in a <code>List</code> to upper case:</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To change each string in a <code>list</code> to upper case:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable names set to ["Tom", "Dick", "Harriet"]
-  call print(names.map(lambda s => s.upperCase()))
-end main
+<codeblock>
+def main() -> None:
+  names = ["Tom", "Dick", "Harriet"] # variable definition
+  print(names.map(lambda s : s.upperCase()))
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br>&#x27f6;</td><td><br><br>[TOM, DICK, HARRIET]</td>
 </tr>
 </table>
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reverse each string in the <code>List</code> of names using the function <el-method>reverse</el-method>:</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reverse each string in the <code>list</code> of names using the function <el-method>reverse</el-method>:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  call print(names.map(lambda s => reverse(s)))
-end main
-function reverse(s as String) returns String
-  variable sReturn set to ""
-  for ch in s
-    assign sReturn to ch + sReturn
-  end for
+<codeblock>
+def main() -> None:
+  print(names.map(lambda s : reverse(s)))
+# end main
+
+def reverse(s: str) -> str: # function
+  sReturn = "" # variable definition
+  for ch in s:
+    sReturn = ch + sReturn # assignment
+  # end for
   return sReturn
-end function
+# end function
+
+main()
 </codeblock>
 </td>
 <td><br>&#x27f6;</td><td><br>[moT, kciD, teirraH]</td>
@@ -3207,26 +3638,27 @@ end function
 </table>
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; And this example from demo program <b>maze-generator</b>:</p>
-<codeblock>variable n set to p.neighbouringPoints().map(lambda p => getValue(p, g))
+<codeblock>
+n = p.neighbouringPoints().map(lambda p : getValue(p, g)) # variable definition
 </codeblock>
 <hr>
 </div></div>
 
 <h3 class="no-TOC" id="reduce">reduce</h3>
-<p>The function <el-method>reduce</el-method> is used to combine the items in a <code>List</code> in some way to produce a single result. This result may be of the same type as the items in the <code>List</code>, for example to:</p>
+<p>The function <el-method>reduce</el-method> is used to combine the items in a <code>list</code> in some way to produce a single result. This result may be of the same type as the items in the <code>list</code>, for example to:</p>
 <ul>
- <li>find the sum or sum-of-squares of a <code>List</code> of numeric values.</li>
- <li>concatenate, or combine in some other way, the items from a <code>List</code> of strings.</li>
+ <li>find the sum or sum-of-squares of a <code>list</code> of numeric values.</li>
+ <li>concatenate, or combine in some other way, the items from a <code>list</code> of strings.</li>
 </ul>
-<p>The result may, however, be of a different type than the items in the <code>List</code>, and may even be a data structure, for example to:</p>
+<p>The result may, however, be of a different type than the items in the <code>list</code>, and may even be a data structure, for example to:</p>
 <ul>
  <li>generate a 3-tuple containing the sum, sum-of-squares, and count of numerical items,</li>
- <li>generate a dictionary of all the unique words in a <code>List</code>, with the number of times each word appears in the input <code>List</code>.</li>
+ <li>generate a dictionary of all the unique words in a <code>list</code>, with the number of times each word appears in the input <code>list</code>.</li>
 </ul>
 <p>Method <el-method>reduce</el-method> requires two arguments:</p>
 <ol>
  <li>the initial, or 'seed', value, of the type that you wish to be returned by the <b>function</b> specified in the second argument.
- For example, if you were finding the sum of a <code>List</code> of type <code>Float</code>, the initial seed value
+ For example, if you were finding the sum of a <code>list</code> of type <code>float</code>, the initial seed value
  would typically be <code>0.0</code>. If you were creating a dictionary of words, the initial seed
  value would be an empty dictionary of the correct key and value types.</li>
  <li>the <b>function</b> or <code>lambda</code> to be applied, which itself requires two arguments:
@@ -3234,11 +3666,11 @@ end function
  <li>the accumulating named value, which is therefore of the same type as the initial seed value,
  (This will be the return value of the <b>function</b> or <code>lambda</code>).</li>
  <li>the item to which the <b>function</b> is applied, which is therefore of the same type
-   as the items in the input <code>List</code>.</li>
+   as the items in the input <code>list</code>.</li>
  </ol>
  </li>
 </ol>
-<p>In other words, the specified <b>function</b> or <code>lambda</code> is applied to each item of the input <code>List</code> in turn, in each case passing in the current value
+<p>In other words, the specified <b>function</b> or <code>lambda</code> is applied to each item of the input <code>list</code> in turn, in each case passing in the current value
   of the result. The <b>function</b> makes use of both to generate a <i>new</i> value for the result, replacing the current one
   for application to the next item. This is best understood by looking at the examples.</p>
 
@@ -3246,14 +3678,17 @@ end function
 <h4 class="no-TOC acc-title" tabindex="0">Examples using <el-method>reduce</el-method></h4>
 <div class="acc-body">
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reduce the floating point values in a <code>List</code> to their sum:</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reduce the floating point values in a <code>list</code> to their sum:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable n set to [0.1, 2, 2.5, 0.3, 5.75, 0.29]
-  call print(n.reduce(0.0, lambda sum, m => (sum + m).round(2)))
-end main
+<codeblock>
+def main() -> None:
+  n = [0.1, 2, 2.5, 0.3, 5.75, 0.29] # variable definition
+  print(n.reduce(0.0, lambda sum, m : (sum + m).round(2)))
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br>&#x27f6;</td><td><br><br><code>10.94</code></td>
@@ -3263,37 +3698,43 @@ end main
 <h5 class="no-TOC">&nbsp;&nbsp;&nbsp;Notes</h5>
 <ul>
  <li>You usually need to round floating point values when outputting them.</li>
- <li>The inclusion of an integer in a <code>List</code> of floats is valid provided it is not the first value.</li>
+ <li>The inclusion of an integer in a <code>list</code> of floats is valid provided it is not the first value.</li>
 </ul>
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reverse the order of items in a <code>List</code>:</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reverse the order of items in a <code>list</code>:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable n set to [2, 3, 5, 7, 11, 13]
-  variable nR set to new List&lt;of Int&gt;()
-  variable eL set to new List&lt;of Int&gt;()
-  call print(n.reduce(eL, lambda nR, m => nR.withPrepend(m)))
-end main
+<codeblock>
+def main() -> None:
+  n = [2, 3, 5, 7, 11, 13] # variable definition
+  nR = list[int]() # variable definition
+  eL = list[int]() # variable definition
+  print(n.reduce(eL, lambda nR, m : nR.withPrepend(m)))
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br><br><br>&#x27f6;</td><td><br><br><br><br><code>[13, 11, 7, 5, 3, 2]</code></td>
 </tr>
 </table>
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reverse the order of the words in a <code>String</code>,
-use <el-method>reduce</el-method> on a <code>List</code> of words (created by <el-method>split</el-method> and then reassembled by <el-method>join</el-method>):</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reverse the order of the words in a <code>str</code>,
+use <el-method>reduce</el-method> on a <code>list</code> of words (created by <el-method>split</el-method> and then reassembled by <el-method>join</el-method>):</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable s set to "'Twas brillig and the slithy toves"
-  variable sR set to ""
-  variable eL set to new List&lt;of String&gt;()
-  assign sR to s.split(" ").reduce(eL, lambda sR, word => sR.withPrepend(word)).join(" ")
-  call print(sR)
-end main
+<codeblock>
+def main() -> None:
+  s = "'Twas brillig and the slithy toves" # variable definition
+  sR = "" # variable definition
+  eL = list[str]() # variable definition
+  sR = s.split(" ").reduce(eL, lambda sR, word : sR.withPrepend(word)).join(" ") # assignment
+  print(sR)
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br><br><br><br>&#x27f6;</td><td><br><br><br><br><br><code>"toves slithy the and brillig 'Twas"</code></td>
@@ -3302,7 +3743,7 @@ end main
 
 <h5 class="no-TOC">&nbsp;&nbsp;&nbsp;Note</h5>
 <ul>
- <li>In these two examples on <code>List</code>s, an empty List has to be defined for use as the first argument of <el-method>reduce</el-method>.</li>
+ <li>In these two examples on <code>list</code>s, an empty List has to be defined for use as the first argument of <el-method>reduce</el-method>.</li>
 </ul>
 <hr>
 </div></div>
@@ -3310,37 +3751,43 @@ end main
 <div id="maxBy"></div>
 <div id="minBy"></div>
 <h3 class="no-TOC">maxBy and minBy</h3>
-<p><el-method>maxBy</el-method> and <el-method>minBy</el-method> are dot methods on a <code>List</code>.
-They take a <b>function</b> as an argument, and return the <code>List</code> item corresponding to the maximum or minimum of the values returned by the <b>function</b>.</p>
-<p>For simply finding the maximum or minimum value in a <code>List</code>, you can use
+<p><el-method>maxBy</el-method> and <el-method>minBy</el-method> are dot methods on a <code>list</code>.
+They take a <b>function</b> as an argument, and return the <code>list</code> item corresponding to the maximum or minimum of the values returned by the <b>function</b>.</p>
+<p>For simply finding the maximum or minimum value in a <code>list</code>, you can use
 <a href="#max"><el-method>max</el-method> <i class="fa">&#xf14c;</i></a>,
 <a href="#min"><el-method>min</el-method> <i class="fa">&#xf14c;</i></a>.</p>
 
 <div class="accordion">
 <h4 class="no-TOC acc-title" tabindex="0">Examples using <el-method>maxBy</el-method> and <el-method>minBy</el-method></h4>
 <div class="acc-body">
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To find in a <code>List</code> the integer that has the highest last digit:</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To find in a <code>list</code> the integer that has the highest last digit:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable a set to [33, 4, 0, 92, 89, 55, 102]
-  call print(a.maxBy(lambda x => x mod 10))
-end main
+<codeblock>
+def main() -> None:
+  a = [33, 4, 0, 92, 89, 55, 102] # variable definition
+  print(a.maxBy(lambda x : x % 10))
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br>&#x27f6;</td><td><br><br><code>89</code></td>
 </tr>
 </table>
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To find in a <code>List</code> the the shortest string:</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To find in a <code>list</code> the the shortest string:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable fruit set to ["apple", "orange", "pear"]
-  call print(fruit.minBy(lambda x => x.length()))
-end main
+<codeblock>
+def main() -> None:
+  fruit = ["apple", "orange", "pear"] # variable definition
+  print(fruit.minBy(lambda x : x.length()))
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br>&#x27f6;</td><td><br><br><code>pear</code></td>
@@ -3352,8 +3799,8 @@ end main
 <div id="sumBy">
 <h3 class="no-TOC">sumBy</h3>
 <p><el-method>sumBy</el-method> calculates the numerical sum of the items generated by the specified lambda (or named function)
-  <i>which must return a floating point value</i>. This does <i>not</i> mean that the <code>List</code> on which <el-method>sumBy</el-method>
-  has to be of type <code>List&lt;of Float&gt;</code>. However, the lambda must process each element in a way that returns a <code>Float</code>.
+  <i>which must return a floating point value</i>. This does <i>not</i> mean that the <code>list</code> on which <el-method>sumBy</el-method>
+  has to be of type <code>list[float]</code>. However, the lambda must process each element in a way that returns a <code>float</code>.
 </p>
 
 <div class="accordion">
@@ -3362,50 +3809,57 @@ end main
 
 <p>This example is taken from the <b>Best Fit</b> demo (offered when the paradigm is set to <b>functional</b>)
 to calculate the various 'sigma' (sum of) terms needed to estimate the best fit line:</p>
-<codeblock>function bestFitLine(points as List&lt;of Point&gt;) returns (Float, Float)
-  variable sumX set to points.sumBy(lambda p => p.x)
-  variable sumXsq set to points.sumBy(lambda p => p.x*p.x)
-  variable sumY set to points.sumBy(lambda p => p.y)
-  variable sumXY set to points.sumBy(lambda p => p.x*p.y)
-  variable n set to points.length()
-  variable a set to (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX)
-  variable b set to (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX)
+<codeblock>
+def bestFitLine(points: list[Point]) -> tuple[float, float]: # function
+  sumX = points.sumBy(lambda p : p.x) # variable definition
+  sumXsq = points.sumBy(lambda p : p.x*p.x) # variable definition
+  sumY = points.sumBy(lambda p : p.y) # variable definition
+  sumXY = points.sumBy(lambda p : p.x*p.y) # variable definition
+  n = points.length() # variable definition
+  a = (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX) # variable definition
+  b = (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX) # variable definition
   return (a, b)
-end function
+# end function
 </codeblock>
 </div></div>
 </div>
 
 <h3 class="no-TOC" id="orderBy">orderBy</h3>
-<p><el-method>orderBy</el-method> takes a <code>lambda</code> that has two arguments of the same type as that of the <code>List</code> items to be re-ordered
+<p><el-method>orderBy</el-method> takes a <code>lambda</code> that has two arguments of the same type as that of the <code>list</code> items to be re-ordered
  and compares them, returning a Boolean value that distinguishes between <i>less than</i> (or <i>greater than</i>) for numerics and <i>before</i> (or <i>after</i>) for strings.</p>
 
 <div class="accordion">
 <h4 class="no-TOC acc-title" tabindex="0">Examples using <el-method>orderBy</el-method></h4>
 <div class="acc-body">
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To  reorder integers in a <code>List</code>, using &gt; for ascending (you would use &lt; for descending):</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To  reorder integers in a <code>list</code>, using &gt; for ascending (you would use &lt; for descending):</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable numbers set to [27, 2, 3, 5, 7, 31, 37, 11, 23, 13, 19, 23]
-  variable ordered set to numbers.orderBy(lambda x, y => x > y)
-  call print(ordered)
-end main
+<codeblock>
+def main() -> None:
+  numbers = [27, 2, 3, 5, 7, 31, 37, 11, 23, 13, 19, 23] # variable definition
+  ordered = numbers.orderBy(lambda x, y : x > y) # variable definition
+  print(ordered)
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br>&#x27f6;</td><td><br><code>[2, 3, 5, 7, 11, 13, 19, 23, 23, 27, 31, 37]</code></td>
 </tr>
 </table>
 
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reorder strings in a <code>List</code>, using method <el-method>isBefore</el-method> for descending (you would use <el-method>isAfter</el-method> for ascending):</p>
+<p>&nbsp;&nbsp;&nbsp;&#x25cf; To reorder strings in a <code>list</code>, using method <el-method>isBefore</el-method> for descending (you would use <el-method>isAfter</el-method> for ascending):</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable names set to ["Simon", "Pauline", "Jason", "Zelda", "Edith", "Lance", "Alice", "Paul"]
-  call print(names.orderBy(lambda x, y => x.isBefore(y)))
-end main
+<codeblock>
+def main() -> None:
+  names = ["Simon", "Pauline", "Jason", "Zelda", "Edith", "Lance", "Alice", "Paul"] # variable definition
+  print(names.orderBy(lambda x, y : x.isBefore(y)))
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br><br>&#x27f6;</td><td><br><br><br><code>["Zelda", "Simon", "Pauline", "Paul", "Lance", "Jason", "Edith", "Alice"]</code></td>
@@ -3421,15 +3875,17 @@ end main
 
 <p>On most occasions when you write the name of an existing function elsewhere in code your intent is to <i>evaluate</i> the function and, to do so, you write the name of the function followed by brackets containing such arguments as are required by the function. When passing a <b>function</b>, its name is not followed by round brackets (or arguments), as in this example:
 
-<codeblock>class Pupil
+<codeblock>
+DOES NOT PARSE class Pupil
   property mathsPercent as Int
 end class
-main variable allPupils set to new List&lt;of Pupil&gt;()
+main variable allPupils set to new List<of Pupil>()
   variable passes set to allPupils.filter(passedMathsTest)
 end main
 function passedMathsTest(p as Pupil) returns Boolean
-  return p.mathsPercent &gt; 35
+  return p.mathsPercent > 35
 end function
+
 </codeblock>
 
 <h1 id="SystemConstants">System constants</h1>
@@ -3444,15 +3900,15 @@ end function
   <th>name</th><th>type</th><th>value</th>
  </tr><tr id="openBrace">
   <td><code>openBrace</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>&nbsp; { </td>
  </tr><tr id="closeBrace">
   <td><code>closeBrace</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>&nbsp; } </td>
  </tr><tr id="quotes">
   <td><code>quotes</code></td>
-  <td><code>String</code></td>
+  <td><code>str</code></td>
   <td>&nbsp; &quot; </td>
  </tr>
 </table>
@@ -3462,7 +3918,7 @@ end function
  <tr><th>name</th><th>type</th><th>value</th></tr>
 <tr id="pi">
   <td><code>pi</code></td>
-  <td><code>Float</code></td>
+  <td><code>float</code></td>
   <td>&#x1d70b = 3.141592653589793..</td>
  </tr>
 </table>
@@ -3472,13 +3928,13 @@ end function
  <tr>
   <th>name</th><th>type</th><th>value</th>
  </tr><tr id="true">
-  <td><code>true</code></td>
-  <td><code>Boolean</code></td>
-  <td><a href="#Boolean"><code>true</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><code>True</code></td>
+  <td><code>bool</code></td>
+  <td><a href="#Boolean"><code>True</code> <i class="fa">&#xf14c;</i></a></td>
  </tr><tr id="false">
-  <td><code>false</code></td>
-  <td><code>Boolean</code></td>
-  <td><a href="#Boolean"><code>false</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><code>False</code></td>
+  <td><code>bool</code></td>
+  <td><a href="#Boolean"><code>False</code> <i class="fa">&#xf14c;</i></a></td>
  </tr>
 </table>
 
@@ -3496,7 +3952,7 @@ end function
     <tr><td><code>grey</code>  </td><td style="color:#808080">&#x25fc;</td><td>8421504</td><td>&nbsp;128&nbsp;&nbsp;128&nbsp;&nbsp;128</td><td><code>0x808080</code></td></tr>
     <tr><td><code>transparent</code> </td><td style="color:#000000">&#x25fb;</td><td>-1</td><td>n/a</td><td>n/a</td></tr>
 </table>
-<p>A colour is specified as an <code>Int</code> value using one of these methods:</p>
+<p>A colour is specified as an <code>int</code> value using one of these methods:</p>
 <ul>
  <li>the limited colour names defined as library constants as in the above table.</li>
  <li>an integer in the decimal range 0 (<code>black</code>) to 2<sup>24-1</sup> (<code>white</code>).</li>
