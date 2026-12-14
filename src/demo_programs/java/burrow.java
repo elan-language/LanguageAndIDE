@@ -1,4 +1,4 @@
-// Java with Elan 3.0.0-alpha
+// Java with Elan 1.0.0-beta
 
 public class Global {
 

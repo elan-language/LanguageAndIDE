@@ -1,4 +1,4 @@
-# b2a3527b27758761b23175eb74541891c8257f8639e70922de38b48f031145b3 RefLang with Elan 3.0.0-alpha valid
+# 1c3b0b77de4644f49c935eae163b9e45ecc6ef28207e4feb94f886c003927a41 RefLang with Elan 1.0.0-beta valid
 
 function factorial(n as Int) returns Int
   return if_(n < 2, 1, n*factorial(n - 1))

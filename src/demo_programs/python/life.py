@@ -1,4 +1,4 @@
-# f3d87ae625c8baad8102dc3001a69bb17fe951f5bd22e8444d6733b018cc94e9 Python with Elan 3.0.0-alpha valid
+# 309cb7c04690cfe0198b58c9c8b94a52246bbef5936d1d6c93d9b01566ad42da Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   grid = BlockGraphics() # variable definition

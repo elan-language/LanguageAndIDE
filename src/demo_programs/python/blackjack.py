@@ -1,4 +1,4 @@
-# 705a734ffbed727cb10fb19139cf249df9d494c3b1b46beab67bdd006968629d Python with Elan 3.0.0-alpha valid
+# 09e3b0bd09673f856b0e09ef1962914577fd85bd708f56b9e9d923be7d040986 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   game = Game(1000) # variable definition

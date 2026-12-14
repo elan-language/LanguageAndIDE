@@ -1,4 +1,4 @@
-# c7dccd4ceef88f3b4d8b47cbea101fde35151f670cd9fd04168b8bec740f4435 Python with Elan 3.0.0-alpha valid
+# 447680953936ff057175984e0d0a7346513c5d1bc6ec440cd29a1cd486c6c1d3 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable definition

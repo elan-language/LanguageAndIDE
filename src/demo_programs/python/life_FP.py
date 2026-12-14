@@ -1,4 +1,4 @@
-# d77a38533ef83f0384acfbbddc1ed18c23df167be3d2b71681b667abf5647305 Python with Elan 3.0.0-alpha valid
+# 25178c6c8c5af7c6d0994c346a50a31bbe4129a8f3c1f3a991d6e45a912247e8 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   rng = Random() # variable definition

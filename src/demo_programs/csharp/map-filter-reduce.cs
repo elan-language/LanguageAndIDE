@@ -1,4 +1,4 @@
-// C# with Elan 3.0.0-alpha
+// C# with Elan 1.0.0-beta
 
 [TestClass] class Test_Map_Filter_Reduce
 [TestMethod] static void test_Map_Filter_Reduce() {

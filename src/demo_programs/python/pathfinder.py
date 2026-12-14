@@ -1,4 +1,4 @@
-# 4fa33b43e4bd669615dc7f3a56f25ce13a23a3c5f5797a71f32fb186412de54b Python with Elan 3.0.0-alpha valid
+# 7525c5882bf7989302c60b803cecb87c662083440deafd9125e0056035a60b64 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   start = Point(5, 5) # variable definition

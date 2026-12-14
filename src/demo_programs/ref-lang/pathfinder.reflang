@@ -1,4 +1,4 @@
-# 3a834a554fff3b05eb12bd5417a0dc977d9d63f0827c0e3b8c709b2a156170f0 RefLang with Elan 3.0.0-alpha valid
+# 8195474df7098ecb79256752cd1d0876fb047623a012b95b805375ea36e5c4b7 RefLang with Elan 1.0.0-beta valid
 
 main
   variable start set to new Point(5, 5)

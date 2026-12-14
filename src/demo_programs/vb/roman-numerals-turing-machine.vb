@@ -1,4 +1,4 @@
-' VB.NET with Elan 3.0.0-alpha
+' VB.NET with Elan 1.0.0-beta
 
 ' Turing Machine that converts a Year from decimal to roman numerals
 

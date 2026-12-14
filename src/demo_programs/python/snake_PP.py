@@ -1,4 +1,4 @@
-# db5c18e36a4bf414cefc4e23c6808218dee0315e032355cc6661cebe299a161e Python with Elan 3.0.0-alpha valid
+# b3afe5f2e11163ebeccceae116d76acc45fa73ec41c81ea1b87b69b7eafcdaed Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   head = 620 # variable definition

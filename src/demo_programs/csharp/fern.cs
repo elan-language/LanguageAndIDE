@@ -1,4 +1,4 @@
-// C# with Elan 3.0.0-alpha
+// C# with Elan 1.0.0-beta
 
 // https://en.wikipedia.org/wiki/Barnsley_fern
 

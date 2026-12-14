@@ -1,4 +1,4 @@
-# 9f94c14ad7bccec934ad88aa467fabfcc65832cbd7c8949c13fa6255eee77bd6 Python with Elan 3.0.0-alpha valid
+# 8d3a0e2d5adc9fcb616d376a5040725f516496b0f6bc4d452daea722b94b1f15 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   li = [7, 1, 0, 4, 8, 3, 6] # variable definition

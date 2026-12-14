@@ -1,4 +1,4 @@
-// C# with Elan 3.0.0-alpha
+// C# with Elan 1.0.0-beta
 
 // Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 

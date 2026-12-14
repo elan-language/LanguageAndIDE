@@ -1,4 +1,4 @@
-# a651c00f53e9a689b44a2e80bb227e5056df09980bb8ef3e2f0317e6368d92e2 Python with Elan 3.0.0-alpha valid
+# dfb2d8dce97a3d875dc1af7529b762345e86a957555ef55215c86fe93e9cada9 Python with Elan 1.0.0-beta valid
 
 # Use the W,A,S,D keys to change Snake direction
 

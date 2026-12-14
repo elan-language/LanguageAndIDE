@@ -1,4 +1,4 @@
-' VB.NET with Elan 3.0.0-alpha
+' VB.NET with Elan 1.0.0-beta
 
 Function bestFitLine(points As List(Of Point)) As (Double, Double)
   Dim sumX = points.sumBy(Function (p As Point) p.x) ' variable definition

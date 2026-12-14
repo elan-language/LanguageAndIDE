@@ -1,4 +1,4 @@
-# 776d0c617d529603b4434844351dfdf9aaef82db67d18569823beaefbf3794fe Python with Elan 3.0.0-alpha valid
+# 85600e29af865ced13eec7a924c7a73aa2f850447b1eae1af764d4ee4c8dd51e Python with Elan 1.0.0-beta valid
 
 nDiscs = 7
 

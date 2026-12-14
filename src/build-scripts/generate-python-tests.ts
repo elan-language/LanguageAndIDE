@@ -55,7 +55,7 @@
 //       const toConvert = code.replace("${testHeader}", "").replaceAll("`", "").trim();
 //       console.warn(toConvert.slice(0, 20));
 //       const pyCode = (await convertCode(toConvert)).replace(
-//         "# Python with Elan 3.0.0-alpha",
+//         "# Python with Elan 1.0.0-beta",
 //         "${testPythonHeader}",
 //       );
 

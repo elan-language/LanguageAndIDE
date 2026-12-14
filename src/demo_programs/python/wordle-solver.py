@@ -1,4 +1,4 @@
-# eacf09605887c86f4a4db1dc91db0ce0c7d7d35c61edaf6860d5ef3e6d7fbfa7 Python with Elan 3.0.0-alpha valid
+# fa5a6444216ab5d9ba33c1b415a071292743e17fcdfc627b1df83ae19c22fff9 Python with Elan 1.0.0-beta valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
