@@ -3586,10 +3586,12 @@ The <b>function</b> to be applied is usually specified as a <code>lambda</code> 
 <tr>
  <td>
 <codeblock>
-REQUIRES MANUAL TRANSLATION main
-  variable li set to [1, 2, 3, 4, 5]
-  call print(li.map(lambda n => pow(n, 3)))
-end main
+def main() -> None:
+  li = [1, 2, 3, 4, 5] # variable definition
+  print(li.map(lambda n : => n ** 3))
+# end main
+
+main()
 </codeblock>
 </td>
 <td><br><br>&#x27f6;</td><td><br><br><code>[1, 8, 27, 125]</code></td>
@@ -3609,7 +3611,7 @@ def main() -> None:
 main()
 </codeblock>
 </td>
-<td><br><br>&#x27f6;</td><td><br><br>[TOM, DICK, HARRIET]</td>
+<td><br><br>&#x27f6;</td><td><br><br><code>["TOM", "DICK", "HARRIET"]</code></td>
 </tr>
 </table>
 
