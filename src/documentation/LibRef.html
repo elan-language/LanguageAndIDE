@@ -2800,12 +2800,12 @@ end function
  </tr><tr id="createPopulatedList">
   <td><el-method>createPopulatedList</el-method></td>
   <td><code>Int</code>,<br> value of <code>List</code> item's type</td>
-  <td><code>List&lt;of itemType&gt;</code></td>
+  <td><code>List&lt;of ItemType&gt;</code></td>
   <td>a <code>List</code> containing the specified number of items each initialised to the value in the second argument</td>
  </tr><tr id="createPopulatedListofLists">
   <td><el-method>createPopulatedListofLists</el-method></td>
   <td><code>Int</code>, <code>Int</code>,<br> value of <code>List</code> item's type</td>
-  <td><code>List&lt;of List&lt;of itemType&gt;&gt;</code></td>
+  <td><code>List&lt;of List&lt;of ItemType&gt;&gt;</code></td>
   <td>a <code>List</code> of length the first argument containing that number of <code>List</code>s<br>
   each initialised to a <code>List</code> of length the second argument<br>
   with each item therein initialised to the value in the third argument</td>
@@ -3191,7 +3191,7 @@ end main
 <tr>
  <td>
 <codeblock>main
-  call print(names.map(lambda s as String => reverse(s)))
+  call print(names.map(lambda s => reverse(s)))
 end main
 function reverse(s as String) returns String
   variable sReturn set to ""
@@ -3404,7 +3404,7 @@ end main
  <td>
 <codeblock>main
   variable names set to ["Simon", "Pauline", "Jason", "Zelda", "Edith", "Lance", "Alice", "Paul"]
-  call print(names.orderBy(lambda x as String, y as String => x.isBefore(y)))
+  call print(names.orderBy(lambda x, y => x.isBefore(y)))
 end main
 </codeblock>
 </td>
