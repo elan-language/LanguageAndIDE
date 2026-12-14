@@ -1755,7 +1755,7 @@ e.g. in a particular call to a Higher-order Function.</p>
 <p>A lambda may be thought of as a one-line function that is defined where it is used. Like a function it defines
   one or more parameters, and an expression that depends on the parameter value(s). Thus, the lambda:</p>
 
-  <codeblock>lambda x as Float => x.round(8)</codeblock>
+  <codeblock>lambda x => x.round(8)</codeblock>
 
 <p>is equivalent to defining a function:</p>
 
@@ -1774,8 +1774,8 @@ e.g. in a particular call to a Higher-order Function.</p>
 </ul>
 
 <p>Here are some more examples of the syntax for a lambda:</p>
-<codeblock>lambda n as Node => n.point.equals(p)</codeblock>
-<codeblock>lambda dd as Dictionary&lt;of String, Int&gt;, answer as String => incrementCount(dd, answer, attempt)</codeblock>
+<codeblock>lambda n => n.point.equals(p)</codeblock>
+<codeblock>lambda dd, answer => incrementCount(dd, answer, attempt)</codeblock>
 
 <p>Note that currently it is necessary to specify the type of each parameter in a lambda explicitly.
 We hope to remove this requirement in a future version &ndash; to make the syntax for a lambda cleaner.</p>

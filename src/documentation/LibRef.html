@@ -930,7 +930,7 @@ end main
 
 function createDictionary(kvps as List&lt;of (String, Int)&gt;) returns Dictionary&lt;of String, Int&gt;
   variable d set to new Dictionary&lt;of String, Int&gt;()
-  return kvps.reduce(d, lambda d as Dictionary<of String, Int>, kvp as (String, Int) => d.withPut(kvp.item_0, kvp.item_1))
+  return kvps.reduce(d, lambda d, kvp => d.withPut(kvp.item_0, kvp.item_1))
 end function
 </codeblock>
 </div>
@@ -2884,7 +2884,7 @@ end main
 end main
 function primesFromList(li as List&lt;of Int&gt;) returns List&lt;of Int&gt;
   # returns primes from the list assuming it starts with a prime (e.g. 2)
-  return if_(li.length() is 0, li, [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n as Int => (n mod li.head()) &gt; 0))))
+  return if_(li.length() is 0, li, [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n => (n mod li.head()) &gt; 0))))
 end function
 </codeblock>
 <hr>
@@ -3142,7 +3142,7 @@ The subset is chosen by a <code>lambda</code> that tests <code>List</code> item 
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Example from demo program <b>pathfinder</b> in which <el-method>filter</el-method> applies the <code>lambda</code> to the <code>nodes</code> (of class <code>Node</code>) to find one that contains <code>p</code> (of class <code>Point</code>):</p>
 <codeblock>function getNodeFor(p as Point) returns Node
-  variable matches set to this.nodes.filter(lambda n as Node => n.point.equals(p))
+  variable matches set to this.nodes.filter(lambda n => n.point.equals(p))
   return if_(matches.length() is 1,  matches.head(), emptyNode())
 end function
 </codeblock>
@@ -3164,7 +3164,7 @@ The <b>function</b> to be applied is usually specified as a <code>lambda</code> 
  <td>
 <codeblock>main
   variable li set to [1, 2, 3, 4, 5]
-  call print(li.map(lambda n as Int => pow(n, 3)))
+  call print(li.map(lambda n => pow(n, 3)))
 end main
 </codeblock>
 </td>
@@ -3178,7 +3178,7 @@ end main
  <td>
 <codeblock>main
   variable names set to ["Tom", "Dick", "Harriet"]
-  call print(names.map(lambda s as String => s.upperCase()))
+  call print(names.map(lambda s => s.upperCase()))
 end main
 </codeblock>
 </td>
@@ -3207,7 +3207,7 @@ end function
 </table>
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; And this example from demo program <b>maze-generator</b>:</p>
-<codeblock>variable n set to p.neighbouringPoints().map(lambda p as Point => getValue(p, g))
+<codeblock>variable n set to p.neighbouringPoints().map(lambda p => getValue(p, g))
 </codeblock>
 <hr>
 </div></div>
@@ -3252,7 +3252,7 @@ end function
  <td>
 <codeblock>main
   variable n set to [0.1, 2, 2.5, 0.3, 5.75, 0.29]
-  call print(n.reduce(0.0, lambda sum as Float, m as Float => (sum + m).round(2)))
+  call print(n.reduce(0.0, lambda sum, m => (sum + m).round(2)))
 end main
 </codeblock>
 </td>
@@ -3274,7 +3274,7 @@ end main
   variable n set to [2, 3, 5, 7, 11, 13]
   variable nR set to new List&lt;of Int&gt;()
   variable eL set to new List&lt;of Int&gt;()
-  call print(n.reduce(eL, lambda nR as List&lt;of Int&gt;, m as Int => nR.withPrepend(m)))
+  call print(n.reduce(eL, lambda nR, m => nR.withPrepend(m)))
 end main
 </codeblock>
 </td>
@@ -3291,7 +3291,7 @@ use <el-method>reduce</el-method> on a <code>List</code> of words (created by <e
   variable s set to "'Twas brillig and the slithy toves"
   variable sR set to ""
   variable eL set to new List&lt;of String&gt;()
-  assign sR to s.split(" ").reduce(eL, lambda sR as List&lt;of String&gt;, word as String => sR.withPrepend(word)).join(" ")
+  assign sR to s.split(" ").reduce(eL, lambda sR, word => sR.withPrepend(word)).join(" ")
   call print(sR)
 end main
 </codeblock>
@@ -3325,7 +3325,7 @@ They take a <b>function</b> as an argument, and return the <code>List</code> ite
  <td>
 <codeblock>main
   variable a set to [33, 4, 0, 92, 89, 55, 102]
-  call print(a.maxBy(lambda x as Int => x mod 10))
+  call print(a.maxBy(lambda x => x mod 10))
 end main
 </codeblock>
 </td>
@@ -3339,7 +3339,7 @@ end main
  <td>
 <codeblock>main
   variable fruit set to ["apple", "orange", "pear"]
-  call print(fruit.minBy(lambda x as String => x.length()))
+  call print(fruit.minBy(lambda x => x.length()))
 end main
 </codeblock>
 </td>
@@ -3363,10 +3363,10 @@ end main
 <p>This example is taken from the <b>Best Fit</b> demo (offered when the paradigm is set to <b>functional</b>)
 to calculate the various 'sigma' (sum of) terms needed to estimate the best fit line:</p>
 <codeblock>function bestFitLine(points as List&lt;of Point&gt;) returns (Float, Float)
-  variable sumX set to points.sumBy(lambda p as Point => p.x)
-  variable sumXsq set to points.sumBy(lambda p as Point => p.x*p.x)
-  variable sumY set to points.sumBy(lambda p as Point => p.y)
-  variable sumXY set to points.sumBy(lambda p as Point => p.x*p.y)
+  variable sumX set to points.sumBy(lambda p => p.x)
+  variable sumXsq set to points.sumBy(lambda p => p.x*p.x)
+  variable sumY set to points.sumBy(lambda p => p.y)
+  variable sumXY set to points.sumBy(lambda p => p.x*p.y)
   variable n set to points.length()
   variable a set to (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX)
   variable b set to (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX)
@@ -3389,7 +3389,7 @@ end function
  <td>
 <codeblock>main
   variable numbers set to [27, 2, 3, 5, 7, 31, 37, 11, 23, 13, 19, 23]
-  variable ordered set to numbers.orderBy(lambda x as Int, y as Int => x > y)
+  variable ordered set to numbers.orderBy(lambda x, y => x > y)
   call print(ordered)
 end main
 </codeblock>
