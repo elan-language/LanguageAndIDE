@@ -844,7 +844,12 @@ end function
 <div class="acc-body">
 <p>From the <b>Snake &ndash; procedural</b> demo, this <code>enum</code> is defined:</p>
 
-<codeblock>enum Direction up, down, left, right
+<codeblock>enum Direction 
+  up,
+  down,
+  left,
+  right
+end enum
 </codeblock>
 
 <p>It is used in several places in the code, for example:</p>
@@ -867,8 +872,19 @@ end function
 
 <p>From the <b>Blackjack</b> demo:</p>
 
-<codeblock>enum Suit spades, hearts, diamonds, clubs
-enum Outcome undecided, win, lose, draw, winDouble
+<codeblock>enum Suit 
+  spades,
+  hearts,
+  diamonds,
+  clubs
+end enum
+enum Outcome 
+  undecided,
+  win,
+  lose,
+  draw,
+  winDouble
+end enum
 </codeblock>
 </div></div>
 
@@ -1932,7 +1948,13 @@ are passed around in a running program:</p>
  <codeblock>variable x set to point.item_0</codeblock>
  </li>
  <li>To refer to a 'value' in an <b>enum</b>, e.g.to pick one of the identifiers in the <b>enum</b> <code>Suit</code>:<br>
- <codeblock>enum Suit spades, hearts, diamonds, clubs</codeblock>
+ <codeblock>enum Suit
+  spades,
+  hearts,
+  diamonds,
+  clubs
+end enum
+</codeblock>
  <codeblock>variable suit set to Suit.spades</codeblock>
  </li>
 </ul>
