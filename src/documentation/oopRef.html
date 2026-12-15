@@ -129,10 +129,10 @@ where the only thing you <i>must</i> provide is a unique name for the class, whi
 <p>An new object may be created and assigned to a variable definition, for example:</p>
 
 <codeblock>
-apple = Apple() # variable definition
+apple = Apple() # variable
 </codeblock>
 <codeblock>
-snake = Snake() # variable definition
+snake = Snake() # variable
 </codeblock>
 
 <p>Note that the type of each variable is determined by the class of the instance so that the <code>apple</code> variable
@@ -200,7 +200,7 @@ class Square :
   <li>If you don't you want every instance of a class to be initialised with the same value, the specific value for
     an instance is specified via parameters added into the constructor definition.</li>
   <li>When a new instance is created, arguments for each parameter must be specified (as they would be for a procedure or function),
-    so creating a new <code>Square</code> for example takes the form <code>tail = Square(20, 15) # variable definition</code></li>
+    so creating a new <code>Square</code> for example takes the form <code>tail = Square(20, 15) # variable</code></li>
   <li>A property is initialised within the construction using an <b>assignment</b> instruction - since a property may be thought of as
     a named variable that holds a value specific to each instance of the class.</li>
   <li>the name of the property being reassigned must be prefixed by
@@ -224,7 +224,7 @@ class Square :
 <codeblock>
 class Snake :
   def __init__(self: Snake) -> None:
-    tail = Square(20, 15) # variable definition
+    tail = Square(20, 15) # variable
     self.currentDir = Direction.right
     self.body = [tail]
     self.head = tail.getAdjacentSquare(self.currentDir)
@@ -282,8 +282,8 @@ class Snake :
 
 <codeblock>
 def getAdjacentSquare(d: Direction) -> Square: # function
-  newX = self.x # variable definition
-  newY = self.y # variable definition
+  newX = self.x # variable
+  newY = self.y # variable
   if d == Direction.left:
     newX = self.x - 1
   elif d == Direction.right:
@@ -327,7 +327,7 @@ def toString() -> str: # function
 def clockTick(key: str, apple: Apple) -> None: # procedure
   self.setDirection(key)
   self.priorTail = self.body[0]
-  body = self.body # variable definition
+  body = self.body # variable
   body.append(self.head)
   self.head = self.head.getAdjacentSquare(self.currentDir)
   if self.head.equals(apple.location):
@@ -484,10 +484,10 @@ class Apple :
   location: Square
 
   def newRandomPosition(self: Apple, snake: Snake) -> None:
-    changePosition = True # variable definition
+    changePosition = True # variable
     while changePosition:
-      ranX = randint(0, 39) # variable definition
-      ranY = randint(0, 29) # variable definition
+      ranX = randint(0, 39) # variable
+      ranY = randint(0, 29) # variable
       self.location = Square(ranX, ranY)
       if not snake.bodyCovers(self.location):
         changePosition = False
@@ -589,7 +589,7 @@ class Point :
     <li>All concrete classes must define a constructor, and a <el-method>toString</el-method> method, but the template for the class provides minimal
     valid implementations of these which you may expand or modify.</li>
     <li>You create an instance of the class using the class name and providing any require arguments (as specified by the class' constructor) for example:
-      <code>apple = Apple() # variable definition</code> or <code>start = Point(5, 5) # variable definition</code>.</li>
+      <code>apple = Apple() # variable</code> or <code>start = Point(5, 5) # variable</code>.</li>
     <li>All properties must be initialised within the constructor (except for numeric or Boolean properties which have the default value for their type until changed) </li>
     <li>Function methods provide information derived from the properties of the instance, and or from parameters provided to it.</li>
     <li><el-method>toString</el-method> is an ordinary function method but with a specific name; it is called if an instance of the class is printed,
@@ -639,7 +639,7 @@ class Player(ABC):
   # end procedure
 
   def determineOutcomeAndUpdatePoints(self: Player, dealer: Dealer) -> None:
-    playerOutcome = determinePlayerOutcome(dealer, self) # variable definition
+    playerOutcome = determinePlayerOutcome(dealer, self) # variable
     if playerOutcome == Outcome.winDouble:
       self.changePointsBy(2)
       dealer.changePointsBy(-2)
@@ -674,8 +674,8 @@ class Player(ABC):
   # end procedure
 
   def draw(self: Player) -> None:
-    newCard = dealCard(random()) # variable definition
-    cards = self.cards # variable definition
+    newCard = dealCard(random()) # variable
+    cards = self.cards # variable
     cards.append(newCard)
     if newCard.rank.equals("A"):
       self.addAce()
@@ -721,8 +721,8 @@ class Player(ABC):
     pass
 
   def getMessageHelper(self: Player) -> str:
-    msg = "" # variable definition
-    status = self.status # variable definition
+    msg = "" # variable
+    status = self.status # variable
     if self.hasTurn:
       msg = msg + " - PLAYING"
     elif status == Status.standing:
@@ -923,8 +923,8 @@ and using <el-method>getValue</el-method> will give a runtime error.</p>
 <p>Here a pupil (of class <el-type>Pupil</el-type>) that <i>optionally</i> has a tutor (of class <el-type>Teacher</el-type>):</p>
 <codeblock>
 def main() -> None:
-  tTom = Teacher() # variable definition
-  pPete = Pupil() # variable definition
+  tTom = Teacher() # variable
+  pPete = Pupil() # variable
   if pPete.tutor.hasValue():
     print(pPete.tutor)
   # end if
@@ -986,7 +986,7 @@ def isHalted() -> bool: # function
 # end function
 
 def findMatchingRule() -> Rule: # function
-  matches = self.rules.filter(lambda r : (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
+  matches = self.rules.filter(lambda r : (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable
   if matches.length() == 0:
     raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
   # end if
@@ -1041,7 +1041,7 @@ def setTape(tape: str) -> None: # procedure
 # end procedure
 
 def singleStep() -> None: # procedure
-  rule = self.findMatchingRule() # variable definition
+  rule = self.findMatchingRule() # variable
   self.execute(rule)
 # end procedure
 </codeblock>
@@ -1087,7 +1087,7 @@ which makes use of a method <el-method>getMessageHelper</el-method> that is defi
 
   <codeblock>
 def getMessage() -> str: # function
-  msg = "" # variable definition
+  msg = "" # variable
   if self.hasPlayed:
     msg = self.getMessageHelper() + f" - hand total: {self.handTotal}"
   # end if
@@ -1140,7 +1140,7 @@ def nextAction(faceCard: Card) -> None: # procedure
 
   <codeblock>
 def nextAction(dealerFaceCard: Card) -> None: # procedure
-  key = "" # variable definition
+  key = "" # variable
   clearKeyBuffer()
   while key.equals(""):
     key = waitForKey()
