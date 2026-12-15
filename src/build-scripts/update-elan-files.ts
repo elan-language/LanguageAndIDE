@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { StdLib } from "../compiler/standard-library/std-lib";
 import { elanVersion } from "../environment";
-import { transform } from "../ide/compile-api/ast-visitor";
+import { frameVisitorCompiler } from "../ide/compile-api/frame-visitor-compiler";
 import { Transforms } from "../ide/compile-api/transforms";
 import { CodeSourceFromString } from "../ide/frames/code-source-from-string";
 import { FileImpl } from "../ide/frames/file-impl";
@@ -14,7 +14,7 @@ const rootdir = `${__dirname}/../../..`;
 
 function transforms(): Transforms {
   return {
-    transform: transform,
+    frameVisitorCompiler: frameVisitorCompiler,
   };
 }
 

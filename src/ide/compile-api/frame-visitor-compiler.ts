@@ -77,11 +77,11 @@ import { VariableDefinition } from "../frames/statements/variable-definition";
 import { WhileLoop } from "../frames/statements/whileLoop";
 import { getVisitorCompilerByLanguage } from "./parser-helpers";
 
-export function transform(
+export function frameVisitorCompiler(
   node: FileImpl | Frame | Field | undefined,
   fieldId: string,
   scope: Scope,
-): AstNode | undefined {
+): AstNode {
   if (node instanceof AbstractFrame) {
     if (node.isGhostedOrWithinAGhostedFrame()) {
       return EmptyAsn.Instance;
@@ -94,7 +94,7 @@ export function transform(
     astRoot.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, "", astRoot)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, "", astRoot)) as AstNode[];
 
     return astRoot;
   }
@@ -108,7 +108,7 @@ export function transform(
     mainAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), mainAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), mainAsn)) as AstNode[];
 
     return mainAsn;
   }
@@ -117,23 +117,20 @@ export function transform(
     const functionAsn = new FunctionAsn(node.getHtmlId(), scope);
     functionAsn.breakpointStatus = node.breakpointStatus;
 
-    functionAsn.methodName =
-      transform(node.name, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
-    functionAsn.paramList =
-      transform(node.params, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
-    functionAsn.type =
-      transform(node.returnType, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
+    functionAsn.methodName = frameVisitorCompiler(node.name, node.getHtmlId(), functionAsn);
+    functionAsn.paramList = frameVisitorCompiler(node.params, node.getHtmlId(), functionAsn);
+    functionAsn.type = frameVisitorCompiler(node.returnType, node.getHtmlId(), functionAsn);
 
     functionAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), functionAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), functionAsn)) as AstNode[];
 
     return functionAsn;
   }
 
   if (node instanceof TestFrame) {
-    const testName = transform(node.testName, node.getHtmlId(), scope)!;
+    const testName = frameVisitorCompiler(node.testName, node.getHtmlId(), scope)!;
 
     const testAsn = new TestAsn(testName, node.getHtmlId(), scope);
     testAsn.breakpointStatus = node.breakpointStatus;
@@ -141,7 +138,7 @@ export function transform(
     testAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), testAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), testAsn)) as AstNode[];
 
     return testAsn;
   }
@@ -150,15 +147,13 @@ export function transform(
     const procedureAsn = new ProcedureAsn(node.getHtmlId(), scope);
     procedureAsn.breakpointStatus = node.breakpointStatus;
 
-    procedureAsn.methodName =
-      transform(node.name, node.getHtmlId(), procedureAsn) ?? EmptyAsn.Instance;
-    procedureAsn.paramList =
-      transform(node.params, node.getHtmlId(), procedureAsn) ?? EmptyAsn.Instance;
+    procedureAsn.methodName = frameVisitorCompiler(node.name, node.getHtmlId(), procedureAsn);
+    procedureAsn.paramList = frameVisitorCompiler(node.params, node.getHtmlId(), procedureAsn);
 
     procedureAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), procedureAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), procedureAsn)) as AstNode[];
 
     return procedureAsn;
   }
@@ -167,10 +162,8 @@ export function transform(
     const constantAsn = new ConstantAsn(node.getHtmlId(), scope);
     constantAsn.breakpointStatus = node.breakpointStatus;
 
-    constantAsn.identifierDef =
-      transform(node.name, node.getHtmlId(), constantAsn) ?? EmptyAsn.Instance;
-    constantAsn.constantValue =
-      transform(node.value, node.getHtmlId(), constantAsn) ?? EmptyAsn.Instance;
+    constantAsn.identifierDef = frameVisitorCompiler(node.name, node.getHtmlId(), constantAsn);
+    constantAsn.constantValue = frameVisitorCompiler(node.value, node.getHtmlId(), constantAsn);
 
     return constantAsn;
   }
@@ -179,12 +172,12 @@ export function transform(
     const enumAsn = new EnumAsn(node.getHtmlId(), scope);
     enumAsn.breakpointStatus = node.breakpointStatus;
 
-    enumAsn.typeName = transform(node.name, node.getHtmlId(), enumAsn) ?? EmptyAsn.Instance;
+    enumAsn.typeName = frameVisitorCompiler(node.name, node.getHtmlId(), enumAsn);
 
     const ids = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((mbr) => transform(mbr, mbr.getHtmlId(), enumAsn)!);
+      .map((mbr) => frameVisitorCompiler(mbr, mbr.getHtmlId(), enumAsn)!);
 
     enumAsn.identifierList = new IdentifierListAsn(ids, node.getHtmlId(), scope);
 
@@ -192,21 +185,20 @@ export function transform(
   }
 
   if (node instanceof EnumMemberDefinition) {
-    return transform(node.memberName, node.getHtmlId(), scope) ?? EmptyAsn.Instance;
+    return frameVisitorCompiler(node.memberName, node.getHtmlId(), scope);
   }
 
   if (node instanceof ConcreteClass) {
     const classAsn = new ConcreteClassAsn(node.getHtmlId(), scope);
     classAsn.breakpointStatus = node.breakpointStatus;
 
-    classAsn.classTypeName = transform(node.name, node.getHtmlId(), classAsn) ?? EmptyAsn.Instance;
-    classAsn.inheritsTypeName =
-      transform(node.inheritance, node.getHtmlId(), classAsn) ?? EmptyAsn.Instance;
+    classAsn.classTypeName = frameVisitorCompiler(node.name, node.getHtmlId(), classAsn);
+    classAsn.inheritsTypeName = frameVisitorCompiler(node.inheritance, node.getHtmlId(), classAsn);
 
     classAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), classAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), classAsn)) as AstNode[];
 
     return classAsn;
   }
@@ -215,14 +207,13 @@ export function transform(
     const classAsn = new AbstractClassAsn(node.getHtmlId(), scope);
     classAsn.breakpointStatus = node.breakpointStatus;
 
-    classAsn.classTypeName = transform(node.name, node.getHtmlId(), classAsn) ?? EmptyAsn.Instance;
-    classAsn.inheritsTypeName =
-      transform(node.inheritance, node.getHtmlId(), classAsn) ?? EmptyAsn.Instance;
+    classAsn.classTypeName = frameVisitorCompiler(node.name, node.getHtmlId(), classAsn);
+    classAsn.inheritsTypeName = frameVisitorCompiler(node.inheritance, node.getHtmlId(), classAsn);
 
     classAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), classAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), classAsn)) as AstNode[];
 
     return classAsn;
   }
@@ -233,10 +224,16 @@ export function transform(
     const variableDefinitionAsn = new VariableDefinitionAsn(node.getHtmlId(), scope);
     variableDefinitionAsn.breakpointStatus = node.breakpointStatus;
 
-    variableDefinitionAsn.identifierDef =
-      transform(node.name, node.getHtmlId(), variableDefinitionAsn) ?? EmptyAsn.Instance;
-    variableDefinitionAsn.expression =
-      transform(node.expr, node.getHtmlId(), variableDefinitionAsn) ?? EmptyAsn.Instance;
+    variableDefinitionAsn.identifierDef = frameVisitorCompiler(
+      node.name,
+      node.getHtmlId(),
+      variableDefinitionAsn,
+    );
+    variableDefinitionAsn.expression = frameVisitorCompiler(
+      node.expr,
+      node.getHtmlId(),
+      variableDefinitionAsn,
+    );
 
     return variableDefinitionAsn;
   }
@@ -245,10 +242,12 @@ export function transform(
     const assignmentAsn = new AssignmentAsn(node.getHtmlId(), scope);
     assignmentAsn.breakpointStatus = node.breakpointStatus;
 
-    assignmentAsn.assignable =
-      transform(node.assignable, node.getHtmlId(), assignmentAsn) ?? EmptyAsn.Instance;
-    assignmentAsn.expression =
-      transform(node.expr, node.getHtmlId(), assignmentAsn) ?? EmptyAsn.Instance;
+    assignmentAsn.assignable = frameVisitorCompiler(
+      node.assignable,
+      node.getHtmlId(),
+      assignmentAsn,
+    );
+    assignmentAsn.expression = frameVisitorCompiler(node.expr, node.getHtmlId(), assignmentAsn);
 
     return assignmentAsn;
   }
@@ -256,13 +255,16 @@ export function transform(
   if (node instanceof IfStatement) {
     const ifStatementAsn = new IfStatementAsn(node.getHtmlId(), scope);
     ifStatementAsn.breakpointStatus = node.breakpointStatus;
-    ifStatementAsn.condition =
-      transform(node.condition, node.getHtmlId(), ifStatementAsn) ?? EmptyAsn.Instance;
+    ifStatementAsn.condition = frameVisitorCompiler(
+      node.condition,
+      node.getHtmlId(),
+      ifStatementAsn,
+    );
 
     ifStatementAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), ifStatementAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), ifStatementAsn)) as AstNode[];
 
     return ifStatementAsn;
   }
@@ -270,13 +272,12 @@ export function transform(
   if (node instanceof WhileLoop) {
     const whileLoopAsn = new WhileLoopAsn(node.getHtmlId(), scope);
     whileLoopAsn.breakpointStatus = node.breakpointStatus;
-    whileLoopAsn.condition =
-      transform(node.condition, node.getHtmlId(), whileLoopAsn) ?? EmptyAsn.Instance;
+    whileLoopAsn.condition = frameVisitorCompiler(node.condition, node.getHtmlId(), whileLoopAsn);
 
     whileLoopAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), whileLoopAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), whileLoopAsn)) as AstNode[];
 
     return whileLoopAsn;
   }
@@ -284,14 +285,13 @@ export function transform(
   if (node instanceof ForLoop) {
     const forLoopAsn = new ForLoopAsn(node.getHtmlId(), scope);
     forLoopAsn.breakpointStatus = node.breakpointStatus;
-    forLoopAsn.identifierDef =
-      transform(node.variable, node.getHtmlId(), forLoopAsn) ?? EmptyAsn.Instance;
-    forLoopAsn.expression = transform(node.iter, node.getHtmlId(), forLoopAsn) ?? EmptyAsn.Instance;
+    forLoopAsn.identifierDef = frameVisitorCompiler(node.variable, node.getHtmlId(), forLoopAsn);
+    forLoopAsn.expression = frameVisitorCompiler(node.iter, node.getHtmlId(), forLoopAsn);
 
     forLoopAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), forLoopAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), forLoopAsn)) as AstNode[];
 
     return forLoopAsn;
   }
@@ -300,8 +300,7 @@ export function transform(
     const procedureCallAsn = new ProcedureCallAsn(node.getHtmlId(), scope);
     procedureCallAsn.breakpointStatus = node.breakpointStatus;
 
-    procedureCallAsn.term =
-      transform(node.procRef, node.getHtmlId(), procedureCallAsn) ?? EmptyAsn.Instance;
+    procedureCallAsn.term = frameVisitorCompiler(node.procRef, node.getHtmlId(), procedureCallAsn);
 
     return procedureCallAsn;
   }
@@ -313,14 +312,14 @@ export function transform(
     tryAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), tryAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), tryAsn)) as AstNode[];
 
     return tryAsn;
   }
 
   if (node instanceof ThrowStatement) {
     const typeName = node.type.text;
-    const errorMessage = transform(node.text, node.getHtmlId(), scope)!;
+    const errorMessage = frameVisitorCompiler(node.text, node.getHtmlId(), scope)!;
 
     const throwAsn = new ThrowStatementAsn(typeName, errorMessage, node.getHtmlId(), scope);
     throwAsn.breakpointStatus = node.breakpointStatus;
@@ -329,15 +328,15 @@ export function transform(
 
   if (node instanceof CommentFrame) {
     const commentAsn = new CommentAsn(node.getHtmlId(), scope);
-    commentAsn.text = transform(node.text, node.getHtmlId(), commentAsn) ?? EmptyAsn.Instance;
+    commentAsn.text = frameVisitorCompiler(node.text, node.getHtmlId(), commentAsn);
     return commentAsn;
   }
 
   if (node instanceof AssertStatement) {
     const assertAsn = new AssertStatementAsn(node.language(), node.getHtmlId(), scope);
     assertAsn.breakpointStatus = node.breakpointStatus;
-    assertAsn.expected = transform(node.expected, node.getHtmlId(), assertAsn) ?? EmptyAsn.Instance;
-    assertAsn.actual = transform(node.actual, node.getHtmlId(), assertAsn) ?? EmptyAsn.Instance;
+    assertAsn.expected = frameVisitorCompiler(node.expected, node.getHtmlId(), assertAsn);
+    assertAsn.actual = frameVisitorCompiler(node.actual, node.getHtmlId(), assertAsn);
 
     return assertAsn;
   }
@@ -345,8 +344,11 @@ export function transform(
   if (node instanceof ReturnStatement) {
     const returnStatementAsn = new ReturnStatementAsn(node.getHtmlId(), scope);
     returnStatementAsn.breakpointStatus = node.breakpointStatus;
-    returnStatementAsn.expression =
-      transform(node.expr, node.getHtmlId(), returnStatementAsn) ?? EmptyAsn.Instance;
+    returnStatementAsn.expression = frameVisitorCompiler(
+      node.expr,
+      node.getHtmlId(),
+      returnStatementAsn,
+    );
     return returnStatementAsn;
   }
 
@@ -356,13 +358,13 @@ export function transform(
     tryClauseAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), tryClauseAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), tryClauseAsn)) as AstNode[];
     return tryClauseAsn;
   }
 
   if (node instanceof CatchClause) {
-    const variable = transform(node.variable, fieldId, scope)!;
-    const typeName = transform(node.exceptionType, fieldId, scope)!;
+    const variable = frameVisitorCompiler(node.variable, fieldId, scope)!;
+    const typeName = frameVisitorCompiler(node.exceptionType, fieldId, scope)!;
 
     const catchClauseAsn = new CatchClauseAsn(variable, typeName, node.getHtmlId(), scope);
     catchClauseAsn.breakpointStatus = node.breakpointStatus;
@@ -370,7 +372,7 @@ export function transform(
     catchClauseAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), catchClauseAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), catchClauseAsn)) as AstNode[];
     return catchClauseAsn;
   }
 
@@ -380,18 +382,22 @@ export function transform(
     thenClauseAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), thenClauseAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), thenClauseAsn)) as AstNode[];
     return thenClauseAsn;
   }
 
   if (node instanceof ElseIfClause) {
     const elseIfClauseAsn = new ElseIfClauseAsn(node.getHtmlId(), scope);
     elseIfClauseAsn.breakpointStatus = node.breakpointStatus;
-    elseIfClauseAsn.condition = transform(node.condition, node.getHtmlId(), elseIfClauseAsn)!;
+    elseIfClauseAsn.condition = frameVisitorCompiler(
+      node.condition,
+      node.getHtmlId(),
+      elseIfClauseAsn,
+    )!;
     elseIfClauseAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), elseIfClauseAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), elseIfClauseAsn)) as AstNode[];
     return elseIfClauseAsn;
   }
 
@@ -401,7 +407,7 @@ export function transform(
     elseClauseAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), elseClauseAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), elseClauseAsn)) as AstNode[];
     return elseClauseAsn;
   }
 
@@ -409,13 +415,12 @@ export function transform(
     const constructorAsn = new ConstructorMemberAsn(node.getHtmlId(), scope);
     constructorAsn.breakpointStatus = node.breakpointStatus;
 
-    constructorAsn.paramList =
-      transform(node.params, node.getHtmlId(), constructorAsn) ?? EmptyAsn.Instance;
+    constructorAsn.paramList = frameVisitorCompiler(node.params, node.getHtmlId(), constructorAsn);
 
     constructorAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), constructorAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), constructorAsn)) as AstNode[];
 
     return constructorAsn;
   }
@@ -424,12 +429,14 @@ export function transform(
     const propertyAsn = new PropertyAsn(node.getHtmlId(), scope);
     propertyAsn.breakpointStatus = node.breakpointStatus;
 
-    propertyAsn.identifierDef =
-      transform(node.name, node.getHtmlId(), propertyAsn) ?? EmptyAsn.Instance;
-    propertyAsn.type = transform(node.type, node.getHtmlId(), propertyAsn) ?? EmptyAsn.Instance;
+    propertyAsn.identifierDef = frameVisitorCompiler(node.name, node.getHtmlId(), propertyAsn);
+    propertyAsn.type = frameVisitorCompiler(node.type, node.getHtmlId(), propertyAsn);
 
-    propertyAsn.constantValue =
-      transform(node.constantValue, node.getHtmlId(), propertyAsn) ?? EmptyAsn.Instance;
+    propertyAsn.constantValue = frameVisitorCompiler(
+      node.constantValue,
+      node.getHtmlId(),
+      propertyAsn,
+    );
     propertyAsn.private = node.isPrivate;
 
     return propertyAsn;
@@ -440,17 +447,14 @@ export function transform(
     functionAsn.breakpointStatus = node.breakpointStatus;
     functionAsn.private = node.isPrivate;
 
-    functionAsn.methodName =
-      transform(node.name, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
-    functionAsn.paramList =
-      transform(node.params, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
-    functionAsn.type =
-      transform(node.returnType, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
+    functionAsn.methodName = frameVisitorCompiler(node.name, node.getHtmlId(), functionAsn);
+    functionAsn.paramList = frameVisitorCompiler(node.params, node.getHtmlId(), functionAsn);
+    functionAsn.type = frameVisitorCompiler(node.returnType, node.getHtmlId(), functionAsn);
 
     functionAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), functionAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), functionAsn)) as AstNode[];
 
     return functionAsn;
   }
@@ -460,15 +464,13 @@ export function transform(
     procedureAsn.breakpointStatus = node.breakpointStatus;
     procedureAsn.private = node.isPrivate;
 
-    procedureAsn.methodName =
-      transform(node.name, node.getHtmlId(), procedureAsn) ?? EmptyAsn.Instance;
-    procedureAsn.paramList =
-      transform(node.params, node.getHtmlId(), procedureAsn) ?? EmptyAsn.Instance;
+    procedureAsn.methodName = frameVisitorCompiler(node.name, node.getHtmlId(), procedureAsn);
+    procedureAsn.paramList = frameVisitorCompiler(node.params, node.getHtmlId(), procedureAsn);
 
     procedureAsn.children = node
       .getChildren()
       .filter((f) => !isSelector(f))
-      .map((f) => transform(f, f.getHtmlId(), procedureAsn)) as AstNode[];
+      .map((f) => frameVisitorCompiler(f, f.getHtmlId(), procedureAsn)) as AstNode[];
 
     return procedureAsn;
   }
@@ -477,12 +479,9 @@ export function transform(
     const functionAsn = new AbstractMemberFunctionAsn(node.getHtmlId(), scope);
     functionAsn.breakpointStatus = node.breakpointStatus;
 
-    functionAsn.methodName =
-      transform(node.name, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
-    functionAsn.paramList =
-      transform(node.params, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
-    functionAsn.type =
-      transform(node.returnType, node.getHtmlId(), functionAsn) ?? EmptyAsn.Instance;
+    functionAsn.methodName = frameVisitorCompiler(node.name, node.getHtmlId(), functionAsn);
+    functionAsn.paramList = frameVisitorCompiler(node.params, node.getHtmlId(), functionAsn);
+    functionAsn.type = frameVisitorCompiler(node.returnType, node.getHtmlId(), functionAsn);
 
     return functionAsn;
   }
@@ -491,9 +490,8 @@ export function transform(
     const procedureAsn = new AbstractMemberProcedureAsn(node.getHtmlId(), scope);
     procedureAsn.breakpointStatus = node.breakpointStatus;
 
-    procedureAsn.name = transform(node.name, node.getHtmlId(), procedureAsn) ?? EmptyAsn.Instance;
-    procedureAsn.paramList =
-      transform(node.params, node.getHtmlId(), procedureAsn) ?? EmptyAsn.Instance;
+    procedureAsn.name = frameVisitorCompiler(node.name, node.getHtmlId(), procedureAsn);
+    procedureAsn.paramList = frameVisitorCompiler(node.params, node.getHtmlId(), procedureAsn);
 
     return procedureAsn;
   }

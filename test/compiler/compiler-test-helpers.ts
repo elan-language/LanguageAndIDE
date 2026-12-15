@@ -4,7 +4,7 @@ import { AssertOutcome } from "../../src/compiler/assert-outcome";
 import { Severity } from "../../src/compiler/compile-error";
 import { StdLib } from "../../src/compiler/standard-library/std-lib";
 import { elanVersion } from "../../src/environment";
-import { transform } from "../../src/ide/compile-api/ast-visitor";
+import { frameVisitorCompiler } from "../../src/ide/compile-api/frame-visitor-compiler";
 import { Transforms } from "../../src/ide/compile-api/transforms";
 import { FileImpl } from "../../src/ide/frames/file-impl";
 import { Field } from "../../src/ide/frames/frame-interfaces/field";
@@ -244,7 +244,7 @@ export function testHash(_s: string) {
 
 export function transforms() {
   return {
-    transform: transform,
+    frameVisitorCompiler: frameVisitorCompiler,
   } as Transforms;
 }
 
