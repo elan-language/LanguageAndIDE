@@ -3,12 +3,12 @@
 #  Tetris 2: Narrow the playing space with borders
 
 def main() -> None:
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   for row in range(0, 30):
     for col in range(0, 40):
-      colour = 0x4472c4 # variable definition
+      colour = 0x4472c4 # variable
       if col >= 10 and col <= 25:
-        colour = black # assignment
+        colour = black
       # end if
       bg.put(col, row, colour)
     # end for

@@ -1,4 +1,4 @@
-# 0f3c9203d025398f4c4938d6a986bf2702cd2d337763f6ea8cada2b9326f2199 Python with Elan 1.0.0-beta valid
+# 4b1fd45bb4b34d36539f6a59fcca519989c2d063ad0496ba6bd9deed0ba4727c Python with Elan 1.0.0-beta valid
 
 # gW, gH : grid width, height
 
@@ -36,35 +36,35 @@ vN = False
 
 def main() -> None:
   # colour grids: hodge for display, podge for working
-  podge = BlockGraphics() # variable definition
-  hodge = BlockGraphics() # variable definition
-  blank = BlockGraphics() # variable definition
+  podge = BlockGraphics() # variable
+  hodge = BlockGraphics() # variable
+  blank = BlockGraphics() # variable
   # initial colours of grid
   updateGrid(hodge, podge, True)
   while not uniform(hodge):
     # successive updates to grid in blank podge
-    podge = blank # assignment
+    podge = blank
     updateGrid(hodge, podge, False)
   # end while
 # end main
 
 def updateGrid(hodge: BlockGraphics, podge: BlockGraphics, initial: bool) -> None: # procedure
-  colours = getColours() # variable definition
+  colours = getColours() # variable
   for j in range(0, gH):
     for i in range(0, gW):
       if initial:
         podge.put(i, j, colours[randint(0, (colours.length()) - 1)])
-        # [ghosted] podge[1][1] = 0x1a001a # assignment
+        # [ghosted] podge[1][1] = 0x1a001a
       else:
         podge.put(i, j, newColour(getNeighbourColours(hodge, i, j), hodge.get(i, j)))
       # end if
     # end for
   # end for
-  a = 0 # variable definition
+  a = 0 # variable
   # copy podgeValues into hodge
   for j in range(0, gH):
     for i in range(0, gW):
-      podgeValue = podge.get(i, j) # variable definition
+      podgeValue = podge.get(i, j) # variable
       hodge.put(i, j, podgeValue)
     # end for
   # end for
@@ -73,12 +73,12 @@ def updateGrid(hodge: BlockGraphics, podge: BlockGraphics, initial: bool) -> Non
 # end procedure
 
 def uniform(grid: BlockGraphics) -> bool: # function
-  cell0 = grid.get(0, 0) # variable definition
-  isUniform = True # variable definition
+  cell0 = grid.get(0, 0) # variable
+  isUniform = True # variable
   for j in range(0, gH):
     for i in range(0, gW):
       if grid.get(i, j) == cell0:
-        isUniform = False # assignment
+        isUniform = False
       # end if
     # end for
   # end for
@@ -88,33 +88,33 @@ def uniform(grid: BlockGraphics) -> bool: # function
 def getNeighbourColours(grid: BlockGraphics, i: int, j: int) -> list[int]: # function
   # grid wraps around: all cells have the same number of neighbours
   # H and V neighbours(von Neumann)
-  sL = grid.get((i - 1 + gW) % gW, j) # variable definition
-  sR = grid.get((i + 1 + gW) % gW, j) # variable definition
-  sA = grid.get(i, (j - 1 + gH) % gH) # variable definition
-  sB = grid.get(i, (j + 1 + gH) % gH) # variable definition
-  neighbourColours = [sL, sR, sA, sB] # variable definition
+  sL = grid.get((i - 1 + gW) % gW, j) # variable
+  sR = grid.get((i + 1 + gW) % gW, j) # variable
+  sA = grid.get(i, (j - 1 + gH) % gH) # variable
+  sB = grid.get(i, (j + 1 + gH) % gH) # variable
+  neighbourColours = [sL, sR, sA, sB] # variable
   if vN == False:
     # add diagonal neighbours (Moore)
-    sLA = grid.get((i - 1 + gW) % gW, (j - 1 + gH) % gH) # variable definition
-    sRA = grid.get((i + 1 + gW) % gW, (j - 1 + gH) % gH) # variable definition
-    sLB = grid.get((i - 1 + gW) % gW, (j + 1 + gH) % gH) # variable definition
-    sRB = grid.get((i + 1 + gW) % gW, (j + 1 + gH) % gH) # variable definition
-    neighbourColours = [sL, sR, sA, sB, sLA, sRA, sLB, sRB] # assignment
+    sLA = grid.get((i - 1 + gW) % gW, (j - 1 + gH) % gH) # variable
+    sRA = grid.get((i + 1 + gW) % gW, (j - 1 + gH) % gH) # variable
+    sLB = grid.get((i - 1 + gW) % gW, (j + 1 + gH) % gH) # variable
+    sRB = grid.get((i + 1 + gW) % gW, (j + 1 + gH) % gH) # variable
+    neighbourColours = [sL, sR, sA, sB, sLA, sRA, sLB, sRB]
   # end if
   return neighbourColours
 # end function
 
 def newColour(neighbourColours: list[int], nowColour: int) -> int: # function
-  colours = getColours() # variable definition
-  nInfected = 0 # variable definition
-  nIll = 0 # variable definition
-  sumStates = colours.indexOf(nowColour) # variable definition
+  colours = getColours() # variable
+  nInfected = 0 # variable
+  nIll = 0 # variable
+  sumStates = colours.indexOf(nowColour) # variable
   for colour in neighbourColours:
-    sumStates = sumStates + colours.indexOf(colour) # assignment
+    sumStates = sumStates + colours.indexOf(colour)
     if colour < healthy:
-      nInfected = nInfected + 1 # assignment
+      nInfected = nInfected + 1
       if colour == ill:
-        nIll = nIll + 1 # assignment
+        nIll = nIll + 1
       # end if
     # end if
   # end for
@@ -122,12 +122,12 @@ def newColour(neighbourColours: list[int], nowColour: int) -> int: # function
 # end function
 
 def updateColour(nowColour: int, sumStates: int, nInfected: int, nIll: int) -> int: # function
-  colours = getColours() # variable definition
-  state = 0 # variable definition
+  colours = getColours() # variable
+  state = 0 # variable
   if nowColour == healthy:
-    state = divAsInt(nInfected, w1) + divAsInt(nIll, w2) # assignment
+    state = divAsInt(nInfected, w1) + divAsInt(nIll, w2)
   elif nowColour != ill:
-    state = divAsInt(sumStates, (nInfected + 1)) + iR # assignment
+    state = divAsInt(sumStates, (nInfected + 1)) + iR
   # end if
   return ill if state > (colours.length() - 1) else colours[state]
 # end function

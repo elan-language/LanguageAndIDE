@@ -18,7 +18,7 @@ suite("Python Maybe", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Maybe[Foo]() # variable definition
+  foo = Maybe[Foo]() # variable
 # end main
 
 class Foo: # concrete class
@@ -77,7 +77,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Maybe[list[int]]() # variable definition
+  foo = Maybe[list[int]]() # variable
 # end main
 
 main()
@@ -111,7 +111,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Maybe[str]() # variable definition
+  foo = Maybe[str]() # variable
 # end main
 
 main()

@@ -43,12 +43,12 @@ suite("process code", () => {
 
   test("process file", async () => {
     const code = `def main() -> None:
-  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable
   print(di["beta"])
 # end main
 
 def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
-  d = dict[str, int]() # variable definition
+  d = dict[str, int]() # variable
   return kvps.reduce(d, lambda d, kvp : d.withPut(kvp.item_0, kvp.item_1))
 # end function`;
 
@@ -60,8 +60,8 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
   test("process statement", async () => {
     const code = `for col in range(0, 40):
   for row in range(0, 30):
-    cell = black if random() > 0.5 else white # variable definition
-    grid[col][row] = cell # assignment
+    cell = black if random() > 0.5 else white # variable
+    grid[col][row] = cell
   # end for
 # end for`;
 
@@ -72,7 +72,7 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
 
   test("process constructor", async () => {
     const code = `def __init__(self: Name) -> None:
-  self.p1 = 1 # assignment
+  self.p1 = 1
 # end constructor`;
 
     const actual = await processInnerCode(code);
@@ -90,7 +90,7 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
 
   test("process main", async () => {
     const code = `def main() -> None:
-  r = 2.0 # variable definition
+  r = 2.0 # variable
   print(f"area = {(pi*r*r).round(2)}")
 # end main`;
 
@@ -102,7 +102,7 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
   test("process main1", async () => {
     const code = `def main() -> None:
   for n in range(50, 73):
-    np = pow(2, n).floor() # variable definition
+    np = pow(2, n).floor() # variable
     printTab(n.toString().length(), $"{n}")
     printTab(30 - np.toString().length(), f"{np}\n")
   # end for
@@ -173,11 +173,11 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
 
   test("process function", async () => {
     const code = `def hex(n : int) -> str:
-  h = "" # variable definition
+  h = "" # variable
   if n &lt; 1:
-    h = "0" # assignment
+    h = "0"
   else:
-    m = n # variable definition
+    m = n # variable
   # end if
   return h
 # end function
@@ -271,10 +271,10 @@ def hex(self : Foo, n : int) -> str:
 
   test("process procedure", async () => {
     const code = `def updateSnake(currentDirRef : AsRef[Direction], tailRef : AsRef[list[int]], headRef : AsRef[list[int]], body : list[list[int]]) -> None:
-  head = headRef.value() # variable definition
-  tail = tailRef.value() # variable definition
-  currentDir = currentDirRef.value() # variable definition
-  currentDir = directionByKey(currentDir, getKey()) # assignment
+  head = headRef.value() # variable
+  tail = tailRef.value() # variable
+  currentDir = currentDirRef.value() # variable
+  currentDir = directionByKey(currentDir, getKey())
   tailRef.put(body[0])
   body.append(head)
   headRef.put(getAdjacentSquare(head, currentDir))

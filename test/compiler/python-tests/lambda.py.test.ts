@@ -63,7 +63,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   printModified(4, lambda x: x * a)
 # end main
 
@@ -105,7 +105,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   foo(a)
 # end main
 
@@ -156,12 +156,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = BlockGraphics() # variable definition
-  b = liveNeighbours(a, 1) # variable definition
+  a = BlockGraphics() # variable
+  b = liveNeighbours(a, 1) # variable
 # end main
 
 def liveNeighbours(grid: BlockGraphics, cell: int) -> int: # function
-  neighbours = [1, 2] # variable definition
+  neighbours = [1, 2] # variable
   return neighbours.filter(lambda c: grid.getBlockNo(c) == black).length()
 # end function`;
 
@@ -204,7 +204,7 @@ def main() -> None:
 # end main
 
 def first(t: tuple[int, int]) -> int: # function
-  a = t.item_0 # variable definition
+  a = t.item_0 # variable
   return a
 # end function
 
@@ -297,7 +297,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x => x * 5 # variable definition
+  l = lambda x => x * 5 # variable
 # end main
 
 main()
@@ -321,7 +321,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
+  foo = Foo() # variable
   foo.setP1(lambda x => x) 
 # end main
 
@@ -346,7 +346,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x => x * 5 # variable definition
+  l = lambda x => x * 5 # variable
 # end main
 
 main()
@@ -370,7 +370,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc() # variable definition
+  l = getFunc() # variable
   printNoLine(l(5)) 
 # end main
 
@@ -399,8 +399,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 3 # variable definition
-  l = lambda => x * 5 # variable definition
+  x = 3 # variable
+  l = lambda => x * 5 # variable
 # end main
 
 main()
@@ -424,7 +424,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc(5) # variable definition
+  l = getFunc(5) # variable
   printNoLine(l()) 
 # end main
 
@@ -453,7 +453,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc(5) # variable definition
+  l = getFunc(5) # variable
   printNoLine(l([5])) 
 # end main
 
@@ -482,7 +482,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x<of int => int> => x(2) # variable definition
+  l = lambda x<of int => int> => x(2) # variable
 # end main
 
 main()
@@ -506,7 +506,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc()(5) # variable definition
+  l = getFunc()(5) # variable
 # end main
 
 main()
@@ -695,7 +695,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  aa = lambda x => aa # variable definition
+  aa = lambda x => aa # variable
 # end main
 
 main()
@@ -719,7 +719,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x => if_(x is 1, x, l(x-1)) # variable definition
+  l = lambda x => if_(x is 1, x, l(x-1)) # variable
 # end main
 
 main()

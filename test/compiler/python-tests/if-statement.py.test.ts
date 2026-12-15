@@ -20,7 +20,7 @@ suite("Python If Statement", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = True # variable definition
+  a = True # variable
   if a:
     printNoLine("yes") 
   else:
@@ -64,7 +64,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = False # variable definition
+  a = False # variable
   if a:
     printNoLine("yes") 
   else:
@@ -108,7 +108,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
     printNoLine("one") 
   elif a == 2: # else if
@@ -156,7 +156,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("one") 
   elif a == 2: # else if
@@ -204,7 +204,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = True # variable definition
+  a = True # variable
   if a:
     printNoLine("yes") 
   # end if
@@ -244,7 +244,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("one") 
   elif a == 2: # else if
@@ -296,7 +296,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("one") 
   elif a == 2: # else if
@@ -344,9 +344,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
-    a = 2 # assignment
+    a = 2
   # end if
 # end main
 
@@ -384,10 +384,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
-    b = a # variable definition
-    b = 2 # assignment
+    b = a # variable
+    b = 2
     printNoLine(b) 
   # end if
 # end main
@@ -428,11 +428,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("") 
   else:
-    a = 3 # assignment
+    a = 3
   # end if
 # end main
 
@@ -472,12 +472,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("") 
   else:
-    b = a # variable definition
-    b = 2 # assignment
+    b = a # variable
+    b = 2
     printNoLine(b) 
   # end if
 # end main
@@ -520,12 +520,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
-    b = 1 # variable definition
+    b = 1 # variable
     printNoLine(b) 
   else:
-    b = a # variable definition
+    b = a # variable
     printNoLine(b) 
   # end if
 # end main
@@ -568,11 +568,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("") 
   elif a == 2: # else if
-    a = 3 # assignment
+    a = 3
   # end if
 # end main
 
@@ -612,12 +612,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
     printNoLine("") 
   elif a == 2: # else if
-    b = a # variable definition
-    b = 2 # assignment
+    b = a # variable
+    b = 2
     printNoLine(b) 
   # end if
 # end main
@@ -661,11 +661,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
     printNoLine("") 
   else:
-    [ghosted] b = 2 # variable definition
+    [ghosted] b = 2 # variable
   # end if
 # end main
 
@@ -705,13 +705,13 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
     printNoLine("") 
   elif a == 2: # else if
-    b = a # variable definition
+    b = a # variable
     for i in range(0, 6):
-      b = b + i # assignment
+      b = b + i
     # end for
     printNoLine(b) 
   # end if
@@ -758,7 +758,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = True # variable definition
+  a = True # variable
   if a:
     printNoLine(a)
 # end main
@@ -784,7 +784,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("one") 
   else:
@@ -815,7 +815,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a == 1:
     printNoLine("one") 
   else:
@@ -846,7 +846,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   if a:
     printNoLine("yes") 
   else:
@@ -876,7 +876,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
     printNoLine("one") 
   elif a: # else if
@@ -908,9 +908,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
-    a = 3 # variable definition
+    a = 3 # variable
   elif a == 2: # else if
     printNoLine("two") 
   else:
@@ -942,11 +942,11 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
     printNoLine("one") 
   elif a == 2: # else if
-    a = 3 # variable definition
+    a = 3 # variable
   else:
     printNoLine("neither") 
   # end if
@@ -976,13 +976,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
     printNoLine("one") 
   elif a == 2: # else if
     printNoLine("two") 
   else:
-    a = 3 # variable definition
+    a = 3 # variable
   # end if
 # end main
 
@@ -1010,13 +1010,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
+  a = 2 # variable
   if a == 1:
-    b = 2 # variable definition
+    b = 2 # variable
   elif a == 2: # else if
     printNoLine(b) 
   else:
-    c = 2 # variable definition
+    c = 2 # variable
   # end if
 # end main
 

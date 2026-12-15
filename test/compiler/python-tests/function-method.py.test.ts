@@ -19,14 +19,14 @@ suite("Python Function Method", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.times(2)) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -92,16 +92,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  x = 1.1 # variable definition
-  x = f.times(x) # assignment
+  f = Foo() # variable
+  x = 1.1 # variable
+  x = f.times(x)
   printNoLine(x) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -169,16 +169,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  x = list[float]() # variable definition
-  x = f.times(2) # assignment
+  f = Foo() # variable
+  x = list[float]() # variable
+  x = f.times(2)
   printNoLine(x) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -246,15 +246,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = Bar() # variable definition
-  x = b.getTimes() # variable definition
+  b = Bar() # variable
+  x = b.getTimes() # variable
   printNoLine(x) 
 # end main
 
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = Foo() # assignment
+    self.p1 = Foo()
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -264,8 +264,8 @@ class Bar: # concrete class
   p1: Foo
 
   def getTimes(self: Bar) -> list[float]:
-    x = list[float]() # variable definition
-    x = self.p1.times(2) # assignment
+    x = list[float]() # variable
+    x = self.p1.times(2)
     return x
   # end function
 
@@ -274,7 +274,7 @@ class Bar: # concrete class
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -362,15 +362,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = Bar() # variable definition
-  x = b.getTimes() # variable definition
+  b = Bar() # variable
+  x = b.getTimes() # variable
   printNoLine(x) 
 # end main
 
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = Foo() # assignment
+    self.p1 = Foo()
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -380,8 +380,8 @@ class Bar: # concrete class
   p1: Foo
 
   def getTimes(self: Bar) -> list[Qux]:
-    x = list[Qux]() # variable definition
-    x = self.p1.times(2) # assignment
+    x = list[Qux]() # variable
+    x = self.p1.times(2)
     return x
   # end function
 
@@ -390,7 +390,7 @@ class Bar: # concrete class
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -503,14 +503,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.length()) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = Bar() # assignment
+    self.p1 = Bar()
   # end constructor
 
   p1: Bar
@@ -528,7 +528,7 @@ class Foo: # concrete class
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -613,15 +613,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  b = Bar() # variable definition
+  f = Foo() # variable
+  b = Bar() # variable
   printNoLine(f.times(b)) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -643,7 +643,7 @@ class Foo: # concrete class
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 1 # assignment
+    self.p1 = 1
   # end constructor
 
   p1: float = 0
@@ -733,14 +733,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.prt() 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -806,7 +806,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.yon()) 
 # end main
 
@@ -891,14 +891,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(times(f, 2)) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -935,9 +935,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  v = 0 # variable definition
-  v = f.noSuch() # assignment
+  f = Foo() # variable
+  v = 0 # variable
+  v = f.noSuch()
 # end main
 
 class Foo: # concrete class
@@ -982,7 +982,7 @@ main()
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -992,7 +992,7 @@ class Foo: # concrete class
   p1: float = 0
 
   def times(self: Foo, value: float) -> float:
-    self.p1 = self.p1*value # assignment
+    self.p1 = self.p1*value
     return self.p1
   # end function
 
@@ -1022,7 +1022,7 @@ class Foo: # concrete class
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -1301,7 +1301,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.foo()) 
 # end main
 
@@ -1317,7 +1317,7 @@ class Foo: # concrete class
 
   def foo(self: Foo) -> int:
     if self.p2:
-      self.p1 = 1 # assignment
+      self.p1 = 1
     # end if
     return self.p1
   # end function
@@ -1353,7 +1353,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.foo()) 
 # end main
 
@@ -1371,7 +1371,7 @@ class Foo: # concrete class
     if self.p2:
       if self.p2:
         if self.p2:
-          self.p1 = 1 # assignment
+          self.p1 = 1
         # end if
       # end if
     # end if
@@ -1409,7 +1409,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.bar()) 
 # end main
 
@@ -1453,7 +1453,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.foo(0)) 
 # end main
 

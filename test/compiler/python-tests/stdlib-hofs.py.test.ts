@@ -19,7 +19,7 @@ suite("Python StdLib HOFs", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(source.filter(lambda x: x > 20)) 
   printNoLine(source.filter(lambda x: x > 20)) 
   printNoLine(source.filter(lambda x: (x < 3) or (x > 35))) 
@@ -61,7 +61,7 @@ return [main, _tests];}`;
 source = "onetwo" # constant
 
 def main() -> None:
-  li = source.split("") # variable definition
+  li = source.split("") # variable
   printNoLine(li.filter(lambda x: x == "o")) 
 # end main
 
@@ -152,7 +152,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(source.map(lambda x: x + 1)) 
   printNoLine(source.map(lambda x: x.toString() + "*")) 
 # end main
@@ -195,7 +195,7 @@ return [main, _tests];}`;
 source = "onetwo" # constant
 
 def main() -> None:
-  li = source.split("") # variable definition
+  li = source.split("") # variable
   printNoLine(li.map(lambda x: x + "*")) 
 # end main
 
@@ -234,8 +234,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
-  source = source.map(lambda x: x + 1) # assignment
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
+  source = source.map(lambda x: x + 1)
   printNoLine(source) 
 # end main
 
@@ -272,7 +272,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(source.reduce(0, lambda s, x: s + x)) 
   printNoLine(source.reduce(100, lambda s, x: s + x)) 
   printNoLine(source.reduce("Concat:", lambda s, x: s + x.toString())) 
@@ -314,7 +314,7 @@ return [main, _tests];}`;
 source = "onetwo" # constant
 
 def main() -> None:
-  li = source.split("") # variable definition
+  li = source.split("") # variable
   printNoLine(li.reduce("Concat:", lambda s, x: s + "*" + x)) 
 # end main
 
@@ -353,7 +353,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(source.maxBy(lambda x: x % 5)) 
 # end main
 
@@ -389,7 +389,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [[1], [2, 2]] # variable definition
+  source = [[1], [2, 2]] # variable
   printNoLine(source.maxBy(lambda x: x.length())) 
 # end main
 
@@ -467,7 +467,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(source.length()) 
 # end main
 
@@ -503,7 +503,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(min(source)) 
 # end main
 
@@ -539,7 +539,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2.0, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2.0, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(min(source)) 
 # end main
 
@@ -575,7 +575,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(max(source)) 
 # end main
 
@@ -611,7 +611,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2.0, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2.0, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(max(source)) 
 # end main
 
@@ -647,7 +647,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(source.minBy(lambda x: x % 5)) 
 # end main
 
@@ -682,7 +682,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable definition
+  source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
   printNoLine(source.orderBy(lambda x, y: x < y)) 
   printNoLine(source) 
 # end main
@@ -723,7 +723,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = ["apple", "orange", "pair", "apple"] # variable definition
+  source = ["apple", "orange", "pair", "apple"] # variable
   printNoLine(source.asHashSet()) 
 # end main
 
@@ -818,7 +818,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = ["apple", "orange", "pair"] # variable definition
+  source = ["apple", "orange", "pair"] # variable
   printNoLine(max(source)) 
 # end main
 
@@ -886,7 +886,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = [2.3, 3.4, 5.6, 7.8] # variable definition
+  source = [2.3, 3.4, 5.6, 7.8] # variable
   printNoLine(source.sumBy(lambda x: x).round(2)) 
   printNoLine(source.sumBy(lambda x: x*x).round(2)) 
 # end main
@@ -924,7 +924,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  source = ["a", "bb", "ccc"] # variable definition
+  source = ["a", "bb", "ccc"] # variable
   printNoLine(source.sumBy(lambda x: x.length())) 
 # end main
 

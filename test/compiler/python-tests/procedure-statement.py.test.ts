@@ -68,8 +68,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2] # variable definition
-  b = [3, 4] # variable definition
+  a = [1, 2] # variable
+  b = [3, 4] # variable
   foo(a, b) 
 # end main
 
@@ -153,8 +153,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 # variable definition
-  b = "hello" # variable definition
+  a = 2 # variable
+  b = "hello" # variable
   foo(a, b) 
 # end main
 
@@ -202,13 +202,13 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [2, 3] # variable definition
+  a = [2, 3] # variable
   changeFirst(a) 
   printNoLine(a) 
 # end main
 
 def changeFirst(a: list[int]) -> None: # procedure
-  a[0] = 5 # assignment
+  a[0] = 5
 # end procedure
 
 main()
@@ -249,7 +249,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
+  a = 1 # variable
   foo(a + 1, "hello") 
 # end main
 
@@ -403,7 +403,7 @@ def main() -> None:
 def foo(a: int) -> None: # procedure
   if a > 0:
     printNoLine(a) 
-    b = a - 1 # variable definition
+    b = a - 1 # variable
     foo(b) 
   # end if
 # end procedure
@@ -448,20 +448,20 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.length() 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = Bar() # assignment
+    self.p1 = Bar()
   # end constructor
 
   p1: Bar
 
   def length(self: Foo) -> None:
-    p1 = self.p1 # variable definition
+    p1 = self.p1 # variable
     p1.length(2) 
   # end procedure
 
@@ -474,7 +474,7 @@ class Foo: # concrete class
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -560,8 +560,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = AsRef[int](2) # variable definition
-  b = AsRef[str]("hello") # variable definition
+  a = AsRef[int](2) # variable
+  b = AsRef[str]("hello") # variable
   foo(a, b) 
   printNoLine(a.value()) 
   printNoLine(b.value()) 
@@ -613,15 +613,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = AsRef[float](2) # variable definition
-  b = AsRef[float](3) # variable definition
+  a = AsRef[float](2) # variable
+  b = AsRef[float](3) # variable
   foo(a, b) 
   printNoLine(a.value()) 
   printNoLine(b.value()) 
 # end main
 
 def foo(x: AsRef[float], y: AsRef[float]) -> None: # procedure
-  c = x.value() # variable definition
+  c = x.value() # variable
   x.put(y.value()) 
   y.put(c) 
 # end procedure
@@ -668,8 +668,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = AsRef[float](2) # variable definition
-  b = AsRef[float](3) # variable definition
+  a = AsRef[float](2) # variable
+  b = AsRef[float](3) # variable
   foo(a, b) 
   printNoLine(a.value()) 
   printNoLine(b.value()) 
@@ -680,7 +680,7 @@ def foo(a: AsRef[float], b: AsRef[float]) -> None: # procedure
 # end procedure
 
 def bar(a: AsRef[float], b: AsRef[float]) -> None: # procedure
-  c = a.value() # variable definition
+  c = a.value() # variable
   a.put(b.value()) 
   b.put(c) 
 # end procedure
@@ -732,14 +732,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = AsRef[Foo](Foo()) # variable definition
-  b = AsRef[int](0) # variable definition
+  a = AsRef[Foo](Foo()) # variable
+  b = AsRef[int](0) # variable
   foo(a, b) 
   printNoLine(b.value()) 
 # end main
 
 def foo(f: AsRef[Foo], y: AsRef[int]) -> None: # procedure
-  ff = f.value() # variable definition
+  ff = f.value() # variable
   ff.bar(y) 
 # end procedure
 
@@ -816,8 +816,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = AsRef[Foo](Foo()) # variable definition
-  b = AsRef[int](100) # variable definition
+  a = AsRef[Foo](Foo()) # variable
+  b = AsRef[int](100) # variable
   foo(a, b) 
   printNoLine(b.value()) 
 # end main
@@ -829,7 +829,7 @@ def foo(f: AsRef[Foo], y: AsRef[int]) -> None: # procedure
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.ff = 1 # assignment
+    self.ff = 1
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -894,7 +894,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = AsRef[int](1) # variable definition
+  x = AsRef[int](1) # variable
   addOne(x) 
   printNoLine(x.value()) 
   addOne(x) 
@@ -945,7 +945,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = AsRef[int](1) # variable definition
+  x = AsRef[int](1) # variable
   printParameter(x) 
 # end main
 
@@ -1101,7 +1101,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
+  a = 1 # variable
   foo(a + 1) 
 # end main
 
@@ -1134,7 +1134,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1] # variable definition
+  a = [1] # variable
   a.append() 
   a.append(1, 2) 
 # end main
@@ -1316,13 +1316,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [2, 3] # variable definition
+  a = [2, 3] # variable
   changeAll(a) 
   printNoLine(a) 
 # end main
 
 def changeAll(a: list[int]) -> None: # procedure
-  a = [1, 2, 3] # assignment
+  a = [1, 2, 3]
 # end procedure
 
 main()
@@ -1350,13 +1350,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [2, 3] # variable definition
+  a = [2, 3] # variable
   changeAll(a) 
   printNoLine(a) 
 # end main
 
 def changeAll(a: list[int]) -> None: # procedure
-  a = [1, 2, 3] # assignment
+  a = [1, 2, 3]
 # end procedure
 
 main()
@@ -1384,13 +1384,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 4 # variable definition
+  a = 4 # variable
   changeValue(a) 
   printNoLine(a) 
 # end main
 
 def changeValue(a: int) -> None: # procedure
-  a = 3 # assignment
+  a = 3
 # end procedure
 
 main()
@@ -1643,9 +1643,9 @@ def foo(a: int, b: str, a: int) -> None: # procedure
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = p2.equals(p2) # variable definition
-  b = p1 + p2 # variable definition
-  c = -p1 # variable definition
+  a = p2.equals(p2) # variable
+  b = p1 + p2 # variable
+  c = -p1 # variable
 # end main
 
 def p1() -> None: # procedure
@@ -1682,8 +1682,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2] # variable definition
-  a = a.append(3) # assignment
+  a = [1, 2] # variable
+  a = a.append(3)
 # end main
 
 main()
@@ -1711,7 +1711,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.bar() 
 # end main
 
@@ -1755,7 +1755,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s = "hello" # variable definition
+  s = "hello" # variable
   s.reverse() 
 # end main
 

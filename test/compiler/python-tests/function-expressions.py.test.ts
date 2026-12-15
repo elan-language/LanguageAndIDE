@@ -52,7 +52,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = sin(pi/180*30) # variable definition
+  x = sin(pi/180*30) # variable
   printNoLine(x) 
 # end main
 
@@ -88,8 +88,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = pi/180*30 # variable definition
-  y = sin(x) # variable definition
+  x = pi/180*30 # variable
+  y = sin(x) # variable
   printNoLine(y) 
 # end main
 
@@ -126,8 +126,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = pi/180*30 # variable definition
-  y = sin(x) + cos(x) # variable definition
+  x = pi/180*30 # variable
+  y = sin(x) + cos(x) # variable
   printNoLine(y) 
 # end main
 
@@ -164,8 +164,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 0.7 # variable definition
-  y = pow(sin(x), 2) + pow(cos(x), 2) # variable definition
+  x = 0.7 # variable
+  y = pow(sin(x), 2) + pow(cos(x), 2) # variable
   printNoLine(y) 
 # end main
 
@@ -202,7 +202,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = min([3.1, 3]) # variable definition
+  x = min([3.1, 3]) # variable
   printNoLine(x) 
 # end main
 
@@ -238,8 +238,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  i = ["a", "b"] # variable definition
-  x = i.contains("b") # variable definition
+  i = ["a", "b"] # variable
+  x = i.contains("b") # variable
   printNoLine(x) 
 # end main
 
@@ -276,7 +276,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = "hello".max() # variable definition
+  x = "hello".max() # variable
 # end main
 
 main()
@@ -357,7 +357,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2] # variable definition
+  a = [1, 2] # variable
   max(a) 
 # end main
 

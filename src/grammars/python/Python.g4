@@ -122,10 +122,10 @@ ordinaryStatement:
     | comment
 ;
 variableDefinition:
-    GHOSTED_LINE? identifierDef SINGLE_EQUALS expression VARIABLE_DEFINITION_ANNOTATION NL
+    GHOSTED_LINE? identifierDef SINGLE_EQUALS expression VARIABLE_ANNOTATION NL
 ; // annotation eventually to be replaced by commentText? like other statements
 assignment:
-    GHOSTED_LINE? assignable SINGLE_EQUALS expression ASSIGNMENT_ANNOTATION NL
+    GHOSTED_LINE? assignable SINGLE_EQUALS expression NL
 ; // annotation eventually to be replaced by commentText? like other statements
 
 ifStatement:

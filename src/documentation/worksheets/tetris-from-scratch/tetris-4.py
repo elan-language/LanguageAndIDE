@@ -3,9 +3,9 @@
 #  Tetris 4: Define a shape as a list of blockNumbers and draw it  main
 
 def main() -> None:
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   drawBackground(bg)
-  shape = [620, 621, 659, 660] # variable definition
+  shape = [620, 621, 659, 660] # variable
   for blockNo in shape:
     bg.putBlockNo(blockNo, green)
   # end for
@@ -15,9 +15,9 @@ def main() -> None:
 def drawBackground(bg: BlockGraphics) -> None: # procedure
   for row in range(0, 30):
     for col in range(0, 40):
-      colour = 0x4472c4 # variable definition
+      colour = 0x4472c4 # variable
       if col >= 10 and col <= 25:
-        colour = black # assignment
+        colour = black
       # end if
       bg.put(col, row, colour)
     # end for

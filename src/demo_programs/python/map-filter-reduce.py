@@ -1,8 +1,8 @@
-# 315f0e052c50880e5a5f3332a033b7a3cdf22a9ea0ac33d0bab3b5f968f118c1 Python with Elan 1.0.0-beta valid
+# b10865f31475142b86e67d4ce15d6a6696088d7be384f6a18a3be81dcf7af627 Python with Elan 1.0.0-beta valid
 
 class Test_Map_Filter_Reduce(unittest.TestCase):
  def test_Map_Filter_Reduce(self: Test_Map_Filter_Reduce) -> None:
-  nums = [2.22, 5.37, 8.97, 7.53, 8.2, 9.43, 7.74, 7.03, 9.62, 2.5] # variable definition
+  nums = [2.22, 5.37, 8.97, 7.53, 8.2, 9.43, 7.74, 7.03, 9.62, 2.5] # variable
   self.assertEqual(nums.filter(lessThan5), [2.22, 2.5])
   self.assertEqual(nums.map(cube), [10.94, 154.85, 721.73, 426.96, 551.37, 838.56, 463.68, 347.43, 890.28, 15.63])
   self.assertEqual(nums.reduce(1.0, product).floor(), 81480107)

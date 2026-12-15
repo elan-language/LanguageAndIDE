@@ -1,4 +1,4 @@
-# 01464cf39149b74b96c17697123390578de32a37838e4caddbcfd15b3816ac82 Python with Elan 1.0.0-beta valid
+# 5a5bf87188f8873f35b66a72f7619ecfb32b9c3a58981060c3808ee5f1ff9a95 Python with Elan 1.0.0-beta valid
 
 def factorial(n: int) -> int: # function
   return 1 if n < 2 else n*factorial(n - 1)
@@ -21,12 +21,12 @@ def sum(li: list[float]) -> float: # function
 
 class Test_sum(unittest.TestCase):
  def test_sum(self: Test_sum) -> None:
-  li = [3.1, 5.02, 4, 7.73, 9.9] # variable definition
+  li = [3.1, 5.02, 4, 7.73, 9.9] # variable
   self.assertEqual(sum(li).round(2), 29.75)
   # edge cases: empty, and one element lists
-  le = list[float]() # variable definition
+  le = list[float]() # variable
   self.assertEqual(sum(le), 0)
-  l1 = [0.6] # variable definition
+  l1 = [0.6] # variable
   self.assertEqual(sum(l1), 0.6)
 # end test
 
@@ -36,11 +36,11 @@ def reverse(li: list[float]) -> list[float]: # function
 
 class Test_reverse(unittest.TestCase):
  def test_reverse(self: Test_reverse) -> None:
-  l = [3.1, 5.02, 4, 7.73, 9.9] # variable definition
+  l = [3.1, 5.02, 4, 7.73, 9.9] # variable
   self.assertEqual(reverse(l), [9.9, 7.73, 4, 5.02, 3.1])
   # edge cases: empty, and one element lists
-  le = list[float]() # variable definition
+  le = list[float]() # variable
   self.assertEqual(reverse(le), le)
-  l1 = [0.6] # variable definition
+  l1 = [0.6] # variable
   self.assertEqual(reverse(l1), l1)
 # end test

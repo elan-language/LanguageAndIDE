@@ -17,7 +17,7 @@ suite("Python Complex Types", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[Foo]() # variable definition
+  a = list[Foo]() # variable
 # end main
 
 main()
@@ -43,7 +43,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[list[Foo]]() # variable definition
+  a = list[list[Foo]]() # variable
 # end main
 
 main()
@@ -69,8 +69,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = 1 # variable definition
-  a = new List<of t>() # variable definition
+  t = 1 # variable
+  a = new List<of t>() # variable
 # end main
 
 main()

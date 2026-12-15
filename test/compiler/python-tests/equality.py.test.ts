@@ -19,9 +19,9 @@ suite("Python Equality", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7, "Apple") # variable definition
-  y = Foo(7, "Orange") # variable definition
-  z = Foo(7, "Orange") # variable definition
+  x = Foo(7, "Apple") # variable
+  y = Foo(7, "Orange") # variable
+  z = Foo(7, "Orange") # variable
   printNoLine(x == x) 
   printNoLine(x == y) 
   printNoLine(y == z) 
@@ -30,8 +30,8 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo, p1: float, p2: str) -> None:
-    self.p1 = p1 # assignment
-    self.p2 = p2 # assignment
+    self.p1 = p1
+    self.p2 = p2
   # end constructor
 
   p1: float = 0
@@ -39,7 +39,7 @@ class Foo: # concrete class
   p2: str = ""
 
   def setP1(self: Foo, v: float) -> None:
-    self.p1 = v # assignment
+    self.p1 = v
   # end procedure
 
   def toString(self: Foo) -> str:
@@ -106,10 +106,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7, "Apple") # variable definition
-  y = x # variable definition
+  x = Foo(7, "Apple") # variable
+  y = x # variable
   y.setP1(3) 
-  z = Foo(8, "Orange") # variable definition
+  z = Foo(8, "Orange") # variable
   printNoLine(x == x) 
   printNoLine(x == y) 
   printNoLine(x == z) 
@@ -118,8 +118,8 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo, p1: int, p2: str) -> None:
-    self.p1 = p1 # assignment
-    self.p2 = p2 # assignment
+    self.p1 = p1
+    self.p2 = p2
   # end constructor
 
   p1:int = 0
@@ -127,7 +127,7 @@ class Foo: # concrete class
   p2: str = ""
 
   def setP1(self: Foo, v: int) -> None:
-    self.p1 = v # assignment
+    self.p1 = v
   # end procedure
 
   def toString(self: Foo) -> str:
@@ -195,7 +195,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
   printNoLine((x.p1).equals(x.p1)) 
 # end main
 
@@ -239,16 +239,16 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f1 = 1 # variable definition
-  f2 = 2 # variable definition
-  l1 = [f1, f2] # variable definition
-  l2 = [f1, f2] # variable definition
+  f1 = 1 # variable
+  f2 = 2 # variable
+  l1 = [f1, f2] # variable
+  l2 = [f1, f2] # variable
   printNoLine(l1 == l2) 
-  l3 = [f2, f1] # variable definition
+  l3 = [f2, f1] # variable
   printNoLine(l1 == l3) 
-  l4 = [1, 2] # variable definition
+  l4 = [1, 2] # variable
   printNoLine(l4 == l1) 
-  l4[0] = 3 # assignment
+  l4[0] = 3
   printNoLine(l4 == l1) 
 # end main
 
@@ -293,14 +293,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f1 = 1 # variable definition
-  f2 = 2 # variable definition
-  l1 = [f1, f2] # variable definition
-  l2 = [f1, f2] # variable definition
+  f1 = 1 # variable
+  f2 = 2 # variable
+  l1 = [f1, f2] # variable
+  l2 = [f1, f2] # variable
   printNoLine(l1 == l2) 
-  l3 = [f2, f1] # variable definition
+  l3 = [f2, f1] # variable
   printNoLine(l1 == l3) 
-  l4 = [1, 2] # variable definition
+  l4 = [1, 2] # variable
   printNoLine(l4 == l1) 
 # end main
 
@@ -343,9 +343,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s1 = "str" # variable definition
-  s2 = "str2" # variable definition
-  s3 = "str" # variable definition
+  s1 = "str" # variable
+  s2 = "str2" # variable
+  s3 = "str" # variable
   printNoLine(s1 == s2)
   printNoLine(s1 == s1)
   printNoLine(s1 == s3)
@@ -387,9 +387,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l1 = [1, 2, 3] # variable definition
-  l2 = [4, 5] # variable definition
-  l3 = [1, 2, 3] # variable definition
+  l1 = [1, 2, 3] # variable
+  l2 = [4, 5] # variable
+  l3 = [1, 2, 3] # variable
   printNoLine(l1 == l2)
   printNoLine(l1 == l1)
   printNoLine(l1 == l3)
@@ -431,9 +431,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  d1 = {"a":1, "b":2, "c":3} # variable definition
-  d2 = {"a":4, "b":5} # variable definition
-  d3 = {"a":1, "b":2, "c":3} # variable definition
+  d1 = {"a":1, "b":2, "c":3} # variable
+  d2 = {"a":4, "b":5} # variable
+  d3 = {"a":1, "b":2, "c":3} # variable
   printNoLine(d1 == d2)
   printNoLine(d1 == d1)
   printNoLine(d1 == d3)
@@ -475,9 +475,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s1 = "str" # variable definition
-  s2 = "str2" # variable definition
-  s3 = "str" # variable definition
+  s1 = "str" # variable
+  s2 = "str2" # variable
+  s3 = "str" # variable
   printNoLine(s1 != s2)
   printNoLine(s1 != s1)
   printNoLine(s1 != s3)
@@ -519,9 +519,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l1 = [1, 2, 3] # variable definition
-  l2 = [4, 5] # variable definition
-  l3 = [1, 2, 3] # variable definition
+  l1 = [1, 2, 3] # variable
+  l2 = [4, 5] # variable
+  l3 = [1, 2, 3] # variable
   printNoLine(l1 != l2)
   printNoLine(l1 != l1)
   printNoLine(l1 != l3)
@@ -563,9 +563,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  d1 = {"a":1, "b":2, "c":3} # variable definition
-  d2 = {"a":4, "b":5} # variable definition
-  d3 = {"a":1, "b":2, "c":3} # variable definition
+  d1 = {"a":1, "b":2, "c":3} # variable
+  d2 = {"a":4, "b":5} # variable
+  d3 = {"a":1, "b":2, "c":3} # variable
   printNoLine(d1 != d2)
   printNoLine(d1 != d1)
   printNoLine(d1 != d3)
@@ -607,8 +607,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
-  y = Foo() # variable definition
+  x = Foo() # variable
+  y = Foo() # variable
   printNoLine(x == y) 
 # end main
 
@@ -646,10 +646,10 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
-  y = Foo() # variable definition
-  l1 = [x, y] # variable definition
-  l2 = [x, y] # variable definition
+  x = Foo() # variable
+  y = Foo() # variable
+  l1 = [x, y] # variable
+  l2 = [x, y] # variable
   printNoLine(x == y) 
 # end main
 

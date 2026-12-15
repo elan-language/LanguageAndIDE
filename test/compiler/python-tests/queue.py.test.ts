@@ -20,18 +20,18 @@ suite("Python Queue", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  q = Queue[str]() # variable definition
+  q = Queue[str]() # variable
   printNoLine(q.length()) 
   q.enqueue("apple") 
   q.enqueue("pear") 
   printNoLine(q) 
   printNoLine(q.length()) 
   printNoLine(q.peek()) 
-  fruit = q.dequeue() # variable definition
+  fruit = q.dequeue() # variable
   printNoLine(fruit) 
   printNoLine(q.length()) 
   printNoLine(q) 
-  fruit = q.dequeue() # assignment
+  fruit = q.dequeue()
   printNoLine(fruit) 
   printNoLine(q.length()) 
   printNoLine(q) 
@@ -82,19 +82,19 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  q = Queue[str]() # variable definition
+  q = Queue[str]() # variable
   printNoLine(q.length()) 
-  q = q.withEnqueue("apple") # assignment
-  q = q.withEnqueue("pear") # assignment
+  q = q.withEnqueue("apple")
+  q = q.withEnqueue("pear")
   printNoLine(q) 
   printNoLine(q.length()) 
   printNoLine(q.peek()) 
-  fruit = q.peek() # variable definition
-  q = q.withDequeue() # assignment
+  fruit = q.peek() # variable
+  q = q.withDequeue()
   printNoLine(fruit) 
   printNoLine(q.length()) 
   printNoLine(q) 
-  q = q.withDequeue() # assignment
+  q = q.withDequeue()
   printNoLine(q.length()) 
   printNoLine(q) 
 # end main
@@ -144,9 +144,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  q = Queue[str]() # variable definition
-  q = q.withEnqueue("apple") # assignment
-  q = q.withEnqueue(3) # assignment
+  q = Queue[str]() # variable
+  q = q.withEnqueue("apple")
+  q = q.withEnqueue(3)
 # end main
 
 main()
@@ -174,8 +174,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  q = Queue[str]() # variable definition
-  q = q.withEnqueue(3) # assignment
+  q = Queue[str]() # variable
+  q = q.withEnqueue(3)
 # end main
 
 main()
@@ -203,7 +203,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  q = Queue[str]() # variable definition
+  q = Queue[str]() # variable
   printNoLine(q.peek()) 
 # end main
 
@@ -242,7 +242,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  q = Queue[str]() # variable definition
+  q = Queue[str]() # variable
   printNoLine(q.dequeue()) 
 # end main
 
@@ -282,7 +282,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  q = Queue() # variable definition
+  q = Queue() # variable
 # end main
 
 main()
@@ -310,7 +310,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Queue[Foo]() # variable definition
+  st = Queue[Foo]() # variable
 # end main
 
 class Foo: # concrete class

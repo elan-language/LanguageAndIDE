@@ -19,15 +19,15 @@ suite("Python Concrete Class", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
-  a = foo.p # variable definition
+  foo = Foo() # variable
+  a = foo.p # variable
   printNoLine(a)
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p = list[int]() # assignment
+    self.p = list[int]()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -86,7 +86,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
   printNoLine(x.p1) 
   printNoLine(x.p2) 
   printNoLine(x.toString()) 
@@ -95,8 +95,8 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
-    self.p2 = "" # assignment
+    self.p1 = 5
+    self.p2 = ""
   # end constructor
 
   p1: float = 0
@@ -161,7 +161,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7, "Apple") # variable definition
+  x = Foo(7, "Apple") # variable
   printNoLine(x.p1) 
   printNoLine(x.p2) 
 # end main
@@ -169,8 +169,8 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo, p_1: float, p_2: str) -> None:
-    self.p1 = p_1 # assignment
-    self.p2 = p_2 # assignment
+    self.p1 = p_1
+    self.p2 = p_2
   # end constructor
 
   p1: float = 0
@@ -234,16 +234,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
-  y = x.b # variable definition
+  x = Foo() # variable
+  y = x.b # variable
   y.printP1() 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    bar = Bar() # variable definition
-    self.b = bar # assignment
+    bar = Bar() # variable
+    self.b = bar
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -257,7 +257,7 @@ class Foo: # concrete class
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -340,14 +340,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
-  bar = foo.bar # variable definition
+  foo = Foo() # variable
+  bar = foo.bar # variable
   printNoLine(bar.p1) 
   printNoLine(bar.p2) 
-  opt = bar.foo # variable definition
+  opt = bar.foo # variable
   opt.put(foo) 
-  foo2 = bar.foo.getValue() # variable definition
-  bar2 = foo2.bar # variable definition
+  foo2 = bar.foo.getValue() # variable
+  bar2 = foo2.bar # variable
   printNoLine(bar2.p1) 
   printNoLine(bar2.p2) 
 # end main
@@ -355,7 +355,7 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.bar = Bar() # assignment
+    self.bar = Bar()
   # end constructor
 
   bar: Bar
@@ -369,8 +369,8 @@ class Foo: # concrete class
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p2 = "" # assignment
-    self.foo = Maybe[Foo]() # assignment
+    self.p2 = ""
+    self.foo = Maybe[Foo]()
   # end constructor
 
   p1:int = 0
@@ -460,15 +460,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
-  b = foo.strArr[0] # variable definition
+  foo = Foo() # variable
+  b = foo.strArr[0] # variable
   printNoLine(b) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.strArr = ["apple", "orange", "pair"] # assignment
+    self.strArr = ["apple", "orange", "pair"]
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -527,7 +527,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   proc(f) 
 # end main
 
@@ -601,7 +601,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(fun(f)) 
 # end main
 
@@ -618,7 +618,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def updateP1(self: Foo) -> None:
-    self.p1 = 0 # assignment
+    self.p1 = 0
   # end procedure
 
 # end class
@@ -691,7 +691,7 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.prop_1 = "" # assignment
+    self.prop_1 = ""
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -759,7 +759,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def updateP1(self: Foo) -> None:
-    self.p1 = 0 # assignment
+    self.p1 = 0
   # end procedure
 
 # end class
@@ -767,7 +767,7 @@ class Foo: # concrete class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.prop_1 = "" # assignment
+    self.prop_1 = ""
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -811,14 +811,14 @@ class Foo: # concrete class
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.p1) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = self.ff() # assignment
+    self.p1 = self.ff()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -884,8 +884,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  f = f.with_P1(1) # assignment
+  f = Foo() # variable
+  f = f.with_P1(1)
   printNoLine(f.p1) 
 # end main
 
@@ -959,11 +959,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.setup(100, "initial") 
-  f1 = f.withP1(101) # variable definition
-  f2 = f1.withP2("updated") # variable definition
-  f3 = f2.withP1(102).withP2("updated2") # variable definition
+  f1 = f.withP1(101) # variable
+  f2 = f1.withP2("updated") # variable
+  f3 = f2.withP1(102).withP2("updated2") # variable
   printNoLine(f) 
   printNoLine(f1) 
   printNoLine(f2) 
@@ -973,8 +973,8 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p2 = "" # assignment
-    self.p3 = "" # assignment
+    self.p2 = ""
+    self.p3 = ""
   # end constructor
 
   p1:int = 0
@@ -992,9 +992,9 @@ class Foo: # concrete class
   # end function
 
   def setup(self: Foo, pI: int, pS: str) -> None:
-    self.p1 = pI # assignment
-    self.p2 = pS # assignment
-    self.p3 = "unchanged" # assignment
+    self.p1 = pI
+    self.p2 = pS
+    self.p3 = "unchanged"
   # end procedure
 
   def toString(self: Foo) -> str:
@@ -1079,14 +1079,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.append() 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = list[int]() # assignment
+    self.p1 = list[int]()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -1096,7 +1096,7 @@ class Foo: # concrete class
   p1: list[int]
 
   def append(self: Foo) -> None:
-    p1 = self.p1 # variable definition
+    p1 = self.p1 # variable
     p1.append(1) 
     printNoLine(self.p1) 
   # end procedure
@@ -1204,8 +1204,8 @@ class Foo: # concrete class
 # end class
 
 def main() -> None:
-  x = Foo() # variable definition
-  x.p1 =  # assignment
+  x = Foo() # variable
+  x.p1 = 
 # end main
 
 main()
@@ -1229,8 +1229,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
-  x.p1 =  # assignment
+  x = Foo() # variable
+  x.p1 = 
 # end main
 
 class Foo: # concrete class
@@ -1266,13 +1266,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo, val: int) -> None:
-    self.p1 = val # assignment
+    self.p1 = val
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -1307,13 +1307,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7.1) # variable definition
+  x = Foo(7.1) # variable
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo, val: int) -> None:
-    self.p1 = val # assignment
+    self.p1 = val
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -1348,7 +1348,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7) # variable definition
+  x = Foo(7) # variable
 # end main
 
 class Foo: # concrete class
@@ -1389,7 +1389,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
 # end main
 
 main()
@@ -1414,7 +1414,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   proc(f) 
 # end main
 
@@ -1475,7 +1475,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(fun(f)) 
 # end main
 
@@ -1546,7 +1546,7 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = Bar() # assignment
+    self.p1 = Bar()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -1642,7 +1642,7 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = "" # assignment
+    self.p1 = ""
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -1916,7 +1916,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
 # end main
 
 class Foo: # concrete class
@@ -1955,7 +1955,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo[str]() # variable definition
+  x = Foo[str]() # variable
 # end main
 
 class Foo: # concrete class
@@ -1995,7 +1995,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Random[str]() # variable definition
+  x = Random[str]() # variable
 # end main
 
 main()
@@ -2023,7 +2023,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = FooBar() # variable definition
+  x = FooBar() # variable
 # end main
 
 main()
@@ -2053,7 +2053,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = int() # variable definition
+  x = int() # variable
 # end main
 
 main()
@@ -2087,7 +2087,7 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.vg = CircleVG() # assignment
+    self.vg = CircleVG()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -2097,7 +2097,7 @@ class Foo: # concrete class
   vg: CircleVG
 
   def bar(self: Foo) -> None:
-    self.vg = self.vg.noSuch # assignment
+    self.vg = self.vg.noSuch
   # end procedure
 
 # end class
@@ -2269,7 +2269,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.__init__() 
 # end main
 
@@ -2306,8 +2306,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  f = f.withP1(1) # assignment
+  f = Foo() # variable
+  f = f.withP1(1)
   printNoLine(f.p1) 
 # end main
 
@@ -2324,7 +2324,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def withP1(self: Foo, p: int) -> Foo:
-    self.p1 = p # assignment
+    self.p1 = p
     return self
   # end function
 
@@ -2353,8 +2353,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  f = f.withP1(1) # assignment
+  f = Foo() # variable
+  f = f.withP1(1)
   printNoLine(f.p1) 
 # end main
 
@@ -2371,7 +2371,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def withP1(self: Foo, p: int) -> Foo:
-    self.p1 = p # assignment
+    self.p1 = p
     return self
   # end function
 
@@ -2401,7 +2401,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.setP1(1) 
 # end main
 
@@ -2418,7 +2418,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def setP1(self: Foo, p: int) -> None:
-    self.p1 = p # assignment
+    self.p1 = p
   # end procedure
 
 # end class

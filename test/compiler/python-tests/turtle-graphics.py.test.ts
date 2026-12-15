@@ -17,7 +17,7 @@ suite("Python Turtle Graphics", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.turn(30) 
   t.move(40) 
   printNoLine(t.x.round(2)) 
@@ -66,7 +66,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.turn(90) 
   t.turn(1000) 
   printNoLine(t.heading) 
@@ -105,7 +105,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.turn(90) 
   t.turn(-1000) 
   printNoLine(t.heading) 
@@ -144,7 +144,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   printNoLine(t.x) 
   printNoLine(t.y) 
   printNoLine(t.heading) 
@@ -183,7 +183,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.turn(90) 
   t.penWidth(3) 
   t.penColour(red) 
@@ -234,7 +234,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.turn(90) 
   t.move(10) 
   t.penUp() 
@@ -290,7 +290,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.show() 
   t.turn(90) 
   t.move(10) 
@@ -339,7 +339,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.show() 
   t.turn(90) 
   t.move(10) 
@@ -388,7 +388,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.show() 
   t.placeAt(20, 30) 
   printNoLine(t.asHtml()) 
@@ -434,7 +434,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.show() 
   t.moveTo(20, 30) 
   printNoLine(t.asHtml()) 

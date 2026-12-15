@@ -176,8 +176,8 @@ if distViaCurrent < neighbour.distFromStart:
 <codeblock>
 class Square :
   def __init__(self: Square, x: int, y: int) -> None:
-    self.x = x # assignment
-    self.y = y # assignment
+    self.x = x
+    self.y = y
   # end constructor
 
   x: int
@@ -225,10 +225,10 @@ class Square :
 class Snake :
   def __init__(self: Snake) -> None:
     tail = Square(20, 15) # variable definition
-    self.currentDir = Direction.right # assignment
-    self.body = [tail] # assignment
-    self.head = tail.getAdjacentSquare(self.currentDir) # assignment
-    self.priorTail = tail # assignment
+    self.currentDir = Direction.right
+    self.body = [tail]
+    self.head = tail.getAdjacentSquare(self.currentDir)
+    self.priorTail = tail
   # end constructor
 
   currentDir: Direction
@@ -285,13 +285,13 @@ def getAdjacentSquare(d: Direction) -> Square: # function
   newX = self.x # variable definition
   newY = self.y # variable definition
   if d == Direction.left:
-    newX = self.x - 1 # assignment
+    newX = self.x - 1
   elif d == Direction.right:
-    newX = self.x + 1 # assignment
+    newX = self.x + 1
   elif d == Direction.up:
-    newY = self.y - 1 # assignment
+    newY = self.y - 1
   elif d == Direction.down:
-    newY = self.y + 1 # assignment
+    newY = self.y + 1
   # end if
   return Square(newX, newY)
 # end function
@@ -326,14 +326,14 @@ def toString() -> str: # function
 <codeblock>
 def clockTick(key: str, apple: Apple) -> None: # procedure
   self.setDirection(key)
-  self.priorTail = self.body[0] # assignment
+  self.priorTail = self.body[0]
   body = self.body # variable definition
   body.append(self.head)
-  self.head = self.head.getAdjacentSquare(self.currentDir) # assignment
+  self.head = self.head.getAdjacentSquare(self.currentDir)
   if self.head.equals(apple.location):
     apple.newRandomPosition(self)
   else:
-    self.body = self.body.subList(1, self.body.length()) # assignment
+    self.body = self.body.subList(1, self.body.length())
   # end if
 # end procedure
 </codeblock>
@@ -478,7 +478,7 @@ two new ones: <b>concrete class</b> and <b>abstract class</b></p>
 <codeblock>
 class Apple :
   def __init__(self: Apple) -> None:
-    self.location = Square(0, 0) # assignment
+    self.location = Square(0, 0)
   # end constructor
 
   location: Square
@@ -488,15 +488,15 @@ class Apple :
     while changePosition:
       ranX = randint(0, 39) # variable definition
       ranY = randint(0, 29) # variable definition
-      self.location = Square(ranX, ranY) # assignment
+      self.location = Square(ranX, ranY)
       if not snake.bodyCovers(self.location):
-        changePosition = False # assignment
+        changePosition = False
       # end if
     # end while
   # end procedure
 
   def updateBlocks(self: Apple, blocks: list[list[int]]) -> None:
-    blocks[self.location.x][self.location.y] = red # assignment
+    blocks[self.location.x][self.location.y] = red
   # end procedure
 
   def toString(self: Apple) -> str:
@@ -511,9 +511,9 @@ class Apple :
 <codeblock>
 class Card :
   def __init__(self: Card, rank: str, suit: Suit, facedown: bool) -> None:
-    self.rank = rank # assignment
-    self.suit = suit # assignment
-    self.faceDown = facedown # assignment
+    self.rank = rank
+    self.suit = suit
+    self.faceDown = facedown
   # end constructor
 
   suit: Suit
@@ -523,11 +523,11 @@ class Card :
   faceDown: bool
 
   def turnFaceUp(self: Card) -> None:
-    self.faceDown = False # assignment
+    self.faceDown = False
   # end procedure
 
   def turnFaceDown(self: Card) -> None:
-    self.faceDown = True # assignment
+    self.faceDown = True
   # end procedure
 
   def toString(self: Card) -> str:
@@ -543,10 +543,10 @@ class Card :
 class Point :
   def __init__(self: Point, x: int, y: int) -> None:
     if (x < 0) or (y < 0):
-      self.isEmpty = True # assignment
+      self.isEmpty = True
     else:
-      self.x = x # assignment
-      self.y = y # assignment
+      self.x = x
+      self.y = y
     # end if
   # end constructor
 
@@ -634,7 +634,7 @@ class Player(ABC):
 
   def startTurn(self: Player) -> None:
     if self.status == Status.active:
-      self.hasTurn = True # assignment
+      self.hasTurn = True
     # end if
   # end procedure
 
@@ -654,23 +654,23 @@ class Player(ABC):
 
   def evaluateStatus(self: Player, newCard: Card) -> None:
     if (self.cardCount() == 2) and (self.handTotal == 21):
-      self.status = Status.blackjack # assignment
+      self.status = Status.blackjack
     elif (self.handTotal > 21) and (self.softAce):
-      self.handTotal = self.handTotal - 10 # assignment
-      self.softAce = False # assignment
+      self.handTotal = self.handTotal - 10
+      self.softAce = False
     elif self.handTotal > 21:
-      self.status = Status.bust # assignment
+      self.status = Status.bust
     elif self.handTotal == 21:
-      self.status = Status.standing # assignment
+      self.status = Status.standing
     # end if
     if self.status != Status.active:
-      self.hasTurn = False # assignment
+      self.hasTurn = False
     # end if
   # end procedure
 
   def stand(self: Player) -> None:
-    self.status = Status.standing # assignment
-    self.hasTurn = False # assignment
+    self.status = Status.standing
+    self.hasTurn = False
   # end procedure
 
   def draw(self: Player) -> None:
@@ -680,17 +680,17 @@ class Player(ABC):
     if newCard.rank.equals("A"):
       self.addAce()
     else:
-      self.handTotal = self.handTotal + rankValue()[newCard.rank] # assignment
+      self.handTotal = self.handTotal + rankValue()[newCard.rank]
     # end if
     self.evaluateStatus(newCard)
   # end procedure
 
   def addAce(self: Player) -> None:
     if self.softAce:
-      self.handTotal = self.handTotal + 1 # assignment
+      self.handTotal = self.handTotal + 1
     else:
-      self.handTotal = self.handTotal + 11 # assignment
-      self.softAce = True # assignment
+      self.handTotal = self.handTotal + 11
+      self.softAce = True
     # end if
   # end procedure
 
@@ -699,7 +699,7 @@ class Player(ABC):
   # end function
 
   def changePointsBy(self: Player, amount: int) -> None:
-    self.points = self.points + amount # assignment
+    self.points = self.points + amount
   # end procedure
 
   @abstractmethod
@@ -707,11 +707,11 @@ class Player(ABC):
     pass
 
   def newHandHelper(self: Player) -> None:
-    self.hasTurn = False # assignment
-    self.softAce = False # assignment
-    self.cards = list[Card]() # assignment
-    self.handTotal = 0 # assignment
-    self.status = Status.active # assignment
+    self.hasTurn = False
+    self.softAce = False
+    self.cards = list[Card]()
+    self.handTotal = 0
+    self.status = Status.active
     self.draw()
     self.draw()
   # end procedure
@@ -724,13 +724,13 @@ class Player(ABC):
     msg = "" # variable definition
     status = self.status # variable definition
     if self.hasTurn:
-      msg = msg + " - PLAYING" # assignment
+      msg = msg + " - PLAYING"
     elif status == Status.standing:
-      msg = msg + " - STANDING" # assignment
+      msg = msg + " - STANDING"
     elif status == Status.blackjack:
-      msg = msg + " - BLACKJACK" # assignment
+      msg = msg + " - BLACKJACK"
     elif status == Status.bust:
-      msg = msg + " - BUST" # assignment
+      msg = msg + " - BUST"
     # end if
     return msg
   # end function
@@ -816,8 +816,8 @@ class Player(ABC):
 <codeblock>
 class Square :
   def __init__(self: Square, x: int, y: int) -> None:
-    self.x = x # assignment
-    self.y = y # assignment
+    self.x = x
+    self.y = y
   # end constructor
 
   # other code not shown
@@ -836,9 +836,9 @@ and assigns these parameters to the corresponding properties of the object.</p>
 <codeblock>
 class Game :
   def __init__(self: Game, dealerStartPoints: int) -> None:
-    self.dealer = Dealer(dealerStartPoints) # assignment
-    self.players = list[Player]() # assignment
-    self.message = "" # assignment
+    self.dealer = Dealer(dealerStartPoints)
+    self.players = list[Player]()
+    self.message = ""
   # end constructor
 
   #  other code not shown
@@ -862,7 +862,7 @@ class Game :
     <li>A <b>concrete class</b> must have a <b>constructor</b> - so when a new concrete class is created, it includes a minimal default implementation.</li>
     <li>The purpose of the constructor is to initialise all properties (except, optionally, for properties of numeric or Boolean types - if you are happy for them to take
       the default values for those types).</li>
-    <li>A property is initialised using an <b>assignment</b> instruction, prefixing the name of the property as in this example &ndash; <code>self.x = x # assignment</code> &ndash;
+    <li>A property is initialised using an <b>assignment</b> instruction, prefixing the name of the property as in this example &ndash; <code>self.x = x</code> &ndash;
       the prefix means that you can have a parameter with the same name, with no risk of ambiguity.</li>
     <li>The constructor may make use of the object's <i>function</i> methods and/or global methods to calculate values to be assigned to its properties.</li>
     <li>However, a constructor may not call any procedure - internal or external - because constructing a new instance should have no side effects.</li>
@@ -944,7 +944,7 @@ class Teacher :
 
 class Pupil :
   def __init__(self: Pupil) -> None:
-    self.tutor = Maybe[Teacher]() # assignment
+    self.tutor = Maybe[Teacher]()
   # end constructor
 
   tutor: Maybe[Teacher]
@@ -1028,7 +1028,7 @@ def isHalted() -> bool: # function
 # end function
 
 def setTape(tape: str) -> None: # procedure
-  self.tape = tape # assignment
+  self.tape = tape
 # end procedure
 </codeblock>
 
@@ -1037,7 +1037,7 @@ by code outside the class.</p>
 
 <codeblock>
 def setTape(tape: str) -> None: # procedure
-  self.tape = tape # assignment
+  self.tape = tape
 # end procedure
 
 def singleStep() -> None: # procedure
@@ -1089,7 +1089,7 @@ which makes use of a method <el-method>getMessageHelper</el-method> that is defi
 def getMessage() -> str: # function
   msg = "" # variable definition
   if self.hasPlayed:
-    msg = self.getMessageHelper() + f" - hand total: {self.handTotal}" # assignment
+    msg = self.getMessageHelper() + f" - hand total: {self.handTotal}"
   # end if
   return msg
 # end function
@@ -1143,13 +1143,13 @@ def nextAction(dealerFaceCard: Card) -> None: # procedure
   key = "" # variable definition
   clearKeyBuffer()
   while key.equals(""):
-    key = waitForKey() # assignment
+    key = waitForKey()
     if key.equals("d"):
       self.draw()
     elif key.equals("s"):
       self.stand()
     else:
-      key = "" # assignment
+      key = ""
     # end if
   # end while
 # end procedure

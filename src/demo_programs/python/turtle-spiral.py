@@ -1,7 +1,7 @@
-# 8c1b656fb27de91880c1ab020766e692544a1715a11909fe509e60664c8a335f Python with Elan 1.0.0-beta valid
+# f98b832db59590513db358f3b079799c9128f1cb7cb654417c36d7afaae0f3ab Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.placeAt(-100, 75)
   t.turnToHeading(90)
   for i in rangeInSteps(150, -1, -5):

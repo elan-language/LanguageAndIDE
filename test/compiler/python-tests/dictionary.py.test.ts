@@ -21,7 +21,7 @@ suite("Python Dictionary", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a)
 # end main
 
@@ -57,7 +57,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
+  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable
   printNoLine(a)
 # end main
 
@@ -99,7 +99,7 @@ class Fruit(Enum):
 # end enum
 
 def main() -> None:
-  a = {Fruit.apple:1, Fruit.orange:3, Fruit.pear:10} # variable definition
+  a = {Fruit.apple:1, Fruit.orange:3, Fruit.pear:10} # variable
   printNoLine(a)
 # end main
 
@@ -139,7 +139,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a["z"])
 # end main
 
@@ -175,7 +175,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
+  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable
   printNoLine(a["b"]["z"])
 # end main
 
@@ -211,9 +211,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
-  b = list[str]() # variable definition
-  b = a.keys() # assignment
+  a = {"a":1, "b":3, "z":10} # variable
+  b = list[str]() # variable
+  b = a.keys()
   printNoLine(b)
 # end main
 
@@ -251,7 +251,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a.hasKey("b")) 
   printNoLine(a.hasKey("d")) 
 # end main
@@ -289,7 +289,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a.values()) 
 # end main
 
@@ -325,7 +325,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
 # end main
 
 main()
@@ -364,7 +364,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
+  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable
 # end main
 
 main()
@@ -403,7 +403,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   a.removeAt("b") 
   printNoLine(a) 
 # end main
@@ -441,7 +441,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
+  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable
   a["b"].removeAt("b") 
   printNoLine(a) 
 # end main
@@ -479,7 +479,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   a.removeAt("c") 
   printNoLine(a) 
 # end main
@@ -517,10 +517,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[str, int]() # variable definition
+  a = dict[str, int]() # variable
   a.put("Foo", 1) 
   a.put("Bar", 3) 
-  k = a.keys() # variable definition
+  k = a.keys() # variable
   printNoLine(k.length()) 
   printNoLine(a["Foo"]) 
   printNoLine(a["Bar"]) 
@@ -565,7 +565,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[str, dict[str, int]]() # variable definition
+  a = dict[str, dict[str, int]]() # variable
   a.put("Foo", ["ff":1]) 
 # end main
 
@@ -615,10 +615,10 @@ class Fruit(Enum):
 # end enum
 
 def main() -> None:
-  a = dict[Fruit, int]() # variable definition
+  a = dict[Fruit, int]() # variable
   a.put(Fruit.apple, 1) 
   a.put(Fruit.orange, 3) 
-  k = a.keys() # variable definition
+  k = a.keys() # variable
   printNoLine(k.length()) 
   printNoLine(a[Fruit.apple]) 
   printNoLine(a[Fruit.orange]) 
@@ -667,8 +667,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":2, "b":2} # variable definition
-  a["a"] = 1 # assignment
+  a = {"a":2, "b":2} # variable
+  a["a"] = 1
   print(a["a"]) 
 # end main
 
@@ -709,8 +709,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":2,"b":2} # variable definition
-  a["a"] = 1 # assignment
+  a = {"a":2,"b":2} # variable
+  a["a"] = 1
   print(a["a"]) 
 # end procedure
 
@@ -756,8 +756,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":{"c":2},"b":{"d":3}} # variable definition
-  a["a"]["c"] = 1 # assignment
+  a = {"a":{"c":2},"b":{"d":3}} # variable
+  a["a"]["c"] = 1
   print(a["a"]["c"]) 
 # end procedure
 
@@ -803,8 +803,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":{"c":{"e":""}},"b":{"d":{"f":""}}} # variable definition
-  a["a"]["c"]["e"] = "1" # assignment
+  a = {"a":{"c":{"e":""}},"b":{"d":{"f":""}}} # variable
+  a["a"]["c"]["e"] = "1"
   print(a["a"]["c"]["e"]) 
 # end procedure
 
@@ -850,8 +850,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":{"c":2},"b":{"d":3}} # variable definition
-  a["a"]["c"] = "" # assignment
+  a = {"a":{"c":2},"b":{"d":3}} # variable
+  a["a"]["c"] = ""
   print(a["a"]["c"]) 
 # end procedure
 
@@ -883,8 +883,8 @@ def main() -> None:
 # end main
 
 def foo() -> int: # function
-  a = {"a":2,"b":2} # variable definition
-  a["a"] = 1 # assignment
+  a = {"a":2,"b":2} # variable
+  a["a"] = 1
   return a["a"] 
 # end function
 
@@ -912,8 +912,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":2,"b":2} # variable definition
-  a["a"] = "fred" # assignment
+  a = {"a":2,"b":2} # variable
+  a["a"] = "fred"
   print(a["a"]) 
 # end main
 
@@ -941,7 +941,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "a":10} # variable definition
+  a = {"a":1, "b":3, "a":10} # variable
   printNoLine(a) 
 # end main
 
@@ -967,7 +967,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3.1, "c":10} # variable definition
+  a = {"a":1, "b":3.1, "c":10} # variable
   printNoLine(a) 
 # end main
 
@@ -995,7 +995,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, 10:10} # variable definition
+  a = {"a":1, "b":3, 10:10} # variable
   printNoLine(a) 
 # end main
 
@@ -1023,7 +1023,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a["c"]) 
 # end main
 
@@ -1049,7 +1049,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   a.removeAt(10) 
 # end main
 
@@ -1077,7 +1077,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
 # end main
 
 main()
@@ -1104,9 +1104,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
-  b = a.withPut("b", 4) # variable definition
-  c = b.withPut("d", 2) # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
+  b = a.withPut("b", 4) # variable
+  c = b.withPut("d", 2) # variable
   printNoLine(a) 
   printNoLine(c) 
 # end main
@@ -1146,8 +1146,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
-  b = a.withRemoveAt("b") # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
+  b = a.withRemoveAt("b") # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -1186,10 +1186,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  di = dict[int, int]() # variable definition
-  ds = dict[str, int]() # variable definition
-  i42 = 42 # variable definition
-  s42 = "42" # variable definition
+  di = dict[int, int]() # variable
+  ds = dict[str, int]() # variable
+  i42 = 42 # variable
+  s42 = "42" # variable
   di.put(i42, 99) 
   ds.put(s42, 98) 
   printNoLine(f"{di.hasKey(i42)} {di[i42]} {ds.hasKey(s42)} {ds[s42]}") 
@@ -1238,7 +1238,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a) 
 # end main
 
@@ -1274,7 +1274,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
 # end main
 
 main()
@@ -1301,7 +1301,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict() # variable definition
+  a = dict() # variable
   printNoLine(a) 
 # end main
 
@@ -1329,7 +1329,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["a":1, "d":2] # variable definition
+  a = ["a":1, "d":2] # variable
 # end main
 
 main()
@@ -1356,7 +1356,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1, "d":2}} # variable definition
+  a = {"a":{"a":1, "d":2}} # variable
 # end main
 
 main()
@@ -1383,7 +1383,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1, "d":2}} # variable definition
+  a = {"a":{"a":1, "d":2}} # variable
 # end main
 
 main()
@@ -1410,7 +1410,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = {"a":1} # variable definition
+  f = {"a":1} # variable
 # end main
 
 main()
@@ -1437,8 +1437,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = list[int]() # variable definition
-  a = {f:1} # variable definition
+  f = list[int]() # variable
+  a = {f:1} # variable
 # end main
 
 main()
@@ -1465,8 +1465,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  a = {f:1} # variable definition
+  f = Foo() # variable
+  a = {f:1} # variable
 # end main
 
 main()
@@ -1493,7 +1493,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[dict[int, int], int]() # variable definition
+  a = dict[dict[int, int], int]() # variable
 # end main
 
 main()
@@ -1520,7 +1520,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[dict[int, int], int]() # variable definition
+  a = dict[dict[int, int], int]() # variable
 # end main
 
 main()
@@ -1547,7 +1547,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[list[int], int]() # variable definition
+  a = dict[list[int], int]() # variable
 # end main
 
 main()
@@ -1574,7 +1574,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[list[int], int]() # variable definition
+  a = dict[list[int], int]() # variable
 # end main
 
 main()
@@ -1601,7 +1601,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[Foo, int]() # variable definition
+  a = dict[Foo, int]() # variable
 # end main
 
 class Foo: # concrete class

@@ -17,7 +17,7 @@ suite("Python toString", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = 1 # variable definition
+  f = 1 # variable
   printNoLine(f.toString()) 
 # end main
 
@@ -111,16 +111,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  p = f.p1 # variable definition
-  s = p.toString() # variable definition
+  f = Foo() # variable
+  p = f.p1 # variable
+  s = p.toString() # variable
   printNoLine(s) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = Maybe[Foo]() # assignment
+    self.p1 = Maybe[Foo]()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -181,10 +181,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  s1 = f.toString() # variable definition
-  p = f.p1 # variable definition
-  s2 = p.toString() # variable definition
+  f = Foo() # variable
+  s1 = f.toString() # variable
+  p = f.p1 # variable
+  s2 = p.toString() # variable
   printNoLine(s1) 
   printNoLine(s2) 
 # end main
@@ -192,7 +192,7 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = Maybe[Foo]() # assignment
+    self.p1 = Maybe[Foo]()
   # end constructor
 
   p1: Maybe[Foo]
@@ -254,16 +254,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  s = f.toString() # variable definition
+  f = Foo() # variable
+  s = f.toString() # variable
   printNoLine(s) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
-    self.p2 = "Apple" # assignment
+    self.p1 = 5
+    self.p2 = "Apple"
   # end constructor
 
   p1: float = 0
@@ -327,15 +327,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
-    self.p2 = "Apple" # assignment
+    self.p1 = 5
+    self.p2 = "Apple"
   # end constructor
 
   p1: float = 0
@@ -398,11 +398,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = [1, 2, 3] # variable definition
-  sl = l.toString() # variable definition
+  l = [1, 2, 3] # variable
+  sl = l.toString() # variable
   printNoLine(sl) 
-  a = [1, 2, 3] # variable definition
-  sa = a.toString() # variable definition
+  a = [1, 2, 3] # variable
+  sa = a.toString() # variable
   printNoLine(sa) 
 # end main
 

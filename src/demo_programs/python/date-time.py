@@ -1,18 +1,18 @@
-# 447680953936ff057175984e0d0a7346513c5d1bc6ec440cd29a1cd486c6c1d3 Python with Elan 1.0.0-beta valid
+# 8da295edf57831b44a51cc4c9fe764dde1d2a5389d39130df08ac93eff4c5822 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  quit = False # variable definition
+  quit = False # variable
   while not quit:
-    reply = input("t - for time now, q - to quit, or an integer value to convert") # variable definition
+    reply = input("t - for time now, q - to quit, or an integer value to convert") # variable
     if reply.upperCase() == "Q":
-      quit = True # assignment
+      quit = True
     elif reply.upperCase() == "T":
-      now = divAsInt(clock(), 1000) # variable definition
+      now = divAsInt(clock(), 1000) # variable
       print(now)
       print(getDate(now))
     else:
       try:
-        td = asInt(reply) # variable definition
+        td = asInt(reply) # variable
         if td >= 0:
           print(getDate(td))
         # end if
@@ -24,25 +24,25 @@ def main() -> None:
 # end main
 
 def getDate(unixSecs: int) -> str: # function
-  dt = dateTime(unixSecs) # variable definition
-  hour = dt.item_0 # variable definition
-  minute = dt.item_1 # variable definition
-  second = dt.item_2 # variable definition
-  days = dt.item_3 # variable definition
-  year = dt.item_4 # variable definition
-  weekday = dt.item_5 # variable definition
-  z2 = "00" # variable definition
-  h = padLwithZero(hour) # variable definition
-  m = padLwithZero(minute) # variable definition
-  s = padLwithZero(second) # variable definition
-  startDays = getStartDays() # variable definition
-  startDaysL = startDaysList(year, startDays) # variable definition
-  month_day = monthDay(startDaysL, (days % startDays[12])) # variable definition
-  month = month_day.item_0 # variable definition
-  day = month_day.item_1 # variable definition
-  dayName = getWeekdayName(weekday) # variable definition
-  d = padLwithZero(day) # variable definition
-  monthName = getMonthName(month) # variable definition
+  dt = dateTime(unixSecs) # variable
+  hour = dt.item_0 # variable
+  minute = dt.item_1 # variable
+  second = dt.item_2 # variable
+  days = dt.item_3 # variable
+  year = dt.item_4 # variable
+  weekday = dt.item_5 # variable
+  z2 = "00" # variable
+  h = padLwithZero(hour) # variable
+  m = padLwithZero(minute) # variable
+  s = padLwithZero(second) # variable
+  startDays = getStartDays() # variable
+  startDaysL = startDaysList(year, startDays) # variable
+  month_day = monthDay(startDaysL, (days % startDays[12])) # variable
+  month = month_day.item_0 # variable
+  day = month_day.item_1 # variable
+  dayName = getWeekdayName(weekday) # variable
+  d = padLwithZero(day) # variable
+  monthName = getMonthName(month) # variable
   return f"{dayName}, {d} {monthName} {year} {h}:{m}:{s} UTC"
 # end function
 
@@ -53,17 +53,17 @@ class Test_getDate(unittest.TestCase):
 
 def dateTime(unixSecs: int) -> tuple[int, int, int, int, int, int]: # function
   # get separate values from Unix time
-  hour = (divAsInt(divAsInt(unixSecs, 60), 60) % 24) # variable definition
-  minute = divAsInt(unixSecs, 60) % 60 # variable definition
-  second = (unixSecs % 60) # variable definition
+  hour = (divAsInt(divAsInt(unixSecs, 60), 60) % 24) # variable
+  minute = divAsInt(unixSecs, 60) % 60 # variable
+  second = (unixSecs % 60) # variable
   # days and years from Unix epoch
-  unixDay = divAsInt(unixSecs, daySecs) # variable definition
-  years = ((unixDay + 1)/365.24).floor() # variable definition
+  unixDay = divAsInt(unixSecs, daySecs) # variable
+  years = ((unixDay + 1)/365.24).floor() # variable
   # this year and weekday
-  year = unixYear + years # variable definition
-  weekday = (unixDay + unixWeekday) % 7 # variable definition
+  year = unixYear + years # variable
+  weekday = (unixDay + unixWeekday) % 7 # variable
   # day number (1-365 or 1-366) in this year
-  day = dayInYear(year, unixDay) # variable definition
+  day = dayInYear(year, unixDay) # variable
   return (hour, minute, second, day, year, weekday)
 # end function
 
@@ -74,14 +74,14 @@ class Test_dateTime(unittest.TestCase):
 
 def dayInYear(year: int, unixDays: int) -> int: # function
   # unixDays start at 0, months, day numbers start at 1
-  dayNumber = unixDays + 1 # variable definition
+  dayNumber = unixDays + 1 # variable
   if year > unixYear:
     # discount previous nominal years
-    dayNumber = dayNumber - 365*(year - unixYear) # assignment
+    dayNumber = dayNumber - 365*(year - unixYear)
     # discount previous leap days
     for y in range(unixYear, year):
       if leap(y):
-        dayNumber = dayNumber - 1 # assignment
+        dayNumber = dayNumber - 1
       # end if
     # end for
   # end if
@@ -109,15 +109,15 @@ class Test_leap(unittest.TestCase):
 
 def monthDay(startDays: list[int], dayNumber: int) -> tuple[int, int]: # function
   # get month (1-12) & day (1-31) from dayNumber (1-365 or 1-366)
-  month = 1 # variable definition
-  day = 0 # variable definition
-  monthFound = False # variable definition
+  month = 1 # variable
+  day = 0 # variable
+  monthFound = False # variable
   while monthFound == False:
     if (dayNumber < startDays[month]):
-      monthFound = True # assignment
-      day = dayNumber - startDays[month - 1] + 1 # assignment
+      monthFound = True
+      day = dayNumber - startDays[month - 1] + 1
     else:
-      month = month + 1 # assignment
+      month = month + 1
     # end if
   # end while
   return (month, day)
@@ -125,10 +125,10 @@ def monthDay(startDays: list[int], dayNumber: int) -> tuple[int, int]: # functio
 
 def startDaysList(year: int, startDays: list[int]) -> list[int]: # function
   # alter month start days if leap year
-  startDaysL = getStartDays() # variable definition
+  startDaysL = getStartDays() # variable
   if leap(year):
     for m in range(2, 13):
-      startDaysL = startDaysL.withPut(m, startDaysL[m] + 1) # assignment
+      startDaysL = startDaysL.withPut(m, startDaysL[m] + 1)
     # end for
   # end if
   return startDaysL
@@ -145,7 +145,7 @@ daySecs = 86400
 # day and month names, and day numbers
 
 def getWeekdayName(weekDay: int) -> str: # function
-  names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] # variable definition
+  names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] # variable
   return names[weekDay]
 # end function
 
@@ -156,7 +156,7 @@ class Test_getWeekdayName(unittest.TestCase):
 # end test
 
 def getMonthName(month: int) -> str: # function
-  names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] # variable definition
+  names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] # variable
   return names[month - 1]
 # end function
 
@@ -185,13 +185,13 @@ def pad(d: str, p: str, s: str) -> str: # function
   # d: L or R for pad left or right
   # p: output string pattern of pad characters and of length
   # s: variable string
-  sR = s # variable definition
+  sR = s # variable
   if p.length() > s.length():
     if d.upperCase() == "L":
-      ps = p + s # variable definition
-      sR = ps.subString(ps.length() - p.length(), ps.length()) # assignment
+      ps = p + s # variable
+      sR = ps.subString(ps.length() - p.length(), ps.length())
     elif d.upperCase() == "R":
-      sR = (s + p).subString(0, p.length()) # assignment
+      sR = (s + p).subString(0, p.length())
     # end if
   # end if
   return sR

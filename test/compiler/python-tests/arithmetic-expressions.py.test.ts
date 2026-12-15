@@ -19,9 +19,9 @@ suite("Python Arithmetic Expressions", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 2 + 3*5 + 1 # variable definition
-  y = (2 + 3)*5 + 1 # variable definition
-  z = (2 + 3)*(5 + 1) # variable definition
+  x = 2 + 3*5 + 1 # variable
+  y = (2 + 3)*5 + 1 # variable
+  z = (2 + 3)*(5 + 1) # variable
   printNoLine(x) 
   printNoLine(y) 
   printNoLine(z) 
@@ -63,9 +63,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 2 + (3*5) + 1 # variable definition
-  y = ((2 + 3))*5 + (1) # variable definition
-  z = ((2 + 3)*(5 + 1)) # variable definition
+  x = 2 + (3*5) + 1 # variable
+  y = ((2 + 3))*5 + (1) # variable
+  z = ((2 + 3)*(5 + 1)) # variable
   printNoLine(x) 
   printNoLine(y) 
   printNoLine(z) 
@@ -107,8 +107,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 2 + 3 ** 2 # variable definition
-  y = (2 + 3) ** 2 # variable definition
+  x = 2 + 3 ** 2 # variable
+  y = (2 + 3) ** 2 # variable
   printNoLine(x)
   printNoLine(y)
 # end main
@@ -147,8 +147,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 16.0 / 2 ** 3 # variable definition
-  y = (16.0 / 2) ** 3 # variable definition
+  x = 16.0 / 2 ** 3 # variable
+  y = (16.0 / 2) ** 3 # variable
   printNoLine(x)
   printNoLine(y)
 # end main
@@ -187,8 +187,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 16.0 / 2 ** 3 # variable definition
-  y = (16.0 / 2) ** 3 # variable definition
+  x = 16.0 / 2 ** 3 # variable
+  y = (16.0 / 2) ** 3 # variable
   printNoLine(x)
   printNoLine(y)
 # end main
@@ -227,10 +227,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 0.0 # variable definition
-  y = 0 # variable definition
-  x = -4.7 # assignment
-  y = 5*-3 # assignment
+  x = 0.0 # variable
+  y = 0 # variable
+  x = -4.7
+  y = 5*-3
   printNoLine(x) 
   printNoLine(y) 
 # end main
@@ -271,8 +271,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 11 % 3 # variable definition
-  y = (5 + 6) % 3 # variable definition
+  x = 11 % 3 # variable
+  y = (5 + 6) % 3 # variable
   printNoLine(x) 
   printNoLine(y) 
 # end main
@@ -311,7 +311,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 * + 4 # variable definition
+  a = 3 * + 4 # variable
 # end main
 
 main()
@@ -335,7 +335,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 - * 4 # variable definition
+  a = 3 - * 4 # variable
 # end main
 
 main()
@@ -458,8 +458,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  h = 0xfffe # variable definition
-  b = 0b111011 # variable definition
+  h = 0xfffe # variable
+  b = 0b111011 # variable
   printNoLine(h) 
   printNoLine(" ") 
   printNoLine(b) 

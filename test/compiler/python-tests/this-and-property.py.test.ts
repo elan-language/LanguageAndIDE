@@ -19,14 +19,14 @@ suite("Python This and Property", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7) # variable definition
+  x = Foo(7) # variable
   printNoLine(x.p1) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo, p1: float) -> None:
-    self.p1 = p1 # assignment
+    self.p1 = p1
   # end constructor
 
   p1: float = 0
@@ -84,7 +84,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.bar()) 
 # end main
 
@@ -95,7 +95,7 @@ def doubled(f: Foo) -> float: # function
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 3 # assignment
+    self.p1 = 3
   # end constructor
 
   p1: float = 0
@@ -166,14 +166,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.bar()) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 1 # assignment
+    self.p1 = 1
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -183,7 +183,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def bar(self: Foo) -> int:
-    lst = [1, 2] # variable definition
+    lst = [1, 2] # variable
     return lst[self.p1]
   # end function
 
@@ -241,7 +241,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.bar() 
 # end main
 
@@ -310,7 +310,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.bar()) 
 # end main
 
@@ -327,7 +327,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def bar(self: Foo) -> int:
-    lst = [1, 2] # variable definition
+    lst = [1, 2] # variable
     return 
   # end function
 
@@ -354,14 +354,14 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7) # variable definition
+  x = Foo(7) # variable
   printNoLine(x.p1) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo, p1: float) -> None:
-    self.p = p1 # assignment
+    self.p = p1
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -394,14 +394,14 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo(7) # variable definition
+  x = Foo(7) # variable
   printNoLine(x.p1) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo, p1: float) -> None:
-    p1 = p1 # assignment
+    p1 = p1
   # end constructor
 
   def toString(self: Foo) -> str:

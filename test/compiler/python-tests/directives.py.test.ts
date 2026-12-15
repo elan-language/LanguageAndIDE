@@ -73,8 +73,8 @@ suite("Python Directives", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 0.0 # variable definition
-  x = simpleFunction() # assignment
+  x = 0.0 # variable
+  x = simpleFunction()
   printNoLine(x) 
 # end main
 
@@ -103,8 +103,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = list[VectorGraphic]() # variable definition
-  x = createVectorGraphics() # assignment
+  x = list[VectorGraphic]() # variable
+  x = createVectorGraphics()
   printNoLine(x) 
 # end main
 
@@ -133,8 +133,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = list[list[int]]() # variable definition
-  y = list[list[str]]() # variable definition
+  x = list[list[int]]() # variable
+  y = list[list[str]]() # variable
   initialise(x, 2, 2, 2) 
   initialise(y, 2, 2, "") 
 # end main
@@ -164,8 +164,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = list[list[int]]() # variable definition
-  y = list[list[str]]() # variable definition
+  x = list[list[int]]() # variable
+  y = list[list[str]]() # variable
   x.initialiseExt(2, 2, 2) 
   y.initialiseExt(2, 2, "") 
 # end main

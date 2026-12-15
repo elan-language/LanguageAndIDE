@@ -3,10 +3,10 @@
 #  Tetris 5: Redefine shape using relative positions and add a position variable  main
 
 def main() -> None:
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   drawBackground(bg)
-  shape = [0, 1, 39, 40] # variable definition
-  position = 17 # variable definition
+  shape = [0, 1, 39, 40] # variable
+  position = 17 # variable
   for blockNo in shape:
     bg.putBlockNo(blockNo + position, green)
   # end for
@@ -16,9 +16,9 @@ def main() -> None:
 def drawBackground(bg: BlockGraphics) -> None: # procedure
   for row in range(0, 30):
     for col in range(0, 40):
-      colour = 0x4472c4 # variable definition
+      colour = 0x4472c4 # variable
       if col >= 10 and col <= 25:
-        colour = black # assignment
+        colour = black
       # end if
       bg.put(col, row, colour)
     # end for

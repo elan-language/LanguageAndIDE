@@ -19,10 +19,10 @@ suite("Python Tuple", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple") # variable definition
+  x = (3, "Apple") # variable
   printNoLine(x) 
-  f = x.item_0 # variable definition
-  s = x.item_1 # variable definition
+  f = x.item_0 # variable
+  s = x.item_1 # variable
   printNoLine(f) 
   printNoLine(s) 
 # end main
@@ -63,10 +63,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = f() # variable definition
+  x = f() # variable
   printNoLine(x) 
-  fst = x.item_0 # variable definition
-  snd = x.item_1 # variable definition
+  fst = x.item_0 # variable
+  snd = x.item_1 # variable
   printNoLine(fst) 
   printNoLine(snd) 
 # end main
@@ -116,8 +116,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = f() # variable definition
-  fst = t.item_0 # variable definition
+  t = f() # variable
+  fst = t.item_0 # variable
   printNoLine(fst) 
 # end main
 
@@ -163,9 +163,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [(1, 2)] # variable definition
-  t = a.reduce((1, 1), lambda i, j: j) # variable definition
-  fst = t.item_0 # variable definition
+  a = [(1, 2)] # variable
+  t = a.reduce((1, 1), lambda i, j: j) # variable
+  fst = t.item_0 # variable
   printNoLine(fst) 
 # end main
 
@@ -203,13 +203,13 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = "one" # variable definition
-  y = "two" # variable definition
+  x = "one" # variable
+  y = "two" # variable
   printNoLine(f((x, y))) 
 # end main
 
 def f(t: tuple[str, str]) -> str: # function
-  first = t.item_0 # variable definition
+  first = t.item_0 # variable
   return first
 # end function
 
@@ -252,8 +252,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple") # variable definition
-  x = (4, "Pear") # assignment
+  x = (3, "Apple") # variable
+  x = (4, "Pear")
   printNoLine(x) 
 # end main
 
@@ -290,12 +290,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  p = [1, 2, 3, 4, 5] # variable definition
-  x = (3, 4) # variable definition
-  y = x.item_0 + x.item_1 # variable definition
-  z = p[x.item_0] # variable definition
-  q = abs(x.item_1) # variable definition
-  s = abs(p[x.item_1]) # variable definition
+  p = [1, 2, 3, 4, 5] # variable
+  x = (3, 4) # variable
+  y = x.item_0 + x.item_1 # variable
+  z = p[x.item_0] # variable
+  q = abs(x.item_1) # variable
+  s = abs(p[x.item_1]) # variable
   printNoLine(y) 
   printNoLine(z) 
   printNoLine(q) 
@@ -342,9 +342,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple") # variable definition
-  y = 4 # variable definition
-  y = x.item_1 # assignment
+  x = (3, "Apple") # variable
+  y = 4 # variable
+  y = x.item_1
   printNoLine(y) 
 # end main
 
@@ -373,8 +373,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple") # variable definition
-  x.item_0 =  # assignment
+  x = (3, "Apple") # variable
+  x.item_0 = 
 # end main
 
 main()
@@ -398,8 +398,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple") # variable definition
-  x = ("4", "Pear") # assignment
+  x = (3, "Apple") # variable
+  x = ("4", "Pear")
 # end main
 
 main()
@@ -427,8 +427,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple", 4) # variable definition
-  x = (4, "Pear") # assignment
+  x = (3, "Apple", 4) # variable
+  x = (4, "Pear")
 # end main
 
 main()
@@ -456,8 +456,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple") # variable definition
-  x = (4, "Pear", 3) # assignment
+  x = (3, "Apple") # variable
+  x = (4, "Pear", 3)
 # end main
 
 main()
@@ -485,8 +485,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = (3, "Apple") # variable definition
-  y = x.item_2 # variable definition
+  x = (3, "Apple") # variable
+  y = x.item_2 # variable
 # end main
 
 main()

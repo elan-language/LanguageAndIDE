@@ -288,13 +288,13 @@ def main() -> None:
     blocks.put(x, y, black)
     direction = randint(0, 3) # variable definition
     if direction == 0:
-      x = min([x + 1, 39]) # assignment
+      x = min([x + 1, 39])
     elif direction == 1:
-      x = max([x - 1, 0]) # assignment
+      x = max([x - 1, 0])
     elif direction == 2:
-      y = min([y + 1, 29]) # assignment
+      y = min([y + 1, 29])
     elif direction == 3:
-      y = max([y - 1, 0]) # assignment
+      y = max([y - 1, 0])
     # end if
   # end while
 # end main
@@ -397,7 +397,7 @@ def setupTurtle(t: Turtle, order: int) -> None: # procedure
 def fillRandom(grid: list[list[int]]) -> None: # procedure
   for col in range(0, 40):
     for row in range(0, 30):
-      grid[col][row] = blackOrWhite(random()) # assignment
+      grid[col][row] = blackOrWhite(random())
     # end for
   # end for
 # end procedure
@@ -533,7 +533,7 @@ def hasHitEdge(headX: int, headY: int) -> bool: # function
 
 <p>It is called within the main routine as part of this instruction:</p>
 <codeblock class="python">
-gameOn = not hasHitEdge(head[0], head[1]) and not body.contains(head) # assignment
+gameOn = not hasHitEdge(head[0], head[1]) and not body.contains(head)
 </codeblock>
 
 <!-- <p>From the <b>Date Time</b> demo. A function to determine whether a given year is a leap year or not:</p>
@@ -552,7 +552,7 @@ def north(cell: tuple[int, int]) -> tuple[int, int]: # function
   y = cell.item_1 # variable definition
   y2 = y - 1 # variable definition
   if y2 == -1:
-    y2 = 29 # assignment
+    y2 = 29
   # end if
   return (x, y2)
 # end function
@@ -567,11 +567,11 @@ def binarySearch(li: list[str], item: str) -> bool: # function
     mid = divAsInt(li.length(), 2) # variable definition
     value = li[mid] # variable definition
     if item.equals(value):
-      result = True # assignment
+      result = True
     elif item.isBefore(value):
-      result = binarySearch(li.subList(0, mid), item) # assignment
+      result = binarySearch(li.subList(0, mid), item)
     else:
-      result = binarySearch(li.subList(mid + 1, li.length()), item) # assignment
+      result = binarySearch(li.subList(mid + 1, li.length()), item)
     # end if
   # end if
   return result
@@ -940,13 +940,13 @@ def getAdjacentSquare(sq: list[int], dir: Direction) -> list[int]: # function
   newX = sq[0] # variable definition
   newY = sq[1] # variable definition
   if dir == Direction.left:
-    newX = newX - 1 # assignment
+    newX = newX - 1
   elif dir == Direction.right:
-    newX = newX + 1 # assignment
+    newX = newX + 1
   elif dir == Direction.up:
-    newY = newY - 1 # assignment
+    newY = newY - 1
   elif dir == Direction.down:
-    newY = newY + 1 # assignment
+    newY = newY + 1
   # end if
   return [newX, newY]
 # end function
@@ -959,13 +959,13 @@ def getAdjacentSquare(sq: list[int], dir: Direction) -> list[int]: # function
   newX = sq[0] # variable definition
   newY = sq[1] # variable definition
   if dir == Direction.left:
-    newX = newX - 1 # assignment
+    newX = newX - 1
   elif dir == Direction.right:
-    newX = newX + 1 # assignment
+    newX = newX + 1
   elif dir == Direction.up:
-    newY = newY - 1 # assignment
+    newY = newY - 1
   elif dir == Direction.down:
-    newY = newY + 1 # assignment
+    newY = newY + 1
   # end if
   return [newX, newY]
 # end function
@@ -1095,7 +1095,7 @@ y = 15 # variable definition
 <p>and the values of these variables are used in multiple places within the program, for example here:</p>
 
 <codeblock class="python">
-blocks[x][y] = red # assignment
+blocks[x][y] = red
 </codeblock>
 
 <p>From the <b>Life &ndash; procedural</b> demo where a variable is initialised using an expression, in this
@@ -1147,16 +1147,16 @@ def inPlaceRippleSort(li: list[int]) -> None: # procedure
   hasChanged = True # variable definition
   lastComp = li.length() - 2 # variable definition
   while hasChanged == True:
-    hasChanged = False # assignment
+    hasChanged = False
     for i in range(0, lastComp + 1):
       if li[i] > li[i + 1]:
         temp = li[i] # variable definition
-        li[i] = li[i + 1] # assignment
-        li[i + 1] = temp # assignment
-        hasChanged = True # assignment
+        li[i] = li[i + 1]
+        li[i + 1] = temp
+        hasChanged = True
       # end if
     # end for
-    lastComp = lastComp - 1 # assignment
+    lastComp = lastComp - 1
   # end while
 # end procedure
 </codeblock>
@@ -1170,7 +1170,7 @@ def updateSnake(currentDirRef: AsRef[Direction], tailRef: AsRef[list[int]], head
   head = headRef.value() # variable definition
   tail = tailRef.value() # variable definition
   currentDir = currentDirRef.value() # variable definition
-  currentDir = directionByKey(currentDir, getKey()) # assignment
+  currentDir = directionByKey(currentDir, getKey())
   tailRef.put(body[0])
   body.append(head)
   headRef.put(getAdjacentSquare(head, currentDir))
@@ -1208,7 +1208,7 @@ random value (expected to be in the range 0 to 1) is greater than 0.5:</p>
 def blackOrWhite(random: float) -> int: # function
   result = black # variable definition
   if random > 0.5:
-    result = white # assignment
+    result = white
   # end if
   return result
 # end function
@@ -1234,13 +1234,13 @@ on the value of the <code class="python">direction</code> variable, one of four 
 
 <codeblock class="python">
 if direction == 0:
-    x = min([x + 1, 39]) # assignment
+    x = min([x + 1, 39])
   elif direction == 1:
-    x = max([x - 1, 0]) # assignment
+    x = max([x - 1, 0])
   elif direction == 2:
-    y = min([y + 1, 29]) # assignment
+    y = min([y + 1, 29])
   elif direction == 3:
-    y = max([y - 1, 0]) # assignment
+    y = max([y - 1, 0])
   # end if
 </codeblock>
 
@@ -1285,16 +1285,16 @@ if direction == 0:
 
   <codeblock class="python">
 while hasChanged == True:
-    hasChanged = False # assignment
+    hasChanged = False
     for i in range(0, lastComp + 1):
       if li[i] > li[i + 1]:
         temp = li[i] # variable definition
-        li[i] = li[i + 1] # assignment
-        li[i + 1] = temp # assignment
-        hasChanged = True # assignment
+        li[i] = li[i + 1]
+        li[i + 1] = temp
+        hasChanged = True
       # end if
     # end for
-    lastComp = lastComp - 1 # assignment
+    lastComp = lastComp - 1
   # end while
 </codeblock>
 
@@ -1377,7 +1377,7 @@ def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) ->
   p = (200.0/order).floor() # variable definition
   turnI = 0 # variable definition
   for turn in turns:
-    turnI = (1 if turn.equals(left) else -1) # assignment
+    turnI = (1 if turn.equals(left) else -1)
     t.turn(-45*turnI)
     t.move(corner)
     t.turn(-45*turnI)
@@ -1396,7 +1396,7 @@ def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) ->
 for x in range(0, 40):
     for y in range(0, 30):
       colour = nextCellValue(grid, x, y) # variable definition
-      nextGen[x][y] = colour # assignment
+      nextGen[x][y] = colour
     # end for
   # end for
 </codeblock>
@@ -1468,7 +1468,7 @@ def updateSnake(currentDirRef: AsRef[Direction], tailRef: AsRef[list[int]], head
   head = headRef.value() # variable definition
   tail = tailRef.value() # variable definition
   currentDir = currentDirRef.value() # variable definition
-  currentDir = directionByKey(currentDir, getKey()) # assignment
+  currentDir = directionByKey(currentDir, getKey())
   tailRef.put(body[0])
   body.append(head)
   headRef.put(getAdjacentSquare(head, currentDir))
@@ -1526,7 +1526,7 @@ is used to intercept (or 'catch') this exception and just ignore that input:</p>
 def main() -> None:
   reply = "" # variable definition
   while not reply.upperCase().equals("Q"):
-    reply = input("RETURN for time now or Unix time (positive integer) or Q to quit") # assignment
+    reply = input("RETURN for time now or Unix time (positive integer) or Q to quit")
     if reply.equals(""):
       now = divAsInt(clock(), 1000) # variable definition
       print(now)
@@ -1591,7 +1591,7 @@ main()
 def factorial(n: int) -> int: # function
   result = 1 # variable definition
   if n > 1:
-    result = n*factorial(n - 1) # assignment
+    result = n*factorial(n - 1)
   elif n < 0:
     raise CustomError("Factorial cannot be called with a negative argument")
   # end if
@@ -1734,7 +1734,7 @@ main()
 <codeblock class="python">
 def main() -> None:
   li = list[int]() # variable definition
-  li = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] # assignment
+  li = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
   print(li[4])
   print(li.subList(4, li.length()))
   print(li.subList(0, 7))
@@ -1862,7 +1862,7 @@ if listA.equals(listB):
   # end if
 </codeblock>
 </li>
-<li><code class="python">differs = set1.notEqualTo(set2) # assignment</code></li>
+<li><code class="python">differs = set1.notEqualTo(set2)</code></li>
 </ul>
 <p>The comparison is made sequentially through the characters or items in the structures to see if the objects are equal.
 Two Lists compare equal if they contain the same items in the same order.
@@ -1889,8 +1889,8 @@ Two instances which are subclasses of the same abstract class compare equal only
 
 <h3 class="no-TOC">Combining operators </h3>
 <p>You can combine operators of different kinds, e.g. combining numeric comparison with logical operators in a single expression. However the rules of precedence between operators of different kinds are complex. It is strongly recommend that you always use brackets to disambiguate such expressions, for example:</p>
-<code class="python">x = (a > b) and (b < c) # assignment</code><br>
-<code class="python">x = (a + b) > (c - d) # assignment</code>
+<code class="python">x = (a > b) and (b < c)</code><br>
+<code class="python">x = (a + b) > (c - d)</code>
 </div>
 
 <div id="FunctionRef">

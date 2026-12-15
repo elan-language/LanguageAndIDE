@@ -18,7 +18,7 @@ suite("Python Input", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = input("") # variable definition
+  a = input("") # variable
   printNoLine(a) 
 # end main
 
@@ -54,7 +54,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = input("Your name") # variable definition
+  a = input("Your name") # variable
   printNoLine(a) 
 # end main
 
@@ -90,8 +90,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 0 # variable definition
-  a = inputInt("") # assignment
+  a = 0 # variable
+  a = inputInt("")
   printNoLine(a) 
 # end main
 
@@ -128,8 +128,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 0.0 # variable definition
-  a = inputFloat("") # assignment
+  a = 0.0 # variable
+  a = inputFloat("")
   printNoLine(a) 
 # end main
 
@@ -166,10 +166,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "value" # variable definition
-  b = "value1" # variable definition
-  a = input("") # assignment
-  b = a # assignment
+  a = "value" # variable
+  b = "value1" # variable
+  a = input("")
+  b = a
   printNoLine(b) 
 # end main
 
@@ -208,7 +208,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = inputStringWithLimits("aprompt", 3, 7) # variable definition
+  a = inputStringWithLimits("aprompt", 3, 7) # variable
   printNoLine(a) 
 # end main
 
@@ -244,7 +244,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = inputStringFromOptions("aprompt", ["y", "n"]) # variable definition
+  a = inputStringFromOptions("aprompt", ["y", "n"]) # variable
   printNoLine(a) 
 # end main
 
@@ -280,8 +280,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 0 # variable definition
-  a = inputInt("aprompt") # assignment
+  a = 0 # variable
+  a = inputInt("aprompt")
   printNoLine(a) 
 # end main
 
@@ -318,8 +318,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 0 # variable definition
-  a = inputIntBetween("aprompt", 3, 7) # assignment
+  a = 0 # variable
+  a = inputIntBetween("aprompt", 3, 7)
   printNoLine(a) 
 # end main
 
@@ -356,8 +356,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 0.0 # variable definition
-  a = inputFloat("aprompt") # assignment
+  a = 0.0 # variable
+  a = inputFloat("aprompt")
   printNoLine(a) 
 # end main
 
@@ -394,8 +394,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 0.0 # variable definition
-  a = inputFloatBetween("aprompt", 0, 1) # assignment
+  a = 0.0 # variable
+  a = inputFloatBetween("aprompt", 0, 1)
   printNoLine(a) 
 # end main
 
@@ -432,8 +432,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "" # variable definition
-  a = inputInt("") # assignment
+  a = "" # variable
+  a = inputInt("")
   printNoLine(a) 
 # end main
 
@@ -462,7 +462,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "Hello " + input("") # variable definition
+  a = "Hello " + input("") # variable
   printNoLine(a) 
 # end main
 

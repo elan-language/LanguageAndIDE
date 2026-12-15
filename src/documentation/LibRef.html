@@ -95,12 +95,12 @@ in the range:</li>
 def hex(n: int) -> str: # function
   h = "" # variable definition
   if (n < 1):
-    h = "0" # assignment
+    h = "0"
   else:
     m = n # variable definition
     while m > 0:
-      h = hexDigit(m % 16) + h # assignment
-      m = divAsInt(m, 16) # assignment
+      h = hexDigit(m % 16) + h
+      m = divAsInt(m, 16)
     # end while
   # end if
   return h
@@ -513,7 +513,7 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <p>If <code>velocity</code> and <code>fuel</code> have values 3.0 and 50.4:</p>
 <table class="tablePlain">
 <tr>
- <td><code>message = f"LANDED SAFELY AT SPEED {(velocity*100).floor()} FUEL {fuel.floor()}" # assignment</code>
+ <td><code>message = f"LANDED SAFELY AT SPEED {(velocity*100).floor()} FUEL {fuel.floor()}"</code>
   <code>print(message)</code>
  </td>
  <td><br><br><br>&#x27f6;</td><td><br>LANDED SAFELY AT SPEED 300 FUEL 50</td>
@@ -665,7 +665,7 @@ with specified changes: that is why all such methods have names starting '<el-me
 </ul>
 <p>The item at index <code>ix</code> in <code>list</code> <code>aList</code> can then be changed using an <b>assign variable</b> instruction and a valid index value in square brackets:</p>
 <ul>
- <li><code>aList[ix] = "Smith" # assignment</code></li>
+ <li><code>aList[ix] = "Smith"</code></li>
 </ul>
 <p>A <code>list</code>'s size can be dynamically changed using the procedure methods listed below.</p>
 
@@ -676,12 +676,12 @@ with specified changes: that is why all such methods have names starting '<el-me
  <li>To extract the first item in a <code>list</code>:<br>
  <code>headItem = myList[0] # variable definition</code><br>
  or<br>
- <code>headItem = myList.head() # assignment</code>
+ <code>headItem = myList.head()</code>
  </li><li>To form a new <code>list</code> of all but the first item in a <code>list</code>:<br>
  <code>tailList = myList.tail() # variable definition</code><br>
  If the original <code>list</code> contains only one item, the new <code>list</code> will be the empty <code>list</code>.
  </li><li>To get some other portion of a <code>list</code>, use the method <el-method>subList</el-method>:<br>
- <code>shortList = myList.subList(1, 5) # assignment</code>
+ <code>shortList = myList.subList(1, 5)</code>
 </li>
 </ul>
 <p>In all these cases the items indexed must exist, else a runtime error will stop the program.</p>
@@ -701,7 +701,7 @@ with specified changes: that is why all such methods have names starting '<el-me
  using its two coordinates in square brackets:</p>
 <ul>
   <li><code>value = array2D[ix][iy] # variable definition</code></li>
-  <li><code>array2D[ix][iy] = 7 # assignment</code></li>
+  <li><code>array2D[ix][iy] = 7</code></li>
 </ul>
 
 <h4 class="no-TOC">Higher dimensional arrays</h4>
@@ -936,7 +936,7 @@ def main() -> None:
   dL = dict[str, int]() # variable definition
   dLRef = AsRef[dict[str, int]](dL) # variable definition
   greekLetters(dLRef)
-  dL = dLRef.value() # assignment
+  dL = dLRef.value()
   print(dL)
   printD(dL)
   print(getDItem(dL, "alpha"))
@@ -956,9 +956,9 @@ def printDItem(dL: dict[str, int], k: str) -> None: # procedure
 
 def greekLetters(d: AsRef[dict[str, int]]) -> None: # procedure
   di = dict[str, int]() # variable definition
-  di["alpha"] = 1 # assignment
-  di["beta"] = 2 # assignment
-  di["gamma"] = 3 # assignment
+  di["alpha"] = 1
+  di["beta"] = 2
+  di["gamma"] = 3
   d.put(di)
 # end procedure
 
@@ -975,7 +975,7 @@ def main() -> None:
   dL = dict[str, int]() # variable definition
   dLRef = AsRef[dict[str, int]](dL) # variable definition
   greekLetters(dLRef)
-  dL = dLRef.value() # assignment
+  dL = dLRef.value()
   print(dL)
   printD(dL)
   print(getDItem(dL, "alpha"))
@@ -987,9 +987,9 @@ def getDItem(dL: dict[str, int], k: str) -> int: # function
 
 def greekLetters(d: AsRef[dict[str, int]]) -> None: # procedure
   di = dict[str, int]() # variable definition
-  di["alpha"] = 1 # assignment
-  di["beta"] = 2 # assignment
-  di["gamma"] = 3 # assignment
+  di["alpha"] = 1
+  di["beta"] = 2
+  di["gamma"] = 3
   d.put(di)
 # end procedure
 
@@ -1101,12 +1101,12 @@ def main() -> None:
 
 def main() -> None:
   st = HashSet[int]() # variable definition
-  st = st.addFromList([3, 5, 7]) # assignment
+  st = st.addFromList([3, 5, 7])
   print(st.length())
-  st = st.add(7) # assignment
-  st = st.remove(3) # assignment
+  st = st.add(7)
+  st = st.remove(3)
   print(st.length())
-  st = st.remove(3) # assignment
+  st = st.remove(3)
   print(st.length())
   print(st)
 # end main
@@ -2300,7 +2300,7 @@ def main() -> None:
   rnd.initialiseFromClock()
   for i in range(1, 20):
     print(randomThrow(rnd).item_0)
-    rnd = randomThrow(rnd).item_1 # assignment
+    rnd = randomThrow(rnd).item_1
   # end for
 # end main
 
@@ -2408,7 +2408,7 @@ def main() -> None:
   rnd.initialiseFromClock()
   for i in range(1, 20):
     print(randomThrow(rnd).item_0)
-    rnd = randomThrow(rnd).item_1 # assignment
+    rnd = randomThrow(rnd).item_1
   # end for
 # end main
 
@@ -3627,7 +3627,7 @@ def main() -> None:
 def reverse(s: str) -> str: # function
   sReturn = "" # variable definition
   for ch in s:
-    sReturn = ch + sReturn # assignment
+    sReturn = ch + sReturn
   # end for
   return sReturn
 # end function
@@ -3732,7 +3732,7 @@ def main() -> None:
   s = "'Twas brillig and the slithy toves" # variable definition
   sR = "" # variable definition
   eL = list[str]() # variable definition
-  sR = s.split(" ").reduce(eL, lambda sR, word : sR.withPrepend(word)).join(" ") # assignment
+  sR = s.split(" ").reduce(eL, lambda sR, word : sR.withPrepend(word)).join(" ")
   print(sR)
 # end main
 

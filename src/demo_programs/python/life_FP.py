@@ -1,32 +1,32 @@
-# 454845dbb134f2b308275096fe9408d1908e67e983eeb6e19dc0de5add07bd02 Python with Elan 1.0.0-beta valid
+# f06198852c5c68f664384a940e25cde2c265b4d20f8589ea2dc98c4aae2b4f46 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  rng = Random() # variable definition
+  rng = Random() # variable
   rng.initialiseFromClock()
-  grid = initialGrid(rng) # variable definition
+  grid = initialGrid(rng) # variable
   while True:
     displayBlockGraphics(grid)
-    grid = nextGeneration(grid) # assignment
+    grid = nextGeneration(grid)
     sleep_ms(50)
   # end while
 # end main
 
 def initialGrid(rng: Random) -> BlockGraphics: # function
-  grid = BlockGraphics() # variable definition
-  cells = range(0, 1199) # variable definition
+  grid = BlockGraphics() # variable
+  cells = range(0, 1199) # variable
   return cells.reduce((grid, rng), initialCell).item_0
 # end function
 
 def initialCell(acc: tuple[BlockGraphics, Random], cell: int) -> tuple[BlockGraphics, Random]: # function
-  bg = acc.item_0 # variable definition
-  rng = acc.item_1 # variable definition
-  colour = blackOrWhite(rng) # variable definition
+  bg = acc.item_0 # variable
+  rng = acc.item_1 # variable
+  colour = blackOrWhite(rng) # variable
   return (bg.withPutBlockNo(cell, colour), rng.nextGen())
 # end function
 
 class Test_initialGrid(unittest.TestCase):
  def test_initialGrid(self: Test_initialGrid) -> None:
-  grid = initialGrid(Random()) # variable definition
+  grid = initialGrid(Random()) # variable
   self.assertEqual(grid.get(0, 0), black)
   self.assertEqual(grid.get(1, 0), white)
   self.assertEqual(grid.get(2, 0), black)
@@ -44,10 +44,10 @@ def blackOrWhite(rng: Random) -> int: # function
 
 class Test_blackOrWhite(unittest.TestCase):
  def test_blackOrWhite(self: Test_blackOrWhite) -> None:
-  rng0 = Random() # variable definition
-  rng1 = rng0.nextGen() # variable definition
-  rng2 = rng1.nextGen() # variable definition
-  rng3 = rng2.nextGen() # variable definition
+  rng0 = Random() # variable
+  rng1 = rng0.nextGen() # variable
+  rng2 = rng1.nextGen() # variable
+  rng3 = rng2.nextGen() # variable
   self.assertEqual(blackOrWhite(rng0), black)
   self.assertEqual(blackOrWhite(rng1), white)
   self.assertEqual(blackOrWhite(rng2), black)
@@ -67,9 +67,9 @@ def cellNo(x: int, y: int) -> int: # function
 # end function
 
 def north(cell: int) -> int: # function
-  x = x(cell) # variable definition
-  y = y(cell) # variable definition
-  y2 = 29 if y == 0 else y - 1 # variable definition
+  x = x(cell) # variable
+  y = y(cell) # variable
+  y2 = 29 if y == 0 else y - 1 # variable
   return cellNo(x, y2)
 # end function
 
@@ -83,9 +83,9 @@ class Test_north(unittest.TestCase):
 # end test
 
 def south(cell: int) -> int: # function
-  x = x(cell) # variable definition
-  y = y(cell) # variable definition
-  y2 = 0 if y == 29 else y + 1 # variable definition
+  x = x(cell) # variable
+  y = y(cell) # variable
+  y2 = 0 if y == 29 else y + 1 # variable
   return cellNo(x, y2)
 # end function
 
@@ -99,9 +99,9 @@ class Test_south(unittest.TestCase):
 # end test
 
 def east(cell: int) -> int: # function
-  x = x(cell) # variable definition
-  y = y(cell) # variable definition
-  x2 = 0 if x == 39 else x + 1 # variable definition
+  x = x(cell) # variable
+  y = y(cell) # variable
+  x2 = 0 if x == 39 else x + 1 # variable
   return cellNo(x2, y)
 # end function
 
@@ -115,9 +115,9 @@ class Test_east(unittest.TestCase):
 # end test
 
 def west(cell: int) -> int: # function
-  x = x(cell) # variable definition
-  y = y(cell) # variable definition
-  x2 = 39 if x == 0 else x - 1 # variable definition
+  x = x(cell) # variable
+  y = y(cell) # variable
+  x2 = 39 if x == 0 else x - 1 # variable
   return cellNo(x2, y)
 # end function
 
@@ -192,14 +192,14 @@ class Test_neighbourCells(unittest.TestCase):
 # end test
 
 def liveNeighbours(grid: BlockGraphics, cell: int) -> int: # function
-  neighbours = neighbourCells(cell) # variable definition
+  neighbours = neighbourCells(cell) # variable
   return neighbours.filter(lambda c : grid.getBlockNo(c) == black).length()
 # end function
 
 class Test_liveNeighbours(unittest.TestCase):
  def test_liveNeighbours(self: Test_liveNeighbours) -> None:
-  grid = initialGrid(Random()) # variable definition
-  live = liveNeighbours(grid, 41) # variable definition
+  grid = initialGrid(Random()) # variable
+  live = liveNeighbours(grid, 41) # variable
   self.assertEqual(live, 4)
 # end test
 
@@ -230,7 +230,7 @@ class Test_willLive(unittest.TestCase):
 # end test
 
 def nextCellValue(grid: BlockGraphics, cell: int) -> int: # function
-  live = willLive(grid.getBlockNo(cell), liveNeighbours(grid, cell)) # variable definition
+  live = willLive(grid.getBlockNo(cell), liveNeighbours(grid, cell)) # variable
   return black if live else white
 # end function
 
@@ -240,13 +240,13 @@ def updateCellValue(oldGrid: BlockGraphics, newGrid: BlockGraphics, cell: int) -
 
 class Test_nextCellValue(unittest.TestCase):
  def test_nextCellValue(self: Test_nextCellValue) -> None:
-  grid = initialGrid(Random()) # variable definition
-  nxt = nextCellValue(grid, 41) # variable definition
+  grid = initialGrid(Random()) # variable
+  nxt = nextCellValue(grid, 41) # variable
   self.assertEqual(nxt, white)
 # end test
 
 def nextGeneration(oldGrid: BlockGraphics) -> BlockGraphics: # function
-  emptyGrid = BlockGraphics() # variable definition
+  emptyGrid = BlockGraphics() # variable
   return range(0, 1199).reduce(emptyGrid, lambda newGrid, c : updateCellValue(oldGrid, newGrid, c))
 # end function
 

@@ -1,4 +1,4 @@
-# 94d664cc3b5f3e5c592cd33e4133363dd9ec31e574e579fb6b6b92389e90270e RefLang with Elan 1.0.0-beta valid
+# abd5605e59e141cb708eb0694abb62f340f155bc87e663323991fd779ccd0fac RefLang with Elan 1.0.0-beta valid
 
 # gW, gH : grid width, height
 
@@ -54,7 +54,7 @@ procedure updateGrid(hodge as BlockGraphics, podge as BlockGraphics, initial as 
     for i in range(0, gW)
       if initial then
         call podge.put(i, j, colours[randint(0, (colours.length()) - 1)])
-        # [ghosted] podge[1][1] = 0x1a001a # assignment
+        # [ghosted] podge[1][1] = 0x1a001a
       else
         call podge.put(i, j, newColour(getNeighbourColours(hodge, i, j), hodge.get(i, j)))
       end if

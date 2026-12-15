@@ -1,19 +1,19 @@
-# e1ad30ccf61e3257dc3677564f9a538991039fe881b6aff41c6d4b3fced2e626 Python with Elan 1.0.0-beta valid
+# 6252166b50258dcb657bd49207a04ecf6dcf4f0ab2b756f54325f40dacb32ce8 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  game = Game(1000) # variable definition
+  game = Game(1000) # variable
   game.addPlayer(HumanPlayer("Player A", 1000))
-  anotherRound = True # variable definition
+  anotherRound = True # variable
   while anotherRound:
     playOneRound(game)
     game.setMessage("Points updated. Do you want to play another round? (press y or n)")
     clearKeyBuffer()
     display(game)
-    k = waitForKey().lowerCase() # variable definition
+    k = waitForKey().lowerCase() # variable
     if k == "y":
       game.setMessage("")
     else:
-      anotherRound = False # assignment
+      anotherRound = False
     # end if
   # end while
 # end main
@@ -21,8 +21,8 @@ def main() -> None:
 def playOneRound(game: Game) -> None: # procedure
   game.newRound()
   display(game)
-  dealer = game.dealer # variable definition
-  faceCard = dealer.faceCard # variable definition
+  dealer = game.dealer # variable
+  faceCard = dealer.faceCard # variable
   for player in game.players:
     player.startTurn()
     display(game)
@@ -41,60 +41,60 @@ def playOneRound(game: Game) -> None: # procedure
 # end procedure
 
 def display(game: Game) -> None: # procedure
-  html = f"<style>{styleSheet}</style>{htmlForGame(game)}" # variable definition
+  html = f"<style>{styleSheet}</style>{htmlForGame(game)}" # variable
   displayHtml(html)
   sleep(1.5)
 # end procedure
 
 def determinePlayerOutcome(dealer: Dealer, player: Player) -> Outcome: # function
-  d = dealer.status # variable definition
-  dTotal = dealer.handTotal # variable definition
-  p = player.status # variable definition
-  pTotal = player.handTotal # variable definition
-  bust = Status.bust # variable definition
-  bj = Status.blackjack # variable definition
-  win = Outcome.win # variable definition
-  winDouble = Outcome.winDouble # variable definition
-  lose = Outcome.lose # variable definition
-  draw = Outcome.draw # variable definition
-  playerOutcome = draw # variable definition
+  d = dealer.status # variable
+  dTotal = dealer.handTotal # variable
+  p = player.status # variable
+  pTotal = player.handTotal # variable
+  bust = Status.bust # variable
+  bj = Status.blackjack # variable
+  win = Outcome.win # variable
+  winDouble = Outcome.winDouble # variable
+  lose = Outcome.lose # variable
+  draw = Outcome.draw # variable
+  playerOutcome = draw # variable
   if p == bust:
-    playerOutcome = lose # assignment
+    playerOutcome = lose
   elif p == bj and d != bj:
-    playerOutcome = winDouble # assignment
+    playerOutcome = winDouble
   elif d == bust:
-    playerOutcome = win # assignment
+    playerOutcome = win
   elif d == bj and p == bj:
-    playerOutcome = draw # assignment
+    playerOutcome = draw
   elif p == bj:
-    playerOutcome = winDouble # assignment
+    playerOutcome = winDouble
   elif d == bj:
-    playerOutcome = lose # assignment
+    playerOutcome = lose
   elif pTotal > dTotal:
-    playerOutcome = win # assignment
+    playerOutcome = win
   elif pTotal < dTotal:
-    playerOutcome = lose # assignment
+    playerOutcome = lose
   else:
     # strictly, this 'else' clause is redundant - as the variable was initialised to 'draw' - but added for clarity
-    playerOutcome = draw # assignment
+    playerOutcome = draw
   # end if
   return playerOutcome
 # end function
 
 class Test_determinePlayerOutcome(unittest.TestCase):
  def test_determinePlayerOutcome(self: Test_determinePlayerOutcome) -> None:
-  dbj = (Dealer(0)).with_status(Status.blackjack) # variable definition
+  dbj = (Dealer(0)).with_status(Status.blackjack) # variable
   self.assertEqual(dbj.status, Status.blackjack)
-  d21 = (Dealer(0)).with_status(Status.standing).with_handTotal(21) # variable definition
+  d21 = (Dealer(0)).with_status(Status.standing).with_handTotal(21) # variable
   self.assertEqual(d21.status, Status.standing)
   self.assertEqual(d21.handTotal, 21)
-  d17 = (Dealer(0)).with_status(Status.standing).with_handTotal(17) # variable definition
-  dbu = (Dealer(0)).with_status(Status.bust) # variable definition
-  pbj = (HumanPlayer("", 0)).with_status(Status.blackjack) # variable definition
+  d17 = (Dealer(0)).with_status(Status.standing).with_handTotal(17) # variable
+  dbu = (Dealer(0)).with_status(Status.bust) # variable
+  pbj = (HumanPlayer("", 0)).with_status(Status.blackjack) # variable
   self.assertEqual(pbj.status, Status.blackjack)
-  p21 = (HumanPlayer("", 0)).with_status(Status.standing).with_handTotal(21) # variable definition
-  p17 = (HumanPlayer("", 0)).with_status(Status.standing).with_handTotal(17) # variable definition
-  pbu = (HumanPlayer("", 0)).with_status(Status.bust) # variable definition
+  p21 = (HumanPlayer("", 0)).with_status(Status.standing).with_handTotal(21) # variable
+  p17 = (HumanPlayer("", 0)).with_status(Status.standing).with_handTotal(17) # variable
+  pbu = (HumanPlayer("", 0)).with_status(Status.bust) # variable
   self.assertEqual(determinePlayerOutcome(dbj, pbj), Outcome.draw)
   self.assertEqual(determinePlayerOutcome(dbj, p21), Outcome.lose)
   self.assertEqual(determinePlayerOutcome(dbj, pbu), Outcome.lose)
@@ -108,36 +108,36 @@ class Test_determinePlayerOutcome(unittest.TestCase):
 # end test
 
 def dealCard(random: float) -> Card: # function
-  number = (random*52).floor() # variable definition
-  rank = ranks()[divAsInt(number, 4)] # variable definition
-  suit = number % 4 # variable definition
+  number = (random*52).floor() # variable
+  rank = ranks()[divAsInt(number, 4)] # variable
+  suit = number % 4 # variable
   return Card(rank, intAsSuit(suit), False)
 # end function
 
 class Test_dealCard(unittest.TestCase):
  def test_dealCard(self: Test_dealCard) -> None:
-  c1 = dealCard(0) # variable definition
+  c1 = dealCard(0) # variable
   self.assertEqual(c1.rank, "2")
   self.assertEqual(c1.suit, Suit.clubs)
-  c2 = dealCard(0.9999999) # variable definition
+  c2 = dealCard(0.9999999) # variable
   self.assertEqual(c2.rank, "A")
   self.assertEqual(c2.suit, Suit.spades)
-  c3 = dealCard(0.5) # variable definition
+  c3 = dealCard(0.5) # variable
   self.assertEqual(c3.rank, "8")
   self.assertEqual(c3.suit, Suit.hearts)
-  c4 = dealCard(0.24) # variable definition
+  c4 = dealCard(0.24) # variable
   self.assertEqual(c4.rank, "5")
   self.assertEqual(c4.suit, Suit.clubs)
 # end test
 
 def intAsSuit(n: int) -> Suit: # function
-  suit = Suit.clubs # variable definition
+  suit = Suit.clubs # variable
   if n == 1:
-    suit = Suit.diamonds # assignment
+    suit = Suit.diamonds
   elif n == 2:
-    suit = Suit.hearts # assignment
+    suit = Suit.hearts
   elif n == 3:
-    suit = Suit.spades # assignment
+    suit = Suit.spades
   # end if
   return suit
 # end function
@@ -151,75 +151,75 @@ class Test_intAsSuit(unittest.TestCase):
 # end test
 
 def htmlForGame(game: Game) -> str: # function
-  html = "<div class='game'>" # variable definition
-  html = html + htmlForPlayer(game.dealer) # assignment
+  html = "<div class='game'>" # variable
+  html = html + htmlForPlayer(game.dealer)
   for player in game.players:
-    html = html + htmlForPlayer(player) # assignment
+    html = html + htmlForPlayer(player)
   # end for
-  html = html + f"<div class='message'>{game.message}</div>" # assignment
+  html = html + f"<div class='message'>{game.message}</div>"
   return html + "</div>"
 # end function
 
 class Test_htmlForGame(unittest.TestCase):
  def test_htmlForGame(self: Test_htmlForGame) -> None:
-  c1 = Card("3", Suit.clubs, False) # variable definition
-  c2 = Card("K", Suit.spades, True) # variable definition
-  p = (HumanPlayer("fred", 10)).with_cards([c1, c2]) # variable definition
-  players = (list[Player]()).withAppend(p) # variable definition
-  g2 = (Game(1)).with_players(players) # variable definition
+  c1 = Card("3", Suit.clubs, False) # variable
+  c2 = Card("K", Suit.spades, True) # variable
+  p = (HumanPlayer("fred", 10)).with_cards([c1, c2]) # variable
+  players = (list[Player]()).withAppend(p) # variable
+  g2 = (Game(1)).with_players(players) # variable
   self.assertEqual(htmlForGame(g2), "<div class='game'><div class='player'><div class='details'>Dealer - 1 points </div><div class='hand'></div></div><div class='player'><div class='details'>fred - 10 points - hand total: 0</div><div class='hand'><div class='card black'><div class='u'>3</div><div class='v'>&clubs;</div><div class='a'>&clubs;</div><div class='b'>&clubs;</div><div class='c'>&clubs;</div></div><div class='card reversed'></div></div></div><div class='message'></div></div>")
 # end test
 
 def htmlForPlayer(player: Player) -> str: # function
-  html = "<div class='player'>" # variable definition
-  html = html + f"<div class='details'>{player.name} - {player.points} points {player.getMessage()}</div>" # assignment
-  html = html + "<div class='hand'>" # assignment
+  html = "<div class='player'>" # variable
+  html = html + f"<div class='details'>{player.name} - {player.points} points {player.getMessage()}</div>"
+  html = html + "<div class='hand'>"
   for card in player.cards:
-    suit = card.suit # variable definition
-    rank = card.rank # variable definition
-    html = html + htmlForCard(card) # assignment
+    suit = card.suit # variable
+    rank = card.rank # variable
+    html = html + htmlForCard(card)
   # end for
   return html + "</div></div>"
 # end function
 
 class Test_htmlForPlayer(unittest.TestCase):
  def test_htmlForPlayer(self: Test_htmlForPlayer) -> None:
-  c1 = Card("3", Suit.clubs, False) # variable definition
-  c2 = Card("K", Suit.spades, True) # variable definition
-  p = (HumanPlayer("charlie", 10)).with_cards([c1, c2]) # variable definition
+  c1 = Card("3", Suit.clubs, False) # variable
+  c2 = Card("K", Suit.spades, True) # variable
+  p = (HumanPlayer("charlie", 10)).with_cards([c1, c2]) # variable
   self.assertEqual(htmlForPlayer(p), "<div class='player'><div class='details'>charlie - 10 points - hand total: 0</div><div class='hand'><div class='card black'><div class='u'>3</div><div class='v'>&clubs;</div><div class='a'>&clubs;</div><div class='b'>&clubs;</div><div class='c'>&clubs;</div></div><div class='card reversed'></div></div></div>")
 # end test
 
 def htmlForCard(card: Card) -> str: # function
-  html = "" # variable definition
+  html = "" # variable
   if card.faceDown:
-    html = "<div class='card reversed'>" # assignment
+    html = "<div class='card reversed'>"
   else:
-    rank = card.rank # variable definition
-    suit = card.suit # variable definition
-    colour = colourForSuit(suit) # variable definition
-    symbol = symbolForSuit(suit) # variable definition
-    html = f"<div class='card {colour}'>" # assignment
-    u = htmlForSpot("u", rank) # variable definition
-    v = htmlForSpot("v", symbol) # variable definition
-    grid = "" # variable definition
+    rank = card.rank # variable
+    suit = card.suit # variable
+    colour = colourForSuit(suit) # variable
+    symbol = symbolForSuit(suit) # variable
+    html = f"<div class='card {colour}'>"
+    u = htmlForSpot("u", rank) # variable
+    v = htmlForSpot("v", symbol) # variable
+    grid = "" # variable
     for location in gridForRank(rank):
       if location == "royal":
-        grid = grid + htmlForSpot(location, rank) # assignment
+        grid = grid + htmlForSpot(location, rank)
       else:
-        grid = grid + htmlForSpot(location, symbol) # assignment
+        grid = grid + htmlForSpot(location, symbol)
       # end if
     # end for
-    html = html + f"{u}{v}{grid}" # assignment
+    html = html + f"{u}{v}{grid}"
   # end if
   return html + "</div>"
 # end function
 
 class Test_htmlForCard(unittest.TestCase):
  def test_htmlForCard(self: Test_htmlForCard) -> None:
-  c1 = Card("3", Suit.clubs, False) # variable definition
+  c1 = Card("3", Suit.clubs, False) # variable
   self.assertEqual(htmlForCard(c1), "<div class='card black'><div class='u'>3</div><div class='v'>&clubs;</div><div class='a'>&clubs;</div><div class='b'>&clubs;</div><div class='c'>&clubs;</div></div>")
-  c2 = Card("K", Suit.spades, True) # variable definition
+  c2 = Card("K", Suit.spades, True) # variable
   self.assertEqual(htmlForCard(c2), "<div class='card reversed'></div>")
 # end test
 
@@ -235,9 +235,9 @@ class Test_htmlForSpot(unittest.TestCase):
 
 class Game :
   def __init__(self: Game, dealerStartPoints: int) -> None:
-    self.dealer = Dealer(dealerStartPoints) # assignment
-    self.players = list[Player]() # assignment
-    self.message = "" # assignment
+    self.dealer = Dealer(dealerStartPoints)
+    self.players = list[Player]()
+    self.message = ""
   # end constructor
 
   dealer: Dealer
@@ -251,7 +251,7 @@ class Game :
   # end function
 
   def newRound(self: Game) -> None:
-    dealer = self.dealer # variable definition
+    dealer = self.dealer # variable
     dealer.newHand()
     for player in self.players:
       player.newHand()
@@ -265,12 +265,12 @@ class Game :
   # end procedure
 
   def addPlayer(self: Game, player: Player) -> None:
-    players = self.players # variable definition
+    players = self.players # variable
     players.append(player)
   # end procedure
 
   def setMessage(self: Game, message: str) -> None:
-    self.message = message # assignment
+    self.message = message
   # end procedure
 
   def toString(self: Game) -> str:
@@ -281,17 +281,17 @@ class Game :
 
 class Card :
   def __init__(self: Card, rank: str, suit: Suit, facedown: bool) -> None:
-    self.rank = rank # assignment
-    self.suit = suit # assignment
-    self.faceDown = facedown # assignment
+    self.rank = rank
+    self.suit = suit
+    self.faceDown = facedown
   # end constructor
 
   def turnFaceUp(self: Card) -> None:
-    self.faceDown = False # assignment
+    self.faceDown = False
   # end procedure
 
   def turnFaceDown(self: Card) -> None:
-    self.faceDown = True # assignment
+    self.faceDown = True
   # end procedure
 
   suit: Suit
@@ -323,12 +323,12 @@ class Player(ABC):
 
   def startTurn(self: Player) -> None:
     if self.status == Status.active:
-      self.hasTurn = True # assignment
+      self.hasTurn = True
     # end if
   # end procedure
 
   def determineOutcomeAndUpdatePoints(self: Player, dealer: Dealer) -> None:
-    playerOutcome = determinePlayerOutcome(dealer, self) # variable definition
+    playerOutcome = determinePlayerOutcome(dealer, self) # variable
     if playerOutcome == Outcome.winDouble:
       self.changePointsBy(2)
       dealer.changePointsBy(-2)
@@ -343,43 +343,43 @@ class Player(ABC):
 
   def evaluateStatus(self: Player, newCard: Card) -> None:
     if self.cardCount() == 2 and self.handTotal == 21:
-      self.status = Status.blackjack # assignment
+      self.status = Status.blackjack
     elif self.handTotal > 21 and self.softAce:
-      self.handTotal = self.handTotal - 10 # assignment
-      self.softAce = False # assignment
+      self.handTotal = self.handTotal - 10
+      self.softAce = False
     elif self.handTotal > 21:
-      self.status = Status.bust # assignment
+      self.status = Status.bust
     elif self.handTotal == 21:
-      self.status = Status.standing # assignment
+      self.status = Status.standing
     # end if
     if self.status != Status.active:
-      self.hasTurn = False # assignment
+      self.hasTurn = False
     # end if
   # end procedure
 
   def stand(self: Player) -> None:
-    self.status = Status.standing # assignment
-    self.hasTurn = False # assignment
+    self.status = Status.standing
+    self.hasTurn = False
   # end procedure
 
   def draw(self: Player) -> None:
-    newCard = dealCard(random()) # variable definition
-    cards = self.cards # variable definition
+    newCard = dealCard(random()) # variable
+    cards = self.cards # variable
     cards.append(newCard)
     if newCard.rank == "A":
       self.addAce()
     else:
-      self.handTotal = self.handTotal + valueForRank(newCard.rank) # assignment
+      self.handTotal = self.handTotal + valueForRank(newCard.rank)
     # end if
     self.evaluateStatus(newCard)
   # end procedure
 
   def addAce(self: Player) -> None:
     if self.softAce:
-      self.handTotal = self.handTotal + 1 # assignment
+      self.handTotal = self.handTotal + 1
     else:
-      self.handTotal = self.handTotal + 11 # assignment
-      self.softAce = True # assignment
+      self.handTotal = self.handTotal + 11
+      self.softAce = True
     # end if
   # end procedure
 
@@ -388,7 +388,7 @@ class Player(ABC):
   # end function
 
   def changePointsBy(self: Player, amount: int) -> None:
-    self.points = self.points + amount # assignment
+    self.points = self.points + amount
   # end procedure
 
   @abstractmethod
@@ -396,11 +396,11 @@ class Player(ABC):
     pass
 
   def newHandHelper(self: Player) -> None:
-    self.hasTurn = False # assignment
-    self.softAce = False # assignment
-    self.cards = list[Card]() # assignment
-    self.handTotal = 0 # assignment
-    self.status = Status.active # assignment
+    self.hasTurn = False
+    self.softAce = False
+    self.cards = list[Card]()
+    self.handTotal = 0
+    self.status = Status.active
     self.draw()
     self.draw()
   # end procedure
@@ -410,16 +410,16 @@ class Player(ABC):
     pass
 
   def getMessageHelper(self: Player) -> str:
-    msg = "" # variable definition
-    status = self.status # variable definition
+    msg = "" # variable
+    status = self.status # variable
     if self.hasTurn:
-      msg = msg + " - PLAYING" # assignment
+      msg = msg + " - PLAYING"
     elif status == Status.standing:
-      msg = msg + " - STANDING" # assignment
+      msg = msg + " - STANDING"
     elif status == Status.blackjack:
-      msg = msg + " - BLACKJACK" # assignment
+      msg = msg + " - BLACKJACK"
     elif status == Status.bust:
-      msg = msg + " - BUST" # assignment
+      msg = msg + " - BUST"
     # end if
     return msg
   # end function
@@ -432,15 +432,15 @@ class Player(ABC):
 
 class Dealer(Player):
   def __init__(self: Dealer, startingPoints: int) -> None:
-    self.name = "Dealer" # assignment
-    self.points = startingPoints # assignment
-    self.cards = list[Card]() # assignment
-    self.faceCard = Card("2", Suit.clubs, True) # assignment
-    self.hasPlayed = False # assignment
-    self.handTotal = 0 # assignment
-    self.softAce = False # assignment
-    self.status = Status.active # assignment
-    self.hasTurn = False # assignment
+    self.name = "Dealer"
+    self.points = startingPoints
+    self.cards = list[Card]()
+    self.faceCard = Card("2", Suit.clubs, True)
+    self.hasPlayed = False
+    self.handTotal = 0
+    self.softAce = False
+    self.status = Status.active
+    self.hasTurn = False
   # end constructor
 
   faceCard: Card
@@ -457,16 +457,16 @@ class Dealer(Player):
 
   def play(self: Dealer) -> None:
     self.startTurn()
-    hiddenCard = self.cards[1] # variable definition
+    hiddenCard = self.cards[1] # variable
     hiddenCard.turnFaceUp()
-    self.hasPlayed = True # assignment
+    self.hasPlayed = True
   # end procedure
 
   def newHand(self: Dealer) -> None:
-    self.hasPlayed = False # assignment
+    self.hasPlayed = False
     self.newHandHelper()
-    self.faceCard = self.cards[0] # assignment
-    hiddenCard = self.cards[1] # variable definition
+    self.faceCard = self.cards[0]
+    hiddenCard = self.cards[1] # variable
     hiddenCard.turnFaceDown()
   # end procedure
 
@@ -479,9 +479,9 @@ class Dealer(Player):
   # end procedure
 
   def getMessage(self: Dealer) -> str:
-    msg = "" # variable definition
+    msg = "" # variable
     if self.hasPlayed:
-      msg = self.getMessageHelper() + f" - hand total: {self.handTotal}" # assignment
+      msg = self.getMessageHelper() + f" - hand total: {self.handTotal}"
     # end if
     return msg
   # end function
@@ -494,13 +494,13 @@ class Dealer(Player):
 
 class HumanPlayer(Player):
   def __init__(self: HumanPlayer, name: str, startingPoints: int) -> None:
-    self.name = name # assignment
-    self.points = startingPoints # assignment
-    self.cards = list[Card]() # assignment
-    self.handTotal = 0 # assignment
-    self.softAce = False # assignment
-    self.status = Status.active # assignment
-    self.hasTurn = False # assignment
+    self.name = name
+    self.points = startingPoints
+    self.cards = list[Card]()
+    self.handTotal = 0
+    self.softAce = False
+    self.status = Status.active
+    self.hasTurn = False
   # end constructor
 
   def with_status(self: HumanPlayer, status: Status) -> HumanPlayer:
@@ -520,24 +520,24 @@ class HumanPlayer(Player):
   # end procedure
 
   def nextAction(self: HumanPlayer, dealerFaceCard: Card) -> None:
-    key = "" # variable definition
+    key = "" # variable
     clearKeyBuffer()
     while key == "":
-      key = waitForKey() # assignment
+      key = waitForKey()
       if key == "d":
         self.draw()
       elif key == "s":
         self.stand()
       else:
-        key = "" # assignment
+        key = ""
       # end if
     # end while
   # end procedure
 
   def getMessage(self: HumanPlayer) -> str:
-    msg = self.getMessageHelper() + f"- hand total: {self.handTotal}" # variable definition
+    msg = self.getMessageHelper() + f"- hand total: {self.handTotal}" # variable
     if self.hasTurn:
-      msg = msg + " - press 'd' to draw, 's' to stand" # assignment
+      msg = msg + " - press 'd' to draw, 's' to stand"
     # end if
     return msg
   # end function
@@ -576,8 +576,8 @@ spades = 4
 # end enum
 
 def symbolForSuit(suit: Suit) -> str: # function
-  suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable definition
-  symbols = ["&clubs;", "&diams;", "&hearts;", "&spades;"] # variable definition
+  suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable
+  symbols = ["&clubs;", "&diams;", "&hearts;", "&spades;"] # variable
   return symbols[suits.indexOf(suit)]
 # end function
 
@@ -586,18 +586,18 @@ def ranks() -> list[str]: # function
 # end function
 
 def valueForRank(rank: str) -> int: # function
-  values = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11] # variable definition
+  values = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11] # variable
   return values[ranks().indexOf(rank)]
 # end function
 
 def gridForRank(rank: str) -> list[str]: # function
-  grids = [["b", "c"], ["a", "b", "c"], ["d", "e", "f", "g"], ["a", "d", "e", "f", "g"], ["d", "e", "f", "g", "h", "i"], ["d", "e", "f", "g", "h", "i", "l"], ["d", "e", "f", "g", "h", "i", "l", "m"], ["a", "d", "e", "f", "g", "n", "o", "p", "r"], ["d", "e", "f", "g", "n", "o", "p", "r", "s", "t"], ["royal"], ["royal"], ["royal"], ["royal"]] # variable definition
+  grids = [["b", "c"], ["a", "b", "c"], ["d", "e", "f", "g"], ["a", "d", "e", "f", "g"], ["d", "e", "f", "g", "h", "i"], ["d", "e", "f", "g", "h", "i", "l"], ["d", "e", "f", "g", "h", "i", "l", "m"], ["a", "d", "e", "f", "g", "n", "o", "p", "r"], ["d", "e", "f", "g", "n", "o", "p", "r", "s", "t"], ["royal"], ["royal"], ["royal"], ["royal"]] # variable
   return grids[ranks().indexOf(rank)]
 # end function
 
 def colourForSuit(suit: Suit) -> str: # function
-  suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable definition
-  colours = ["black", "red", "red", "black"] # variable definition
+  suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable
+  colours = ["black", "red", "red", "black"] # variable
   return colours[suits.indexOf(suit)]
 # end function
 

@@ -3,16 +3,16 @@
 #  Tetris 9: Write and test emptyAndWithinBounds
 
 def main() -> None:
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   drawBackground(bg)
-  shape = [0, 1, 39, 40] # variable definition
-  position = 17 # variable definition
-  moving = True # variable definition
+  shape = [0, 1, 39, 40] # variable
+  position = 17 # variable
+  moving = True # variable
   while moving:
     drawShape(shape, position, green, bg)
     sleep(0.2)
     drawShape(shape, position, black, bg)
-    position = position + 40 # assignment
+    position = position + 40
   # end while
 # end main
 
@@ -26,9 +26,9 @@ def drawShape(shape: list[int], position: int, colour: int, bg: BlockGraphics) -
 def drawBackground(bg: BlockGraphics) -> None: # procedure
   for row in range(0, 30):
     for col in range(0, 40):
-      colour = 0x4472c4 # variable definition
+      colour = 0x4472c4 # variable
       if col >= 10 and col <= 25:
-        colour = black # assignment
+        colour = black
       # end if
       bg.put(col, row, colour)
     # end for
@@ -42,7 +42,7 @@ def emptyAndWithinBounds(blockNo: int, bg: BlockGraphics) -> bool: # function
 
 class Test_emptyAndWithinBounds(unittest.TestCase):
  def test_emptyAndWithinBounds(self: Test_emptyAndWithinBounds) -> None:
-  bg = BlockGraphics().withPutBlockNo(971, green).withPutBlockNo(735, black) # variable definition
+  bg = BlockGraphics().withPutBlockNo(971, green).withPutBlockNo(735, black) # variable
   self.assertEqual(emptyAndWithinBounds(735, bg), True)
   self.assertEqual(emptyAndWithinBounds(971, bg), False)
   self.assertEqual(emptyAndWithinBounds(1218, bg), False)

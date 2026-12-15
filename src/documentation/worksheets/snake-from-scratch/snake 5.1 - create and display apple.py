@@ -1,25 +1,25 @@
 # ee345178a088b73fbfb94e0313ecd094f55e4d2a609f28cb1c2dd26a5bb1a656 Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
-  head = 620 # variable definition
-  snake = [698, 658, 659, 619, head] # variable definition
-  direction = "d" # variable definition
-  apple = randint(0, 1200) # variable definition
+  head = 620 # variable
+  snake = [698, 658, 659, 619, head] # variable
+  direction = "d" # variable
+  apple = randint(0, 1200) # variable
   while True:
     display(snake, apple)
     sleep_ms(150)
-    key = getKey().lowerCase() # variable definition
+    key = getKey().lowerCase() # variable
     if isValid(key):
-      direction = key # assignment
+      direction = key
     # end if
-    head = getAdjacentBlock(head, direction) # assignment
+    head = getAdjacentBlock(head, direction)
     snake.append(head)
     snake.removeAt(0)
   # end while
 # end main
 
 def display(snake: list[int], apple: int) -> None: # procedure
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   for segment in snake:
     bg.putBlockNo(segment, green)
   # end for
@@ -39,15 +39,15 @@ class Test_isValid(unittest.TestCase):
 # end test
 
 def getAdjacentBlock(block: int, direction: str) -> int: # function
-  adj = -1 # variable definition
+  adj = -1 # variable
   if direction == "d":
-    adj = block + 1 # assignment
+    adj = block + 1
   elif direction == "s":
-    adj = block + 40 # assignment
+    adj = block + 40
   elif direction == "w":
-    adj = block - 40 # assignment
+    adj = block - 40
   elif direction == "a":
-    adj = block - 1 # assignment
+    adj = block - 1
   # end if
   return adj
 # end function

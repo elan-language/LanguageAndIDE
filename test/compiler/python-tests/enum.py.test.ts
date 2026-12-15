@@ -67,8 +67,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Fruit.apple # variable definition
-  x = Fruit.pear # assignment
+  x = Fruit.apple # variable
+  x = Fruit.pear
   printNoLine(enumToString(x))
 # end main
 
@@ -115,7 +115,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  fruit = Fruit.apple # variable definition
+  fruit = Fruit.apple # variable
 # end main
 
 class Fruit(Enum):
@@ -159,8 +159,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Fruit.apple # variable definition
-  y = x # variable definition
+  x = Fruit.apple # variable
+  y = x # variable
   printNoLine(enumToString(y)) 
 # end main
 
@@ -315,7 +315,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Fruit.apple # variable definition
+  x = Fruit.apple # variable
   printNoLine(x == Fruit.apple) 
   printNoLine(x == Fruit.pear) 
 # end main
@@ -363,7 +363,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = f"Eat more {enumToString(Fruit.apple)}s!" # variable definition
+  a = f"Eat more {enumToString(Fruit.apple)}s!" # variable
   printNoLine(a) 
 # end main
 
@@ -409,7 +409,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "Eat more " + Fruit.apple # variable definition
+  a = "Eat more " + Fruit.apple # variable
   printNoLine(a) 
 # end main
 
@@ -532,8 +532,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
-  a = Fruit.apple # assignment
+  a = 1 # variable
+  a = Fruit.apple
 # end main
 
 class Fruit(Enum):

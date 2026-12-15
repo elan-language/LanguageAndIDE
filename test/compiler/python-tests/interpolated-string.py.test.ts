@@ -53,10 +53,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
-  b = "Apple" # variable definition
-  c = [1, 2, 3] # variable definition
-  d = {"a":1, "b":3, "z":10} # variable definition
+  a = 1 # variable
+  b = "Apple" # variable
+  c = [1, 2, 3] # variable
+  d = {"a":1, "b":3, "z":10} # variable
   printNoLine(f"{a} {b} {c} {d}") 
 # end main
 
@@ -95,9 +95,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
-  b = "Apple" # variable definition
-  c = [1, 2, 3] # variable definition
+  a = 1 # variable
+  b = "Apple" # variable
+  c = [1, 2, 3] # variable
   printNoLine($"{a {b} {c}") 
 # end main
 
@@ -122,9 +122,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
-  b = "Apple" # variable definition
-  c = [1, 2, 3] # variable definition
+  a = 1 # variable
+  b = "Apple" # variable
+  c = [1, 2, 3] # variable
   printNoLine($"{a} {b} {{c}") 
 # end main
 
@@ -149,7 +149,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = f"" # variable definition
+  a = f"" # variable
   printNoLine(a) 
 # end main
 
@@ -184,7 +184,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = f" " # variable definition
+  a = f" " # variable
   printNoLine(a) 
 # end main
 

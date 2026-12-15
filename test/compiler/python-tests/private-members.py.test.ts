@@ -19,15 +19,15 @@ suite("Python Private Members", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
   printNoLine(x) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
-    self.p2 = "Apple" # assignment
+    self.p1 = 5
+    self.p2 = "Apple"
   # end constructor
 
   p1: float = 0
@@ -90,7 +90,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
   x.testSetP1(5) 
   printNoLine(x.p1) 
 # end main
@@ -108,7 +108,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def setP1(self: Foo, a: int) -> None: # private
-    self.p1 = a # assignment
+    self.p1 = a
   # end procedure
 
   def testSetP1(self: Foo, a: int) -> None:
@@ -173,7 +173,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.testFf("test")) 
 # end main
 
@@ -251,15 +251,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  s = f.p2 # variable definition
+  f = Foo() # variable
+  s = f.p2 # variable
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
-    self.p2 = "Apple" # assignment
+    self.p1 = 5
+    self.p2 = "Apple"
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -296,8 +296,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  s = f.p2 # variable definition
+  f = Foo() # variable
+  s = f.p2 # variable
 # end main
 
 class Bar(ABC): # abstract class
@@ -309,7 +309,7 @@ class Bar(ABC): # abstract class
 class Foo(Bar): # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -344,7 +344,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
+  foo = Foo() # variable
   foo.setP1(5) 
 # end main
 
@@ -361,7 +361,7 @@ class Foo: # concrete class
   p1:int = 0
 
   def setP1(self: Foo, a: int) -> None: # private
-    self.p1 = a # assignment
+    self.p1 = a
   # end procedure
 
 # end class
@@ -390,8 +390,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
-  a = foo.ff() # variable definition
+  foo = Foo() # variable
+  a = foo.ff() # variable
 # end main
 
 class Foo: # concrete class
@@ -436,15 +436,15 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.p2) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
-    self.p2 = "Apple" # assignment
+    self.p1 = 5
+    self.p2 = "Apple"
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -482,7 +482,7 @@ main()
 
 
 def main() -> None:
-  foo = Foo() # variable definition
+  foo = Foo() # variable
   printNoLine(foo.ff()) 
 # end main
 

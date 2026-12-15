@@ -18,8 +18,8 @@ suite("Python Text Files", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  fr = TextFileReader() # variable definition
-  fw = TextFileWriter() # variable definition
+  fr = TextFileReader() # variable
+  fw = TextFileWriter() # variable
 # end main
 
 main()
@@ -53,8 +53,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = openFileForReading() # variable definition
-  txt = tf.readWholeFile() # variable definition
+  tf = openFileForReading() # variable
+  txt = tf.readWholeFile() # variable
   printNoLine(txt) 
 # end main
 
@@ -91,9 +91,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = openFileForReading() # variable definition
-  txt = tf.readWholeFile() # variable definition
-  line = tf.readLine() # variable definition
+  tf = openFileForReading() # variable
+  txt = tf.readWholeFile() # variable
+  line = tf.readLine() # variable
 # end main
 
 main()
@@ -129,7 +129,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = openFileForReading() # variable definition
+  tf = openFileForReading() # variable
   while not tf.endOfFile():
     printNoLine(tf.readLine()) 
   # end while
@@ -169,9 +169,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = openFileForReading() # variable definition
+  tf = openFileForReading() # variable
   tf.close() 
-  line = tf.readLine() # variable definition
+  line = tf.readLine() # variable
 # end main
 
 main()
@@ -207,7 +207,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = createFileForWriting("data.txt") # variable definition
+  tf = createFileForWriting("data.txt") # variable
   tf.writeLine("something") 
   tf.saveAndClose() 
 # end main
@@ -244,7 +244,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = createFileForWriting("data.txt") # variable definition
+  tf = createFileForWriting("data.txt") # variable
   tf.writeWholeFile("something else") 
 # end main
 
@@ -279,7 +279,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = createFileForWriting("data.txt") # variable definition
+  tf = createFileForWriting("data.txt") # variable
   tf.writeLine("something") 
   tf.writeWholeFile("something else") 
 # end main
@@ -319,7 +319,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tf = createFileForWriting("data.txt") # variable definition
+  tf = createFileForWriting("data.txt") # variable
   tf.writeWholeFile("something else") 
   tf.saveAndClose() 
 # end main
