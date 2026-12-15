@@ -1102,8 +1102,7 @@ blocks[x][y] = red # assignment
 case a function call:</p>
 
 <codeblock class="python">
-DOES NOT PARSE variable colour set to nextCellValue(copy, cell)
-
+colour = nextCellValue(copy, cell) # variable definition
 </codeblock>
 
 <p>Example from the <b>Ripple Sort</b> demo where a variable being initialised using a literal <code class="python">list</code> of integers:</p>
@@ -2123,12 +2122,12 @@ x = point.item_0 # variable definition
  </li>
  <li>To refer to a 'value' in an <b>enum</b>, e.g.to pick one of the identifiers in the <b>enum</b> <code class="python">Suit</code>:<br>
  <codeblock class="python">
-DOES NOT PARSE enum Suit
-  spades,
-  hearts,
-  diamonds,
-  clubs
-end enum
+class Suit(Enum):
+spades = 2
+hearts = 3
+diamonds = 4
+clubs = 5
+# end enum
 
 </codeblock>
  <codeblock class="python">

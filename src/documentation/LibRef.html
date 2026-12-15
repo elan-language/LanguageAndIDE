@@ -3878,15 +3878,22 @@ main()
 <p>On most occasions when you write the name of an existing function elsewhere in code your intent is to <i>evaluate</i> the function and, to do so, you write the name of the function followed by brackets containing such arguments as are required by the function. When passing a <b>function</b>, its name is not followed by round brackets (or arguments), as in this example:
 
 <codeblock>
-DOES NOT PARSE class Pupil
-  property mathsPercent as Int
-end class
-main variable allPupils set to new List<of Pupil>()
-  variable passes set to allPupils.filter(passedMathsTest)
-end main
-function passedMathsTest(p as Pupil) returns Boolean
+class Pupil: # concrete class
+  def __init__(self: Pupil) -> None:
+  
+  # end constructor
+
+  mathsPercent : int
+#end class
+
+def main() -> None:
+  allPupils = list[Pupil]() # variable definition
+  passes = allPupils.filter(passedMathsTest)
+#end main
+
+def passedMathsTest(p: Pupil) -> bool: # function
   return p.mathsPercent > 35
-end function
+# end function
 
 </codeblock>
 

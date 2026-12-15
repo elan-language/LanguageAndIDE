@@ -39,9 +39,9 @@ export async function processDocument(fileAndPath: string): Promise<[string, str
   let contents = loadFile(fileAndPath);
 
   // don't double processs
-  if (contents.includes(`<span class="python">`)) {
-    return [fileAndPath, contents];
-  }
+  // if (contents.includes(`<span class="python">`)) {
+  //   return [fileAndPath, contents];
+  // }
 
   contents = updatePaths(contents);
   contents = await processCode(contents, codeTag, codeEndTag);
