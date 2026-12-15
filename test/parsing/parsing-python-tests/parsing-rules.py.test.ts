@@ -114,17 +114,8 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `abc-de`, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
     // Can be a keyword - because that will be RefLangParser | PythonParserompile stage, not parse stage
-    testAntlrParse(identifier, `new`, false);
-    testAntlrParse(
-      identifier,
-      `global`,
-      true,
-      `global`,
-      "global",
-      "<el-id>global</el-id>",
-      "global",
-      "global",
-    );
+    testAntlrParse(identifier, `yield`, false);
+    testAntlrParse(identifier, `global`, false);
     testAntlrParse(identifier, `x as`, true, `x`, "x", "<el-id>x</el-id>", "x", "x");
     testAntlrParse(identifier, `_a`, true);
     testAntlrParse(identifier, `_`, false);

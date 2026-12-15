@@ -3,123 +3,45 @@
 
 lexer grammar Python_Lexer;
 
-// reservedWords:
-//     `false`,
-//     `await`,
-//     `else`,
-//     `import`,
-//     `pass`,
-//     `none`,
-//     `break`,
-//     `except`,
-//     `in`,
-//     `raise`,
-//     `true`,
-//     `class`,
-//     `finally`,
-//     `is`,
-//     `return`,
-//     `and`,
-//     `continue`,
-//     `for`,
-//     `lambda`,
-//     `try`,
-//     `as`,
-//     `def`,
-//     `from`,
-//     `nonlocal`,
-//     `while`,
-//     `assert`,
-//     `del`,
-//     `global`,
-//     `not`,
-//     `with`,
-//     `async`,
-//     `elif`,
-//     `if`,
-//     `or`,
-//     `yield`,
-//     `str`,
-//     `int`,
-//     `float`,
-//     `complex`,
-//     `list`,
-//     `tuple`,
-//     `range`,
-//     `dict`,
-//     `set`,
-//     `frozenset`,
-//     `bool`,
-//     `bytes`,
-//     `bytearray`,
-//     `memoryview`,
-//     `nonetype`,
 
-// START common keywords
+//
+AND: 'and';
+AS: 'as';
+ASSERT: 'assert';
+ASYNC: 'async';
+AWAIT: 'await';
+BREAK: 'break';
 CLASS: 'class';
+CONTINUE: 'continue';
+DEF: 'def';
+DEL: 'del';
 ELIF: 'elif';
 ELSE: 'else';
-FOR: 'for';
-IF: 'if';
-IN: 'in';
-LAMBDA: 'lambda';
-MAIN: 'main';
-RETURN: 'return';
-TRY: 'try';
-WHILE: 'while';
-
-IF_:
-    'if_'
-; // Temporary solution - to be replaced by language-specific implementation
-
-// END common keywords
-
-// START RefLang-specifiFc tokens
-ABSTRACT: 'abstract';
-ASSERT: 'assert';
-ASSIGN: 'assign';
-BE: 'be';
-CALL: 'call';
-CATCH: 'catch';
-CONSTANT: 'constant';
-CONSTRUCTOR: 'constructor';
-COPY: 'copy';
-DIV: 'div';
-END: 'end';
-EVALUATES: 'evaluates';
-FROM: 'from';
-FUNCTION: 'function';
-INHERITS: 'inherits';
-LET: 'let';
-NEW: 'new';
-PROCEDURE: 'procedure';
-PROPERTY: 'property';
-RETURNS: 'returns';
-SET: 'set';
-STEP: 'step';
-TEST: 'test';
-THEN: 'then';
-THROW: 'throw';
-TO: 'to';
-VARIABLE: 'variable';
-// END RefLang-specific tokens
-
-// START Python-specific tokens
-ASSERT_EQUAL: 'assertEqual';
-AS: 'as';
-DEF: 'def';
 EXCEPT: 'except';
-INIT: '__init__';
+FALSE: 'False';
+FINALLY: 'finally';
+FOR: 'for';
+FROM: 'from';
+GLOBAL: 'global';
+IF: 'if';
+IMPORT: 'import';
+IN: 'in';
+IS: 'is';
+LAMBDA: 'lambda';
 NONE: 'None';
+NONLOCAL: 'nonlocal';
+NOT: 'not';
+OR: 'or';
 PASS: 'pass';
 RAISE: 'raise';
-ABC: 'ABC';
-ENUM: 'Enum';
-TESTCASE: 'unittest.TestCase';
-TUPLE: 'tuple';
-//END Python-specific tokens
+RETURN: 'return';
+TRUE: 'True';
+TRY: 'try';
+WHILE: 'while';
+WITH: 'with';
+YIELD: 'yield';
 
-//START common token names; custom definitions
+// type names
 INT_NAME: 'int';
 FLOAT_NAME: 'float';
 BOOL_NAME: 'bool';
@@ -128,14 +50,10 @@ LIST_NAME: 'list';
 DICT_NAME: 'dict';
 FUNC_NAME: 'Callable';
 
-TRUE: 'True';
-FALSE: 'False';
-AND: 'and';
-OR: 'or';
-NOT: 'not';
+// Symbol names
 EQUAL: '==';
 NOT_EQUAL: '!=';
-REF_EQUAL: 'is';
+REF_EQUAL: IS;
 REF_NOT_EQUAL: 'not is';
 MOD: '%';
 ARROW: '->';
@@ -144,8 +62,16 @@ POWER: '**';
 BINARY_PREFIX: '0b';
 HEX_PREFIX: '0x';
 
+// START Python-specific tokens used by Elan
+ASSERT_EQUAL: 'assertEqual';
+INIT: '__init__';
+MAIN: 'main';
 THIS_INSTANCE: 'self';
-//END common token names; custom definitions
+ABC: 'ABC';
+ENUM: 'Enum';
+TESTCASE: 'unittest.TestCase';
+TUPLE: 'tuple';
+
 
 //START Common token names; common definitions
 SINGLE_EQUALS: '=';
