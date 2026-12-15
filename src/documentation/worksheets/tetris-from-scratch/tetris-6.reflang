@@ -20,7 +20,7 @@ end main
 procedure drawBackground(bg as BlockGraphics)
   for row in range(0, 30)
     for col in range(0, 40)
-      variable colour set to 0x004472C4
+      variable colour set to 0x4472c4
       if (col >= 10) and (col <= 25) then
         assign colour to black
       end if

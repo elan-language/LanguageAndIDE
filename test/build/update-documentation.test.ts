@@ -38,46 +38,46 @@ suite("process code", () => {
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-header"), true);
+    assert.strictEqual(actual.startsWith("<el-header"), true);
   });
 
   test("process file", async () => {
-    const code = `main
-  variable di set to createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)])
-  call print(di["beta"])
-end main
+    const code = `def main() -> None:
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  print(di["beta"])
+# end main
 
-function createDictionary(kvps as List<of (String, Int)>) returns Dictionary<of String, Int>
-  variable d set to new Dictionary<of String, Int>()
-  return kvps.reduce(d, lambda d, kvp => d.withPut(kvp.item_0, kvp.item_1))
-end function`;
+def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
+  d = dict[str, int]() # variable definition
+  return kvps.reduce(d, lambda d, kvp : d.withPut(kvp.item_0, kvp.item_1))
+# end function`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-main"), true);
+    assert.strictEqual(actual.startsWith("<el-main"), true);
   });
 
   test("process statement", async () => {
-    const code = `for col in range(0, 40)
-  for row in range(0, 30)
-    variable cell set to if_(random() > 0.5, black, white)
-    assign grid[col][row] to cell
-  end for
-end for`;
+    const code = `for col in range(0, 40):
+  for row in range(0, 30):
+    cell = black if random() > 0.5 else white # variable definition
+    grid[col][row] = cell # assignment
+  # end for
+# end for`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-statement"), true);
+    assert.strictEqual(actual.startsWith("<el-statement"), true);
   });
 
-  ignore_test("process constructor", async () => {
-    const code = `constructor()
-  assign this.p1 to 1
-end constructor`;
+  test("process constructor", async () => {
+    const code = `def __init__(self: Name) -> None:
+  self.p1 = 1 # assignment
+# end constructor`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-method>"), true);
+    assert.strictEqual(actual.startsWith("<el-constructor"), true);
   });
 
   test("process expression", async () => {
@@ -85,32 +85,32 @@ end constructor`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-id"), true);
+    assert.strictEqual(actual.startsWith("<el-id"), true);
   });
 
   test("process main", async () => {
-    const code = `main
-  variable r set to 2.0
-  call print($"area = {(pi*r*r).round(2)}")
-end main`;
+    const code = `def main() -> None:
+  r = 2.0 # variable definition
+  print(f"area = {(pi*r*r).round(2)}")
+# end main`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-main"), true);
+    assert.strictEqual(actual.startsWith("<el-main"), true);
   });
 
   test("process main1", async () => {
-    const code = `main
-  for n in range(50, 73)
-    variable np set to pow(2, n).floor()
-    call printTab(n.toString().length(), $"{n}")
-    call printTab(30 - np.toString().length(), $"{np}\n")
-  end for
-end main`;
+    const code = `def main() -> None:
+  for n in range(50, 73):
+    np = pow(2, n).floor() # variable definition
+    printTab(n.toString().length(), $"{n}")
+    printTab(30 - np.toString().length(), f"{np}\n")
+  # end for
+# end main`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-main"), true);
+    assert.strictEqual(actual.startsWith("<el-main"), true);
   });
 
   test("process return", async () => {
@@ -118,23 +118,23 @@ end main`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-statement"), true);
+    assert.strictEqual(actual.startsWith("<el-statement"), true);
   });
 
   test("process keyword1", async () => {
-    const code = `assign`;
+    const code = `raise`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-kw"), true);
+    assert.strictEqual(actual.startsWith("<el-kw"), true);
   });
 
   test("process keyword2", async () => {
-    const code = `property`;
+    const code = `while`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-kw"), true);
+    assert.strictEqual(actual.startsWith("<el-kw"), true);
   });
 
   test("process identifier1", async () => {
@@ -142,7 +142,7 @@ end main`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-id"), true);
+    assert.strictEqual(actual.startsWith("<el-id"), true);
   });
 
   test("process identifier2", async () => {
@@ -150,127 +150,140 @@ end main`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-method"), true);
+    assert.strictEqual(actual.startsWith("<el-method"), true);
   });
 
-  ignore_test("process type1", async () => {
-    const code = `Int`;
+  test("process type1", async () => {
+    const code = `int`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-type"), true);
+    assert.strictEqual(actual.startsWith("<el-type"), true);
   });
 
-  ignore_test("process function1", async () => {
-    const code = `function hex(n as Int) returns String
+  test("process function1", async () => {
+    const code = `def hex(n : int) -> str:
   return ""
-end function`;
+# end function`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-func"), true);
+    assert.strictEqual(actual.startsWith("<el-func"), true);
   });
 
-  ignore_test("process function", async () => {
-    const code = `function hex(n as Int) returns String
-  variable h set to ""
-  if (n &lt; 1) then
-    assign h to "0"
-  else
-    variable m set to n
-    while m &gt; 0
-      assign h to hexDigit(m mod 16) + h
-      assign m to divAsInt(m, 16)
-    end while
-  end if
+  test("process function", async () => {
+    const code = `def hex(n : int) -> str:
+  h = "" # variable definition
+  if n &lt; 1:
+    h = "0" # assignment
+  else:
+    m = n # variable definition
+  # end if
   return h
-end function
+# end function
 
-function hexDigit(i as Int) returns String
+def hexDigit(i : int) -> str:
   return "0123456789abcdef".subString(i, i + 1)
-end function
-
-main
-end main`;
+#end function`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-func"), true);
+    assert.strictEqual(actual.startsWith("<el-func"), true);
   });
 
-  ignore_test("process type2", async () => {
-    const code = `List<of Int>`;
+  test("process member function", async () => {
+    const code = `def hex(self : Foo, n : int) -> str:
+  return "" 
+# end function`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-type"), true);
+    assert.strictEqual(actual.startsWith("<el-func"), true);
   });
 
-  test("process expression", async () => {
+  test("process abstract member function", async () => {
+    const code = `@abstractmethod
+def hex(self : Foo, n : int) -> str:
+  pass`;
+
+    const actual = await processInnerCode(code);
+
+    assert.strictEqual(actual.startsWith("<el-func"), true);
+  });
+
+  test("process type2", async () => {
+    const code = `list[int]`;
+
+    const actual = await processInnerCode(code);
+
+    assert.strictEqual(actual.startsWith("<el-type"), true);
+  });
+
+  test("process expression2", async () => {
     const code = `mark[something] + "2" + mark[something]`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-id"), true);
+    assert.strictEqual(actual.startsWith("<el-id"), true);
   });
 
   test("process parameter", async () => {
-    const code = `bubbles as List&lt;of CircleVG&gt;`;
+    const code = `bubbles : list[CircleVG]`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-id"), true);
+    assert.strictEqual(actual.startsWith("<el-id"), true);
   });
 
-  ignore_test("process call statement", async () => {
-    const code = `call moveGrowBurst(bubbles)`;
+  test("process call statement", async () => {
+    const code = `moveGrowBurst(bubbles)`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-statement"), true);
+    assert.strictEqual(actual.startsWith("<el-method"), true);
   });
 
-  ignore_test("process comment", async () => {
+  test("process comment", async () => {
     const code = `# `;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-statement"), true);
+    assert.strictEqual(actual.startsWith("<el-global><el-comment"), true);
   });
 
-  ignore_test("process lambda", async () => {
-    const code = `lambda n => n.point.equals(p)`;
+  test("process lambda", async () => {
+    const code = `lambda n : n.point.equals(p)`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-kw"), true);
+    assert.strictEqual(actual.startsWith("<el-kw"), true);
   });
 
-  ignore_test("process copy", async () => {
-    const code = `function withHead(head as Square) returns Game
+  test("process copy", async () => {
+    const code = `def withHead(head : Square) -> Game:
   return copyWith(this, "head", head)
-end funcion`;
+# end function`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-func"), true);
+    assert.strictEqual(actual.startsWith("<el-func"), true);
   });
 
-  ignore_test("process procedure", async () => {
-    const code = `procedure updateSnake(currentDirRef as AsRef&lt;of Direction&gt;, tailRef as AsRef&lt;of List&lt;of Int&gt;&gt;, headRef as AsRef&lt;of List&lt;of Int&gt;&gt;, body as List&lt;of List&lt;of Int&gt;&gt;)
-  variable head set to headRef.value()
-  variable tail set to tailRef.value()
-  variable currentDir set to currentDirRef.value()
-  assign currentDir to directionByKey(currentDir, getKey())
-  call tailRef.put(body[0])
-  call body.append(head)
-  call headRef.put(getAdjacentSquare(head, currentDir))
-  call currentDirRef.put(currentDir)
-end procedure`;
+  test("process procedure", async () => {
+    const code = `def updateSnake(currentDirRef : AsRef[Direction], tailRef : AsRef[list[int]], headRef : AsRef[list[int]], body : list[list[int]]) -> None:
+  head = headRef.value() # variable definition
+  tail = tailRef.value() # variable definition
+  currentDir = currentDirRef.value() # variable definition
+  currentDir = directionByKey(currentDir, getKey()) # assignment
+  tailRef.put(body[0])
+  body.append(head)
+  headRef.put(getAdjacentSquare(head, currentDir))
+  currentDirRef.put(currentDir)
+# end procedure`;
 
     const actual = await processInnerCode(code);
 
-    assert.strictEqual(actual[0].startsWith("<el-proc"), true);
+    assert.strictEqual(actual.startsWith("<el-proc"), true);
   });
 
   ignore_test("process wrapped expression", async () => {

@@ -3,13 +3,13 @@ import { CodeSourceFromString, FileImpl } from "../../../src/ide/frames/file-imp
 import { Paradigm } from "../../../src/ide/frames/paradigm";
 import { StubInputOutput } from "../../../src/ide/stub-input-output";
 import {
-  assertCompiles,
   assertDoesNotCompile,
   assertDoesNotParse,
   assertObjectCodeExecutes,
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
+  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -334,10 +334,7 @@ main()
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Incompatible types. Expected: bool, Provided: int.ErrorMessages.html#TypesCompileError",
-      "Incompatible types. Expected: float or int, Provided: bool.ErrorMessages.html#TypesCompileError",
-    ]);
+    await assertObjectCodeExecutes(fileImpl, "true");
   });
 
   test("Fail_CombineLogicalOpsWithComparisonWithoutBrackets2", async () => {
@@ -363,9 +360,7 @@ main()
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
     assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Incompatible types. Expected: bool, Provided: int.ErrorMessages.html#TypesCompileError",
-    ]);
+    assertObjectCodeExecutes(fileImpl, "false");
   });
 
   test("Fail_CombineLogicalOpsWithComparison2WithoutBrackets", async () => {
@@ -567,5 +562,63 @@ main()
     assertDoesNotCompile(fileImpl, [
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
     ]);
+  });
+
+  test("Pass_comparisonAndLogicalPrecedence", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  printNoLine(3 > 4 and 5 < 6) 
+  printNoLine(3 > 4 or 5 < 6) 
+  printNoLine(3 < 4 and 5 < 6) 
+  printNoLine(True and False == True or False)
+  printNoLine(not False and not True) 
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetruefalsefalse");
+  });
+
+  ignore_test("Pass_ifExpressionPrecedence", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  printNoLine(1 + 2 if False else 4)
+  printNoLine(" ")
+  printNoLine(11 if True else 22 if False else 33)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "4 11");
   });
 });

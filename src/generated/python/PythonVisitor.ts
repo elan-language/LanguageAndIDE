@@ -63,12 +63,13 @@ import { ListTypeNameContext } from "./PythonParser.js";
 import { DictTypeNameContext } from "./PythonParser.js";
 import { UdtTypeNameContext } from "./PythonParser.js";
 import { ConstantValueContext } from "./PythonParser.js";
-import { ArgListContext } from "./PythonParser.js";
-import { ArgumentContext } from "./PythonParser.js";
 import { ParamListContext } from "./PythonParser.js";
 import { MemberParamListContext } from "./PythonParser.js";
 import { IdentifierListContext } from "./PythonParser.js";
 import { ExpressionListContext } from "./PythonParser.js";
+import { ArgListContext } from "./PythonParser.js";
+import { ArgumentContext } from "./PythonParser.js";
+import { LambdaContext } from "./PythonParser.js";
 import { EnumMemberDefContext } from "./PythonParser.js";
 import { EnumMemberNameContext } from "./PythonParser.js";
 import { TypeContext } from "./PythonParser.js";
@@ -87,57 +88,40 @@ import { SegmentContext } from "./PythonParser.js";
 import { InterpolatedStringTextContext } from "./PythonParser.js";
 import { InterpolatedStringExpressionContext } from "./PythonParser.js";
 import { EnumMemberUseContext } from "./PythonParser.js";
-import { IndexContext } from "./PythonParser.js";
-import { BinaryExpressionLabelContext } from "./PythonParser.js";
-import { NewInstanceExpressionContext } from "./PythonParser.js";
+import { OrExpressionContext } from "./PythonParser.js";
+import { PowerExpressionContext } from "./PythonParser.js";
+import { AndExpressionContext } from "./PythonParser.js";
+import { AddSubtractExpressionContext } from "./PythonParser.js";
+import { ComparisonExpressionContext } from "./PythonParser.js";
+import { NegateNumericExpressionContext } from "./PythonParser.js";
 import { IfExpressionContext } from "./PythonParser.js";
+import { NegateLogicalExpressionContext } from "./PythonParser.js";
 import { TermExpressionContext } from "./PythonParser.js";
-import { IdentifierUseTermContext } from "./PythonParser.js";
+import { MultDivModExpressionContext } from "./PythonParser.js";
 import { MethodCallTermContext } from "./PythonParser.js";
+import { IdentifierUseTermContext } from "./PythonParser.js";
 import { IndexedTermContext } from "./PythonParser.js";
+import { NewInstanceTermContext } from "./PythonParser.js";
 import { LitValueTermContext } from "./PythonParser.js";
 import { DictionaryTermContext } from "./PythonParser.js";
-import { UnaryExpressionTermContext } from "./PythonParser.js";
 import { BracketedExpressionTermContext } from "./PythonParser.js";
 import { ChainableTermContext } from "./PythonParser.js";
 import { TupleTermContext } from "./PythonParser.js";
 import { ThisInstanceTermContext } from "./PythonParser.js";
 import { ListTermContext } from "./PythonParser.js";
-import { ChainableContext } from "./PythonParser.js";
-import { ThisInstanceContext } from "./PythonParser.js";
-import { BracketedExpressionContext } from "./PythonParser.js";
-import { UnaryExpressionContext } from "./PythonParser.js";
-import { NegateNumericContext } from "./PythonParser.js";
-import { NegateLogicalContext } from "./PythonParser.js";
-import { BinaryExpressionContext } from "./PythonParser.js";
 import { ListContext } from "./PythonParser.js";
 import { TupleContext } from "./PythonParser.js";
 import { DictionaryContext } from "./PythonParser.js";
 import { KvpListContext } from "./PythonParser.js";
 import { KvpContext } from "./PythonParser.js";
 import { MethodCallContext } from "./PythonParser.js";
-import { OpEQUALContext } from "./PythonParser.js";
-import { OpNOT_EQUALContext } from "./PythonParser.js";
-import { OpREF_EQUALContext } from "./PythonParser.js";
-import { OpREF_NOT_EQUALContext } from "./PythonParser.js";
-import { OpGTContext } from "./PythonParser.js";
-import { OpLTContext } from "./PythonParser.js";
-import { OpGEContext } from "./PythonParser.js";
-import { OpLEContext } from "./PythonParser.js";
-import { OpMULTContext } from "./PythonParser.js";
-import { OpDIVIDEContext } from "./PythonParser.js";
-import { OpPLUSContext } from "./PythonParser.js";
-import { OpMINUSContext } from "./PythonParser.js";
-import { OpANDContext } from "./PythonParser.js";
-import { OpORContext } from "./PythonParser.js";
-import { OpMODContext } from "./PythonParser.js";
-import { OpPOWERContext } from "./PythonParser.js";
 import { NewInstanceContext } from "./PythonParser.js";
+import { IndexContext } from "./PythonParser.js";
+import { ChainableContext } from "./PythonParser.js";
 import { ParamDefContext } from "./PythonParser.js";
 import { TypeGenericContext } from "./PythonParser.js";
 import { TypeFuncContext } from "./PythonParser.js";
 import { TypeTupleContext } from "./PythonParser.js";
-import { LambdaContext } from "./PythonParser.js";
 import { KeyWordsContext } from "./PythonParser.js";
 
 /**
@@ -525,18 +509,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitConstantValue?: (ctx: ConstantValueContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.argList`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitArgList?: (ctx: ArgListContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.argument`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitArgument?: (ctx: ArgumentContext) => Result;
-  /**
    * Visit a parse tree produced by `PythonParser.paramList`.
    * @param ctx the parse tree
    * @return the visitor result
@@ -560,6 +532,24 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitExpressionList?: (ctx: ExpressionListContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.argList`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitArgList?: (ctx: ArgListContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.argument`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitArgument?: (ctx: ArgumentContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.lambda`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitLambda?: (ctx: LambdaContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.enumMemberDef`.
    * @param ctx the parse tree
@@ -674,25 +664,47 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitEnumMemberUse?: (ctx: EnumMemberUseContext) => Result;
   /**
-   * Visit a parse tree produced by `PythonParser.index`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitIndex?: (ctx: IndexContext) => Result;
-  /**
-   * Visit a parse tree produced by the `binaryExpressionLabel`
+   * Visit a parse tree produced by the `orExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitBinaryExpressionLabel?: (ctx: BinaryExpressionLabelContext) => Result;
+  visitOrExpression?: (ctx: OrExpressionContext) => Result;
   /**
-   * Visit a parse tree produced by the `newInstanceExpression`
+   * Visit a parse tree produced by the `powerExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitNewInstanceExpression?: (ctx: NewInstanceExpressionContext) => Result;
+  visitPowerExpression?: (ctx: PowerExpressionContext) => Result;
+  /**
+   * Visit a parse tree produced by the `andExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitAndExpression?: (ctx: AndExpressionContext) => Result;
+  /**
+   * Visit a parse tree produced by the `addSubtractExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitAddSubtractExpression?: (ctx: AddSubtractExpressionContext) => Result;
+  /**
+   * Visit a parse tree produced by the `comparisonExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitComparisonExpression?: (ctx: ComparisonExpressionContext) => Result;
+  /**
+   * Visit a parse tree produced by the `negateNumericExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitNegateNumericExpression?: (ctx: NegateNumericExpressionContext) => Result;
   /**
    * Visit a parse tree produced by the `ifExpression`
    * labeled alternative in `PythonParser.expression`.
@@ -701,6 +713,13 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitIfExpression?: (ctx: IfExpressionContext) => Result;
   /**
+   * Visit a parse tree produced by the `negateLogicalExpression`
+   * labeled alternative in `PythonParser.expression`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitNegateLogicalExpression?: (ctx: NegateLogicalExpressionContext) => Result;
+  /**
    * Visit a parse tree produced by the `termExpression`
    * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
@@ -708,12 +727,12 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitTermExpression?: (ctx: TermExpressionContext) => Result;
   /**
-   * Visit a parse tree produced by the `identifierUseTerm`
-   * labeled alternative in `PythonParser.term`.
+   * Visit a parse tree produced by the `multDivModExpression`
+   * labeled alternative in `PythonParser.expression`.
    * @param ctx the parse tree
    * @return the visitor result
    */
-  visitIdentifierUseTerm?: (ctx: IdentifierUseTermContext) => Result;
+  visitMultDivModExpression?: (ctx: MultDivModExpressionContext) => Result;
   /**
    * Visit a parse tree produced by the `methodCallTerm`
    * labeled alternative in `PythonParser.term`.
@@ -722,12 +741,26 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitMethodCallTerm?: (ctx: MethodCallTermContext) => Result;
   /**
+   * Visit a parse tree produced by the `identifierUseTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitIdentifierUseTerm?: (ctx: IdentifierUseTermContext) => Result;
+  /**
    * Visit a parse tree produced by the `indexedTerm`
    * labeled alternative in `PythonParser.term`.
    * @param ctx the parse tree
    * @return the visitor result
    */
   visitIndexedTerm?: (ctx: IndexedTermContext) => Result;
+  /**
+   * Visit a parse tree produced by the `newInstanceTerm`
+   * labeled alternative in `PythonParser.term`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitNewInstanceTerm?: (ctx: NewInstanceTermContext) => Result;
   /**
    * Visit a parse tree produced by the `litValueTerm`
    * labeled alternative in `PythonParser.term`.
@@ -742,13 +775,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitDictionaryTerm?: (ctx: DictionaryTermContext) => Result;
-  /**
-   * Visit a parse tree produced by the `unaryExpressionTerm`
-   * labeled alternative in `PythonParser.term`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitUnaryExpressionTerm?: (ctx: UnaryExpressionTermContext) => Result;
   /**
    * Visit a parse tree produced by the `bracketedExpressionTerm`
    * labeled alternative in `PythonParser.term`.
@@ -784,48 +810,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitListTerm?: (ctx: ListTermContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.chainable`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitChainable?: (ctx: ChainableContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.thisInstance`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitThisInstance?: (ctx: ThisInstanceContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.bracketedExpression`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitBracketedExpression?: (ctx: BracketedExpressionContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.unaryExpression`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitUnaryExpression?: (ctx: UnaryExpressionContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.negateNumeric`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitNegateNumeric?: (ctx: NegateNumericContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.negateLogical`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitNegateLogical?: (ctx: NegateLogicalContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.binaryExpression`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitBinaryExpression?: (ctx: BinaryExpressionContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.list`.
    * @param ctx the parse tree
@@ -863,123 +847,23 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    */
   visitMethodCall?: (ctx: MethodCallContext) => Result;
   /**
-   * Visit a parse tree produced by the `opEQUAL`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpEQUAL?: (ctx: OpEQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opNOT_EQUAL`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpNOT_EQUAL?: (ctx: OpNOT_EQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opREF_EQUAL`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpREF_EQUAL?: (ctx: OpREF_EQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opREF_NOT_EQUAL`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpREF_NOT_EQUAL?: (ctx: OpREF_NOT_EQUALContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opGT`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpGT?: (ctx: OpGTContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opLT`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpLT?: (ctx: OpLTContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opGE`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpGE?: (ctx: OpGEContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opLE`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpLE?: (ctx: OpLEContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opMULT`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpMULT?: (ctx: OpMULTContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opDIVIDE`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpDIVIDE?: (ctx: OpDIVIDEContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opPLUS`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpPLUS?: (ctx: OpPLUSContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opMINUS`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpMINUS?: (ctx: OpMINUSContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opAND`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpAND?: (ctx: OpANDContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opOR`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpOR?: (ctx: OpORContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opMOD`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpMOD?: (ctx: OpMODContext) => Result;
-  /**
-   * Visit a parse tree produced by the `opPOWER`
-   * labeled alternative in `PythonParser.binaryOperator`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitOpPOWER?: (ctx: OpPOWERContext) => Result;
-  /**
    * Visit a parse tree produced by `PythonParser.newInstance`.
    * @param ctx the parse tree
    * @return the visitor result
    */
   visitNewInstance?: (ctx: NewInstanceContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.index`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitIndex?: (ctx: IndexContext) => Result;
+  /**
+   * Visit a parse tree produced by `PythonParser.chainable`.
+   * @param ctx the parse tree
+   * @return the visitor result
+   */
+  visitChainable?: (ctx: ChainableContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.paramDef`.
    * @param ctx the parse tree
@@ -1004,12 +888,6 @@ export class PythonVisitor<Result> extends AbstractParseTreeVisitor<Result> {
    * @return the visitor result
    */
   visitTypeTuple?: (ctx: TypeTupleContext) => Result;
-  /**
-   * Visit a parse tree produced by `PythonParser.lambda`.
-   * @param ctx the parse tree
-   * @return the visitor result
-   */
-  visitLambda?: (ctx: LambdaContext) => Result;
   /**
    * Visit a parse tree produced by `PythonParser.keyWords`.
    * @param ctx the parse tree

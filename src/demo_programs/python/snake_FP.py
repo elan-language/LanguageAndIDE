@@ -43,9 +43,9 @@ def moveSnake(g: Game) -> Game: # function
   row = divAsInt(g.head, width) # variable definition
   newCol = col - 1 if k == "a" else (col + 1 if k == "d" else col) # variable definition
   newRow = row - 1 if k == "w" else (row + 1 if k == "s" else row) # variable definition
-  inBounds = (newCol >= 0) and (newCol < width) and (newRow >= 0) and (newRow < height) # variable definition
+  inBounds = newCol >= 0 and newCol < width and newRow >= 0 and newRow < height # variable definition
   newHead = newRow*width + newCol if inBounds else -1 # variable definition
-  return g.with_isOn(False) if (newHead == -1) or selfCollision(newHead, g) else g.with_body(g.body.withAppend(newHead)).with_head(newHead)
+  return g.with_isOn(False) if newHead == -1 or selfCollision(newHead, g) else g.with_body(g.body.withAppend(newHead)).with_head(newHead)
 # end function
 
 def eatAppleIfPoss(g: Game) -> Game: # function

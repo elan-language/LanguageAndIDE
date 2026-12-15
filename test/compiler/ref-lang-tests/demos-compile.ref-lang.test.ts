@@ -3,119 +3,119 @@ import { testFile } from "../../testHelpers";
 
 suite("RefLang Demo compile", () => {
   test("test best-fit", async () => {
-    await testFile("best-fit", LanguageRefLang.Instance, false);
+    await testFile("best-fit", LanguageRefLang.Instance);
   });
 
   test("test binary-search", async () => {
-    await testFile("binary-search", LanguageRefLang.Instance, true);
+    await testFile("binary-search", LanguageRefLang.Instance);
   });
 
   test("test blackjack", async () => {
-    await testFile("blackjack", LanguageRefLang.Instance, false);
+    await testFile("blackjack", LanguageRefLang.Instance);
   });
 
   test("test bubbles", async () => {
-    await testFile("bubbles", LanguageRefLang.Instance, true);
+    await testFile("bubbles", LanguageRefLang.Instance);
   });
 
   test("test burrow", async () => {
-    await testFile("burrow", LanguageRefLang.Instance, true);
+    await testFile("burrow", LanguageRefLang.Instance);
   });
 
   test("test collatz", async () => {
-    await testFile("collatz", LanguageRefLang.Instance, true);
+    await testFile("collatz", LanguageRefLang.Instance);
   });
 
   test("test fern", async () => {
-    await testFile("fern", LanguageRefLang.Instance, false);
+    await testFile("fern", LanguageRefLang.Instance);
   });
 
   test("test in-place-ripple-sort", async () => {
-    await testFile("in-place-ripple-sort", LanguageRefLang.Instance, true);
+    await testFile("in-place-ripple-sort", LanguageRefLang.Instance);
   });
 
   test("test julia-set", async () => {
-    await testFile("julia-set", LanguageRefLang.Instance, true);
+    await testFile("julia-set", LanguageRefLang.Instance);
   });
 
   test("test kaleidoscope", async () => {
-    await testFile("kaleidoscope", LanguageRefLang.Instance, true);
+    await testFile("kaleidoscope", LanguageRefLang.Instance);
   });
 
   test("test life", async () => {
-    await testFile("life", LanguageRefLang.Instance, true);
+    await testFile("life", LanguageRefLang.Instance);
   });
 
   test("test life_FP", async () => {
-    await testFile("life_FP", LanguageRefLang.Instance, false);
+    await testFile("life_FP", LanguageRefLang.Instance);
   });
 
   test("test map-filter-reduce", async () => {
-    await testFile("map-filter-reduce", LanguageRefLang.Instance, true);
+    await testFile("map-filter-reduce", LanguageRefLang.Instance);
   });
 
   test("test maze-generator", async () => {
-    await testFile("maze-generator", LanguageRefLang.Instance, false);
+    await testFile("maze-generator", LanguageRefLang.Instance);
   });
 
   test("test merge-sort", async () => {
-    await testFile("merge-sort", LanguageRefLang.Instance, true);
+    await testFile("merge-sort", LanguageRefLang.Instance);
   });
 
   test("test pathfinder", async () => {
-    await testFile("pathfinder", LanguageRefLang.Instance, false);
+    await testFile("pathfinder", LanguageRefLang.Instance);
   });
 
   test("test recursive-functions", async () => {
-    await testFile("recursive-functions", LanguageRefLang.Instance, true);
+    await testFile("recursive-functions", LanguageRefLang.Instance);
   });
 
   test("test roman-numerals-turing-machine.elan", async () => {
-    await testFile("roman-numerals-turing-machine", LanguageRefLang.Instance, false);
+    await testFile("roman-numerals-turing-machine", LanguageRefLang.Instance);
   });
 
   test("test snake_FP", async () => {
-    await testFile("snake_FP", LanguageRefLang.Instance, false);
+    await testFile("snake_FP", LanguageRefLang.Instance);
   });
 
   test("test snake_OOP", async () => {
-    await testFile("snake_OOP", LanguageRefLang.Instance, true);
+    await testFile("snake_OOP", LanguageRefLang.Instance);
   });
 
   test("test snake_PP", async () => {
-    await testFile("snake_PP", LanguageRefLang.Instance, true);
+    await testFile("snake_PP", LanguageRefLang.Instance);
   });
 
   test("test tower-of-hanoi", async () => {
-    await testFile("tower-of-hanoi", LanguageRefLang.Instance, true);
+    await testFile("tower-of-hanoi", LanguageRefLang.Instance);
   });
 
   test("test tower-of-hanoi-recursive", async () => {
-    await testFile("tower-of-hanoi-recursive", LanguageRefLang.Instance, true);
+    await testFile("tower-of-hanoi-recursive", LanguageRefLang.Instance);
   });
 
   test("test turtle-snowflake", async () => {
-    await testFile("turtle-snowflake", LanguageRefLang.Instance, true);
+    await testFile("turtle-snowflake", LanguageRefLang.Instance);
   });
 
   test("test turtle-spiral", async () => {
-    await testFile("turtle-spiral", LanguageRefLang.Instance, true);
+    await testFile("turtle-spiral", LanguageRefLang.Instance);
   });
 
   test("test wordle-solver", async () => {
-    await testFile("wordle-solver", LanguageRefLang.Instance, false);
+    await testFile("wordle-solver", LanguageRefLang.Instance);
   });
 
   test("test hodgepodge", async () => {
-    await testFile("hodgepodge", LanguageRefLang.Instance, true);
+    await testFile("hodgepodge", LanguageRefLang.Instance);
   });
 
   test("test turtle_dragon", async () => {
-    await testFile("turtle_dragon", LanguageRefLang.Instance, true);
+    await testFile("turtle_dragon", LanguageRefLang.Instance);
   });
 
   test("test date-time", async () => {
-    await testFile("date-time", LanguageRefLang.Instance, false);
+    await testFile("date-time", LanguageRefLang.Instance);
   });
 
   //Worksheet loaded code

@@ -204,7 +204,7 @@ class Test_liveNeighbours(unittest.TestCase):
 # end test
 
 def willLive(cell: int, liveNeighbours: int) -> bool: # function
-  return ((cell == black) and (liveNeighbours > 1) and (liveNeighbours < 4)) or ((cell == white) and (liveNeighbours == 3))
+  return cell == black and liveNeighbours > 1 and liveNeighbours < 4 or cell == white and liveNeighbours == 3
 # end function
 
 class Test_willLive(unittest.TestCase):

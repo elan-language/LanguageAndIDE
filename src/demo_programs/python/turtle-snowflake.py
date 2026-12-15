@@ -11,7 +11,7 @@ def main() -> None:
 # end main
 
 def drawSide(length: float, t: Turtle) -> None: # procedure
-  if (length > 1):
+  if length > 1:
     third = length/3 # variable definition
     drawSide(third, t)
     t.turn(-60)

@@ -41,7 +41,7 @@ def onepoint(x: float, y: float, maxnum: int, p: Coords) -> int: # function
     a = (a*a - b*b) + p.jx # assignment
     b = c + p.jy # assignment
     i = i + 1 # assignment
-    if (i >= maxnum) or ((a*a + b*b) > 4):
+    if i >= maxnum or a*a + b*b > 4:
       done = True # assignment
     # end if
   # end while

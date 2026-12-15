@@ -52,13 +52,13 @@ class Test_isValid(unittest.TestCase):
 
 def getAdjacentBlock(block: int, direction: str) -> int: # function
   adj = -1 # variable definition
-  if (direction == "d") and ((block % 40) < 39):
+  if direction == "d" and block % 40 < 39:
     adj = block + 1 # assignment
-  elif (direction == "s") and (block < 1160):
+  elif direction == "s" and block < 1160:
     adj = block + 40 # assignment
-  elif (direction == "w") and (block > 39):
+  elif direction == "w" and block > 39:
     adj = block - 40 # assignment
-  elif (direction == "a") and ((block % 40) > 0):
+  elif direction == "a" and block % 40 > 0:
     adj = block - 1 # assignment
   # end if
   return adj
