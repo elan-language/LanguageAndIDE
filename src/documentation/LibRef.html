@@ -38,7 +38,7 @@
   <td><code>maxNumber = 10</code></td>
 </tr><tr>
   <td><code>int</code></td>
-  <td><code>flags = 0b1100100 # variable definition</code></td>
+  <td><code>flags = 0b1100100 # variable</code></td>
 </tr>
 </table>
 
@@ -93,11 +93,11 @@ in the range:</li>
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Functions to return an integer value as a hexadecimal string:</p>
 <codeblock>
 def hex(n: int) -> str: # function
-  h = "" # variable definition
+  h = "" # variable
   if (n < 1):
     h = "0"
   else:
-    m = n # variable definition
+    m = n # variable
     while m > 0:
       h = hexDigit(m % 16) + h
       m = divAsInt(m, 16)
@@ -124,7 +124,7 @@ def hexDigit(i: int) -> str: # function
 
 def main() -> None:
   for n in range(50, 73):
-    np = pow(2, n).floor() # variable definition
+    np = pow(2, n).floor() # variable
     printTab(n.toString().length(), f"{n}")
     printTab(30 - np.toString().length(), f"{np}\n")
   # end for
@@ -176,7 +176,7 @@ Its type is <code>float</code>.
   <td><code>phi = 1.618033988749895</code></td>
 </tr><tr>
   <td><code>float</code></td>
-  <td><code>reading = 1.1e-10 # variable definition</code></td>
+  <td><code>reading = 1.1e-10 # variable</code></td>
 </tr>
 </table>
 
@@ -241,7 +241,7 @@ Its type is <code>float</code>.
     nor as an index into a <code>list</code>  even if the variable contains no fractional part.
     It may, however, be converted into an <code>int</code> before passing, using the <b>function</b> <el-method>floor</el-method> or <el-method>ceiling</el-method>.</li>
  <li>If you wish to define a variable to be of type <code>float</code>, but initialise it with an integer value, then add <b>.0</b> on the end of the whole number, as in:
-  <code>hoursWorked = 3.0 # variable definition</code></li>
+  <code>hoursWorked = 3.0 # variable</code></li>
  <li>Any variable or expression that evaluates to an <code>int</code> may always be used where a <code>float</code> is expected.</li>
 </ul>
 
@@ -252,7 +252,7 @@ Its type is <code>float</code>.
 <codeblock>
 def main() -> None:
   for n in range(50, 73):
-    np = pow(2, n).floor() # variable definition
+    np = pow(2, n).floor() # variable
     printTab(n.toString().length(), f"{n}")
     printTab(30 - np.toString().length(), f"{np}\n")
   # end for
@@ -260,8 +260,8 @@ def main() -> None:
 
 class Test_floor(unittest.TestCase):
  def test_floor(self: Test_floor) -> None:
-  p = pi # variable definition
-  mp = -pi # variable definition
+  p = pi # variable
+  mp = -pi # variable
   self.assertEqual(p.floor(), 3)
   self.assertEqual(mp.floor(), -4)
   self.assertEqual(p.ceiling(), 4)
@@ -269,7 +269,7 @@ class Test_floor(unittest.TestCase):
   self.assertEqual(p.round(3), 3.142)
   self.assertEqual(mp.round(2), -3.14)
   self.assertEqual(sqrt(-p).isNaN(), True)
-  q = divAsInt(1, 0).floor() # variable definition
+  q = divAsInt(1, 0).floor() # variable
   self.assertEqual(q.isInfinite(), True)
 # end test
 
@@ -288,7 +288,7 @@ main()
   <th>examples of defining<br>a literal value</th>
 </tr><tr>
   <td><code>bool</code></td>
-  <td><code>done = True # variable definition</code></td>
+  <td><code>done = True # variable</code></td>
 </tr>
 </table>
 
@@ -332,11 +332,11 @@ main()
   <td>delimited by double quotes</td>
 </tr><tr>
   <td><code>str</code></td>
-  <td><code>quote = "'Hello', she said" # variable definition</code></td>
+  <td><code>quote = "'Hello', she said" # variable</code></td>
   <td>' may be used in a string delimited by &quot;</td>
 </tr><tr>
   <td><code>str</code></td>
-  <td><code>emptyString = "" # variable definition</code></td>
+  <td><code>emptyString = "" # variable</code></td>
   <td>a zero-length, or 'empty', string</td>
 </tr>
 </table>
@@ -525,8 +525,8 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <codeblock>
 class Test_floor(unittest.TestCase):
  def test_floor(self: Test_floor) -> None:
-  p = pi # variable definition
-  mp = -pi # variable definition
+  p = pi # variable
+  mp = -pi # variable
   self.assertEqual(p.floor(), 3)
   self.assertEqual(mp.floor(), -4)
   self.assertEqual(p.ceiling(), 4)
@@ -534,12 +534,12 @@ class Test_floor(unittest.TestCase):
   self.assertEqual(p.round(3), 3.142)
   self.assertEqual(mp.round(2), -3.14)
   self.assertEqual(sqrt(-p).isNaN(), True)
-  q = divAsInt(1, 0).floor() # variable definition
+  q = divAsInt(1, 0).floor() # variable
   self.assertEqual(q.isInfinite(), True)
 # end test
 
 def main() -> None:
-  r = 2.0 # variable definition
+  r = 2.0 # variable
   print(f"area = {(pi*r*r).round(2)}")
 # end main
 
@@ -657,9 +657,9 @@ with specified changes: that is why all such methods have names starting '<el-me
 <p>To create a <code>list</code>, use either of:</p>
 <ul>
  <li>Method <a href="#createPopulatedList"><el-method>createPopulatedList</el-method> <i class="fa">&#xf14c;</i></a> to define its length and the initial value (and implicitly the type) of its items:<br>
-  <code>aList = createPopulatedList(10, "no one") # variable definition</code></li>
+  <code>aList = createPopulatedList(10, "no one") # variable</code></li>
  <li>Define an empty <code>list</code> of the required type, and use the procedure methods listed below to populate it:<br>
- <code>aList = list[str]() # variable definition</code><br>
+ <code>aList = list[str]() # variable</code><br>
  <code>aList.initialise(10, "no one")</code><br>
  <code>aList.append("4")</code></li>
 </ul>
@@ -674,11 +674,11 @@ with specified changes: that is why all such methods have names starting '<el-me
  the methods <el-method>head</el-method>, <a href="#tail"><el-method>tail</el-method> <i class="fa">&#xf14c;</i></a> and <a href="#subList"><el-method>subList</el-method> <i class="fa">&#xf14c;</i></a>:</p>
 <ul>
  <li>To extract the first item in a <code>list</code>:<br>
- <code>headItem = myList[0] # variable definition</code><br>
+ <code>headItem = myList[0] # variable</code><br>
  or<br>
  <code>headItem = myList.head()</code>
  </li><li>To form a new <code>list</code> of all but the first item in a <code>list</code>:<br>
- <code>tailList = myList.tail() # variable definition</code><br>
+ <code>tailList = myList.tail() # variable</code><br>
  If the original <code>list</code> contains only one item, the new <code>list</code> will be the empty <code>list</code>.
  </li><li>To get some other portion of a <code>list</code>, use the method <el-method>subList</el-method>:<br>
  <code>shortList = myList.subList(1, 5)</code>
@@ -692,15 +692,15 @@ with specified changes: that is why all such methods have names starting '<el-me
 <p>To create a 2D array that holds a value of a single type in every cell, you define such a <code>list</code> of <code>list</code>s thus:</p>
 <ul>
  <li>Use method <a href="#createPopulatedListofLists"><el-method>createPopulatedListofLists</el-method> <i class="fa">&#xf14c;</i></a> to set the size of, and initial value in, every <i>x,y</i> position:<br>
-   <code>array2D = createPopulatedListofLists(cols, rows, value) # variable definition</code></li>
+   <code>array2D = createPopulatedListofLists(cols, rows, value) # variable</code></li>
 <li>For the special case of <a href="#BlockGraphics">Block graphics <i class="fa">&#xf14c;</i></a>, use 40 columns and 30 rows or (more simply):<br>
-   <code>grid = BlockGraphics() # variable definition</code></li>
+   <code>grid = BlockGraphics() # variable</code></li>
 </ul>
 
 <p>The item at index <code>ix</code>,<code>iy</code> in a 2D array can be accessed and changed
  using its two coordinates in square brackets:</p>
 <ul>
-  <li><code>value = array2D[ix][iy] # variable definition</code></li>
+  <li><code>value = array2D[ix][iy] # variable</code></li>
   <li><code>array2D[ix][iy] = 7</code></li>
 </ul>
 
@@ -708,7 +708,7 @@ with specified changes: that is why all such methods have names starting '<el-me
 <p>For a 3D array, you can, for example, define:</p>
 <ul>
 <li>
-<code>array3D = list[list[list[float]]]() # variable definition</code>
+<code>array3D = list[list[list[float]]]() # variable</code>
 </li>
 </ul>
 <p>and refer to a cell using three indexes in square brackets.
@@ -928,13 +928,13 @@ whose keys are names and whose values are birth year, you might refer to <code>b
 and function <el-method>getDItem</el-method> retrieves a value given a key.</p>
 <codeblock>
 def main() -> None:
-  r = 2.0 # variable definition
+  r = 2.0 # variable
   print(f"area = {(pi*r*r).round(2)}")
 # end main
 
 def main() -> None:
-  dL = dict[str, int]() # variable definition
-  dLRef = AsRef[dict[str, int]](dL) # variable definition
+  dL = dict[str, int]() # variable
+  dLRef = AsRef[dict[str, int]](dL) # variable
   greekLetters(dLRef)
   dL = dLRef.value()
   print(dL)
@@ -955,7 +955,7 @@ def printDItem(dL: dict[str, int], k: str) -> None: # procedure
 # end procedure
 
 def greekLetters(d: AsRef[dict[str, int]]) -> None: # procedure
-  di = dict[str, int]() # variable definition
+  di = dict[str, int]() # variable
   di["alpha"] = 1
   di["beta"] = 2
   di["gamma"] = 3
@@ -972,8 +972,8 @@ in a way suitable for functional programming, by using the HoF <el-method>reduce
 that creates the Dictionary from a List of key:value pairs as Tuples:</p>
 <codeblock>
 def main() -> None:
-  dL = dict[str, int]() # variable definition
-  dLRef = AsRef[dict[str, int]](dL) # variable definition
+  dL = dict[str, int]() # variable
+  dLRef = AsRef[dict[str, int]](dL) # variable
   greekLetters(dLRef)
   dL = dLRef.value()
   print(dL)
@@ -986,7 +986,7 @@ def getDItem(dL: dict[str, int], k: str) -> int: # function
 # end function
 
 def greekLetters(d: AsRef[dict[str, int]]) -> None: # procedure
-  di = dict[str, int]() # variable definition
+  di = dict[str, int]() # variable
   di["alpha"] = 1
   di["beta"] = 2
   di["gamma"] = 3
@@ -994,12 +994,12 @@ def greekLetters(d: AsRef[dict[str, int]]) -> None: # procedure
 # end procedure
 
 def main() -> None:
-  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable
   print(di["beta"])
 # end main
 
 def createDictionary(kvps: list[tuple[str, int]]) -> dict[str, int]: # function
-  d = dict[str, int]() # variable definition
+  d = dict[str, int]() # variable
   return kvps.reduce(d, lambda d, kvp : d.withPut(kvp.item_0, kvp.item_1))
 # end function
 
@@ -1095,12 +1095,12 @@ def getDItem(dL: dict[str, int], k: str) -> int: # function
 # end function
 
 def main() -> None:
-  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable
   print(di["beta"])
 # end main
 
 def main() -> None:
-  st = HashSet[int]() # variable definition
+  st = HashSet[int]() # variable
   st = st.addFromList([3, 5, 7])
   print(st.length())
   st = st.add(7)
@@ -1362,7 +1362,7 @@ main()
 <tr><td>
 <codeblock>
 def main() -> None:
-  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable definition
+  di = createDictionary([("alpha", 1), ("beta", 2), ("gamma", 3)]) # variable
   print(di["beta"])
 # end main
 
@@ -1375,7 +1375,7 @@ def stackProc(sk: Stack[str]) -> None: # procedure
   print(sk)
   print(sk.peek())
   print(sk)
-  fruit = sk.pop() # variable definition
+  fruit = sk.pop() # variable
   print(fruit)
   print(sk)
 # end procedure
@@ -1401,7 +1401,7 @@ def stackProc(sk: Stack[str]) -> None: # procedure
   print(sk)
   print(sk.peek())
   print(sk)
-  fruit = sk.pop() # variable definition
+  fruit = sk.pop() # variable
   print(fruit)
   print(sk)
 # end procedure
@@ -1415,7 +1415,7 @@ def queueProc(qu: Queue[str]) -> None: # procedure
   print(qu)
   print(qu.peek())
   print(qu)
-  fruit = qu.dequeue() # variable definition
+  fruit = qu.dequeue() # variable
   print(fruit)
   print(qu)
 # end procedure
@@ -1452,8 +1452,8 @@ of differing types held together and referenced by a single identifier.</p>
 <h3 class="no-TOC">Defining a Tuple</h3>
 <p>A new Tuple is defined by a list of items separated by commas and  enclosed in brackets:</p>
 
-<code>point = (3, 4) # variable definition</code>
-<code>t = (3, "apple", True) # variable definition</code>
+<code>point = (3, 4) # variable</code>
+<code>t = (3, "apple", True) # variable</code>
 
 <h3 class="no-TOC" id="DeconstructTuple">Accessing items in a Tuple</h3>
 <p id="item_N">The items in a Tuple may be individually addressed by a dot reference and the special properties <code>item_</code>N, thus:</p>
@@ -1469,13 +1469,13 @@ def queueProc(qu: Queue[str]) -> None: # procedure
   print(qu)
   print(qu.peek())
   print(qu)
-  fruit = qu.dequeue() # variable definition
+  fruit = qu.dequeue() # variable
   print(fruit)
   print(qu)
 # end procedure
 
 def main() -> None:
-  t = (3, "apple", True) # variable definition
+  t = (3, "apple", True) # variable
   print(t)
   print(t.item_0)
   print(t.item_1)
@@ -1493,7 +1493,7 @@ main()
 <p>And where p1 and p2 represent points each with 2-tuples containing two <code>float</code> values, this <b>function</b> returns the distance between them:</p>
 <codeblock>
 def main() -> None:
-  t = (3, "apple", True) # variable definition
+  t = (3, "apple", True) # variable
   print(t)
   print(t.item_0)
   print(t.item_1)
@@ -1553,11 +1553,11 @@ def distanceBetween(p1: tuple[float, float], p2: tuple[float, float]) -> float: 
 # end function
 
 def main() -> None:
-  grid = BlockGraphics() # variable definition
+  grid = BlockGraphics() # variable
   while True:
-    x = randint(0, 39) # variable definition
-    y = randint(0, 29) # variable definition
-    colour = randint(0, white - 1) # variable definition
+    x = randint(0, 39) # variable
+    y = randint(0, 29) # variable
+    colour = randint(0, white - 1) # variable
     grid.put(x, y, colour)
     displayBlockGraphics(grid)
   # end while
@@ -1761,18 +1761,18 @@ So the top left corner of the display is at (-100,75).</p>
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To draw a square:</p>
 <codeblock>
 def main() -> None:
-  grid = BlockGraphics() # variable definition
+  grid = BlockGraphics() # variable
   while True:
-    x = randint(0, 39) # variable definition
-    y = randint(0, 29) # variable definition
-    colour = randint(0, white - 1) # variable definition
+    x = randint(0, 39) # variable
+    y = randint(0, 29) # variable
+    colour = randint(0, white - 1) # variable
     grid.put(x, y, colour)
     displayBlockGraphics(grid)
   # end while
 # end main
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.placeAt(-75, 50)
   t.show()
   for i in range(1, 5):
@@ -1789,7 +1789,7 @@ main()
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To draw a fractal snowflake, using a procedure and recursion:</p>
 <codeblock>
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.placeAt(-75, 50)
   t.show()
   for i in range(1, 5):
@@ -1800,7 +1800,7 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.placeAt(-50, 30)
   t.turn(90)
   t.show()
@@ -1814,7 +1814,7 @@ side = 100
 
 def drawSide(length: float, t: Turtle) -> None: # procedure
   if (length > 1):
-    third = length/3 # variable definition
+    third = length/3 # variable
     drawSide(third, t)
     t.turn(-60)
     drawSide(third, t)
@@ -2085,7 +2085,7 @@ together with the <b>procedure</b> and <b>function</b> methods provided to alter
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To draw a circle with a coloured circumference:</p>
 <codeblock>
 def main() -> None:
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   t.placeAt(-50, 30)
   t.turn(90)
   t.show()
@@ -2097,7 +2097,7 @@ def main() -> None:
 
 def drawSide(length: float, t: Turtle) -> None: # procedure
   if (length > 1):
-    third = length/3 # variable definition
+    third = length/3 # variable
     drawSide(third, t)
     t.turn(-60)
     drawSide(third, t)
@@ -2111,8 +2111,8 @@ def drawSide(length: float, t: Turtle) -> None: # procedure
 # end procedure
 
 def main() -> None:
-  vg = createVectorGraphics() # variable definition
-  circ = CircleVG() # variable definition
+  vg = createVectorGraphics() # variable
+  circ = CircleVG() # variable
   circ.setCentreX(20)
   circ.setCentreY(20)
   circ.setRadius(5)
@@ -2132,7 +2132,7 @@ main()
 <codeblock>
 def drawSide(length: float, t: Turtle) -> None: # procedure
   if (length > 1):
-    third = length/3 # variable definition
+    third = length/3 # variable
     drawSide(third, t)
     t.turn(-60)
     drawSide(third, t)
@@ -2146,8 +2146,8 @@ def drawSide(length: float, t: Turtle) -> None: # procedure
 # end procedure
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = CircleVG() # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = CircleVG() # variable
   circ.setCentreX(50)
   circ.setCentreY(37.5)
   circ.setRadius(30)
@@ -2189,8 +2189,8 @@ By this means features such as simple SVG animation can be defined.</p>
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To display a repeating movement of a circle:</p>
 <codeblock>
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = CircleVG() # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = CircleVG() # variable
   circ.setCentreX(50)
   circ.setCentreY(37.5)
   circ.setRadius(30)
@@ -2208,8 +2208,8 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  movingCircle = "<circle cx='50' cy='50' r='50' style='fill:red;'>\n<animate attributeName='cx' begin='0s' dur='2s' from='50' to='90%' repeatCount='indefinite' /></circle>" # variable definition
-  raw = (RawVG()).withContent(movingCircle) # variable definition
+  movingCircle = "<circle cx='50' cy='50' r='50' style='fill:red;'>\n<animate attributeName='cx' begin='0s' dur='2s' from='50' to='90%' repeatCount='indefinite' /></circle>" # variable
+  raw = (RawVG()).withContent(movingCircle) # variable
   displayVectorGraphics([raw])
 # end main
 
@@ -2238,7 +2238,7 @@ main()
 <p>It is <i>not</i> possible to use the <a href="#SystemMethods">system methods <i class="fa">&#xf14c;</i></a> <el-method>random</el-method> or <el-method>randint</el-method> within a <b>function</b> because they create unseen side effects. You <i>may</i> use those system methods outside the<b> function</b> and pass the resulting random number (as an <code>int</code> or a <code>float</code>) as an argument <i>into </i>a <b>function</b>.</p>
 <p>It is, however, possible to create and use random numbers within a <b>function</b>, but it requires a different approach and is a little more complex. You use the special type <code>Random</code>. (Note the upper case R required for a type name).</p>
 <p>You start by getting a seed random number in your <b>main routine</b> or in a <b>procedure</b> using method <el-method>initialiseFromClock</el-method>:</p>
-<code>rnd = Random() # variable definition</code><br>
+<code>rnd = Random() # variable</code><br>
 <code>rnd.initialiseFromClock()</code>
 <p>Then, in a <b>function</b>, apply dot method <el-method>asFloat</el-method> or <el-method>asInt</el-method> as appropriate to the <code>Random</code> passed in,
 and dot method <el-method>nextGen</el-method> to obtain a new instance of <code>Random</code> for generating the next random number.</p>
@@ -2290,13 +2290,13 @@ and dot method <el-method>nextGen</el-method> to obtain a new instance of <code>
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; To roll a dice 20 times in a function that returns a 2-tuple of random value and a new instance of <code>Random</code>:</p>
 <codeblock>
 def main() -> None:
-  movingCircle = "<circle cx='50' cy='50' r='50' style='fill:red;'>\n<animate attributeName='cx' begin='0s' dur='2s' from='50' to='90%' repeatCount='indefinite' /></circle>" # variable definition
-  raw = (RawVG()).withContent(movingCircle) # variable definition
+  movingCircle = "<circle cx='50' cy='50' r='50' style='fill:red;'>\n<animate attributeName='cx' begin='0s' dur='2s' from='50' to='90%' repeatCount='indefinite' /></circle>" # variable
+  raw = (RawVG()).withContent(movingCircle) # variable
   displayVectorGraphics([raw])
 # end main
 
 def main() -> None:
-  rnd = Random() # variable definition
+  rnd = Random() # variable
   rnd.initialiseFromClock()
   for i in range(1, 20):
     print(randomThrow(rnd).item_0)
@@ -2404,7 +2404,7 @@ main()
 <p>Whether your application makes use of graphics, or uses the display  just for text, reading keystrokes 'on the fly' is done via one of the three methods shown here:</p>
 <codeblock>
 def main() -> None:
-  rnd = Random() # variable definition
+  rnd = Random() # variable
   rnd.initialiseFromClock()
   for i in range(1, 20):
     print(randomThrow(rnd).item_0)
@@ -2413,11 +2413,11 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  key1 = getKey() # variable definition
-  key2 = getNumericKey() # variable definition
-  km = getKeyWithModifier() # variable definition
-  keyCap = km.item_0 # variable definition
-  keyMod = km.item_1 # variable definition
+  key1 = getKey() # variable
+  key2 = getNumericKey() # variable
+  km = getKeyWithModifier() # variable
+  keyCap = km.item_0 # variable
+  keyMod = km.item_1 # variable
 # end main
 
 main()
@@ -2445,17 +2445,17 @@ main()
 </ul>
 <codeblock>
 def main() -> None:
-  key1 = getKey() # variable definition
-  key2 = getNumericKey() # variable definition
-  km = getKeyWithModifier() # variable definition
-  keyCap = km.item_0 # variable definition
-  keyMod = km.item_1 # variable definition
+  key1 = getKey() # variable
+  key2 = getNumericKey() # variable
+  km = getKeyWithModifier() # variable
+  keyCap = km.item_0 # variable
+  keyMod = km.item_1 # variable
 # end main
 
 def main() -> None:
   pressAnyKeyToContinue()
   print("OK, press A or B")
-  key = waitForKey() # variable definition
+  key = waitForKey() # variable
   print(f"That was {key}")
 # end main
 
@@ -2516,12 +2516,12 @@ main()
 def main() -> None:
   pressAnyKeyToContinue()
   print("OK, press A or B")
-  key = waitForKey() # variable definition
+  key = waitForKey() # variable
   print(f"That was {key}")
 # end main
 
 def main() -> None:
-  file = createFileForWriting("myFile.txt") # variable definition
+  file = createFileForWriting("myFile.txt") # variable
   file.writeWholeFile("Text line 1\nText line 2")
 # end main
 
@@ -2538,12 +2538,12 @@ main()
 To guard against this possibility (it might mean the loss of important data), you should perform the save and close within a <b>try statement</b> like this (where <a href="LangRef.html#CustomError"><code>CustomError</code> <i class="fa">&#xf08e;</i></a> is a class provided by Elan for this purpose):
 <codeblock>
 def main() -> None:
-  file = createFileForWriting("myFile.txt") # variable definition
+  file = createFileForWriting("myFile.txt") # variable
   file.writeWholeFile("Text line 1\nText line 2")
 # end main
 
 def main() -> None:
-  file = createFileForWriting("squares.txt") # variable definition
+  file = createFileForWriting("squares.txt") # variable
   for i in range(1, (101)):
     file.writeLine(f"{i*i}")
   # end for
@@ -2590,7 +2590,7 @@ or you could make the code offer the user options: to save again, or to continue
 <p>These methods may be used to read a whole file in one go:</p>
 <codeblock>
 def main() -> None:
-  file = createFileForWriting("squares.txt") # variable definition
+  file = createFileForWriting("squares.txt") # variable
   for i in range(1, (101)):
     file.writeLine(f"{i*i}")
   # end for
@@ -2602,8 +2602,8 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  file = openFileForReading() # variable definition
-  text = file.readWholeFile() # variable definition
+  file = openFileForReading() # variable
+  text = file.readWholeFile() # variable
   print(text)
 # end main
 
@@ -2647,7 +2647,7 @@ displayHtml("<h1 style='color: blue;'>A heading</h1><p>some text</p>")
 the style definition into a named value as a literal but enclosed in <i>single</i> quotes, for example:</p>
 <codeblock>
 def main() -> None:
-  style = "<style> h1 { color: Red; font-size: 24pt; } p { font-family: Serif; } </style>" # variable definition
+  style = "<style> h1 { color: Red; font-size: 24pt; } p { font-family: Serif; } </style>" # variable
   displayHtml(f"{style}<h1>New heading</h1><p>some new text</p>")
 # end main
 
@@ -2666,7 +2666,7 @@ such as in <b>file://host/path</b> to access an image from your local file syste
  <li>put the Html <b>&lt;img&gt;</b> tag into a string and then call the <el-method>displayHtml</el-method> method on it, thus:
 <codeblock>
 def main() -> None:
-  pic = "<img src='https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_%2828225976491%29.jpg' width='400' height='200' title='shark' alt='shark'>" # variable definition
+  pic = "<img src='https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_%2828225976491%29.jpg' width='400' height='200' title='shark' alt='shark'>" # variable
   displayHtml(pic)
 # end main
 
@@ -2677,8 +2677,8 @@ main()
  <li>put the URL into a Vector Graphics <code>ImageVG</code> definition, set properties by calling <a href="#VGProperties">vector graphic procedures <i class="fa">&#xf14c;</i></a>, then call the method <el-method>displayVectorGraphics</el-method> on it, thus:
 <codeblock>
 def main() -> None:
-  sharkUrl = "https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_(28225976491).jpg" # variable definition
-  sharkVG = ImageVG(sharkUrl) # variable definition
+  sharkUrl = "https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_(28225976491).jpg" # variable
+  sharkVG = ImageVG(sharkUrl) # variable
   sharkVG.setWidth(400)
   sharkVG.setHeight(200)
   sharkVG.setAlt("Shark")
@@ -2706,10 +2706,10 @@ main()
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; An example that plays a C major scale first ascending then descending:</p>
 <codeblock>
 def main() -> None:
-  scale = [262, 294, 330, 349, 392, 440, 494, 523] # variable definition
-  scaleL = scale.length() # variable definition
-  quaver = 250 # variable definition
-  volume = 1.5 # variable definition
+  scale = [262, 294, 330, 349, 392, 440, 494, 523] # variable
+  scaleL = scale.length() # variable
+  quaver = 250 # variable
+  volume = 1.5 # variable
   for i in range(0, scaleL):
     tone(quaver, scale[i], volume)
   # end for
@@ -3028,11 +3028,11 @@ main()
 <codeblock>
 def main() -> None:
   print("Hello")
-  a = 3 # variable definition
-  b = 4 # variable definition
+  a = 3 # variable
+  b = 4 # variable
   print(a*b)
   print(f"{a} times {b}) equals {a*b}")
-  t = (True, 42) # variable definition
+  t = (True, 42) # variable
   print(t.item_0)
   print(t.item_1)
 # end main
@@ -3066,9 +3066,9 @@ main()
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; For numeric output, it is preferable to right-align the columns, e.g. when listing powers of 9:</p>
 <codeblock>
 def main() -> None:
-  tab = 10 # variable definition
+  tab = 10 # variable
   for i in range(1, tab):
-    j = pow(9, i).floor() # variable definition
+    j = pow(9, i).floor() # variable
     printTab(tab - strLen(j), f"{j}\n")
   # end for
 # end main
@@ -3215,7 +3215,7 @@ class Test_parse(unittest.TestCase):
 # end test
 
 def main() -> None:
-  numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable definition
+  numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable
   for n in rangeInSteps(0, numbers.length() + 1, 2):
     print(numbers[n])
   # end for
@@ -3228,7 +3228,7 @@ main()
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Using the <a href="#filter">Higher-order Function <el-method>filter</el-method> <i class="fa">&#xf14c;</i></a> to print the prime numbers less than a given limit:</p>
 <codeblock>
 def main() -> None:
-  numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable definition
+  numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable
   for n in rangeInSteps(0, numbers.length() + 1, 2):
     print(numbers[n])
   # end for
@@ -3381,20 +3381,20 @@ class Test_maths(unittest.TestCase):
 
 class Test_bitwise(unittest.TestCase):
  def test_bitwise(self: Test_bitwise) -> None:
-  a = 13 # variable definition
+  a = 13 # variable
   self.assertEqual(a, 0xd)
   self.assertEqual(a, 0b1101)
   self.assertEqual(a.asBinary(), "1101")
-  b = 30 # variable definition
+  b = 30 # variable
   self.assertEqual(b, 0b11110)
   self.assertEqual(bitAnd(a, b), 0b1100)
-  aob = bitOr(a, b) # variable definition
+  aob = bitOr(a, b) # variable
   self.assertEqual(aob, 0b11111)
-  axb = bitXor(a, b) # variable definition
+  axb = bitXor(a, b) # variable
   self.assertEqual(axb, 0b10011)
-  nota = bitNot(a) # variable definition
+  nota = bitNot(a) # variable
   self.assertEqual(nota, -14)
-  aL = bitShiftL(a, 2) # variable definition
+  aL = bitShiftL(a, 2) # variable
   self.assertEqual(aL, 0b110100)
   self.assertEqual(bitShiftR(a, 2), 0b11)
 # end test
@@ -3428,29 +3428,29 @@ end test
 <codeblock>
 class Test_bitwise(unittest.TestCase):
  def test_bitwise(self: Test_bitwise) -> None:
-  a = 13 # variable definition
+  a = 13 # variable
   self.assertEqual(a, 0xd)
   self.assertEqual(a, 0b1101)
   self.assertEqual(a.asBinary(), "1101")
-  b = 30 # variable definition
+  b = 30 # variable
   self.assertEqual(b, 0b11110)
   self.assertEqual(bitAnd(a, b), 0b1100)
-  aob = bitOr(a, b) # variable definition
+  aob = bitOr(a, b) # variable
   self.assertEqual(aob, 0b11111)
-  axb = bitXor(a, b) # variable definition
+  axb = bitXor(a, b) # variable
   self.assertEqual(axb, 0b10011)
-  nota = bitNot(a) # variable definition
+  nota = bitNot(a) # variable
   self.assertEqual(nota, -14)
-  aL = bitShiftL(a, 2) # variable definition
+  aL = bitShiftL(a, 2) # variable
   self.assertEqual(aL, 0b110100)
   self.assertEqual(bitShiftR(a, 2), 0b11)
 # end test
 
 class Test_matchesRegExp(unittest.TestCase):
  def test_matchesRegExp(self: Test_matchesRegExp) -> None:
-  s1 = "hello" # variable definition
-  s2 = "World" # variable definition
-  r = "^[a-z]*$".asRegExp() # variable definition
+  s1 = "hello" # variable
+  s2 = "World" # variable
+  r = "^[a-z]*$".asRegExp() # variable
   self.assertEqual(s1.matchesRegExp(r), True)
   self.assertEqual(s2.matchesRegExp(r), False)
 # end test
@@ -3557,15 +3557,15 @@ The subset is chosen by a <code>lambda</code> that tests <code>list</code> item 
 <codeblock>
 class Test_matchesRegExp(unittest.TestCase):
  def test_matchesRegExp(self: Test_matchesRegExp) -> None:
-  s1 = "hello" # variable definition
-  s2 = "World" # variable definition
-  r = "^[a-z]*$".asRegExp() # variable definition
+  s1 = "hello" # variable
+  s2 = "World" # variable
+  r = "^[a-z]*$".asRegExp() # variable
   self.assertEqual(s1.matchesRegExp(r), True)
   self.assertEqual(s2.matchesRegExp(r), False)
 # end test
 
 def getNodeFor(p: Point) -> Node: # function
-  matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable definition
+  matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable
   return matches.head() if matches.length() == 1 else emptyNode()
 # end function
 </codeblock>
@@ -3587,7 +3587,7 @@ The <b>function</b> to be applied is usually specified as a <code>lambda</code> 
  <td>
 <codeblock>
 def main() -> None:
-  li = [1, 2, 3, 4, 5] # variable definition
+  li = [1, 2, 3, 4, 5] # variable
   print(li.map(lambda n : => n ** 3))
 # end main
 
@@ -3604,7 +3604,7 @@ main()
  <td>
 <codeblock>
 def main() -> None:
-  names = ["Tom", "Dick", "Harriet"] # variable definition
+  names = ["Tom", "Dick", "Harriet"] # variable
   print(names.map(lambda s : s.upperCase()))
 # end main
 
@@ -3625,7 +3625,7 @@ def main() -> None:
 # end main
 
 def reverse(s: str) -> str: # function
-  sReturn = "" # variable definition
+  sReturn = "" # variable
   for ch in s:
     sReturn = ch + sReturn
   # end for
@@ -3641,7 +3641,7 @@ main()
 
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; And this example from demo program <b>maze-generator</b>:</p>
 <codeblock>
-n = p.neighbouringPoints().map(lambda p : getValue(p, g)) # variable definition
+n = p.neighbouringPoints().map(lambda p : getValue(p, g)) # variable
 </codeblock>
 <hr>
 </div></div>
@@ -3686,7 +3686,7 @@ n = p.neighbouringPoints().map(lambda p : getValue(p, g)) # variable definition
  <td>
 <codeblock>
 def main() -> None:
-  n = [0.1, 2, 2.5, 0.3, 5.75, 0.29] # variable definition
+  n = [0.1, 2, 2.5, 0.3, 5.75, 0.29] # variable
   print(n.reduce(0.0, lambda sum, m : (sum + m).round(2)))
 # end main
 
@@ -3709,9 +3709,9 @@ main()
  <td>
 <codeblock>
 def main() -> None:
-  n = [2, 3, 5, 7, 11, 13] # variable definition
-  nR = list[int]() # variable definition
-  eL = list[int]() # variable definition
+  n = [2, 3, 5, 7, 11, 13] # variable
+  nR = list[int]() # variable
+  eL = list[int]() # variable
   print(n.reduce(eL, lambda nR, m : nR.withPrepend(m)))
 # end main
 
@@ -3729,9 +3729,9 @@ use <el-method>reduce</el-method> on a <code>list</code> of words (created by <e
  <td>
 <codeblock>
 def main() -> None:
-  s = "'Twas brillig and the slithy toves" # variable definition
-  sR = "" # variable definition
-  eL = list[str]() # variable definition
+  s = "'Twas brillig and the slithy toves" # variable
+  sR = "" # variable
+  eL = list[str]() # variable
   sR = s.split(" ").reduce(eL, lambda sR, word : sR.withPrepend(word)).join(" ")
   print(sR)
 # end main
@@ -3768,7 +3768,7 @@ They take a <b>function</b> as an argument, and return the <code>list</code> ite
  <td>
 <codeblock>
 def main() -> None:
-  a = [33, 4, 0, 92, 89, 55, 102] # variable definition
+  a = [33, 4, 0, 92, 89, 55, 102] # variable
   print(a.maxBy(lambda x : x % 10))
 # end main
 
@@ -3785,7 +3785,7 @@ main()
  <td>
 <codeblock>
 def main() -> None:
-  fruit = ["apple", "orange", "pear"] # variable definition
+  fruit = ["apple", "orange", "pear"] # variable
   print(fruit.minBy(lambda x : x.length()))
 # end main
 
@@ -3813,13 +3813,13 @@ main()
 to calculate the various 'sigma' (sum of) terms needed to estimate the best fit line:</p>
 <codeblock>
 def bestFitLine(points: list[Point]) -> tuple[float, float]: # function
-  sumX = points.sumBy(lambda p : p.x) # variable definition
-  sumXsq = points.sumBy(lambda p : p.x*p.x) # variable definition
-  sumY = points.sumBy(lambda p : p.y) # variable definition
-  sumXY = points.sumBy(lambda p : p.x*p.y) # variable definition
-  n = points.length() # variable definition
-  a = (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX) # variable definition
-  b = (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX) # variable definition
+  sumX = points.sumBy(lambda p : p.x) # variable
+  sumXsq = points.sumBy(lambda p : p.x*p.x) # variable
+  sumY = points.sumBy(lambda p : p.y) # variable
+  sumXY = points.sumBy(lambda p : p.x*p.y) # variable
+  n = points.length() # variable
+  a = (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX) # variable
+  b = (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX) # variable
   return (a, b)
 # end function
 </codeblock>
@@ -3839,8 +3839,8 @@ def bestFitLine(points: list[Point]) -> tuple[float, float]: # function
  <td>
 <codeblock>
 def main() -> None:
-  numbers = [27, 2, 3, 5, 7, 31, 37, 11, 23, 13, 19, 23] # variable definition
-  ordered = numbers.orderBy(lambda x, y : x > y) # variable definition
+  numbers = [27, 2, 3, 5, 7, 31, 37, 11, 23, 13, 19, 23] # variable
+  ordered = numbers.orderBy(lambda x, y : x > y) # variable
   print(ordered)
 # end main
 
@@ -3857,7 +3857,7 @@ main()
  <td>
 <codeblock>
 def main() -> None:
-  names = ["Simon", "Pauline", "Jason", "Zelda", "Edith", "Lance", "Alice", "Paul"] # variable definition
+  names = ["Simon", "Pauline", "Jason", "Zelda", "Edith", "Lance", "Alice", "Paul"] # variable
   print(names.orderBy(lambda x, y : x.isBefore(y)))
 # end main
 
@@ -3887,7 +3887,7 @@ class Pupil: # concrete class
 #end class
 
 def main() -> None:
-  allPupils = list[Pupil]() # variable definition
+  allPupils = list[Pupil]() # variable
   passes = allPupils.filter(passedMathsTest)
 #end main
 

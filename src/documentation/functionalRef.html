@@ -202,8 +202,8 @@ def gameOver(g: Game) -> bool: # function
 <p>Other functions precede the <code class="python">return</code> by one or more <b>variable definitions</b>s, for example</p>
 <codeblock class="python">
 def hasHitEdge(g: Game) -> bool: # function
-  x = g.head.x # variable definition
-  y = g.head.y # variable definition
+  x = g.head.x # variable
+  y = g.head.y # variable
   return (x == -1) or (y == -1) or (x == 40) or (y == 30)
 # end function
 </codeblock>
@@ -231,15 +231,15 @@ the initial definition, be assigned to a different value.</p>
 </p>
 <codeblock class="python">
 def betterOf(wc1: WordCount, wc2: WordCount, possAnswers: list[str]) -> WordCount: # function
-  isBetter = wc2.count < wc1.count # variable definition
-  isEqualAndPossAnswer = (wc2.count == wc1.count) and possAnswers.contains(wc2.word) # variable definition
+  isBetter = wc2.count < wc1.count # variable
+  isEqualAndPossAnswer = (wc2.count == wc1.count) and possAnswers.contains(wc2.word) # variable
   return wc2 if isBetter or isEqualAndPossAnswer else wc1
 # end function
 </codeblock>
 
 <codeblock class="python">
 def nextCellValue(grid: list[list[int]], x: int, y: int) -> int: # function
-  live = willLive(grid[x][y], liveNeighbours(grid, x, y)) # variable definition
+  live = willLive(grid[x][y], liveNeighbours(grid, x, y)) # variable
   return black if live else white
 # end function
 </codeblock>
@@ -315,11 +315,11 @@ but in FP this is not permitted. Data structures are never to be mutated. Instea
 a <i>copy</i> of a data structure with specified differences from the original. For example, you may write:</p>
 
 <codeblock class="python">
-myNewSubjects = mySubjects.withPut(3, "Geography") # variable definition
+myNewSubjects = mySubjects.withPut(3, "Geography") # variable
 </codeblock>
 <p>or</p>
 <codeblock class="python">
-myNewSubjects = mySubjects.withAppend("Music") # variable definition
+myNewSubjects = mySubjects.withAppend("Music") # variable
 </codeblock>
 
 
@@ -328,7 +328,7 @@ myNewSubjects = mySubjects.withAppend("Music") # variable definition
   You can never actually mutate a string, such as converting it to upper case or trimming off the leading spaces. You have to write, for example:</p>
 
 <codeblock class="python">
-myNewString = myString.upperCase() # variable definition
+myNewString = myString.upperCase() # variable
 </codeblock>
 
 <p>When you want to apply operations to all items in a <code class="python">list</code> you need to use iteration, which means using
@@ -403,7 +403,7 @@ which work the same way in each language.</p>
 <codeblock class="python">
 class Test_Map_Filter_Reduce(unittest.TestCase):
  def test_Map_Filter_Reduce(self: Test_Map_Filter_Reduce) -> None:
-  nums = [2.22, 5.37, 8.97, 7.53, 8.2, 9.43, 7.74, 7.03, 9.62, 2.5] # variable definition
+  nums = [2.22, 5.37, 8.97, 7.53, 8.2, 9.43, 7.74, 7.03, 9.62, 2.5] # variable
   self.assertEqual(nums.filter(lessThan5), [2.22, 2.5])
   self.assertEqual(nums.map(cube), [10.94, 154.85, 721.73, 426.96, 551.37, 838.56, 463.68, 347.43, 890.28, 15.63])
   self.assertEqual(nums.reduce(1.0, product).floor(), 81480107)
@@ -507,15 +507,15 @@ nums.filter(lambda x : x < 5)
 
 <codeblock class="python">
 def nextGeneration(grid: list[list[int]]) -> list[list[int]]: # function
-  cols = range(0, 40) # variable definition
+  cols = range(0, 40) # variable
   return cols.map(lambda x : nextCol(grid, x))
 # end function
 </codeblock>
 
 <codeblock class="python">
 def nextCol(grid: list[list[int]], x: int) -> list[int]: # function
-  col = grid[x] # variable definition
-  rows = range(0, 30) # variable definition
+  col = grid[x] # variable
+  rows = range(0, 30) # variable
   return rows.map(lambda y : nextCellValue(grid, x, y))
 # end function
 </codeblock>
@@ -614,7 +614,7 @@ which distinguishes this from the procedural methods) which may be thought of as
 
 <codeblock class="python">
 def main() -> None:
-  rng = Random() # variable definition
+  rng = Random() # variable
   for i in range(1, 10):
     print(rollDice(rng))
   # end for
@@ -637,7 +637,7 @@ def rollDice(rng: Random) -> int: # function
 # end function
 
 def main() -> None:
-  rng = Random() # variable definition
+  rng = Random() # variable
   for i in range(1, 10):
     print(rollDice(rng))
     rng = rng.nextGen()
@@ -654,7 +654,7 @@ which will make it almost impossible to predict the sequence:</p>
 
 <codeblock class="python">
 def main() -> None:
-  rng = Random() # variable definition
+  rng = Random() # variable
   for i in range(1, 10):
     print(rollDice(rng))
     rng = rng.nextGen()
@@ -662,7 +662,7 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  rng = Random() # variable definition
+  rng = Random() # variable
   rng.initialiseFromClock()
   for i in range(1, 10):
     print(rollDice(rng))
@@ -678,7 +678,7 @@ as well have used the procedural methods in the first place. The following examp
 creating a <code class="python">list</code> of random dice-throws entirely within a function:</p>
 <codeblock class="python">
 def main() -> None:
-  rng = Random() # variable definition
+  rng = Random() # variable
   rng.initialiseFromClock()
   for i in range(1, 10):
     print(rollDice(rng))
@@ -687,20 +687,20 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  rng = Random() # variable definition
+  rng = Random() # variable
   rng.initialiseFromClock()
   print(randomList(rng).item_0)
 # end main
 
 def randomList(rng: Random) -> tuple[list[int], Random]: # function
-  li = list[int]() # variable definition
-  items = range(0, 10) # variable definition
+  li = list[int]() # variable
+  items = range(0, 10) # variable
   return items.reduce((li, rng), appendDiceThrow)
 # end function
 
 def appendDiceThrow(tup: tuple[list[int], Random], row: int) -> tuple[list[int], Random]: # function
-  col = tup.item_0 # variable definition
-  rng = tup.item_1 # variable definition
+  col = tup.item_0 # variable
+  rng = tup.item_1 # variable
   return (col.withAppend(rng.asInt(1, 6)), rng.nextGen())
 # end function
 
