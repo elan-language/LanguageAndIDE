@@ -149,13 +149,12 @@ async function parseAsLanguage(
         transformedCode = visitor.visit(context) ?? "";
       }
     } catch {
+      console.warn(holder.errors.join("\n"));
       transformedCode = "REQUIRES MANUAL TRANSLATION " + code;
     }
 
     return transformedCode.trim();
   }
-
-  console.warn(holder.errors.join("\n"));
 
   return undefined;
 }
