@@ -1,7 +1,7 @@
 import * as antlr from "antlr4ng";
 import { StdLib } from "../compiler/standard-library/std-lib";
 import { PythonParser } from "../generated/python/PythonParser";
-import { transform } from "../ide/compile-api/ast-visitor";
+import { frameVisitorCompiler } from "../ide/compile-api/frame-visitor-compiler";
 import {
   getParserByLanguage,
   getVisitorFrameByLanguage,
@@ -52,7 +52,7 @@ export function getCounts() {
 
 function transforms(): Transforms {
   return {
-    transform: transform,
+    frameVisitorCompiler: frameVisitorCompiler,
   };
 }
 

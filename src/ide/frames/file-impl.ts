@@ -4,6 +4,7 @@ import { Semver } from "../../compiler/compiler-interfaces/semver";
 import { BreakpointEvent } from "../../compiler/debugging/breakpoint-event";
 import { StdLib } from "../../compiler/standard-library/std-lib";
 import { StdLibSymbols } from "../../compiler/standard-library/std-lib-symbols";
+import { NullScope } from "../../compiler/symbols/null-scope";
 import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import { TestStatus } from "../../compiler/test-status";
 import { elanVersion, isElanProduction } from "../../environment";
@@ -342,9 +343,9 @@ export class FileImpl implements File, ParseErrorHolder {
     this.isProduction = flag;
   }
 
-  getAst(invalidate: boolean): RootAstNode | undefined {
+  getAst(invalidate: boolean): RootAstNode {
     if (!this.ast || invalidate) {
-      this.ast = this.transform.transform(this, "", undefined) as RootAstNode | undefined;
+      this.ast = this.transform.frameVisitorCompiler(this, "", NullScope.Instance) as RootAstNode;
     }
     return this.ast;
   }
