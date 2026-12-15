@@ -64,9 +64,7 @@ export function resetFile() {
 }
 
 function newFileImpl(): FileImpl {
-  
   fileImpl = new FileImpl(hash, new Paradigm(""), "", transforms(), stdLib, false, true);
-  
 
   const cc = fileImpl.getChildren();
 
