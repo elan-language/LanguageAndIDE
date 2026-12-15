@@ -1,4 +1,4 @@
-# 72bac90dee09f3287f417b0cffa0c0ecd3b598266b0e4089af139d928fba98fe RefLang with Elan 3.0.0-alpha valid
+# fbd1e6d042229512c4e0e44a5dbd4106ca96ae3f0ce56ce20f1e0cba4753292a RefLang with Elan 1.0.0-beta valid
 
 main
   variable vg set to createVectorGraphics()

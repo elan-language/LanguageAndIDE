@@ -1,4 +1,4 @@
-# 377db035bd7c981d60cc6230316d34864480d6a66664cf4e417014036704a872 Python with Elan 3.0.0-alpha valid
+# 8c1b656fb27de91880c1ab020766e692544a1715a11909fe509e60664c8a335f Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   t = Turtle() # variable definition

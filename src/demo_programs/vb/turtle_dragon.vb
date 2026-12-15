@@ -1,4 +1,4 @@
-' VB.NET with Elan 3.0.0-alpha
+' VB.NET with Elan 1.0.0-beta
 
 Sub main()
   Dim order = inputIntBetween("Enter order of dragon (1..12): ", 1, 12) ' variable definition

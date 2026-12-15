@@ -1,4 +1,4 @@
-# c2c5a7221198ff123e4346618d3e8d4ab2a66c208fbc28845843b01e4b579540 Python with Elan 3.0.0-alpha valid
+# 66153433965f5f6ffe810c0cc1741ced41814b9dc9948bc49048878f1755718c Python with Elan 1.0.0-beta valid
 
 width = 40
 

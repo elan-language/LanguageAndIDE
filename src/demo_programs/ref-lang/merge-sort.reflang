@@ -1,4 +1,4 @@
-# 9c808b254a10ae41c2f3e583fe49ecbdac8528fc0c7bfde23cc80cc09e97b4fb RefLang with Elan 3.0.0-alpha valid
+# 7abbd8e7630016741f3de878bac696c11a2652245f9e667e2180d9424d3a6277 RefLang with Elan 1.0.0-beta valid
 
 #   recursive, because they delegate to other functions that invoke the function
 

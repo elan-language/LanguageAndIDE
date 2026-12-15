@@ -1,4 +1,4 @@
-# a2f39e2a64d2ccc8d8565a6cacaee9f88ece5338e6e45cb50e5cef6afa63486a Python with Elan 3.0.0-alpha valid
+# 71b27f57ee68830f04f6ab294484e2c02f89630db66b5fbb50490203c8929a83 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   fruit = ["apple", "avocado", "banana", "blueberry", "cherry", "fig", "grape", "kiwi", "lemon", "lychee", "mango", "orange", "papaya", "peach", "pear", "pineapple", "plum", "raspberry", "strawberry", "watermelon"] # variable definition

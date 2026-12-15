@@ -1,4 +1,4 @@
-# fd1c6833679bc2a57c48c71d3e7c61907f0890f22bddcb71c789a870a463a9c3 Python with Elan 3.0.0-alpha valid
+# 9b543f8f65c26105b098d4bc4756c98cbca4b45e38e84969606950b6a477d359 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12) # variable definition

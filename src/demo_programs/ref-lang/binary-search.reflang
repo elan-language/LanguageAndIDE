@@ -1,4 +1,4 @@
-# cf0323d5689462ce687b0a577935c5dff4845f1a43498f80cf4694102a74d510 RefLang with Elan 3.0.0-alpha valid
+# e3cc6494829bed61bd132a166992cabee98b2c232325e20d837b05d8ff2c2982 RefLang with Elan 1.0.0-beta valid
 
 main
   variable fruit set to ["apple", "avocado", "banana", "blueberry", "cherry", "fig", "grape", "kiwi", "lemon", "lychee", "mango", "orange", "papaya", "peach", "pear", "pineapple", "plum", "raspberry", "strawberry", "watermelon"]

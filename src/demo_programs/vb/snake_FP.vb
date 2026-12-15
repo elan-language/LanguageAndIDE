@@ -1,4 +1,4 @@
-' VB.NET with Elan 3.0.0-alpha
+' VB.NET with Elan 1.0.0-beta
 
 ' Use the W,A,S,D keys to change Snake direction
 

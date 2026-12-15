@@ -1,4 +1,4 @@
-' VB.NET with Elan 3.0.0-alpha
+' VB.NET with Elan 1.0.0-beta
 
 Sub main()
   Dim game = New Game(1000) ' variable definition

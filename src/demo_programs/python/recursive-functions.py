@@ -1,4 +1,4 @@
-# 9569bc393b967549e494532043e67479a828635a3680016d552b0c85635cb6cc Python with Elan 3.0.0-alpha valid
+# 01464cf39149b74b96c17697123390578de32a37838e4caddbcfd15b3816ac82 Python with Elan 1.0.0-beta valid
 
 def factorial(n: int) -> int: # function
   return 1 if n < 2 else n*factorial(n - 1)

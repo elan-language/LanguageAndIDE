@@ -1,8 +1,8 @@
 export const isElanProduction = false;
 
 export const elanVersion = {
-  major: 3,
+  major: 1,
   minor: 0,
   patch: 0,
-  preRelease: "alpha",
+  preRelease: "beta",
 };

@@ -1,4 +1,4 @@
-// C# with Elan 3.0.0-alpha
+// C# with Elan 1.0.0-beta
 
 static int factorial(int n) { // function
   return if_(n < 2, 1, n*factorial(n - 1));

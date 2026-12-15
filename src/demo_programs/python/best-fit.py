@@ -1,4 +1,4 @@
-# 9f0f7283c105e197afbc164d215df13e8496d33210e029fc4ff0d709c4cf6355 Python with Elan 3.0.0-alpha valid
+# 5426dcbb30bb7093d6ac6dbfa62c02e64f080f692296c6bb6e5f056b3707cb3e Python with Elan 1.0.0-beta valid
 
 def bestFitLine(points: list[Point]) -> tuple[float, float]: # function
   sumX = points.sumBy(lambda p : p.x) # variable definition
