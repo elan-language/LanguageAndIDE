@@ -10,7 +10,6 @@ import { FileImpl } from "../../src/ide/frames/file-impl";
 import { Field } from "../../src/ide/frames/frame-interfaces/field";
 import { Frame } from "../../src/ide/frames/frame-interfaces/frame";
 import { Language } from "../../src/ide/frames/frame-interfaces/language";
-import { LanguageCSharp } from "../../src/ide/frames/language-c-sharp";
 import { LanguagePython } from "../../src/ide/frames/language-python";
 import { Paradigm } from "../../src/ide/frames/paradigm";
 import { ParseStatus } from "../../src/ide/frames/status-enums";
@@ -271,11 +270,6 @@ export async function assertExportedFileIs(file: FileImpl, language : Language, 
 export async function assertExportedPythonIs(file: FileImpl, code : string) {
   await assertExportedFileIs(file, LanguagePython.Instance, code);
 }
-
-export async function assertExportedCSIs(file: FileImpl, code : string) {
-  await assertExportedFileIs(file, LanguageCSharp.Instance, code);
-}
-
 
 export function newFileImpl(language: Language): FileImpl {
       const file = new FileImpl(

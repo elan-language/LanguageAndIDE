@@ -9,7 +9,6 @@ import { ParseMode } from "../frames/frame-interfaces/file";
 import { Frame } from "../frames/frame-interfaces/frame";
 import { Language } from "../frames/frame-interfaces/language";
 import { Selectable } from "../frames/frame-interfaces/selectable";
-import { LanguageCSharp } from "../frames/language-c-sharp";
 import { LanguagePython } from "../frames/language-python";
 import { LanguageRefLang } from "../frames/language-ref-lang";
 import { CompileStatus, ParseStatus, RunStatus } from "../frames/status-enums";
@@ -613,7 +612,7 @@ export function useChromeFileAPI() {
 }
 
 export function getAllLanguages() {
-  return [LanguageRefLang.Instance, LanguagePython.Instance, LanguageCSharp.Instance];
+  return [LanguageRefLang.Instance, LanguagePython.Instance];
 }
 
 export function getLanguageByClass(cl: string): Language {
