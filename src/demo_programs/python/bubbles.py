@@ -1,10 +1,10 @@
-# f68f2fa65279f2aca44e073f9186301c30a23343633811687aeae8160caaec90 Python with Elan 1.0.0-beta valid
+# ae6b2add1ec9a03a571905d21b4e3bb87d1f7a89a2ab92651a840f9a0636a317 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  bubbles = list[CircleVG]() # variable definition
+  bubbles = list[CircleVG]() # variable
   # create 20 small bubbles at the bottom
   for i in range(1, 21):
-    b = (CircleVG()).withCentreX(i*5 + 2).withCentreY(75).withRadius(0).withFillColour(transparent).withStrokeColour(randint(0, white)) # variable definition
+    b = (CircleVG()).withCentreX(i*5 + 2).withCentreY(75).withRadius(0).withFillColour(transparent).withStrokeColour(randint(0, white)) # variable
     bubbles.append(b)
   # end for
   while True:

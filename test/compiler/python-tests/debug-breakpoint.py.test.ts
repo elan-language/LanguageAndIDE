@@ -54,10 +54,10 @@ main()
 a = 1 # constant
 
 def main() -> None:
-  a = 1 # variable definition
-  b = [1, 2] # variable definition
-  c = "fred" # variable definition
-  a = 2 # assignment
+  a = 1 # variable
+  b = [1, 2] # variable
+  c = "fred" # variable
+  a = 2
 # end main
 
 main()
@@ -87,10 +87,10 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
-  b = [1, 2] # variable definition
-  c = "fred" # variable definition
-  a = 2 # assignment
+  a = 1 # variable
+  b = [1, 2] # variable
+  c = "fred" # variable
+  a = 2
 # end main
 
 def main() -> None:
@@ -98,10 +98,10 @@ def main() -> None:
 # end main
 
 def pp(e: int) -> None: # procedure
-  a = 1 # variable definition
-  b = [1, 2] # variable definition
-  c = "fred" # variable definition
-  a = 2 # assignment
+  a = 1 # variable
+  b = [1, 2] # variable
+  c = "fred" # variable
+  a = 2
 # end procedure
 
 main()
@@ -136,14 +136,14 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  a = ff(3) # variable definition
+  a = ff(3) # variable
 # end main
 
 def ff(e: int) -> int: # function
-  a = 1 # variable definition
-  b = [1, 2] # variable definition
-  c = "fred" # variable definition
-  a = 2 # assignment
+  a = 1 # variable
+  b = [1, 2] # variable
+  c = "fred" # variable
+  a = 2
   return a
 # end function
 
@@ -175,11 +175,11 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ff(3) # variable definition
+  a = ff(3) # variable
 # end main
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.pp(3) 
 # end main
 
@@ -192,10 +192,10 @@ class Foo: # concrete class
   f:int = 0
 
   def pp(self: Foo, e: int) -> None:
-    a = 1 # variable definition
-    b = [1, 2] # variable definition
-    c = "fred" # variable definition
-    a = 2 # assignment
+    a = 1 # variable
+    b = [1, 2] # variable
+    c = "fred" # variable
+    a = 2
   # end procedure
 
   def toString(self: Foo) -> str:
@@ -233,13 +233,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.pp(3) 
 # end main
 
 def main() -> None:
-  f = Foo() # variable definition
-  a = f.ff(3) # variable definition
+  f = Foo() # variable
+  a = f.ff(3) # variable
 # end main
 
 class Foo: # concrete class
@@ -251,10 +251,10 @@ class Foo: # concrete class
   f:int = 0
 
   def ff(self: Foo, e: int) -> int:
-    a = 1 # variable definition
-    b = [1, 2] # variable definition
-    c = "fred" # variable definition
-    a = 2 # assignment
+    a = 1 # variable
+    b = [1, 2] # variable
+    c = "fred" # variable
+    a = 2
     return a
   # end function
 
@@ -293,21 +293,21 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  a = f.ff(3) # variable definition
+  f = Foo() # variable
+  a = f.ff(3) # variable
 # end main
 
 def main() -> None:
-  f = Foo(3) # variable definition
+  f = Foo(3) # variable
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo, e: int) -> None:
-    a = 1 # variable definition
-    b = [1, 2] # variable definition
-    c = "fred" # variable definition
-    a = 2 # assignment
+    a = 1 # variable
+    b = [1, 2] # variable
+    c = "fred" # variable
+    a = 2
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -347,13 +347,13 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo(3) # variable definition
+  f = Foo(3) # variable
 # end main
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 11):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
@@ -384,19 +384,19 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 11):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
-  n = 0 # variable definition
+  a = [7, 8, 9] # variable
+  n = 0 # variable
   for x in a:
-    z = 101 # variable definition
-    n = n + x # assignment
+    z = 101 # variable
+    n = n + x
   # end for
   printNoLine(n) 
 # end main
@@ -429,25 +429,25 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
-  n = 0 # variable definition
+  a = [7, 8, 9] # variable
+  n = 0 # variable
   for x in a:
-    z = 101 # variable definition
-    n = n + x # assignment
+    z = 101 # variable
+    n = n + x
   # end for
   printNoLine(n) 
 # end main
 
 def main() -> None:
-  t = 0 # variable definition
-  x = 0 # variable definition
+  t = 0 # variable
+  x = 0 # variable
   while x < 3:
-    y = 0 # variable definition
+    y = 0 # variable
     while y < 4:
-      y = y + 1 # assignment
-      t = t + 1 # assignment
+      y = y + 1
+      t = t + 1
     # end while
-    x = x + 1 # assignment
+    x = x + 1
   # end while
   printNoLine(t) 
 # end main
@@ -479,23 +479,23 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = 0 # variable definition
-  x = 0 # variable definition
+  t = 0 # variable
+  x = 0 # variable
   while x < 3:
-    y = 0 # variable definition
+    y = 0 # variable
     while y < 4:
-      y = y + 1 # assignment
-      t = t + 1 # assignment
+      y = y + 1
+      t = t + 1
     # end while
-    x = x + 1 # assignment
+    x = x + 1
   # end while
   printNoLine(t) 
 # end main
 
 def main() -> None:
   try:
-    a = 1 # variable definition
-    a = 2 # assignment
+    a = 1 # variable
+    a = 2
     raise ElanRuntimeError("error")
   except CustomError as ElanRuntimeError: # catch
   # end try
@@ -525,8 +525,8 @@ main()
 
 def main() -> None:
   try:
-    a = 1 # variable definition
-    a = 2 # assignment
+    a = 1 # variable
+    a = 2
     raise ElanRuntimeError("error")
   except CustomError as ElanRuntimeError: # catch
   # end try
@@ -534,8 +534,8 @@ def main() -> None:
 
 def main() -> None:
   try:
-    a = 1 # variable definition
-    a = 2 # assignment
+    a = 1 # variable
+    a = 2
     raise ElanRuntimeError("error")
   except CustomError as ElanRuntimeError: # catch
   # end try
@@ -567,21 +567,21 @@ main()
 
 def main() -> None:
   try:
-    a = 1 # variable definition
-    a = 2 # assignment
+    a = 1 # variable
+    a = 2
     raise ElanRuntimeError("error")
   except CustomError as ElanRuntimeError: # catch
   # end try
 # end main
 
 def main() -> None:
-  a = True # variable definition
+  a = True # variable
   if a:
-    b = 1 # variable definition
-    b = 2 # assignment
+    b = 1 # variable
+    b = 2
   else:
-    c = 1 # variable definition
-    c = 2 # assignment
+    c = 1 # variable
+    c = 2
   # end if
 # end main
 
@@ -611,24 +611,24 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = True # variable definition
+  a = True # variable
   if a:
-    b = 1 # variable definition
-    b = 2 # assignment
+    b = 1 # variable
+    b = 2
   else:
-    c = 1 # variable definition
-    c = 2 # assignment
+    c = 1 # variable
+    c = 2
   # end if
 # end main
 
 def main() -> None:
-  a = False # variable definition
+  a = False # variable
   if a:
-    b = 1 # variable definition
-    b = 2 # assignment
+    b = 1 # variable
+    b = 2
   else:
-    c = 1 # variable definition
-    c = 2 # assignment
+    c = 1 # variable
+    c = 2
   # end if
 # end main
 
@@ -658,24 +658,24 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = False # variable definition
+  a = False # variable
   if a:
-    b = 1 # variable definition
-    b = 2 # assignment
+    b = 1 # variable
+    b = 2
   else:
-    c = 1 # variable definition
-    c = 2 # assignment
+    c = 1 # variable
+    c = 2
   # end if
 # end main
 
 def main() -> None:
-  a = False # variable definition
+  a = False # variable
   if a:
-    b = 1 # variable definition
-    b = 2 # assignment
+    b = 1 # variable
+    b = 2
   elif a == False: # else if
-    c = 1 # variable definition
-    c = 2 # assignment
+    c = 1 # variable
+    c = 2
   # end if
 # end main
 
@@ -705,18 +705,18 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = False # variable definition
+  a = False # variable
   if a:
-    b = 1 # variable definition
-    b = 2 # assignment
+    b = 1 # variable
+    b = 2
   elif a == False: # else if
-    c = 1 # variable definition
-    c = 2 # assignment
+    c = 1 # variable
+    c = 2
   # end if
 # end main
 
 def main() -> None:
-  a = [ff(1), ff(2)] # variable definition
+  a = [ff(1), ff(2)] # variable
   printNoLine(a) 
 # end main
 
@@ -747,12 +747,12 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [ff(1), ff(2)] # variable definition
+  a = [ff(1), ff(2)] # variable
   printNoLine(a) 
 # end main
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
   printNoLine(x) 
 # end main
 
@@ -773,9 +773,9 @@ class Bar: # concrete class
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.a = 1 # assignment
-    self.b = Bar() # assignment
-    self.c = [1, 2] # assignment
+    self.a = 1
+    self.b = Bar()
+    self.c = [1, 2]
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -819,16 +819,16 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
   printNoLine(x) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.a = 1 # assignment
-    self.b = Bar() # assignment
-    self.c = [1, 2] # assignment
+    self.a = 1
+    self.b = Bar()
+    self.c = [1, 2]
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -844,7 +844,7 @@ class Foo: # concrete class
 # end class
 
 def main() -> None:
-  x = Fruit.apple # variable definition
+  x = Fruit.apple # variable
   printNoLine(x) 
 # end main
 
@@ -878,9 +878,9 @@ main()
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.a = 1 # assignment
-    self.b = Bar() # assignment
-    self.c = [1, 2] # assignment
+    self.a = 1
+    self.b = Bar()
+    self.c = [1, 2]
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -901,7 +901,7 @@ class Fruit(Enum):
 # end enum
 
 def main() -> None:
-  x = (1, "fred") # variable definition
+  x = (1, "fred") # variable
   printNoLine(x) 
 # end main
 
@@ -945,7 +945,7 @@ def foo(f: Foo) -> int: # function
 class Foo: # concrete class
 
   def __init__(self: Foo, f: Callable[[Foo]int]) -> None:
-    self.ff = f # assignment
+    self.ff = f
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -961,8 +961,8 @@ class Foo: # concrete class
 # end class
 
 def main() -> None:
-  a = Foo(foo) # variable definition
-  b = a.df() # variable definition
+  a = Foo(foo) # variable
+  b = a.df() # variable
 # end main
 
 main()

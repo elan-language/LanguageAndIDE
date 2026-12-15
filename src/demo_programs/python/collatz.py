@@ -1,28 +1,28 @@
-# 5fe5f511071ac9d7c5327f7dd4507bfc64ef936a7cc2f210723e2871ecff48ae Python with Elan 1.0.0-beta valid
+# 71201cdc667ef06e4ecc79b3c444dd32b16eb65840df2fc31883ea4d18b23ffb Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  x = 1 # variable definition
+  x = 1 # variable
   while x > 0:
-    x = inputInt("Enter a starting number (0 to quit)") # assignment
+    x = inputInt("Enter a starting number (0 to quit)")
     # Array of the values we have seen so far
-    p = [x] # variable definition
+    p = [x] # variable
     # capture the max value so we can scale the graph
-    max = x # variable definition
+    max = x # variable
     while x > 1:
       # Collatz sequence
       if (x % 2) == 0:
-        x = divAsInt(x, 2) # assignment
+        x = divAsInt(x, 2)
       else:
-        x = x*3 + 1 # assignment
+        x = x*3 + 1
       # end if
       if x > max:
-        max = x # assignment
+        max = x
       # end if
       p.append(x)
       # draw what we have got so far, scaled to the canvas
-      vg = createVectorGraphics() # variable definition
+      vg = createVectorGraphics() # variable
       for i in range(0, p.length() - 1):
-        vg = vg.withAppend((LineVG()).withX1(scx(i, p)).withY1(scy(p[i], max)).withX2(scx(i + 1, p)).withY2(scy(p[i + 1], max)).withStrokeWidth(1)) # assignment
+        vg = vg.withAppend((LineVG()).withX1(scx(i, p)).withY1(scy(p[i], max)).withX2(scx(i + 1, p)).withY2(scy(p[i + 1], max)).withStrokeWidth(1))
       # end for
       displayVectorGraphics(vg)
       print(x)

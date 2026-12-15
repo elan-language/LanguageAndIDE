@@ -15,7 +15,6 @@ import { Frame } from "./frame-interfaces/frame";
 import { Language } from "./frame-interfaces/language";
 import { MemberFrame } from "./frame-interfaces/member-frame";
 import { PossiblyPrivateMember } from "./frame-interfaces/possibly-private-member";
-import { FrameType } from "./frame-type";
 import { AbstractClass } from "./globals/abstract-class";
 import { ConcreteClass } from "./globals/concrete-class";
 import { ConstantGlobal } from "./globals/constant-global";
@@ -80,11 +79,11 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof ReturnStatement) {
       html = `<el-kw>return </el-kw>${frame.expr.renderAsHtml()}`;
     } else if (frame instanceof Assignment) {
-      html = `${frame.assignable.renderAsHtml()} = ${frame.expr.renderAsHtml()} <el-comment># assignment</el-comment>`;
+      html = `${frame.assignable.renderAsHtml()} = ${frame.expr.renderAsHtml()}`;
     } else if (frame instanceof ThrowStatement) {
       html = `<el-kw>raise</el-kw> ${frame.type.renderAsHtml()}(${frame.text.renderAsHtml()})`;
     } else if (frame instanceof VariableDefinition) {
-      html = `${frame.name.renderAsHtml()} = ${frame.expr.renderAsHtml()} <el-comment># variable definition</el-comment>`;
+      html = `${frame.name.renderAsHtml()} = ${frame.expr.renderAsHtml()} <el-comment># variable</el-comment>`;
     }
     return html;
   }
@@ -113,11 +112,11 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof ReturnStatement) {
       source = `${frame.indent()}${this.ghostSingle(frame)}return ${frame.expr.renderAsSource()}`;
     } else if (frame instanceof Assignment) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}${frame.assignable.renderAsSource()} = ${frame.expr.renderAsSource()} # assignment`;
+      source = `${frame.indent()}${this.ghostSingle(frame)}${frame.assignable.renderAsSource()} = ${frame.expr.renderAsSource()}`;
     } else if (frame instanceof ThrowStatement) {
       source = `${frame.indent()}${this.ghostSingle(frame)}raise ${frame.type.renderAsSource()}(${frame.text.renderAsSource()})`;
     } else if (frame instanceof VariableDefinition) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}${frame.name.renderAsSource()} = ${frame.expr.renderAsSource()} # variable definition`;
+      source = `${frame.indent()}${this.ghostSingle(frame)}${frame.name.renderAsSource()} = ${frame.expr.renderAsSource()} # variable`;
     }
     return source;
   }
@@ -348,24 +347,6 @@ export class LanguagePython extends LanguageAbstract {
 
   assertStatementFields(frame: AssertStatement): Field[] {
     return this.default_assertStatementFields(frame);
-  }
-
-  customiseStatementOptions(options: [FrameType, string, string, boolean][]): void {
-    const throwFrame: [FrameType, string, string, boolean] = options.filter(
-      (o) => o[0] === FrameType.throwStatement,
-    )[0];
-    throwFrame[1] = "r";
-    throwFrame[2] = "<b>r</b>aise";
-    const catchFrame: [FrameType, string, string, boolean] = options.filter(
-      (o) => o[0] === FrameType.catchClause,
-    )[0];
-    catchFrame[1] = "x";
-    catchFrame[2] = "e<b>x</b>cept";
-    const elseIfFrame: [FrameType, string, string, boolean] = options.filter(
-      (o) => o[0] === FrameType.elseIfClause,
-    )[0];
-    elseIfFrame[1] = "l";
-    elseIfFrame[2] = "e<b>l</b>if";
   }
 
   private opMap = new Map<OperationSymbol, string>([

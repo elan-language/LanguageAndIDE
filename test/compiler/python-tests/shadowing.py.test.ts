@@ -18,7 +18,7 @@ suite("Python Shadowing", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  pi = 4 # variable definition
+  pi = 4 # variable
   printNoLine(pi) 
 # end main
 
@@ -56,7 +56,7 @@ return [main, _tests];}`;
 f = 1 # constant
 
 def main() -> None:
-  f = 2 # variable definition
+  f = 2 # variable
   printNoLine(f) 
 # end main
 
@@ -95,7 +95,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.sin(1)) 
   printNoLine(sin(1)) 
 # end main
@@ -175,7 +175,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.sleep_ms(1) 
   sleep_ms(1) 
 # end main
@@ -255,7 +255,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  sin = 2 # variable definition
+  sin = 2 # variable
   printNoLine(sin) 
   printNoLine(sin(1)) 
 # end main
@@ -289,7 +289,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  add2 = add2(1) # variable definition
+  add2 = add2(1) # variable
   printNoLine(add2) 
 # end main
 
@@ -336,7 +336,7 @@ return [main, _tests];}`;
 a = 4 # constant
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   printNoLine(a) 
 # end main
 
@@ -383,7 +383,7 @@ def foo() -> int: # function
 # end function
 
 def bar() -> int: # function
-  foo = foo() # variable definition
+  foo = foo() # variable
   return foo
 # end function
 
@@ -437,7 +437,7 @@ def foo() -> None: # procedure
 # end procedure
 
 def bar() -> int: # function
-  foo = 1 # variable definition
+  foo = 1 # variable
   return foo
 # end function
 
@@ -487,7 +487,7 @@ def main() -> None:
 # end main
 
 def foo(a: int) -> None: # procedure
-  a = a # variable definition
+  a = a # variable
 # end procedure
 
 main()
@@ -515,8 +515,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
-  a = 2 # variable definition
+  a = 1 # variable
+  a = 2 # variable
 # end main
 
 main()
@@ -592,12 +592,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  result = foo(3, 4) # variable definition
+  result = foo(3, 4) # variable
   printNoLine(result) 
 # end main
 
 def foo(a: int, b: int) -> int: # function
-  a = 1 # variable definition
+  a = 1 # variable
   return a*b
 # end function
 
@@ -625,12 +625,12 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  result = foo(3, 4) # variable definition
+  result = foo(3, 4) # variable
   printNoLine(result) 
 # end main
 
 def foo(a: int, b: int) -> int: # function
-  a = 1 # variable definition
+  a = 1 # variable
   return a*b
 # end function
 

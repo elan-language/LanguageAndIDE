@@ -3,19 +3,19 @@
 #  Tetris 10 - select shape at random
 
 def main() -> None:
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   drawBackground(bg)
-  shape = getShape(randint(0, 3)) # variable definition
-  position = 17 # variable definition
-  moving = True # variable definition
+  shape = getShape(randint(0, 3)) # variable
+  position = 17 # variable
+  moving = True # variable
   while moving:
     drawShape(shape, position, green, bg)
     if squareAtBottomEdge(shape, position):
-      moving = False # assignment
+      moving = False
     else:
       sleep(0.2)
       drawShape(shape, position, black, bg)
-      position = position + 40 # assignment
+      position = position + 40
     # end if
   # end while
 # end main
@@ -30,9 +30,9 @@ def drawShape(shape: list[int], position: int, colour: int, bg: BlockGraphics) -
 def drawBackground(bg: BlockGraphics) -> None: # procedure
   for row in range(0, 30):
     for col in range(0, 40):
-      colour = 0x4472c4 # variable definition
+      colour = 0x4472c4 # variable
       if col >= 10 and col <= 25:
-        colour = black # assignment
+        colour = black
       # end if
       bg.put(col, row, colour)
     # end for
@@ -41,10 +41,10 @@ def drawBackground(bg: BlockGraphics) -> None: # procedure
 # end procedure
 
 def squareAtBottomEdge(shape: list[int], position: int) -> bool: # function
-  result = False # variable definition
+  result = False # variable
   for blockNo in shape:
     if blockNo + position > 1159:
-      result = True # assignment
+      result = True
     # end if
   # end for
   return result
@@ -58,7 +58,7 @@ class Test_squareAtBottomEdge(unittest.TestCase):
 # end test
 
 def getShape(shapeNo: int) -> list[int]: # function
-  shapes = [[0, 1, 39, 40], [0, 1, 40, 41], [0, 1, 2, 3], [0, 40, 80, 120]] # variable definition
+  shapes = [[0, 1, 39, 40], [0, 1, 40, 41], [0, 1, 2, 3], [0, 40, 80, 120]] # variable
   return shapes[shapeNo]
 # end function
 

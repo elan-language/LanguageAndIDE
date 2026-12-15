@@ -25,13 +25,13 @@ suite("Selector tests", () => {
     const selector = file.getById("elan_select2") as StatementSelector;
     assertOptions(selector, [
       "variable definition",
-      "assignment",
+      "= assign existing variable",
       "if statement",
       "while loop",
       "for loop",
       "procedure call",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });
@@ -168,12 +168,12 @@ suite("Selector tests", () => {
     const s = new StatementSelector(func);
     assertOptions(s, [
       "variable definition",
-      "assignment",
+      "= assign existing variable",
       "if statement",
       "while loop",
       "for loop",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });
@@ -205,13 +205,13 @@ suite("Selector tests", () => {
     const s = new StatementSelector(proc);
     assertOptions(s, [
       "variable definition",
-      "assignment",
+      "= assign existing variable",
       "if statement",
       "while loop",
       "for loop",
       "procedure call",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });
@@ -229,13 +229,13 @@ suite("Selector tests", () => {
     const s = new StatementSelector(proc);
     assertOptions(s, [
       "variable definition",
-      "assignment",
+      "= assign existing variable",
       "if statement",
       "while loop",
       "for loop",
       "procedure call",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });

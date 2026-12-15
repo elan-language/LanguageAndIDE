@@ -1,38 +1,38 @@
-# 7525c5882bf7989302c60b803cecb87c662083440deafd9125e0056035a60b64 Python with Elan 1.0.0-beta valid
+# a90e4a0f3d67b4441e388652b6cfbfdcf52c420edd52376a5cde5bd190135667 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  start = Point(5, 5) # variable definition
-  destination = Point(34, 24) # variable definition
-  percentRocks = inputIntBetween("Enter % rocks (0-100): ", 0, 100) # variable definition
+  start = Point(5, 5) # variable
+  destination = Point(34, 24) # variable
+  percentRocks = inputIntBetween("Enter % rocks (0-100): ", 0, 100) # variable
   clearPrintedText()
-  rocks = list[Point]() # variable definition
-  nodes = list[Node]() # variable definition
+  rocks = list[Point]() # variable
+  nodes = list[Node]() # variable
   createRocksAndNodes(percentRocks, rocks, nodes, start, destination)
-  gr = initialiseGraphics(start, destination, rocks) # variable definition
+  gr = initialiseGraphics(start, destination, rocks) # variable
   displayBlockGraphics(gr)
-  solver = Solver(nodes, start, destination) # variable definition
+  solver = Solver(nodes, start, destination) # variable
   while True:
-    k = inputStringFromOptions(algPrompt, ["a", "d", "h"]) # variable definition
+    k = inputStringFromOptions(algPrompt, ["a", "d", "h"]) # variable
     clearPrintedText()
-    alg = getAlgFromLetter(k) # variable definition
+    alg = getAlgFromLetter(k) # variable
     runSolver(gr, start, destination, rocks, solver, alg)
   # end while
 # end main
 
 def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[Point], solver: Solver, alg: Algorithm) -> None: # procedure
   solver.initialise(alg)
-  gr2 = initialiseGraphics(start, destination, rocks) # variable definition
+  gr2 = initialiseGraphics(start, destination, rocks) # variable
   while solver.running:
     solver.visitNextPoint()
-    gr2 = addVisited(gr2, solver.getLastVisited()) # assignment
+    gr2 = addVisited(gr2, solver.getLastVisited())
     displayBlockGraphics(gr2)
     sleep_ms(0)
   # end while
   if solver.getLastVisited().equals(destination):
-    rl = solver.getRouteAndLength() # variable definition
-    route = rl.item_0 # variable definition
-    length = rl.item_1 # variable definition
-    gr2 = addRoute(gr2, route) # assignment
+    rl = solver.getRouteAndLength() # variable
+    route = rl.item_0 # variable
+    length = rl.item_1 # variable
+    gr2 = addRoute(gr2, route)
     displayBlockGraphics(gr2)
     printNoLine(f"Length of route: {length.round(2)} ")
   else:
@@ -43,7 +43,7 @@ def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[P
 def createRocksAndNodes(percentRocks: int, rocks: list[Point], nodes: list[Node], start: Point, dest: Point) -> None: # procedure
   for x in range(0, 40):
     for y in range(1, 30):
-      p = Point(x, y) # variable definition
+      p = Point(x, y) # variable
       if p.equals(start):
         nodes.append(Node(p, 0, p.minDistTo(dest)))
       elif p.equals(dest):
@@ -58,12 +58,12 @@ def createRocksAndNodes(percentRocks: int, rocks: list[Point], nodes: list[Node]
 # end procedure
 
 def initialiseGraphics(start: Point, dest: Point, rocks: list[Point]) -> BlockGraphics: # function
-  gr = BlockGraphics() # variable definition
+  gr = BlockGraphics() # variable
   for rock in rocks:
-    gr = gr.withPut(rock.x, rock.y, black) # assignment
+    gr = gr.withPut(rock.x, rock.y, black)
   # end for
-  gr = gr.withPut(start.x, start.y, green) # assignment
-  gr = gr.withPut(dest.x, dest.y, red) # assignment
+  gr = gr.withPut(start.x, start.y, green)
+  gr = gr.withPut(dest.x, dest.y, red)
   return gr
 # end function
 
@@ -76,25 +76,25 @@ def addVisited(gr: BlockGraphics, visited: Point) -> BlockGraphics: # function
 # end function
 
 def addRoute(gr: BlockGraphics, route: list[Point]) -> BlockGraphics: # function
-  gr2 = gr # variable definition
+  gr2 = gr # variable
   for p in route:
-    gr2 = gr2.withPut(p.x, p.y, orange) # assignment
+    gr2 = gr2.withPut(p.x, p.y, orange)
   # end for
-  start = route[0] # variable definition
-  dest = route[route.length() - 1] # variable definition
-  gr2 = gr2.withPut(start.x, start.y, green) # assignment
-  gr2 = gr2.withPut(dest.x, dest.y, red) # assignment
+  start = route[0] # variable
+  dest = route[route.length() - 1] # variable
+  gr2 = gr2.withPut(start.x, start.y, green)
+  gr2 = gr2.withPut(dest.x, dest.y, red)
   return gr2
 # end function
 
 class Solver :
   def __init__(self: Solver, nodes: list[Node], start: Point, destination: Point) -> None:
-    self.nodes = nodes # assignment
-    self.start = start # assignment
-    self.destination = destination # assignment
-    self.current = Node(emptyPoint(), 0, 0) # assignment
-    self.alg = Algorithm.dijkstra # assignment
-    self.running = False # assignment
+    self.nodes = nodes
+    self.start = start
+    self.destination = destination
+    self.current = Node(emptyPoint(), 0, 0)
+    self.alg = Algorithm.dijkstra
+    self.running = False
   # end constructor
 
   def toString(self: Solver) -> str:
@@ -115,9 +115,9 @@ class Solver :
 
   # TODO can this go into the constructor ?
   def initialise(self: Solver, alg: Algorithm) -> None:
-    self.alg = alg # assignment
-    self.current = Node(self.start, 0, infinity) # assignment
-    self.running = True # assignment
+    self.alg = alg
+    self.current = Node(self.start, 0, infinity)
+    self.running = True
     for node in self.nodes:
       node.setDistanceFromStart(infinity)
       node.setVia(emptyPoint())
@@ -127,20 +127,20 @@ class Solver :
 
   def visitNextPoint(self: Solver) -> None:
     self.updateNeighbours()
-    self.current = self.nextNodeToVisit() # assignment
+    self.current = self.nextNodeToVisit()
     if self.current.isEmpty or self.current.point.equals(self.destination):
-      self.running = False # assignment
+      self.running = False
     else:
-      current = self.current # variable definition
+      current = self.current # variable
       current.setVisited(True)
     # end if
   # end procedure
 
   def updateNeighbours(self: Solver) -> None:
-    distToCurrent = self.current.distFromStart # variable definition
-    currentPoint = self.current.point # variable definition
+    distToCurrent = self.current.distFromStart # variable
+    currentPoint = self.current.point # variable
     for neighbour in self.currentNeighbours():
-      distViaCurrent = distToCurrent + currentPoint.minDistTo(neighbour.point) # variable definition
+      distViaCurrent = distToCurrent + currentPoint.minDistTo(neighbour.point) # variable
       if distViaCurrent < neighbour.distFromStart:
         neighbour.setVia(currentPoint)
         neighbour.setDistanceFromStart(distViaCurrent)
@@ -149,21 +149,21 @@ class Solver :
   # end procedure
 
   def currentNeighbours(self: Solver) -> list[Node]:
-    currentNode = self.current # variable definition
-    currentPoint = currentNode.point # variable definition
-    neighbours = list[Node]() # variable definition
+    currentNode = self.current # variable
+    currentPoint = currentNode.point # variable
+    neighbours = list[Node]() # variable
     for p in currentPoint.neighbouringPoints():
-      node = self.getNodeFor(p) # variable definition
-      point = node.point # variable definition
+      node = self.getNodeFor(p) # variable
+      point = node.point # variable
       if not point.isEmpty:
-        neighbours = neighbours.withAppend(node) # assignment
+        neighbours = neighbours.withAppend(node)
       # end if
     # end for
     return neighbours
   # end function
 
   def getNodeFor(self: Solver, p: Point) -> Node:
-    matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable definition
+    matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable
     return matches.head() if matches.length() == 1 else emptyNode()
   # end function
 
@@ -172,43 +172,43 @@ class Solver :
   # end function
 
   def nextNodeToVisit(self: Solver) -> Node:
-    lowestCostSoFar = infinity # variable definition
-    lowestCostNode = emptyNode() # variable definition
-    possibilities = self.nodes.filter(lambda nd : (not nd.visited) and (nd.distFromStart < infinity)) # variable definition
+    lowestCostSoFar = infinity # variable
+    lowestCostNode = emptyNode() # variable
+    possibilities = self.nodes.filter(lambda nd : (not nd.visited) and (nd.distFromStart < infinity)) # variable
     for nd in possibilities:
-      cost = self.calculateCost(nd) # variable definition
+      cost = self.calculateCost(nd) # variable
       if cost < lowestCostSoFar:
-        lowestCostSoFar = cost # assignment
-        lowestCostNode = nd # assignment
+        lowestCostSoFar = cost
+        lowestCostNode = nd
       # end if
     # end for
     return lowestCostNode
   # end function
 
   def calculateCost(self: Solver, node: Node) -> float:
-    cost = 0.0 # variable definition
-    fromStart = node.distFromStart # variable definition
-    estToDest = node.estDistToDest # variable definition
+    cost = 0.0 # variable
+    fromStart = node.distFromStart # variable
+    estToDest = node.estDistToDest # variable
     if self.alg == Algorithm.dijkstra:
-      cost = fromStart # assignment
+      cost = fromStart
     elif self.alg == Algorithm.aStar:
-      cost = fromStart + estToDest # assignment
+      cost = fromStart + estToDest
     elif self.alg == Algorithm.heuristic:
-      cost = estToDest # assignment
+      cost = estToDest
     # end if
     return cost
   # end function
 
   def getRouteAndLength(self: Solver) -> tuple[list[Point], float]:
-    route = [self.destination] # variable definition
-    length = 0.0 # variable definition
-    node = self.getNodeFor(self.destination) # variable definition
+    route = [self.destination] # variable
+    length = 0.0 # variable
+    node = self.getNodeFor(self.destination) # variable
     while not node.point.equals(self.start):
-      previous = node.via # variable definition
-      p = node.point # variable definition
-      length = length + p.minDistTo(previous) # assignment
-      route = route.withInsert(0, previous) # assignment
-      node = self.getNodeFor(previous) # assignment
+      previous = node.via # variable
+      p = node.point # variable
+      length = length + p.minDistTo(previous)
+      route = route.withInsert(0, previous)
+      node = self.getNodeFor(previous)
     # end while
     return (route, length)
   # end function
@@ -222,14 +222,14 @@ def emptyNode() -> Node: # function
 class Node :
   def __init__(self: Node, p: Point, distFromStart: float, estDistToDest: float) -> None:
     if p.isEmpty:
-      self.isEmpty = True # assignment
+      self.isEmpty = True
     # end if
-    self.point = p # assignment
-    self.visited = False # assignment
-    self.distFromStart = distFromStart # assignment
-    self.via = emptyPoint() # assignment
-    self.estDistToDest = estDistToDest # assignment
-    self.isEmpty = False # assignment
+    self.point = p
+    self.visited = False
+    self.distFromStart = distFromStart
+    self.via = emptyPoint()
+    self.estDistToDest = estDistToDest
+    self.isEmpty = False
   # end constructor
 
   point: Point
@@ -245,15 +245,15 @@ class Node :
   isEmpty: bool
 
   def setVisited(self: Node, value: bool) -> None:
-    self.visited = value # assignment
+    self.visited = value
   # end procedure
 
   def setDistanceFromStart(self: Node, d: float) -> None:
-    self.distFromStart = d # assignment
+    self.distFromStart = d
   # end procedure
 
   def setVia(self: Node, p: Point) -> None:
-    self.via = p # assignment
+    self.via = p
   # end procedure
 
   def toString(self: Node) -> str:
@@ -268,11 +268,11 @@ def emptyPoint() -> Point: # function
 
 class Point :
   def __init__(self: Point, x: int, y: int) -> None:
-    self.isEmpty = False # assignment
-    self.x = x # assignment
-    self.y = y # assignment
+    self.isEmpty = False
+    self.x = x
+    self.y = y
     if (x < 0) or (y < 0):
-      self.isEmpty = True # assignment
+      self.isEmpty = True
     # end if
   # end constructor
 
@@ -322,11 +322,11 @@ lightBlue = 0x80abff
 orange = 0xe97132
 
 def getAlgFromLetter(letter: str) -> Algorithm: # function
-  alg = Algorithm.heuristic # variable definition
+  alg = Algorithm.heuristic # variable
   if letter == "a":
-    alg = Algorithm.aStar # assignment
+    alg = Algorithm.aStar
   elif letter == "d":
-    alg = Algorithm.dijkstra # assignment
+    alg = Algorithm.dijkstra
   # end if
   return alg
 # end function
@@ -340,9 +340,9 @@ class Test_getAlgFromLetter(unittest.TestCase):
 
 class Test_point(unittest.TestCase):
  def test_point(self: Test_point) -> None:
-  p = Point(0, 0) # variable definition
-  n = p.neighbouringPoints() # variable definition
-  expected = [Point(-1, -1), Point(0, -1), Point(1, -1), Point(-1, 0), Point(1, 0), Point(-1, 1), Point(0, 1), Point(1, 1)] # variable definition
+  p = Point(0, 0) # variable
+  n = p.neighbouringPoints() # variable
+  expected = [Point(-1, -1), Point(0, -1), Point(1, -1), Point(-1, 0), Point(1, 0), Point(-1, 1), Point(0, 1), Point(1, 1)] # variable
   self.assertEqual(n, expected)
 # end test
 

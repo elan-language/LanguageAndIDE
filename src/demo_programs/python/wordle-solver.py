@@ -1,4 +1,4 @@
-# fa5a6444216ab5d9ba33c1b415a071292743e17fcdfc627b1df83ae19c22fff9 Python with Elan 1.0.0-beta valid
+# 199cc064a52b686fecbe442b2821ffa30ce5a8f6f3c7414cb0407628c1215f8f Python with Elan 1.0.0-beta valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
@@ -17,13 +17,13 @@
 # _*_+_
 
 def main() -> None:
-  possible = allValidAnswers.split(" ") # variable definition
-  mark = "" # variable definition
-  attempt = "RAISE" # variable definition
+  possible = allValidAnswers.split(" ") # variable
+  mark = "" # variable
+  attempt = "RAISE" # variable
   while mark != "*****":
-    mark = input("" + attempt) # assignment
-    possible = possibleAnswersAfterAttempt(possible, attempt, mark) # assignment
-    attempt = bestAttempt(possible) # assignment
+    mark = input("" + attempt)
+    possible = possibleAnswersAfterAttempt(possible, attempt, mark)
+    attempt = bestAttempt(possible)
   # end while
 # end main
 
@@ -68,8 +68,8 @@ def evaluateYellows(attempt: str, target: str) -> list[str]: # function
 # end function
 
 def markAttempt(attempt: str, target: str) -> str: # function
-  greens = evaluateGreens(attempt, target) # variable definition
-  markedAttempt = evaluateYellows(greens[0], greens[1]) # variable definition
+  greens = evaluateGreens(attempt, target) # variable
+  markedAttempt = evaluateYellows(greens[0], greens[1]) # variable
   return markedAttempt[0]
 # end function
 
@@ -78,16 +78,16 @@ def possibleAnswersAfterAttempt(prior: list[str], attempt: str, mark: str) -> li
 # end function
 
 def maxWordCountRemainingAfterAttempt(possAnswers: list[str], attempt: str) -> int: # function
-  d = Dictionary[str, int]() # variable definition
-  d2 = possAnswers.reduce(d, lambda dd, answer : incrementCount(dd, answer, attempt)) # variable definition
-  keys = d2.keys() # variable definition
+  d = Dictionary[str, int]() # variable
+  d2 = possAnswers.reduce(d, lambda dd, answer : incrementCount(dd, answer, attempt)) # variable
+  keys = d2.keys() # variable
   return keys.reduce(0, lambda maxSoFar, mark : d2[mark] if d2[mark] > maxSoFar else maxSoFar)
 # end function
 
 def incrementCount(d: Dictionary[str, int], possAnswer: str, attempt: str) -> Dictionary[str, int]: # function
-  mark = markAttempt(attempt, possAnswer) # variable definition
-  keys = d.keys() # variable definition
-  count = d[mark] if keys.contains(mark) else 0 # variable definition
+  mark = markAttempt(attempt, possAnswer) # variable
+  keys = d.keys() # variable
+  count = d[mark] if keys.contains(mark) else 0 # variable
   return d.withPut(mark, count + 1)
 # end function
 
@@ -96,21 +96,21 @@ def allRemainingWordCounts(possAnswers: list[str]) -> list[WordCount]: # functio
 # end function
 
 def betterOf(wc1: WordCount, wc2: WordCount, possAnswers: list[str]) -> WordCount: # function
-  isBetter = wc2.count < wc1.count # variable definition
-  isEqualAndPossAnswer = (wc2.count == wc1.count) and possAnswers.contains(wc2.word) # variable definition
+  isBetter = wc2.count < wc1.count # variable
+  isEqualAndPossAnswer = (wc2.count == wc1.count) and possAnswers.contains(wc2.word) # variable
   return wc2 if isBetter or isEqualAndPossAnswer else wc1
 # end function
 
 def bestAttempt(possAnswers: list[str]) -> str: # function
-  wordCounts = allRemainingWordCounts(possAnswers) # variable definition
-  best = wordCounts.reduce(wordCounts.head(), lambda bestSoFar, newWord : betterOf(bestSoFar, newWord, possAnswers)) # variable definition
+  wordCounts = allRemainingWordCounts(possAnswers) # variable
+  best = wordCounts.reduce(wordCounts.head(), lambda bestSoFar, newWord : betterOf(bestSoFar, newWord, possAnswers)) # variable
   return best.word
 # end function
 
 class WordCount :
   def __init__(self: WordCount, word: str, count: int) -> None:
-    self.word = word # assignment
-    self.count = count # assignment
+    self.word = word
+    self.count = count
   # end constructor
 
   word: str
@@ -129,32 +129,32 @@ allValidAnswers = "ABACK ABASE ABATE ABBEY ABBOT ABHOR ABIDE ABLED ABODE ABORT A
 
 class Test_betterOf(unittest.TestCase):
  def test_betterOf(self: Test_betterOf) -> None:
-  possAnswers = list[str]() # variable definition
-  b2 = WordCount("B", 2) # variable definition
-  a3 = WordCount("A", 3) # variable definition
-  a2 = WordCount("A", 2) # variable definition
+  possAnswers = list[str]() # variable
+  b2 = WordCount("B", 2) # variable
+  a3 = WordCount("A", 3) # variable
+  a2 = WordCount("A", 2) # variable
   self.assertEqual(betterOf(a3, b2, possAnswers), b2)
   self.assertEqual(betterOf(b2, a3, possAnswers), b2)
   self.assertEqual(betterOf(b2, a2, possAnswers), b2)
   self.assertEqual(betterOf(a2, b2, possAnswers), a2)
-  possAnswers2 = ["B"] # variable definition
+  possAnswers2 = ["B"] # variable
   self.assertEqual(betterOf(a2, b2, possAnswers2), b2)
-  possAnswers3 = ["B", "A"] # variable definition
+  possAnswers3 = ["B", "A"] # variable
   self.assertEqual(betterOf(a2, b2, possAnswers3), b2)
   self.assertEqual(betterOf(b2, a2, possAnswers3), a2)
 # end test
 
 class Test_bestAttempt(unittest.TestCase):
  def test_bestAttempt(self: Test_bestAttempt) -> None:
-  possAnswers = ["ABCDE", "ABBBB", "EDCBA"] # variable definition
+  possAnswers = ["ABCDE", "ABBBB", "EDCBA"] # variable
   self.assertEqual(bestAttempt(possAnswers), "EDCBA")
-  possAnswers2 = ["ABCDE", "ABBBB", "BCDEA"] # variable definition
+  possAnswers2 = ["ABCDE", "ABBBB", "BCDEA"] # variable
   self.assertEqual(bestAttempt(possAnswers2), "BCDEA")
 # end test
 
 class Test_Wordcount(unittest.TestCase):
  def test_Wordcount(self: Test_Wordcount) -> None:
-  wc = WordCount("ABCDE", 3) # variable definition
+  wc = WordCount("ABCDE", 3) # variable
   self.assertEqual(wc.word, "ABCDE")
   self.assertEqual(wc.count, 3)
   self.assertEqual(wc.toString(), "ABCDE 3")
@@ -260,7 +260,7 @@ class Test_markAttempt(unittest.TestCase):
 
 class Test_possibleAnswersAfterAttempt(unittest.TestCase):
  def test_possibleAnswersAfterAttempt(self: Test_possibleAnswersAfterAttempt) -> None:
-  prior = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable definition
+  prior = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AAAAA", "*____"), ["ABCDE"])
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AXXXX", "+____"), ["BCDEA", "CDEAB", "DEABC", "EABCD"])
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AXXBX", "+__+_"), ["BCDEA", "CDEAB", "EABCD"])
@@ -268,8 +268,8 @@ class Test_possibleAnswersAfterAttempt(unittest.TestCase):
 
 class Test_maxWordCountRemainingAfterAttempt(unittest.TestCase):
  def test_maxWordCountRemainingAfterAttempt(self: Test_maxWordCountRemainingAfterAttempt) -> None:
-  prior = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable definition
-  d = Dictionary[str, int]() # variable definition
+  prior = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable
+  d = Dictionary[str, int]() # variable
   self.assertEqual(maxWordCountRemainingAfterAttempt(prior, "AAAAA"), 1)
   self.assertEqual(maxWordCountRemainingAfterAttempt(prior, "AXXXX"), 4)
   self.assertEqual(maxWordCountRemainingAfterAttempt(prior, "XXXXX"), 5)
@@ -277,8 +277,8 @@ class Test_maxWordCountRemainingAfterAttempt(unittest.TestCase):
 
 class Test_allRemainingWordCounts(unittest.TestCase):
  def test_allRemainingWordCounts(self: Test_allRemainingWordCounts) -> None:
-  possAnswers = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable definition
-  wordcounts = allRemainingWordCounts(possAnswers) # variable definition
+  possAnswers = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable
+  wordcounts = allRemainingWordCounts(possAnswers) # variable
   self.assertEqual(wordcounts.toString(), "[ABCDE 4, BCDEA 4, CDEAB 4, DEABC 4, EABCD 4]")
 # end test
 

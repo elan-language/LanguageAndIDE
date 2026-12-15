@@ -1,16 +1,16 @@
-# 9b543f8f65c26105b098d4bc4756c98cbca4b45e38e84969606950b6a477d359 Python with Elan 1.0.0-beta valid
+# d8da45c3bd08e7f0eec2cdc573c0f3c196baaf5c0eb59836cf0a3c02677c3f4f Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12) # variable definition
+  order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12) # variable
   clearPrintedText()
   print(f"Dragon of order {order}")
-  side = (75/pow(sqrt(2), order)) # variable definition
-  corner = side/12.0/cos(45) # variable definition
-  turns = left # variable definition
+  side = (75/pow(sqrt(2), order)) # variable
+  corner = side/12.0/cos(45) # variable
+  turns = left # variable
   for i in range(1, order + 1):
-    turns = setTurns(turns) # assignment
+    turns = setTurns(turns)
   # end for
-  t = Turtle() # variable definition
+  t = Turtle() # variable
   setupTurtle(t, order)
   drawDragon(t, order, turns, side, corner)
 # end main
@@ -20,10 +20,10 @@ left = "1"
 right = "0"
 
 def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) -> None: # procedure
-  p = (200.0/order).floor() # variable definition
-  turnI = 0 # variable definition
+  p = (200.0/order).floor() # variable
+  turnI = 0 # variable
   for turn in turns:
-    turnI = (-45 if turn == left else 45) # assignment
+    turnI = (-45 if turn == left else 45)
     t.turn(turnI)
     t.move(corner)
     t.turn(turnI)
@@ -44,16 +44,16 @@ def setupTurtle(t: Turtle, order: int) -> None: # procedure
 # end procedure
 
 def setTurns(turns: str) -> str: # function
-  turnsR = turns + left + reflect(turns) # variable definition
+  turnsR = turns + left + reflect(turns) # variable
   # turnsR[0..turnsR.length() - 1]
   return turnsR.subString(0, turnsR.length() - 1)
 # end function
 
 def reflect(s: str) -> str: # function
-  sR = "" # variable definition
+  sR = "" # variable
   for i in range(1, s.length() + 1):
-    inverse = right if (s[i - 1]) == left else left # variable definition
-    sR = inverse + sR # assignment
+    inverse = right if (s[i - 1]) == left else left # variable
+    sR = inverse + sR
   # end for
   return sR
 # end function

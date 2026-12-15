@@ -18,7 +18,7 @@ suite("Python Unique Identifiers", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
+  foo = Foo() # variable
   printNoLine(foo) 
 # end main
 
@@ -79,7 +79,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  whiLE = 1 # variable definition
+  whiLE = 1 # variable
 # end main
 
 main()
@@ -103,8 +103,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  id = 1 # variable definition
-  id = 1 # variable definition
+  id = 1 # variable
+  id = 1 # variable
 # end main
 
 main()

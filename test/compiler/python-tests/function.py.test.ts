@@ -63,7 +63,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = foo(1, 2)[0] # variable definition
+  a = foo(1, 2)[0] # variable
   printNoLine(a) 
 # end main
 
@@ -108,7 +108,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = foo(1, 2).subList(0, 1) # variable definition
+  a = foo(1, 2).subList(0, 1) # variable
   printNoLine(a) 
 # end main
 
@@ -200,11 +200,11 @@ def main() -> None:
 # end main
 
 def factorial(a: int) -> int: # function
-  result = 0 # variable definition
+  result = 0 # variable
   if a > 2:
-    result = a*factorial(a - 1) # assignment
+    result = a*factorial(a - 1)
   else:
-    result = a # assignment
+    result = a
   # end if
   return result
 # end function
@@ -251,7 +251,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = Bar() # variable definition
+  b = Bar() # variable
   printNoLine(foo(b)) 
 # end main
 
@@ -321,7 +321,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = new library.List<of int>() # variable definition
+  b = new library.List<of int>() # variable
 # end main
 
 main()
@@ -347,8 +347,8 @@ main()
 a = "" # constant
 
 def main() -> None:
-  b = a.contains() # variable definition
-  c = a.contains("a", 1, 2) # variable definition
+  b = a.contains() # variable
+  c = a.contains("a", 1, 2) # variable
 # end main
 
 main()
@@ -380,8 +380,8 @@ def f(p: float) -> float: # function
 # end function
 
 def main() -> None:
-  a = f(1, 2) # variable definition
-  b = f() # variable definition
+  a = f(1, 2) # variable
+  b = f() # variable
 # end main
 
 main()
@@ -413,8 +413,8 @@ def f(p: int) -> float: # function
 # end function
 
 def main() -> None:
-  a = f(True) # variable definition
-  b = f(1.0) # variable definition
+  a = f(True) # variable
+  b = f(1.0) # variable
 # end main
 
 main()
@@ -446,7 +446,7 @@ def f(p: bool) -> int: # function
 # end function
 
 def main() -> None:
-  a = f(True) # variable definition
+  a = f(True) # variable
 # end main
 
 main()
@@ -539,12 +539,12 @@ def f(p int) -> : # function
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "" # variable definition
-  a = foo(3, 4) # assignment
+  a = "" # variable
+  a = foo(3, 4)
 # end main
 
 def foo(a: int, b: int) -> int: # function
-  c = a*b # variable definition
+  c = a*b # variable
   return c
 # end function
 
@@ -576,7 +576,7 @@ def main() -> None:
 # end main
 
 def foo(a: int, b: int) -> int: # function
-  c = a*b # variable definition
+  c = a*b # variable
   return 
 # end function
 
@@ -668,7 +668,7 @@ def main() -> None:
 
 def foo(a: int, b: int) -> int: # function
   return a*b
-  c = a + b # variable definition
+  c = a + b # variable
 # end function
 
 main()
@@ -748,7 +748,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = foo(0, 1) # variable definition
+  a = foo(0, 1) # variable
 # end main
 
 def foo(a: int, b: int) -> int: # function
@@ -784,12 +784,12 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  result = foo(3, 4) # variable definition
+  result = foo(3, 4) # variable
   printNoLine(result) 
 # end main
 
 def foo(a: int, b: int) -> int: # function
-  a = 1 # assignment
+  a = 1
   return a*b
 # end function
 
@@ -817,12 +817,12 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  result = foo(3, 4) # variable definition
+  result = foo(3, 4) # variable
   printNoLine(result) 
 # end main
 
 def foo(a: int, b: int) -> int: # function
-  a = a + 1 # assignment
+  a = a + 1
   return a*b
 # end function
 
@@ -906,7 +906,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  result = foo(3, 4, 5) # variable definition
+  result = foo(3, 4, 5) # variable
   printNoLine(result) 
 # end main
 
@@ -938,7 +938,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  result = foo(3) # variable definition
+  result = foo(3) # variable
   printNoLine(result) 
 # end main
 
@@ -970,7 +970,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  result = foo(3, "b") # variable definition
+  result = foo(3, "b") # variable
   printNoLine(result) 
 # end main
 
@@ -1279,7 +1279,7 @@ def foo(out a as int) -> : # function
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = p1 + p2 # variable definition
+  b = p1 + p2 # variable
 # end main
 
 def p1() -> int: # function
@@ -1314,7 +1314,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  c = -p1 # variable definition
+  c = -p1 # variable
 # end main
 
 def p1() -> int: # function
@@ -1345,8 +1345,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  d = p1 # variable definition
-  d = p3 # assignment
+  d = p1 # variable
+  d = p3
 # end main
 
 def p1() -> int: # function
@@ -1382,7 +1382,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = p1.equals(p2) # variable definition
+  a = p1.equals(p2) # variable
 # end main
 
 def p1() -> int: # function
@@ -1417,7 +1417,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = p1 + p2 # variable definition
+  b = p1 + p2 # variable
 # end main
 
 def p1() -> int: # function
@@ -1452,7 +1452,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  c = -p1 # variable definition
+  c = -p1 # variable
 # end main
 
 def p1() -> int: # function
@@ -1483,7 +1483,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = a # variable definition
+  foo = a # variable
 # end main
 
 def a() -> int: # function
@@ -1547,8 +1547,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  g = "xxx" # variable definition
-  g2 = g.length # variable definition
+  g = "xxx" # variable
+  g2 = g.length # variable
 # end main
 
 main()
@@ -1576,12 +1576,12 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = p1() # variable definition
+  a = p1() # variable
 # end main
 
 def p1() -> int: # function
-  a = [1, 2] # variable definition
-  a[0] = 2 # assignment
+  a = [1, 2] # variable
+  a[0] = 2
   return a[0]
 # end function
 
@@ -1609,8 +1609,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s = "hello" # variable definition
-  s1 = s.asBinary() # variable definition
+  s = "hello" # variable
+  s1 = s.asBinary() # variable
 # end main
 
 main()
@@ -1638,8 +1638,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s = "hello" # variable definition
-  s1 = s.reverse() # variable definition
+  s = "hello" # variable
+  s1 = s.reverse() # variable
 # end main
 
 main()
@@ -1667,7 +1667,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = s.reverse() # variable definition
+  a = s.reverse() # variable
 # end main
 
 main()
@@ -1693,7 +1693,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 3 # variable definition
+  x = 3 # variable
   printNoLine(x.bitShiftL(x, 2)) 
 # end main
 
@@ -1722,7 +1722,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 3 # variable definition
+  x = 3 # variable
   printNoLine(x.foo(x)) 
 # end main
 
@@ -1755,7 +1755,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = list() # variable definition
+  b = list() # variable
   printNoLine(foo(b)) 
 # end main
 

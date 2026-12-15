@@ -3,7 +3,7 @@
 #  Tetris 1: Paint display black
 
 def main() -> None:
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   for row in range(0, 30):
     for col in range(0, 40):
       bg.put(col, row, black)

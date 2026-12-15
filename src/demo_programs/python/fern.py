@@ -1,13 +1,13 @@
-# 1d68362af5f52f151a87ecb1474242fcdb136fb9159e46880b084ea193a9e032 Python with Elan 1.0.0-beta valid
+# bcc5d8539e9a77bb1355264f5d525a67eb52be9f41b88e92bc65e07103aa4a83 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  vg = createVectorGraphics() # variable definition
-  s = State(RectangleVG(), 0.0, 0.16, Random()) # variable definition
+  vg = createVectorGraphics() # variable
+  s = State(RectangleVG(), 0.0, 0.16, Random()) # variable
   s.r.initialiseFromClock()
   # don't set the count limit too high
   # or the browser will run out of memory
   for count in range(0, 1000):
-    s = onepoint(s) # assignment
+    s = onepoint(s)
     vg.append(s.rect)
     displayVectorGraphics(vg)
   # end for
@@ -24,10 +24,10 @@ def main() -> None:
 
 def onepoint(s: State) -> State: # function
   # s.r.asFloat() is the current random number between 0 and 1
-  nx_ny = onestep(s.x, s.y, s.r.asFloat()) # variable definition
-  nx = nx_ny.item_0 # variable definition
-  ny = nx_ny.item_1 # variable definition
-  rect = (RectangleVG()).withX(nx*scale + 50).withY(75 - ny*scale).withWidth(0.5).withHeight(0.5).withFillColour(0x408040).withFillColour(0x408040).withStrokeWidth(0.25) # variable definition
+  nx_ny = onestep(s.x, s.y, s.r.asFloat()) # variable
+  nx = nx_ny.item_0 # variable
+  ny = nx_ny.item_1 # variable
+  rect = (RectangleVG()).withX(nx*scale + 50).withY(75 - ny*scale).withWidth(0.5).withHeight(0.5).withFillColour(0x408040).withFillColour(0x408040).withStrokeWidth(0.25) # variable
   # s.r.nextGen() moves the random number generator on to the next number
   return (State(rect, nx, ny, s.r.nextGen()))
 # end function
@@ -42,14 +42,14 @@ def onestep(x: float, y: float, r: float) -> tuple[float, float]: # function
   # Currently you can't make the params into one long line
   # as it makes the browser use 100% CPU
   # xx xy yx yy cx cy probablity
-  p1 = [0.0, 0.0, 0.0, 0.16, 0.0, 0.0, 0.01] # variable definition
-  p2 = [0.85, 0.04, -0.04, 0.85, 0.0, 1.60, 0.85] # variable definition
-  p3 = [0.20, -0.26, 0.23, 0.22, 0.0, 1.60, 0.07] # variable definition
-  p4 = [-0.15, 0.28, 0.26, 0.24, 0.0, 0.44, 0.07] # variable definition
-  allPs = [p1, p2, p3, p4] # variable definition
+  p1 = [0.0, 0.0, 0.0, 0.16, 0.0, 0.0, 0.01] # variable
+  p2 = [0.85, 0.04, -0.04, 0.85, 0.0, 1.60, 0.85] # variable
+  p3 = [0.20, -0.26, 0.23, 0.22, 0.0, 1.60, 0.07] # variable
+  p4 = [-0.15, 0.28, 0.26, 0.24, 0.0, 0.44, 0.07] # variable
+  allPs = [p1, p2, p3, p4] # variable
   # use the random number r to select one of p1 to p4
   # weighted by the probabilities and put it in pp
-  pp = getparams(r, allPs, 0.0) # variable definition
+  pp = getparams(r, allPs, 0.0) # variable
   return (x*pp[0] + y*pp[1] + pp[4], x*pp[2] + y*pp[3] + pp[5])
 # end function
 
@@ -62,8 +62,8 @@ def onestep(x: float, y: float, r: float) -> tuple[float, float]: # function
 # otherwise recurse with the rest of the list of params
 
 def getparams(r: float, prms: list[list[float]], cumuprob: float) -> list[float]: # function
-  head = prms.head() # variable definition
-  cp2 = cumuprob + head[6] # variable definition
+  head = prms.head() # variable
+  cp2 = cumuprob + head[6] # variable
   return head if r < cp2 else getparams(r, prms.tail(), cp2)
 # end function
 
@@ -71,10 +71,10 @@ def getparams(r: float, prms: list[list[float]], cumuprob: float) -> list[float]
 
 class State :
   def __init__(self: State, rect: RectangleVG, x: float, y: float, r: Random) -> None:
-    self.rect = rect # assignment
-    self.x = x # assignment
-    self.y = y # assignment
-    self.r = r # assignment
+    self.rect = rect
+    self.x = x
+    self.y = y
+    self.r = r
   # end constructor
 
   rect: RectangleVG
@@ -95,10 +95,10 @@ class Test_one(unittest.TestCase):
  def test_one(self: Test_one) -> None:
   self.assertEqual(roundtuple2(onestep(0.0, 0.16, 0.5)), [0.0064, 1.736])
   self.assertEqual(roundtuple2(onestep(0.0, 0.16, 0.9)), [-0.0416, 1.6352])
-  s = onepoint(State(RectangleVG(), 0.0, 0.16, Random())) # variable definition
+  s = onepoint(State(RectangleVG(), 0.0, 0.16, Random())) # variable
   self.assertEqual(s.toString(), "rect at 50.0448, 62.848")
-  p1 = [0.0, 0.0, 0.0, 0.16, 0.0, 0.0, 0.01] # variable definition
-  p2 = [0.85, 0.04, -0.04, 0.85, 0.0, 1.60, 0.85] # variable definition
+  p1 = [0.0, 0.0, 0.0, 0.16, 0.0, 0.0, 0.01] # variable
+  p2 = [0.85, 0.04, -0.04, 0.85, 0.0, 1.60, 0.85] # variable
   self.assertEqual(getparams(0.005, [p1, p2], 0.0), p1)
   self.assertEqual(getparams(0.03, [p1, p2], 0.0), p2)
   self.assertEqual(getparams(0.03, [p2], 0.01), p2)

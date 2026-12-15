@@ -180,7 +180,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = getFunc() # variable definition
+  f = getFunc() # variable
   printNoLine(f(5)) 
 # end main
 
@@ -232,7 +232,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = twice # variable definition
+  f = twice # variable
   printNoLine(f(5)) 
 # end main
 
@@ -265,7 +265,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo(ff) # variable definition
+  f = Foo(ff) # variable
   printNoLine(f.pf(5)) 
 # end main
 
@@ -276,7 +276,7 @@ def ff(a: int) -> int: # function
 class Foo: # concrete class
 
   def __init__(self: Foo, f: Callable[[int], int]) -> None:
-    self.pf = f # assignment
+    self.pf = f
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -382,7 +382,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = twice # variable definition
+  f = twice # variable
   printNoLine(f(5)) 
 # end main
 
@@ -485,7 +485,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = getFunc() # variable definition
+  a = getFunc() # variable
   printNoLine(a()) 
 # end main
 
@@ -573,7 +573,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = getFunc() # variable definition
+  f = getFunc() # variable
   printNoLine(f(5)) 
 # end main
 
@@ -610,7 +610,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo(ff) # variable definition
+  f = Foo(ff) # variable
   printNoLine(f.pf(5)) 
 # end main
 
@@ -621,7 +621,7 @@ def ff(a: int) -> int: # function
 class Foo: # concrete class
 
   def __init__(self: Foo, f: Callable[[int], int]) -> None:
-    self.pf = f # assignment
+    self.pf = f
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -684,7 +684,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = 1 + ff # variable definition
+  f = 1 + ff # variable
 # end main
 
 def ff(a: int) -> int: # function
@@ -716,7 +716,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = 1 + ff # variable definition
+  f = 1 + ff # variable
 # end main
 
 def ff(a: int) -> int: # function

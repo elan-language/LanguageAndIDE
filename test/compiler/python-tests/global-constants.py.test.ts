@@ -362,7 +362,7 @@ class Fruit(Enum):
 a = 3 # constant
 
 def main() -> None:
-  a = 4 # assignment
+  a = 4
   printNoLine(a) 
 # end main
 
@@ -392,7 +392,7 @@ main()
 a = 3 # constant
 
 def main() -> None:
-  pi = 4 # assignment
+  pi = 4
   printNoLine(a) 
 # end main
 

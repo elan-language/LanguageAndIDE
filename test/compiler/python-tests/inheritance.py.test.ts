@@ -19,7 +19,7 @@ suite("Python Inheritance", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   printNoLine(x.p1) 
   printNoLine(x.p2) 
   printNoLine(x.product()) 
@@ -44,14 +44,14 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 3 # assignment
-    self.p2 = 4 # assignment
+    self.p1 = 3
+    self.p2 = 4
   # end constructor
 
   p2: float = 0
 
   def setP1(self: Bar, p1: float) -> None:
-    self.p1 = p1 # assignment
+    self.p1 = p1
   # end procedure
 
   def product(self: Bar) -> float:
@@ -131,7 +131,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Yon() # variable definition
+  x = Yon() # variable
   printNoLine(f(x)) 
   printNoLine(b(x)) 
 # end main
@@ -151,8 +151,8 @@ class Bar(Foo): # abstract class
 class Yon(Bar): # concrete class
 
   def __init__(self: Yon) -> None:
-    self.p1 = 3 # assignment
-    self.p2 = "apple" # assignment
+    self.p1 = 3
+    self.p2 = "apple"
   # end constructor
 
   def toString(self: Yon) -> str:
@@ -236,7 +236,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Bar() # variable definition
+  f = Bar() # variable
   proc(f) 
 # end main
 
@@ -317,8 +317,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = Bar() # variable definition
-  lst = [b] # variable definition
+  b = Bar() # variable
+  lst = [b] # variable
   printNoLine(fun(lst)) 
 # end main
 
@@ -400,7 +400,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Bar() # variable definition
+  f = Bar() # variable
   printNoLine(fun(f)) 
 # end main
 
@@ -481,7 +481,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -490,7 +490,7 @@ class Foo(ABC): # abstract class
   p1: int = 0 # private
 
   def setP1(self: Foo, a: int) -> None: # private
-    self.p1 = a # assignment
+    self.p1 = a
   # end procedure
 
   def ff(self: Foo) -> int: # private
@@ -502,7 +502,7 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 1 # assignment
+    self.p1 = 1
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -581,7 +581,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -590,7 +590,7 @@ class Foo(ABC): # abstract class
   p1: int = 0 # private
 
   def setP1(self: Foo, a: int) -> None: # private
-    self.p1 = a # assignment
+    self.p1 = a
   # end procedure
 
   def ff(self: Foo) -> int: # private
@@ -604,7 +604,7 @@ class Yon(Foo): # abstract class
   p2: int = 0 # private
 
   def setP2(self: Yon, a: int) -> None: # private
-    self.p2 = a # assignment
+    self.p2 = a
   # end procedure
 
   def ff2(self: Yon) -> int: # private
@@ -714,7 +714,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -723,7 +723,7 @@ class Foo(ABC): # abstract class
   p1: int = 0 # private
 
   def setP1(self: Foo, a: int) -> None: # private
-    self.p1 = a # assignment
+    self.p1 = a
   # end procedure
 
   def ff(self: Foo) -> int: # private
@@ -737,7 +737,7 @@ class Yon(Foo): # abstract class
   p2: int = 0 # private
 
   def setP2(self: Yon, a: int) -> None: # private
-    self.p2 = a # assignment
+    self.p2 = a
   # end procedure
 
   def ff2(self: Yon) -> int: # private
@@ -847,7 +847,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -860,7 +860,7 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 1 # assignment
+    self.p1 = 1
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -869,7 +869,7 @@ class Bar(Foo): # concrete class
 
   def testPrivate(self: Bar, a: int) -> None:
     printNoLine(self.p1) 
-    self.p1 = a # assignment
+    self.p1 = a
     printNoLine(self.p1) 
   # end procedure
 
@@ -931,7 +931,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -950,7 +950,7 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 1 # assignment
+    self.p1 = 1
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -965,7 +965,7 @@ class Bar(Foo): # concrete class
   # end procedure
 
   def setP(self: Bar, a: int) -> None:
-    self.p1 = a # assignment
+    self.p1 = a
   # end procedure
 
 # end class
@@ -1034,7 +1034,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -1053,7 +1053,7 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 1 # assignment
+    self.p1 = 1
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -1137,7 +1137,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -1150,7 +1150,7 @@ class Yon(ABC): # abstract class
 class Foo(Yon): # abstract class
 
   def setP1(self: Foo, a: int) -> None: # private
-    self.p1 = a # assignment
+    self.p1 = a
   # end procedure
 
 # end class
@@ -1234,7 +1234,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   x.testPrivate(3) 
 # end main
 
@@ -1333,7 +1333,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   printNoLine(x.testPrivate(3)) 
 # end main
 
@@ -1432,7 +1432,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   printNoLine(x.ff()) 
 # end main
 
@@ -1457,7 +1457,7 @@ class Foo(Yon): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.prop = 3 # assignment
+    self.prop = 3
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -1524,7 +1524,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   printNoLine(x.ff()) 
 # end main
 
@@ -1549,7 +1549,7 @@ class Foo(Yon): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.prop = 3 # assignment
+    self.prop = 3
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -1616,7 +1616,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   printNoLine(x.ff()) 
 # end main
 
@@ -1641,7 +1641,7 @@ class Foo(Yon): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.prop = 3 # assignment
+    self.prop = 3
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -1755,7 +1755,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
 # end main
 
 class Foo(ABC): # abstract class
@@ -1777,7 +1777,7 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 3 # assignment
+    self.p1 = 3
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -1815,7 +1815,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
 # end main
 
 class Foo: # concrete class
@@ -1870,7 +1870,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
 # end main
 
 class Foo(ABC): # abstract class
@@ -1888,7 +1888,7 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 3 # assignment
+    self.p1 = 3
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -1930,7 +1930,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
 # end main
 
 class Foo(ABC): # abstract class
@@ -1952,8 +1952,8 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 3 # assignment
-    self.p2 = 4 # assignment
+    self.p1 = 3
+    self.p2 = 4
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -1961,7 +1961,7 @@ class Bar(Foo): # concrete class
   # end function
 
   def setP1(self: Bar, p1: float) -> None:
-    self.p1 = p1 # assignment
+    self.p1 = p1
   # end procedure
 
   def product(self: Bar) -> float:
@@ -2070,7 +2070,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
 # end main
 
 class Foo(ABC): # abstract class
@@ -2102,7 +2102,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
 # end main
 
 class Foo(ABC): # abstract class
@@ -2133,7 +2133,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = Bar() # variable definition
+  a = Bar() # variable
 # end main
 
 class Bar(ABC): # abstract class
@@ -2168,8 +2168,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = Bar() # variable definition
-  f = upcast(b) # variable definition
+  b = Bar() # variable
+  f = upcast(b) # variable
   printNoLine(fun(f)) 
 # end main
 
@@ -2224,8 +2224,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = Bar() # variable definition
-  lst = [b] # variable definition
+  b = Bar() # variable
+  lst = [b] # variable
   printNoLine(fun(lst)) 
 # end main
 
@@ -2276,8 +2276,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = Bar() # variable definition
-  lst = [b] # variable definition
+  b = Bar() # variable
+  lst = [b] # variable
   fun(lst) 
 # end main
 
@@ -2328,7 +2328,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  lst = Dictionary[str, Bar]() # variable definition
+  lst = Dictionary[str, Bar]() # variable
   printNoLine(fun(lst)) 
 # end main
 
@@ -2379,7 +2379,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   printNoLine(x.p1) 
 # end main
 
@@ -2889,7 +2889,7 @@ class Yon(ABC): # abstract class
 class Bar(Yon): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 0 # assignment
+    self.p1 = 0
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -3195,7 +3195,7 @@ class Yon(ABC): # abstract class
 class Bar(Yon): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 0 # assignment
+    self.p1 = 0
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -3349,7 +3349,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Yon() # variable definition
+  x = Yon() # variable
 # end main
 
 class Foo(ABC): # abstract class
@@ -3367,8 +3367,8 @@ class Bar(ABC): # abstract class
 class Yon(Foo, Bar): # concrete class
 
   def __init__(self: Yon) -> None:
-    self.p1 = 3 # assignment
-    self.p2 = "apple" # assignment
+    self.p1 = 3
+    self.p2 = "apple"
   # end constructor
 
   def toString(self: Yon) -> str:
@@ -3448,7 +3448,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Bar() # variable definition
+  x = Bar() # variable
   printNoLine(x.p1) 
   printNoLine(x.p2) 
   printNoLine(x.product()) 
@@ -3467,8 +3467,8 @@ class Foo(ABC): # abstract class
 class Bar(Foo): # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 3 # assignment
-    self.p2 = 4 # assignment
+    self.p1 = 3
+    self.p2 = 4
   # end constructor
 
   p1: float = 0
@@ -3476,7 +3476,7 @@ class Bar(Foo): # concrete class
   p2: float = 0
 
   def setP1(self: Bar, p1: float) -> None:
-    self.p1 = p1 # assignment
+    self.p1 = p1
   # end procedure
 
   def product(self: Bar) -> float:
@@ -3554,7 +3554,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
 # end main
 
 class Foo(Bar): # concrete class

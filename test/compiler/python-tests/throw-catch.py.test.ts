@@ -55,7 +55,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  msg = "Foo" # variable definition
+  msg = "Foo" # variable
   raise ElanRuntimeError(msg)
 # end main
 
@@ -91,7 +91,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  bar = 1 # variable definition
+  bar = 1 # variable
   raise ElanRuntimeError(f"{bar}")
 # end main
 
@@ -287,9 +287,9 @@ return [main, _tests];}`;
 
 def main() -> None:
   try:
-    x = list[Foo]() # variable definition
-    y = x[1] # variable definition
-    z = y.p1 # variable definition
+    x = list[Foo]() # variable
+    y = x[1] # variable
+    z = y.p1 # variable
     printNoLine("not caught") 
   except ElanRuntimeError as e: # catch
     printNoLine(e) 
@@ -372,7 +372,7 @@ def main() -> None:
     foo() 
     printNoLine("not caught") 
   except ElanRuntimeError as e: # catch
-    s = e.toString() # variable definition
+    s = e.toString() # variable
     printNoLine(s) 
   # end try
 # end main
@@ -429,10 +429,10 @@ return [main, _tests];}`;
 
 def main() -> None:
   try:
-    a = 1 # variable definition
+    a = 1 # variable
     raise ElanRuntimeError("fail")
   except ElanRuntimeError as e: # catch
-    a = "fail" # variable definition
+    a = "fail" # variable
     printNoLine(a) 
   # end try
 # end main
@@ -488,7 +488,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
+  a = 1 # variable
   try:
     raise ElanRuntimeError("fail")
   except ElanRuntimeError as e: # catch
@@ -546,11 +546,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
+  a = 1 # variable
   try:
     raise ElanRuntimeError("fail")
   except ElanRuntimeError as e: # catch
-    a = 1 # variable definition
+    a = 1 # variable
   # end try
 # end main
 
@@ -595,7 +595,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
+  a = 1 # variable
   try:
     raise exception()
   except CustomError as e: # catch
@@ -629,7 +629,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s = foo("s") # variable definition
+  s = foo("s") # variable
 # end main
 
 def foo(x str) -> : # function
@@ -685,7 +685,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  msg = "Foo" # variable definition
+  msg = "Foo" # variable
   raise ElanRuntimeError(msg + bar)
 # end main
 
@@ -711,7 +711,7 @@ main()
 
 def main() -> None:
   try:
-    a = 1 # variable definition
+    a = 1 # variable
     raise ElanRuntimeError("fail")
   except ElanRuntimeError as e: # catch
     printNoLine(a) 
@@ -744,11 +744,11 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1 # variable definition
+  a = 1 # variable
   try:
     raise ElanRuntimeError("fail")
   except ElanRuntimeError as e: # catch
-    a = e # variable definition
+    a = e # variable
     printNoLine(a) 
   # end try
 # end main

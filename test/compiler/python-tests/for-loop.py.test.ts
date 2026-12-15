@@ -19,9 +19,9 @@ suite("Python For Loop", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 11):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
@@ -62,10 +62,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
-  i = 0 # variable definition
+  tot = 0 # variable
+  i = 0 # variable
   for i in range(1, 11):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
@@ -94,9 +94,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in rangeInSteps(1, 11, 2):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
@@ -137,9 +137,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in rangeInSteps(10, 3, -1):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
@@ -180,10 +180,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 4):
     for j in range(1, 5):
-      tot = tot + 1 # assignment
+      tot = tot + 1
     # end for
   # end for
   printNoLine(tot) 
@@ -227,11 +227,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  lower = 1 # variable definition
-  upper = 10 # variable definition
-  tot = 0 # variable definition
+  lower = 1 # variable
+  upper = 10 # variable
+  tot = 0 # variable
   for i in rangeInSteps(lower, upper + 1, 2):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
@@ -273,13 +273,13 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(11, 0) # variable definition
+  a = createPopulatedList(11, 0) # variable
   foo(a) 
 # end main
 
 def foo(arr: list[int]) -> None: # procedure
   for i in range(0, 11):
-    arr[i] = 1 # assignment
+    arr[i] = 1
   # end for
   printNoLine(arr[0]) 
 # end procedure
@@ -323,10 +323,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  limit = 10 # variable definition
+  limit = 10 # variable
   for i in range(1, limit + 1):
     printNoLine(i.toString()) 
-    limit = limit + 1 # assignment
+    limit = limit + 1
   # end for
 # end main
 
@@ -366,10 +366,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
-  i = "" # variable definition
+  tot = 0 # variable
+  i = "" # variable
   for i in range(1, 11):
-    tot = tot + i # assignment
+    tot = tot + i
   # end for
   printNoLine(tot) 
 # end main
@@ -399,7 +399,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0.0 # variable definition
+  tot = 0.0 # variable
   for i in range(1.5, 11.1).0:
 
   # end for
@@ -426,9 +426,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 11):
-    i = 10 # assignment
+    i = 10
   # end for
 # end main
 
@@ -456,9 +456,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 11):
-    tot = 10 # assignment
+    tot = 10
   # end for
   printNoLine(i) 
 # end main
@@ -485,7 +485,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 4):
     for j in range(1, 5)  assign tot to tot + 1:
 
@@ -514,7 +514,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for  in :
 
   # end for
@@ -541,7 +541,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 11)  assign tot to tot + i:
 
   # end for
@@ -568,7 +568,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  tot = 0 # variable definition
+  tot = 0 # variable
   for i in range(1, 11)  assign tot to tot + i:
 
   # end for
@@ -595,7 +595,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  ids = 10 # variable definition
+  ids = 10 # variable
   for id in range(id, 12):
     printNoLine(id) 
   # end for
@@ -624,7 +624,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  ids = 10 # variable definition
+  ids = 10 # variable
   for id in range(0, id + 1):
     printNoLine(id) 
   # end for

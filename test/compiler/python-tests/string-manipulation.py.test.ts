@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -20,8 +19,8 @@ suite("Python str Manipulation", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "Hello" # variable definition
-  b = "World!" # variable definition
+  a = "Hello" # variable
+  b = "World!" # variable
   printNoLine(a + " " + b) 
 # end main
 
@@ -148,7 +147,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
+  a = "abcde" # variable
   printNoLine(a[2]) 
 # end main
 
@@ -184,9 +183,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
-  b = "z" # variable definition
-  b = b + a[0] # assignment
+  a = "abcde" # variable
+  b = "z" # variable
+  b = b + a[0]
   printNoLine(b) 
 # end main
 
@@ -224,9 +223,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
-  b = "z" # variable definition
-  b = a[0] # assignment
+  a = "abcde" # variable
+  b = "z" # variable
+  b = a[0]
   printNoLine(b) 
 # end main
 
@@ -264,7 +263,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
+  a = "abcde" # variable
   printNoLine(a.subString(1, 3)) 
   printNoLine(a.subString(2, a.length())) 
   printNoLine(a.subString(0, 2)) 
@@ -394,9 +393,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
-  b = 2.1 + 3.4 # variable definition
-  a = b.toString() # assignment
+  a = "abcde" # variable
+  b = 2.1 + 3.4 # variable
+  a = b.toString()
   printNoLine(a) 
 # end main
 
@@ -434,9 +433,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
-  b = 4 # variable definition
-  c = f"{a} x {b} = {a*b}" # variable definition
+  a = 3 # variable
+  b = 4 # variable
+  c = f"{a} x {b} = {a*b}" # variable
   printNoLine(c) 
 # end main
 
@@ -474,7 +473,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3.1 + "Hello" # variable definition
+  a = 3.1 + "Hello" # variable
   printNoLine(a) 
 # end main
 
@@ -503,7 +502,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 + "Hello" # variable definition
+  a = 3 + "Hello" # variable
   printNoLine(a) 
 # end main
 
@@ -532,7 +531,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
+  a = "abcde" # variable
   printNoLine(a[5]) 
 # end main
 
@@ -559,7 +558,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
+  a = "abcde" # variable
   a.put(0, "b") 
   printNoLine(a) 
 # end main
@@ -626,8 +625,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "abcde" # variable definition
-  a = 2.1 + 3.4 # assignment
+  a = "abcde" # variable
+  a = 2.1 + 3.4
   printNoLine(a) 
 # end main
 

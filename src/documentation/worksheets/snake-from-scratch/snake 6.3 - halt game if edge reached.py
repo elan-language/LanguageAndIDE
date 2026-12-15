@@ -1,35 +1,35 @@
 # 5d6ad32e0e1ea6157bfcc98820ad09d5ca2147a3183a5a680a2cf2499c52050f Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  head = 620 # variable definition
-  snake = [698, 658, 659, 619, head] # variable definition
-  direction = "d" # variable definition
-  apple = -1 # variable definition
-  gameOn = True # variable definition
+  head = 620 # variable
+  snake = [698, 658, 659, 619, head] # variable
+  direction = "d" # variable
+  apple = -1 # variable
+  gameOn = True # variable
   while gameOn:
     if apple == -1:
-      apple = randint(0, 1200) # assignment
+      apple = randint(0, 1200)
     # end if
     display(snake, apple)
     sleep_ms(150)
-    key = getKey().lowerCase() # variable definition
+    key = getKey().lowerCase() # variable
     if isValid(key):
-      direction = key # assignment
+      direction = key
     # end if
-    head = getAdjacentBlock(head, direction) # assignment
+    head = getAdjacentBlock(head, direction)
     if head == -1:
-      gameOn = False # assignment
+      gameOn = False
     # end if
     snake.append(head)
     if head == apple:
-      apple = -1 # assignment
+      apple = -1
     else:
       snake.removeAt(0)
     # end if
   # end while
 # end main
 def display(snake: list[int], apple: int) -> None: # procedure
-  bg = BlockGraphics() # variable definition
+  bg = BlockGraphics() # variable
   for segment in snake:
     bg.putBlockNo(segment, green)
   # end for
@@ -46,15 +46,15 @@ class Test_isValid(unittest.TestCase):
   self.assertEqual(isValid("x"), False)
 # end test
 def getAdjacentBlock(block: int, direction: str) -> int: # function
-  adj = -1 # variable definition
+  adj = -1 # variable
   if direction == "d" and block % 40 < 39:
-    adj = block + 1 # assignment
+    adj = block + 1
   elif direction == "s" and block < 1160:
-    adj = block + 40 # assignment
+    adj = block + 40
   elif direction == "w" and block > 39:
-    adj = block - 40 # assignment
+    adj = block - 40
   elif direction == "a" and block % 40 > 0:
-    adj = block - 1 # assignment
+    adj = block - 1
   # end if
   return adj
 # end function

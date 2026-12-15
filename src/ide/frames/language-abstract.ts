@@ -8,7 +8,6 @@ import { FileImpl } from "./file-impl";
 import { Field } from "./frame-interfaces/field";
 import { Frame } from "./frame-interfaces/frame";
 import { Language } from "./frame-interfaces/language";
-import { FrameType } from "./frame-type";
 import { AbstractClass } from "./globals/abstract-class";
 import { ClassFrame } from "./globals/class-frame";
 import { ConcreteClass } from "./globals/concrete-class";
@@ -148,8 +147,6 @@ export abstract class LanguageAbstract implements Language {
     }
     return source;
   }
-
-  abstract customiseStatementOptions(options: [FrameType, string, string, boolean][]): void;
 
   mapOperation(_op: string): OperationSymbol {
     return OperationSymbol.Unknown;

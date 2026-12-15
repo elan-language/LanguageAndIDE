@@ -32,18 +32,18 @@ def executeOption(choice: int) -> None: # procedure
       print(f"{word} is not a recognised word")
 
 def playGame() -> None: # procedure
-  grid = list[list[str]]() # variable definition
+  grid = list[list[str]]() # variable
   initialiseGrid(grid) # call procedure
-  used = Dictionary[str, str]() # variable definition
+  used = Dictionary[str, str]() # variable
   for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
     used[letter] = " " # reassign variable
   displayHtml(drawGrid(grid) + drawKeyboard(used)) # call procedure
   target = allValidAnswers.split(" ")[randint(0, 2308)] # constant
-  attemptNo = 0 # variable definition
-  solved = False # variable definition
+  attemptNo = 0 # variable
+  solved = False # variable
   while (attemptNo < 6) and (not solved):
     enterAttempt(attemptNo, grid, used) # call procedure
-    solvedRef = AsRef[bool](solved) # variable definition
+    solvedRef = AsRef[bool](solved) # variable
     colourAttempt(attemptNo, grid, target, solvedRef, used) # call procedure
     solved = solvedRef.value() # reassign variable
     attemptNo = attemptNo + 1 # reassign variable
@@ -53,16 +53,16 @@ def playGame() -> None: # procedure
 
 def initialiseGrid(grid: list[list[str]]) -> None: # procedure
   for i in range(0, 5):
-    sa = list[str]() # variable definition
+    sa = list[str]() # variable
     for j in range(0, 6):
       sa.append("") # call procedure
     grid.append(sa) # call procedure
 
 def enterAttempt(attemptNo: int, grid: list[list[str]], used: Dictionary[str, str]) -> None: # procedure
-  chNo = 0 # variable definition
-  word = "" # variable definition
+  chNo = 0 # variable
+  word = "" # variable
   while chNo <= 5:
-    k = waitForKey().upperCase() # variable definition
+    k = waitForKey().upperCase() # variable
     if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
       grid[chNo][attemptNo] = "" # reassign variable
@@ -80,11 +80,11 @@ def enterAttempt(attemptNo: int, grid: list[list[str]], used: Dictionary[str, st
     displayHtml(drawGrid(grid) + drawKeyboard(used)) # call procedure
 
 def colourAttempt(attemptNo: int, grid: list[list[str]], target: str, solved: AsRef[bool], used: Dictionary[str, str]) -> None: # procedure
-  attempt = getWord(attemptNo, grid) # variable definition
-  marks = markAttempt(attempt, target) # variable definition
+  attempt = getWord(attemptNo, grid) # variable
+  marks = markAttempt(attempt, target) # variable
   for i in range(0, 5):
-    letter = grid[i][attemptNo] # variable definition
-    mark = marks[i] # variable definition
+    letter = grid[i][attemptNo] # variable
+    mark = marks[i] # variable
     grid[i][attemptNo] = letter + mark # reassign variable
     if mark.isAfter(used[letter]):
       used[letter] = mark # reassign variable
@@ -93,18 +93,18 @@ def colourAttempt(attemptNo: int, grid: list[list[str]], target: str, solved: As
   displayHtml(drawGrid(grid) + drawKeyboard(used)) # call procedure
 
 def playReverseGame() -> None: # procedure
-  grid = list[list[str]]() # variable definition
+  grid = list[list[str]]() # variable
   initialiseGrid(grid) # call procedure
-  attemptNo = 0 # variable definition
-  solved = False # variable definition
-  possible = allValidAnswers.split(" ") # variable definition
-  attempt = "ARISE" # variable definition
+  attemptNo = 0 # variable
+  solved = False # variable
+  possible = allValidAnswers.split(" ") # variable
+  attempt = "ARISE" # variable
   while (attemptNo < 6) and (not solved):
     for i in range(0, 5):
       grid[i][attemptNo] = attempt[i] # reassign variable
     displayHtml(drawGrid(grid)) # call procedure
-    mark = "" # variable definition
-    markRef = AsRef[str](mark) # variable definition
+    mark = "" # variable
+    markRef = AsRef[str](mark) # variable
     enterMark(attemptNo, grid, markRef) # call procedure
     mark = markRef.value() # reassign variable
     if mark == "22222":
@@ -119,18 +119,18 @@ def playReverseGame() -> None: # procedure
       attempt = possible[divAsInt(possible.length(), 2)] # reassign variable
 
 def enterMark(attemptNo: int, grid: list[list[str]], markRef: AsRef[str]) -> None: # procedure
-  mark = markRef.value() # variable definition
-  guess = getWord(attemptNo, grid) # variable definition
-  chNo = 0 # variable definition
+  mark = markRef.value() # variable
+  guess = getWord(attemptNo, grid) # variable
+  chNo = 0 # variable
   while chNo <= 5:
-    k = waitForKey().upperCase() # variable definition
+    k = waitForKey().upperCase() # variable
     if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
-      entry = grid[chNo][attemptNo] # variable definition
+      entry = grid[chNo][attemptNo] # variable
       grid[chNo][attemptNo] = entry[0] # reassign variable
       mark = mark.subString(0, chNo) # reassign variable
     elif (chNo < 5) and "012".contains(k): # else if
-      ch = grid[chNo][attemptNo] # variable definition
+      ch = grid[chNo][attemptNo] # variable
       grid[chNo][attemptNo] = ch + k # reassign variable
       chNo = chNo + 1 # reassign variable
       mark = mark + k # reassign variable
@@ -140,21 +140,21 @@ def enterMark(attemptNo: int, grid: list[list[str]], markRef: AsRef[str]) -> Non
   markRef.set(mark) # call procedure
 
 def analyse() -> None: # procedure
-  outcomes = list[int]() # variable definition
+  outcomes = list[int]() # variable
   outcomes.initialise(10, 0) # call procedure
   for word in allValidAnswers.split(" "):
-    possible = allValidAnswers.split(" ") # variable definition
-    mark = "" # variable definition
-    attempt = "RAISE" # variable definition
-    attempts = 0 # variable definition
+    possible = allValidAnswers.split(" ") # variable
+    mark = "" # variable
+    attempt = "RAISE" # variable
+    attempts = 0 # variable
     while (not mark == "22222"):
       attempts = attempts + 1 # reassign variable
       mark = markAttempt(attempt, word) # reassign variable
       possible = possibleAnswersAfterAttempt(possible, attempt, mark) # reassign variable
       attempt = possible[0] # reassign variable
     outcomes[attempts] = outcomes[attempts] + 1 # reassign variable
-  success = 0 # variable definition
-  weightedSum = 0 # variable definition
+  success = 0 # variable
+  weightedSum = 0 # variable
   for i in range(1, 7):
     success = success + outcomes[i] # reassign variable
     weightedSum = weightedSum + (i*outcomes[i]) # reassign variable
@@ -176,7 +176,7 @@ def test_isUCLetter(self: Test_isUCLetter) -> None:
   self.assertEqual(isUCLetter(" "), False)
 
 def getWord(attemptNo: int, grid: list[list[str]]) -> str: # function
-  guessWord = "" # variable definition
+  guessWord = "" # variable
   for i in range(0, 5):
     guessWord = guessWord + grid[i][attemptNo] # reassign variable
   return guessWord
@@ -189,8 +189,8 @@ def test_setChar(self: Test_setChar) -> None:
   self.assertEqual(setChar("ABCDE", 4, "_"), "ABCD_")
 
 def markAttempt(attempt: str, target: str) -> str: # function
-  mark = "00000" # variable definition
-  unused = target # variable definition
+  mark = "00000" # variable
+  unused = target # variable
   for n in range(0, 5):
     if attempt[n] == unused[n]:
       mark = setChar(mark, n, "2") # reassign variable
@@ -214,7 +214,7 @@ def test_markAttempt(self: Test_markAttempt) -> None:
   self.assertEqual(markAttempt("FAIRY", "RATTY"), "02012")
 
 def possibleAnswersAfterAttempt(possible: list[str], attempt: str, mark: str) -> list[str]: # function
-  newPossible = list[str]() # variable definition
+  newPossible = list[str]() # variable
   for word in possible:
     markForWord = markAttempt(attempt, word) # constant
     if markForWord == mark:
@@ -222,7 +222,7 @@ def possibleAnswersAfterAttempt(possible: list[str], attempt: str, mark: str) ->
   return newPossible
 
 def test_possibleAnswersAfterAttempt(self: Test_possibleAnswersAfterAttempt) -> None:
-  prior = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable definition
+  prior = ["ABCDE", "BCDEA", "CDEAB", "DEABC", "EABCD"] # variable
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AAAAA", "20000"), ["ABCDE"])
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AXXXX", "10000"), ["BCDEA", "CDEAB", "DEABC", "EABCD"])
   self.assertEqual(possibleAnswersAfterAttempt(prior, "AXXBX", "10010"), ["BCDEA", "CDEAB", "EABCD"])
@@ -230,7 +230,7 @@ def test_possibleAnswersAfterAttempt(self: Test_possibleAnswersAfterAttempt) -> 
   self.assertEqual(possibleAnswersAfterAttempt(["FAIRY", "HAIRY", "RAINY", "RASPY", "RATTY"], "FAIRY", "02012"), ["RASPY", "RATTY"])
 
 def drawGrid(grid: list[list[str]]) -> str: # function
-  html = f"<style>{style}</style> <grid>" # variable definition
+  html = f"<style>{style}</style> <grid>" # variable
   for row in range(0, 6):
     html = html + "<word>" # reassign variable
     for col in range(0, 5):
@@ -242,7 +242,7 @@ def drawGrid(grid: list[list[str]]) -> str: # function
   return html + "</grid>"
 
 def drawKeyboard(used: Dictionary[str, str]) -> str: # function
-  html = "<keyboard><div>" # variable definition
+  html = "<keyboard><div>" # variable
   for k in "QWERTYUIOP-ASDFGHJKL-ZXCVBNM":
     if k == "-":
       html = html + "</div><div>" # reassign variable

@@ -123,7 +123,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   printNoLine(a + 4) 
 # end main
 
@@ -390,12 +390,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1.0 # variable definition
-  b = 1.1 # variable definition
-  a = pow(2, 2) # assignment
-  b = pow(2, 2) # assignment
-  b = pow(2, 0.5) # assignment
-  b = pow(0.5, 2) # assignment
+  a = 1.0 # variable
+  b = 1.1 # variable
+  a = pow(2, 2)
+  b = pow(2, 2)
+  b = pow(2, 0.5)
+  b = pow(0.5, 2)
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -438,8 +438,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
-  a = a + 1 # assignment
+  a = 3 # variable
+  a = a + 1
   printNoLine(a) 
 # end main
 
@@ -476,7 +476,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 4 # variable definition
+  a = 3 4 # variable
 # end main
 
 main()
@@ -500,8 +500,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
-  a += 1 # assignment
+  a = 3 # variable
+  a += 1
 # end main
 
 main()
@@ -525,8 +525,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
-  a++ # assignment
+  a = 3 # variable
+  a++
 # end main
 
 main()
@@ -550,9 +550,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 + True # variable definition
-  b = True + 3 # variable definition
-  c = 3 + Foo() # variable definition
+  a = 3 + True # variable
+  b = True + 3 # variable
+  c = 3 + Foo() # variable
 # end main
 
 class Foo: # concrete class
@@ -649,7 +649,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = --4 # variable definition
+  x = --4 # variable
   printNoLine(x)
 # end main
 
@@ -676,8 +676,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 1 # variable definition
-  y = --x # variable definition
+  x = 1 # variable
+  y = --x # variable
   printNoLine(y)
 # end main
 
@@ -704,7 +704,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = not not False # variable definition
+  x = not not False # variable
   printNoLine(x)
 # end main
 
@@ -731,8 +731,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = True # variable definition
-  y = not not x # variable definition
+  x = True # variable
+  y = not not x # variable
   printNoLine(y)
 # end main
 
@@ -759,8 +759,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 1 # variable definition
-  x = pow(2, 0.5) # assignment
+  x = 1 # variable
+  x = pow(2, 0.5)
 # end main
 
 main()
@@ -788,8 +788,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 1 # variable definition
-  x = pow(0.5, 2) # assignment
+  x = 1 # variable
+  x = pow(0.5, 2)
 # end main
 
 main()

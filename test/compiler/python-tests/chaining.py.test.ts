@@ -18,8 +18,8 @@ suite("Python Chaining", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [[1, 2], [3, 4]] # variable definition
-  b = a[1][1] # variable definition
+  a = [[1, 2], [3, 4]] # variable
+  b = a[1][1] # variable
   printNoLine(b) 
 # end main
 
@@ -56,8 +56,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [[1, 2], [3, 4]] # variable definition
-  b = a[1][1] # variable definition
+  a = [[1, 2], [3, 4]] # variable
+  b = a[1][1] # variable
   printNoLine(b) 
 # end main
 
@@ -94,15 +94,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = Foo() # variable definition
-  b = a.a[0] # variable definition
+  a = Foo() # variable
+  b = a.a[0] # variable
   printNoLine(b) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.a = [1] # assignment
+    self.a = [1]
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -161,16 +161,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  b = 0 # variable definition
-  b = f.b.y.z # assignment
+  f = Foo() # variable
+  b = 0 # variable
+  b = f.b.y.z
   printNoLine(b) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.b = Bar() # assignment
+    self.b = Bar()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -184,7 +184,7 @@ class Foo: # concrete class
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.y = Yon() # assignment
+    self.y = Yon()
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -198,7 +198,7 @@ class Bar: # concrete class
 class Yon: # concrete class
 
   def __init__(self: Yon) -> None:
-    self.z = 2 # assignment
+    self.z = 2
   # end constructor
 
   def toString(self: Yon) -> str:
@@ -288,16 +288,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = [Foo()] # variable definition
-  b = 0 # variable definition
-  b = f[0].b.ff() # assignment
+  f = [Foo()] # variable
+  b = 0 # variable
+  b = f[0].b.ff()
   printNoLine(b) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.b = Bar() # assignment
+    self.b = Bar()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -390,16 +390,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = [Foo()] # variable definition
-  b = 0 # variable definition
-  b = f[0].b.ff() # assignment
+  f = [Foo()] # variable
+  b = 0 # variable
+  b = f[0].b.ff()
   printNoLine(b) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.b = Bar() # assignment
+    self.b = Bar()
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -492,8 +492,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s = "" # variable definition
-  s = "Hello World!".lowerCase().subString(0, 1).upperCase() # assignment
+  s = "" # variable
+  s = "Hello World!".lowerCase().subString(0, 1).upperCase()
   printNoLine(s) 
 # end main
 
@@ -530,9 +530,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  aStringVar = "abcdexefg" # variable definition
-  s = "" # variable definition
-  s = aStringVar.upperCase().subString(1, 7).subString(2, 6).indexOf("X").toString() # assignment
+  aStringVar = "abcdexefg" # variable
+  s = "" # variable
+  s = aStringVar.upperCase().subString(1, 7).subString(2, 6).indexOf("X").toString()
   printNoLine(s) 
 # end main
 
@@ -569,15 +569,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "" # variable definition
-  a = (Bar()).strArr[0].upperCase()[0] # assignment
+  a = "" # variable
+  a = (Bar()).strArr[0].upperCase()[0]
   printNoLine(a) 
 # end main
 
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.strArr = ["apple", "orange", "pair"] # assignment
+    self.strArr = ["apple", "orange", "pair"]
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -635,9 +635,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  aFoo = Foo() # variable definition
-  b = 0 # variable definition
-  b = aFoo.createLst(10).subList(1, 5).length() + 3 # assignment
+  aFoo = Foo() # variable
+  b = 0 # variable
+  b = aFoo.createLst(10).subList(1, 5).length() + 3
   printNoLine(b) 
 # end main
 
@@ -708,16 +708,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  aBar = Bar() # variable definition
-  b = 0 # variable definition
-  b = 5 + aBar.foo.create2DList()[2][1] - 2 # assignment
+  aBar = Bar() # variable
+  b = 0 # variable
+  b = 5 + aBar.foo.create2DList()[2][1] - 2
   printNoLine(b) 
 # end main
 
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.foo = Foo() # assignment
+    self.foo = Foo()
   # end constructor
 
   def toString(self: Bar) -> str:
@@ -810,7 +810,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3, 4, 5, 6] # variable definition
+  a = [1, 2, 3, 4, 5, 6] # variable
   printNoLine(a.filter(lambda x: x > 2).map(lambda x: x*x).reduce(0, lambda s, x: s + x)) 
 # end main
 
@@ -846,8 +846,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3, 4, 5, 6] # variable definition
-  c = a.subList(0, 5).map(lambda x: x*x) # variable definition
+  a = [1, 2, 3, 4, 5, 6] # variable
+  c = a.subList(0, 5).map(lambda x: x*x) # variable
   printNoLine(c.subList(2, c.length()).reduce(0, lambda s, x: s + x)) 
 # end main
 
@@ -884,9 +884,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [[1, 2], [3, 4]] # variable definition
-  b = "" # variable definition
-  b = a[1][1] # assignment
+  a = [[1, 2], [3, 4]] # variable
+  b = "" # variable
+  b = a[1][1]
   printNoLine(b) 
 # end main
 
@@ -914,8 +914,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = Foo() # variable definition
-  b = a.ff().fd() # variable definition
+  a = Foo() # variable
+  b = a.ff().fd() # variable
   printNoLine(b) 
 # end main
 

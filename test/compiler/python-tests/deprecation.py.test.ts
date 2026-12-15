@@ -126,7 +126,7 @@ suite("Python Deprecation", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = notYetDeprecated1() # variable definition
+  x = notYetDeprecated1() # variable
 # end main
 
 main()
@@ -154,7 +154,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = notYetDeprecated2() # variable definition
+  x = notYetDeprecated2() # variable
 # end main
 
 main()
@@ -210,7 +210,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = deprecatedFunctionWithParameters1() # variable definition
+  x = deprecatedFunctionWithParameters1() # variable
 # end main
 
 main()
@@ -238,7 +238,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = deprecatedFunctionWithParameters2("fred") # variable definition
+  x = deprecatedFunctionWithParameters2("fred") # variable
 # end main
 
 main()
@@ -322,7 +322,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = DeprecatedClass1() # variable definition
+  x = DeprecatedClass1() # variable
 # end main
 
 main()
@@ -350,7 +350,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = deprecatedAdvisoryFunction() # variable definition
+  x = deprecatedAdvisoryFunction() # variable
 # end main
 
 main()
@@ -380,7 +380,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = deprecatedFunction() # variable definition
+  x = deprecatedFunction() # variable
 # end main
 
 main()
@@ -440,7 +440,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = DeprecatedClass() # variable definition
+  a = DeprecatedClass() # variable
 # end main
 
 main()
@@ -470,7 +470,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[DeprecatedClass]() # variable definition
+  a = list[DeprecatedClass]() # variable
 # end main
 
 main()
@@ -500,7 +500,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = deprecatedFunctionWithParameters1("fred") # variable definition
+  x = deprecatedFunctionWithParameters1("fred") # variable
 # end main
 
 main()
@@ -531,7 +531,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = deprecatedFunctionWithParameters2() # variable definition
+  x = deprecatedFunctionWithParameters2() # variable
 # end main
 
 main()
@@ -624,7 +624,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = DeprecatedClass1[int]() # variable definition
+  x = DeprecatedClass1[int]() # variable
 # end main
 
 main()

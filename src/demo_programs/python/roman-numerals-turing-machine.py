@@ -1,4 +1,4 @@
-# 6ddf415275e0eb92033ef077620d9832b470920e732f031286c70598e9a870df Python with Elan 1.0.0-beta valid
+# e394259e2929a9f9839f42ea7709ec5c3702359e191e5d53098bfce6240eab6a Python with Elan 1.0.0-beta valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -11,15 +11,15 @@
 # new Rule("currentState", "readSymbol", "newState", "writeSymbol", DirectionForHeadMove)
 
 def main() -> None:
-  tm = TuringMachine(initState, haltState) # variable definition
+  tm = TuringMachine(initState, haltState) # variable
   addRulesForRomanNumeralsInto(tm)
-  dec = inputIntBetween("Enter a year:", 1, 3999) # variable definition
+  dec = inputIntBetween("Enter a year:", 1, 3999) # variable
   tm.setTape(dec.toString())
-  steps = 0 # variable definition
+  steps = 0 # variable
   while not tm.isHalted():
-    rule = tm.findMatchingRule() # variable definition
+    rule = tm.findMatchingRule() # variable
     tm.singleStep()
-    steps = steps + 1 # assignment
+    steps = steps + 1
     clearPrintedText()
     print(tm.tape)
     printTab(tm.headPosition - 1, "^")
@@ -37,12 +37,12 @@ haltState = "halt"
 
 class TuringMachine :
   def __init__(self: TuringMachine, initialState: str, haltState: str) -> None:
-    self.initialState = initialState # assignment
-    self.currentState = initialState # assignment
-    self.headPosition = 0 # assignment
-    self.haltState = haltState # assignment
-    self.rules = list[Rule]() # assignment
-    self.tape = "" # assignment
+    self.initialState = initialState
+    self.currentState = initialState
+    self.headPosition = 0
+    self.haltState = haltState
+    self.rules = list[Rule]()
+    self.tape = ""
   # end constructor
 
   def toString(self: TuringMachine) -> str:
@@ -62,15 +62,15 @@ class TuringMachine :
   tape: str
 
   def setTape(self: TuringMachine, tape: str) -> None:
-    self.tape = tape # assignment
+    self.tape = tape
   # end procedure
 
   def append(self: TuringMachine, rule: Rule) -> None:
-    self.rules = self.rules.withAppend(rule) # assignment
+    self.rules = self.rules.withAppend(rule)
   # end procedure
 
   def singleStep(self: TuringMachine) -> None:
-    rule = self.findMatchingRule() # variable definition
+    rule = self.findMatchingRule() # variable
     self.execute(rule)
   # end procedure
 
@@ -79,7 +79,7 @@ class TuringMachine :
   # end function
 
   def findMatchingRule(self: TuringMachine) -> Rule:
-    matches = self.rules.filter(lambda r : (r.currentState == self.currentState) and (r.currentSymbol == self.tape[self.headPosition])) # variable definition
+    matches = self.rules.filter(lambda r : (r.currentState == self.currentState) and (r.currentSymbol == self.tape[self.headPosition])) # variable
     if matches.length() == 0:
       raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
     # end if
@@ -87,23 +87,23 @@ class TuringMachine :
   # end function
 
   def write(self: TuringMachine, newSymbol: str) -> None:
-    hp = self.headPosition # variable definition
-    self.tape = self.tape.subString(0, hp) + newSymbol + self.tape.subString(hp + 1, self.tape.length()) # assignment
+    hp = self.headPosition # variable
+    self.tape = self.tape.subString(0, hp) + newSymbol + self.tape.subString(hp + 1, self.tape.length())
   # end procedure
 
   def execute(self: TuringMachine, rule: Rule) -> None:
-    self.currentState = rule.nextState # assignment
+    self.currentState = rule.nextState
     self.write(rule.writeSymbol)
     if rule.move == Dir.right:
-      self.headPosition = self.headPosition + 1 # assignment
+      self.headPosition = self.headPosition + 1
       if self.headPosition >= self.tape.length():
-        self.tape = self.tape + " " # assignment
+        self.tape = self.tape + " "
       # end if
     else:
-      self.headPosition = self.headPosition - 1 # assignment
+      self.headPosition = self.headPosition - 1
       if self.headPosition < 0:
-        self.tape = " " + self.tape # assignment
-        self.headPosition = 0 # assignment
+        self.tape = " " + self.tape
+        self.headPosition = 0
       # end if
     # end if
   # end procedure
@@ -112,11 +112,11 @@ class TuringMachine :
 
 class Rule :
   def __init__(self: Rule, currentState: str, currentSymbol: str, nextState: str, writeSymbol: str, move: Dir) -> None:
-    self.currentState = currentState # assignment
-    self.currentSymbol = currentSymbol # assignment
-    self.nextState = nextState # assignment
-    self.writeSymbol = writeSymbol # assignment
-    self.move = move # assignment
+    self.currentState = currentState
+    self.currentSymbol = currentSymbol
+    self.nextState = nextState
+    self.writeSymbol = writeSymbol
+    self.move = move
   # end constructor
 
   currentState: str
