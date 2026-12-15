@@ -31,7 +31,7 @@ suite("Selector tests", () => {
       "for loop",
       "procedure call",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });
@@ -173,7 +173,7 @@ suite("Selector tests", () => {
       "while loop",
       "for loop",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });
@@ -211,7 +211,7 @@ suite("Selector tests", () => {
       "for loop",
       "procedure call",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });
@@ -235,7 +235,7 @@ suite("Selector tests", () => {
       "for loop",
       "procedure call",
       "try statement",
-      "throw statement",
+      "raise exception",
       "# comment",
     ]);
   });
