@@ -1451,7 +1451,7 @@ def main() -> None:
 
 # end main
 
-def if_() -> None: # procedure
+def if() -> None: # procedure
 
 # end procedure
 
