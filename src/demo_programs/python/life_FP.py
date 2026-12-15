@@ -1,4 +1,4 @@
-# d77a38533ef83f0384acfbbddc1ed18c23df167be3d2b71681b667abf5647305 Python with Elan 3.0.0-alpha valid
+# 3228cd1459617270886ca4d4659c68839acf7deaa3dd2227e98c90694f470457 Python with Elan 3.0.0-alpha valid
 
 def main() -> None:
   rng = Random() # variable definition
@@ -204,7 +204,7 @@ class Test_liveNeighbours(unittest.TestCase):
 # end test
 
 def willLive(cell: int, liveNeighbours: int) -> bool: # function
-  return ((cell == black) and (liveNeighbours > 1) and (liveNeighbours < 4)) or ((cell == white) and (liveNeighbours == 3))
+  return cell == black and liveNeighbours > 1 and liveNeighbours < 4 or cell == white and liveNeighbours == 3
 # end function
 
 class Test_willLive(unittest.TestCase):
