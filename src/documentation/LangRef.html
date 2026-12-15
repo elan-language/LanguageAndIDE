@@ -127,7 +127,7 @@ With properly structured programming, it is never <i>necessary</i> to break out 
 <h3 class="no-TOC" id="FunctionReturn">Return from a function or procedure only after the final instruction</h3>
 
 <p>This principle is somewhat analogous to the previous one, in that programmers find it convenient to include multiple
- <code>return</code> instructions within a procedure or a function. All the supported languages permit this.
+ <code class="python">return</code> instructions within a procedure or a function. All the supported languages permit this.
  Elan, however, deliberately prevents this practice. An Elan <b>function</b> always has one <b>return</b> instruction as its <i>last</i>
  instruction (which specifies the value to be returned), and there is no option to add another one earlier.
  An Elan <b>procedure</b> cannot have a <b>return</b> instruction: the procedure exits after its last instruction.</p>
@@ -154,7 +154,7 @@ With properly structured programming, it is never <i>necessary</i> to break out 
 <ul>
   <li>can be thought of as a way of adding you own custom <i>instruction</i> to the language,</li>
   <li>can make a change to the state of the system: which might be by printing a result on the screen, saving data to a file,
-or <i>mutating</i> a data structure passed into it, such as sorting a <code>List</code> 'in place' (see the <b>Ripple Sort</b> demo),</li>
+or <i>mutating</i> a data structure passed into it, such as sorting a <code class="python">list</code> 'in place' (see the <b>Ripple Sort</b> demo),</li>
   <li><i>may</i> depend on the system in others ways, for example requesting a response from the user, or reading the system clock,</li>
   <li>must be called directly, never as part of an expression.</li>
 </ul>
@@ -249,17 +249,17 @@ where you might encounter one, <i>you will get a clear error message that gives 
    so translations are guaranteed to run.</li>
   <li>Literal strings must be bounded by double quotes, not by single quotes</li>
   <li class="cs">C# distinguishes between a 'for loop' and a 'for each loop'. When you add a <b>for loop</b> in Elan, the syntax will be that of a C# 'for each' loop.</li>
-  <li>Individual values are extracted from a tuple using the syntax <code>myTuple.item_0</code>, <code>myTuple.item_1</code>, etc.
+  <li>Individual values are extracted from a tuple using the syntax <code class="python">myTuple.item_0</code>, <code class="python">myTuple.item_1</code>, etc.
      Special 'tuple deconstruction' syntax is not recognised for any of the languages.</li>
-  <li>Equality testing of <i>value types</i> uses the equality operator for each language e.g. <code>a is b</code>, but if the types
-  are <i>reference types</i> (e.g. lists or strings) you must use the syntax <code>a.equals(b)</code></li>
-  <li>Division of two floating point numbers (or one floating point and one integer) may use the division operator <code>a/b</code> and
+  <li>Equality testing of <i>value types</i> uses the equality operator for each language e.g. <code class="python">a == b</code>, but if the types
+  are <i>reference types</i> (e.g. lists or strings) you must use the syntax <code class="python">a.equals(b)</code></li>
+  <li>Division of two floating point numbers (or one floating point and one integer) may use the division operator <code class="python">a/b</code> and
     the result will always be floating point.
-    But if <i>both</i> values are of integer type then you must use either <code>divAsInt(a, b)</code> or <code>divAsFloat(a, b)</code>
+    But if <i>both</i> values are of integer type then you must use either <code class="python">divAsInt(a, b)</code> or <code class="python">divAsFloat(a, b)</code>
     to make clear which result you are looking for (<el-method>divAsInt</el-method> will round <i>down</i> the result if necessary).</li>
   <li>A 2-dimensional array is implemented as a list of lists.</li>
   <li>Negative index values and index <i>ranges</i> are not supported.</li>
-  <li>Passing by reference is done by wrapping a parameter of type <code>Int</code>, say, in <code>AsRef&lt;of Int&gt;</code>.</li>
+  <li>Passing by reference is done by wrapping a parameter of type <code class="python">int</code>, say, in <code class="python">AsRef[int]</code>.</li>
 </ul>
 </div>
 </div>
@@ -277,51 +277,59 @@ where you might encounter one, <i>you will get a clear error message that gives 
 
 <p>From the <b>Burrow</b> demo. For very simple applications like this, the main routine is the whole program:</p>
 
-<codeblock>main
-  variable blocks set to new BlockGraphics()
-  variable x set to 20
-  variable y set to 15
-  while true
-    call blocks.put(x, y, red)
-    call displayBlockGraphics(blocks)
-    call blocks.put(x, y, black)
-    variable direction set to randint(0, 3)
-    if direction is 0 then
-      assign x to min([x + 1, 39])
-    elif direction is 1 then
-      assign x to max([x - 1, 0])
-    elif direction is 2 then
-      assign y to min([y + 1, 29])
-    elif direction is 3 then
-      assign y to max([y - 1, 0])
-    end if
-  end while
-end main
+<codeblock class="python">
+def main() -> None:
+  blocks = BlockGraphics() # variable definition
+  x = 20 # variable definition
+  y = 15 # variable definition
+  while True:
+    blocks.put(x, y, red)
+    displayBlockGraphics(blocks)
+    blocks.put(x, y, black)
+    direction = randint(0, 3) # variable definition
+    if direction == 0:
+      x = min([x + 1, 39]) # assignment
+    elif direction == 1:
+      x = max([x - 1, 0]) # assignment
+    elif direction == 2:
+      y = min([y + 1, 29]) # assignment
+    elif direction == 3:
+      y = max([y - 1, 0]) # assignment
+    # end if
+  # end while
+# end main
+
+main()
 </codeblock>
 
-<p>From the <b>Ripple Sort</b> demo. The main routine defines the <code>List</code> to be sorted,
+<p>From the <b>Ripple Sort</b> demo. The main routine defines the <code class="python">list</code> to be sorted,
   delegates most of the work to the <el-method>inPlaceRippleSort</el-method> procedure (not shown here),
-  then prints the sorted <code>List</code>:</p>
-<codeblock>main
-  variable li set to [3, 6, 1, 0, 99, 4, 67]
-  call inPlaceRippleSort(li)
-  call print(li)
-end main
+  then prints the sorted <code class="python">list</code>:</p>
+<codeblock class="python">
+def main() -> None:
+  li = [3, 6, 1, 0, 99, 4, 67] # variable definition
+  inPlaceRippleSort(li)
+  print(li)
+# end main
+
+main()
 </codeblock>
 
 <p>From the <b>Life &ndash; procedural</b> demo. The whole program is 157 instructions (including tests), but the main routine contains just 9.
 It is good practice to <i>keep the main routine small</i>.</p>
 
-<codeblock>
-main
-  variable grid set to new BlockGraphics()
-  call fillRandom(grid)
-  while true
-    call displayBlockGraphics(grid)
-    call nextGeneration(grid)
-    call sleep_ms(50)
-  end while
-end main
+<codeblock class="python">
+def main() -> None:
+  grid = BlockGraphics() # variable definition
+  fillRandom(grid)
+  while True:
+    displayBlockGraphics(grid)
+    nextGeneration(grid)
+    sleep_ms(50)
+  # end while
+# end main
+
+main()
 </codeblock>
 </div></div>
 
@@ -345,51 +353,54 @@ end main
 <div class="accordion">
 <h3 class="no-TOC acc-title">Examples of a procedure</h3>
 <div class="acc-body">
-<p>From the <b>Bubbles</b> demo, this procedure changes the vertical position, and the size, of each bubble in the provided <code>List</code>:</p>
+<p>From the <b>Bubbles</b> demo, this procedure changes the vertical position, and the size, of each bubble in the provided <code class="python">list</code>:</p>
 
-<codeblock>procedure moveGrowBurst(bubbles as List&lt;of CircleVG&gt;)
-  for b in bubbles
-    if random() < 0.05 then
+<codeblock class="python">
+def moveGrowBurst(bubbles: list[CircleVG]) -> None: # procedure
+  for b in bubbles:
+    if random() < 0.05:
       # 5% chance bubble 'bursts' and starts again tiny at bottom
-      call b.setRadius(0)
-      call b.setCentreY(75)
-    else
+      b.setRadius(0)
+      b.setCentreY(75)
+    else:
       # bubble rises and grows slightly
-      call b.setCentreY(b.centreY - 1)
-      call b.setRadius(b.radius + 0.2)
-    end if
-  end for
-  call displayVectorGraphics(bubbles)
-  call sleep_ms(5)
-end procedure
+      b.setCentreY(b.centreY - 1)
+      b.setRadius(b.radius + 0.2)
+    # end if
+  # end for
+  displayVectorGraphics(bubbles)
+  sleep_ms(5)
+# end procedure
 </codeblock>
 
 <p>It is called within the main routine by this instruction:</p>
-<code>call moveGrowBurst(bubbles)</code>
+<code class="python">moveGrowBurst(bubbles)</code>
 
 <p>From the <b>Turtle Dragon</b> demo, this procedure defines two parameters of different types. The body of this procedure consists
-of a straight sequence of <b>procedure call</b>s, but all the procedures are defined on the turtle (the parameter named <code>t</code>)
+of a straight sequence of <b>procedure call</b>s, but all the procedures are defined on the turtle (the parameter named <code class="python">t</code>)
 using 'dot syntax':</p>
 
-<codeblock>procedure setupTurtle(t as Turtle, order as Int)
-  call t.turnToHeading(180 + order*45)
-  call t.placeAt(-40, 20)
-  call t.penColour(red)
-  call t.penWidth(10.0/order)
-  call t.penDown()
-  call t.show()
-end procedure
+<codeblock class="python">
+def setupTurtle(t: Turtle, order: int) -> None: # procedure
+  t.turnToHeading(180 + order*45)
+  t.placeAt(-40, 20)
+  t.penColour(red)
+  t.penWidth(10.0/order)
+  t.penDown()
+  t.show()
+# end procedure
 </codeblock>
 
-<p>From the <b>Life &ndash; procedural</b> demo, this code sets each of the cells in the 40&times;30 <code>grid</code></p>
+<p>From the <b>Life &ndash; procedural</b> demo, this code sets each of the cells in the 40&times;30 <code class="python">grid</code></p>
 
-<codeblock>procedure fillRandom(grid as List&lt;of List&lt;of Int&gt;&gt;)
-  for col in range(0, 40)
-    for row in range(0, 30)
-      assign grid[col][row] to blackOrWhite(random())
-    end for
-  end for
-end procedure
+<codeblock class="python">
+def fillRandom(grid: list[list[int]]) -> None: # procedure
+  for col in range(0, 40):
+    for row in range(0, 30):
+      grid[col][row] = blackOrWhite(random()) # assignment
+    # end for
+  # end for
+# end procedure
 </codeblock>
 </div></div>
 
@@ -406,14 +417,14 @@ end procedure
   <li>The <b>procedure</b> instruction allows you to define your own procedures.</li>
   <li>A procedure is defined with a unique name, starting lower case (e.g. <el-method>moveGrowBurst</el-method>).</li>
   <li>It may optionally define one or more parameters (one in moveGrowBurst, two in setupTurtle), comma-separated if more than one.</li>
-  <li>Each parameter specifies a name, starting lower case (<code>bubbles</code> above) and a type (<code>List&lt;of CircleVG&gt;</code> above) using the syntax
-    <code>bubbles as List&lt;of CircleVG&gt;</code></li>
+  <li>Each parameter specifies a name, starting lower case (<code class="python">bubbles</code> above) and a type (<code class="python">list[CircleVG]</code> above) using the syntax
+    <code class="python">bubbles: list[CircleVG]</code></li>
   <li>The procedure is called from elsewhere using a <b>procedure call</b>,
   which specifies the name of the procedure to be called and includes values or expressions (known as <i>arguments</i>) that match the types of the parameters.</li>
   <li>The procedure always finishes on the last instruction defined within it, at which point the program continues from where the <b>call instruction</b>
     is located.</li>
   <li>Changes made to parameter values (where possible) within the procedure (such as changing the radius and centre of each bubble
-     in the <code>List</code> <code>bubbles</code>) will be visible to the calling code when the procedure exits.</li>
+     in the <code class="python">list</code> <code class="python">bubbles</code>) will be visible to the calling code when the procedure exits.</li>
   <li>Functions may be called from within a procedure, but not <i>vice versa</i>.</li>
   <li>Instructions within a procedure &ndash; unlike within a function &ndash; may call other procedures, undertake input/output, and use system methods.</li>
 </ul>
@@ -429,22 +440,26 @@ end procedure
 <div class="acc-body">
 
 <h4 class="no-TOC">Call by reference</h4>
-<p>To change the value in named value <code>arg</code> supplied as an argument in a procedure call, both the call argument and the procedure parameter
-must use a reference (or pointer) to it defined as of type <code>AsRef</code>.
+<p>To change the value in named value <code class="python">arg</code> supplied as an argument in a procedure call, both the call argument and the procedure parameter
+must use a reference (or pointer) to it defined as of type <code class="python">AsRef</code>.
 This then allows use of the dot methods <el-method>put</el-method> and <el-method>value</el-method> on it to change and then read its value,
- as in this example where <code>argRef</code> is a pointer to variable <code>arg</code> in the <b>main routine</b>,
- so that <code>arg</code> can be accessed elsewhere <i>by reference</i>:</p>
+ as in this example where <code class="python">argRef</code> is a pointer to variable <code class="python">arg</code> in the <b>main routine</b>,
+ so that <code class="python">arg</code> can be accessed elsewhere <i>by reference</i>:</p>
 
-<codeblock>main
-  variable arg set to "abc"
-  variable argRef set to new AsRef&lt;of String&gt;(arg)
-  call changeArg(argRef)
-  call print(argRef.value())
-end main
-procedure changeArg(pointer as AsRef&lt;of String&gt;)
-  variable r set to pointer.value()
-  call pointer.put(r.upperCase())
-end procedure
+<codeblock class="python">
+def main() -> None:
+  arg = "abc" # variable definition
+  argRef = AsRef[str](arg) # variable definition
+  changeArg(argRef)
+  print(argRef.value())
+# end main
+
+def changeArg(pointer: AsRef[str]) -> None: # procedure
+  r = pointer.value() # variable definition
+  pointer.put(r.upperCase())
+# end procedure
+
+main()
 </codeblock>
 
 <div id="Recursion"></div>
@@ -457,25 +472,31 @@ end procedure
   recursion here:</p>
 
   <ul>
-    <li>Calls back into itself are with a smaller version of the problem &ndash; in this case one third of the <code>length</code>
+    <li>Calls back into itself are with a smaller version of the problem &ndash; in this case one third of the <code class="python">length</code>
     that the procedure was given.</li>
     <li>There is a terminating condition where the recursion 'bottoms out' &ndash; in this when the side length gets down to 1.</li>
   </ul>
 
-<codeblock>procedure drawSide(length as Float, t as Turtle)
-  if (length > 1) then
-    variable third set to length/3
-    call drawSide(third, t)
-    call t.turn(-60)
-    call drawSide(third, t)
-    call t.turn(120)
-    call drawSide(third, t)
-    call t.turn(-60)
-    call drawSide(third, t)
-  else
-    call t.move(length)
-  end if
-end procedure
+<codeblock class="python">
+def changeArg(pointer: AsRef[str]) -> None: # procedure
+  r = pointer.value() # variable definition
+  pointer.put(r.upperCase())
+# end procedure
+
+def drawSide(length: float, t: Turtle) -> None: # procedure
+  if (length > 1):
+    third = length/3 # variable definition
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+    t.turn(120)
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+  else:
+    t.move(length)
+  # end if
+# end procedure
 </codeblock>
 </div></div>
 </div>
@@ -489,52 +510,72 @@ end procedure
 <p>From the <b>Snake &ndash; procedural</b> demo. Given the coordinates of the snake's head, determines
 whether or not the head has gone outside the bounds of the 40x30 grid:</p>
 
-<codeblock>function hasHitEdge(headX as Int, headY as Int) returns Boolean
+<codeblock class="python">
+def drawSide(length: float, t: Turtle) -> None: # procedure
+  if (length > 1):
+    third = length/3 # variable definition
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+    t.turn(120)
+    drawSide(third, t)
+    t.turn(-60)
+    drawSide(third, t)
+  else:
+    t.move(length)
+  # end if
+# end procedure
+
+def hasHitEdge(headX: int, headY: int) -> bool: # function
   return (headX < 0) or (headY < 0) or (headX > 39) or (headY > 29)
-end function
+# end function
 </codeblock>
 
 <p>It is called within the main routine as part of this instruction:</p>
-<codeblock>assign gameOn to not hasHitEdge(head[0], head[1]) and not body.contains(head)
+<codeblock class="python">
+gameOn = not hasHitEdge(head[0], head[1]) and not body.contains(head) # assignment
 </codeblock>
 
 <!-- <p>From the <b>Date Time</b> demo. A function to determine whether a given year is a leap year or not:</p>
-<codeblock>function leap(year as Int) returns Boolean
-  return (((year mod 4) is 0) and ((year mod 100) isnt 0)) or ((year mod 400) is 0)
-end function
+<codeblock class="python">
+def leap(year: int) -> bool: # function
+  return (((year % 4) == 0) and ((year % 100) != 0)) or ((year % 400) == 0)
+# end function
 </codeblock> -->
 
 <p>From the <b>Life &ndash; procedural</b> demo a function that finds the cell immediately to the north of the cell provided. Both
-the single parameter and return value are 2-tuples, where both items are of type <code>Int</code>:</p>
+the single parameter and return value are 2-tuples, where both items are of type <code class="python">int</code>:</p>
 
-<codeblock>function north(cell as (Int, Int)) returns (Int, Int)
-  variable x set to cell.item_0
-  variable y set to cell.item_1
-  variable y2 set to y - 1
-  if y2 is -1 then
-    assign y2 to 29
-  end if
+<codeblock class="python">
+def north(cell: tuple[int, int]) -> tuple[int, int]: # function
+  x = cell.item_0 # variable definition
+  y = cell.item_1 # variable definition
+  y2 = y - 1 # variable definition
+  if y2 == -1:
+    y2 = 29 # assignment
+  # end if
   return (x, y2)
-end function
+# end function
 </codeblock>
 
-<p>A function to search a (pre-sorted) <code>List</code> of strings using the binary search algorithm:</p>
+<p>A function to search a (pre-sorted) <code class="python">list</code> of strings using the binary search algorithm:</p>
 
-<codeblock>function binarySearch(li as List&lt;of String&gt;, item as String) returns Boolean
-  variable result set to false
-  if li.length() > 0 then
-    variable mid set to divAsInt(li.length(), 2)
-    variable value set to li[mid]
-    if item.equals(value) then
-      assign result to true
-    elif item.isBefore(value) then
-      assign result to binarySearch(li.subList(0, mid), item)
-    else
-      assign result to binarySearch(li.subList(mid + 1, li.length()), item)
-    end if
-  end if
+<codeblock class="python">
+def binarySearch(li: list[str], item: str) -> bool: # function
+  result = False # variable definition
+  if li.length() > 0:
+    mid = divAsInt(li.length(), 2) # variable definition
+    value = li[mid] # variable definition
+    if item.equals(value):
+      result = True # assignment
+    elif item.isBefore(value):
+      result = binarySearch(li.subList(0, mid), item) # assignment
+    else:
+      result = binarySearch(li.subList(mid + 1, li.length()), item) # assignment
+    # end if
+  # end if
   return result
-end function
+# end function
 </codeblock>
 </div></div>
 
@@ -549,23 +590,23 @@ end function
   <li>The <b>function</b> instruction allows you to define your own functions.</li>
   <li>A function is defined with a unique name (starting with a lower case letter, e.g. <el-method>hasHitEdge</el-method>).</li>
   <li>It will usually define one or more parameters (two in the example above), comma-separated if more than one.</li>
-  <li>Each parameter specifies a name starting in lower case (<code>headX</code> above) and a type (<code>Int</code> above) using the syntax
-    <code>headX as Int</code></li>
-  <li>A function's first (definition) line &ndash; its signature &ndash; must also specify the <i>type</i> of value it will return (<code>returns</code> <code>Boolean</code> above).</li>
-  <li>As with the parameters, the returned value may be a simple value such as an <code>Int</code>, or it may be a data structure such as a <code>List&lt;of Float&gt;</code>.</li>
-  <li>A function always has a <code>return</code> instruction as its last instruction, which specifies a value, or an expression to be evaluated.
+  <li>Each parameter specifies a name starting in lower case (<code class="python">headX</code> above) and a type (<code class="python">int</code> above) using the syntax
+    <code class="python">headX: int</code></li>
+  <li>A function's first (definition) line &ndash; its signature &ndash; must also specify the <i>type</i> of value it will return (<code class="python">returns</code> <code class="python">bool</code> above).</li>
+  <li>As with the parameters, the returned value may be a simple value such as an <code class="python">int</code>, or it may be a data structure such as a <code class="python">list[float]</code>.</li>
+  <li>A function always has a <code class="python">return</code> instruction as its last instruction, which specifies a value, or an expression to be evaluated.
   The value, or the result of evaluating the expression, must yield the same type as specified in the signature.</li>
-  <li>Even though some languages would allow you to put the <code>return</code> anywhere within the function, or even have more than one of them,
+  <li>Even though some languages would allow you to put the <code class="python">return</code> anywhere within the function, or even have more than one of them,
     Elan deliberately does not permit this &ndash; in any of the supported languages &ndash; because that would result in poorly structured code.</li>
-  <li>The body of a function <i>may</i> consist only of the <code>return</code> instruction &ndash; with the expression following <code>return</code> doing
+  <li>The body of a function <i>may</i> consist only of the <code class="python">return</code> instruction &ndash; with the expression following <code class="python">return</code> doing
   all the work needed.</li>
-  <li>More generally, the <code>return</code> instruction will be preceded by other instructions that determine the result in several steps.</li>
+  <li>More generally, the <code class="python">return</code> instruction will be preceded by other instructions that determine the result in several steps.</li>
   <li>While many languages treat functions as a procedure that returns a value, this is unhelpful. Elan enforces &ndash; for each of the supported
     languages &ndash; that functions are kept 'pure', like all functions used in mathematics. Specifically:
   <ul>
     <li>a function cannot undertake any input/output, or create any other side effect (i.e. change to the system that can be observed outside the function).</li>
     <li>prohibited side effects including changing any of the values passed in as parameters.</li>
-    <li>the returned result must depend solely, and deterministically, on the values provided as parameters &ndash; just as <code>sqrt(2)</code>
+    <li>the returned result must depend solely, and deterministically, on the values provided as parameters &ndash; just as <code class="python">sqrt(2)</code>
     always produces the same result, irrespective of whatever else might be occurring in the program.</li>
   </ul>
   </li>
@@ -579,11 +620,12 @@ end function
 <h4 class="no-TOC">Recursive function references</h4>
 <p>A function may reference itself, directly or indirectly (referencing another function that then calls back to the first one).
 <p>The same two principles discussed above under Recursive procedure calls apply equally to recursive functions.</p>
-<p>In this example of factorial calculation, each call is on a smaller value of input, and the process stops when <code>n</code> reaches <el-lit>1</el-lit>:</p>
+<p>In this example of factorial calculation, each call is on a smaller value of input, and the process stops when <code class="python">n</code> reaches <el-lit>1</el-lit>:</p>
 
-<codeblock>function factorial(n as Int) returns Int
-  return if_(n > 1, n*factorial(n - 1), 1)
-end function
+<codeblock class="python">
+def factorial(n: int) -> int: # function
+  return n*factorial(n - 1) if n > 1 else 1
+# end function
 </codeblock>
 </div></div>
 </div>
@@ -599,52 +641,60 @@ end function
   Note that the comments distinguish between the 'normal' test cases and the 'boundary' (also known as 'edge') cases,
   where errors are more common:</p>
 
-<codeblock>test test_leap
+<codeblock class="python">
+class Test_leap(unittest.TestCase):
+ def test_leap(self: Test_leap) -> None:
   # normal cases
-  assert leap(2025) evaluates to false
-  assert leap(2024) evaluates to true
+  self.assertEqual(leap(2025), False)
+  self.assertEqual(leap(2024), True)
   # boundary cases
-  assert leap(1900) evaluates to false
-  assert leap(2000) evaluates to true
-end test
+  self.assertEqual(leap(1900), False)
+  self.assertEqual(leap(2000), True)
+# end test
 </codeblock> -->
 
 <p>Example from the <b>Life &ndash; procedural</b> demo. It tests <i>all</i> valid combinations of parameter values,
  because the logic of this function is quite unusual:</p>
 
-<codeblock>test test_willLive
-  assert willLive(white, 0) evaluates to false 
-  assert willLive(white, 1) evaluates to false
-  assert willLive(white, 2) evaluates to false
-  assert willLive(white, 3) evaluates to true
-  assert willLive(white, 4) evaluates to false
-  assert willLive(white, 5) evaluates to false
-  assert willLive(white, 6) evaluates to false
-  assert willLive(white, 7) evaluates to false
-  assert willLive(white, 8) evaluates to false
-  assert willLive(black, 0) evaluates to false
-  assert willLive(black, 1) evaluates to false
-  assert willLive(black, 2) evaluates to true
-  assert willLive(black, 3) evaluates to true
-  assert willLive(black, 4) evaluates to false
-  assert willLive(black, 5) evaluates to false
-  assert willLive(black, 6) evaluates to false
-  assert willLive(black, 7) evaluates to false
-  assert willLive(black, 8) evaluates to false
-end test</codeblock>
+<codeblock class="python">
+class Test_willLive(unittest.TestCase):
+ def test_willLive(self: Test_willLive) -> None:
+  self.assertEqual(willLive(white, 0), False)
+  self.assertEqual(willLive(white, 1), False)
+  self.assertEqual(willLive(white, 2), False)
+  self.assertEqual(willLive(white, 3), True)
+  self.assertEqual(willLive(white, 4), False)
+  self.assertEqual(willLive(white, 5), False)
+  self.assertEqual(willLive(white, 6), False)
+  self.assertEqual(willLive(white, 7), False)
+  self.assertEqual(willLive(white, 8), False)
+  self.assertEqual(willLive(black, 0), False)
+  self.assertEqual(willLive(black, 1), False)
+  self.assertEqual(willLive(black, 2), True)
+  self.assertEqual(willLive(black, 3), True)
+  self.assertEqual(willLive(black, 4), False)
+  self.assertEqual(willLive(black, 5), False)
+  self.assertEqual(willLive(black, 6), False)
+  self.assertEqual(willLive(black, 7), False)
+  self.assertEqual(willLive(black, 8), False)
+# end test
+</codeblock>
 <p>In this case, each of these assertions will produce the message <el-msg class="ok">pass</el-msg>.</p>
 
   <p>Example from the <b>Snake &ndash; procedural</b> demo, showing the use of a variable to create data to be used within multiple assertions:</p>
 
-  <codeblock>test test_getAdjacentSquare
-  variable sq set to [20, 15]
-  assert getAdjacentSquare(sq, Direction.up) evaluates to [20, 14]
-  assert getAdjacentSquare(sq, Direction.down) evaluates to [20, 16]
-  assert getAdjacentSquare(sq, Direction.left) evaluates to [19, 15]
-  assert getAdjacentSquare(sq, Direction.right) evaluates to [21, 15]
+  <codeblock class="python">
+class Test_getAdjacentSquare(unittest.TestCase):
+ def test_getAdjacentSquare(self: Test_getAdjacentSquare) -> None:
+  sq = [20, 15] # variable definition
+  self.assertEqual(getAdjacentSquare(sq, Direction.up), [20, 14])
+  self.assertEqual(getAdjacentSquare(sq, Direction.down), [20, 16])
+  self.assertEqual(getAdjacentSquare(sq, Direction.left), [19, 15])
+  self.assertEqual(getAdjacentSquare(sq, Direction.right), [21, 15])
   # boundary
-  assert getAdjacentSquare([0, 15], Direction.left) evaluates to [-1, 15]
-end test</codeblock>
+  self.assertEqual(getAdjacentSquare([0, 15], Direction.left), [-1, 15])
+# end test
+</codeblock>
 <p>In this case also, each of these assertions will produce the message <el-msg class="ok">pass</el-msg>.</p>
 </div></div>
 
@@ -660,19 +710,19 @@ end test</codeblock>
     by the name of the function.</li>
   <li>Tests are always written at global level in Elan, but they may be anywhere within the file: you could write a test
     adjacent to the function being tested, or group all the tests at the end of the file.</li>
-  <li>A test must include at least one <code>assert</code> instruction &ndash; with each one typically covering a different use case.</li>
-  <li>Each <code>assert</code> instruction has two fields:
+  <li>A test must include at least one <code class="python">assert</code> instruction &ndash; with each one typically covering a different use case.</li>
+  <li>Each <code class="python">assert</code> instruction has two fields:
     <ol>
      <li>the <i>actual</i> (i.e. computed) value &ndash; which usually consists of a call to the function being tested, with specific arguments,</li>
      <li>the <i>expected</i> result.</li>
     </ol>
-    In these examples, <code>sin(pi/2)</code> is the computed value, and the 0 and 1 are the expected values giving respectively 'pass' and 'fail' messages:<br>
-     <code>assert sin(pi/2) evaluates to 1</code> <el-msg class="ok">pass</el-msg><br>
-     <code>assert sin(pi/2) evaluates to 0</code> <el-msg class="ok">fail</el-msg>
-   <li>A test may define variables for use in the test &ndash; for example to define a data value that will be used in several <code>assert</code> instructions.</li>
+    In these examples, <code class="python">sin(pi/2)</code> is the computed value, and the 0 and 1 are the expected values giving respectively 'pass' and 'fail' messages:<br>
+     <code class="python">self.assertEqual(sin(pi/2), 1)</code> <el-msg class="ok">pass</el-msg><br>
+     <code class="python">self.assertEqual(sin(pi/2), 0)</code> <el-msg class="ok">fail</el-msg>
+   <li>A test may define variables for use in the test &ndash; for example to define a data value that will be used in several <code class="python">assert</code> instructions.</li>
   <li>The tests do not form part of the executable program: you cannot call a test from within other code.</li>
   <li>Instead, all tests in a program are run automatically, each time the code compiles.</li>
-  <li>The result is shown alongside each <code>assert</code> instruction, and the overall summary is shown in the
+  <li>The result is shown alongside each <code class="python">assert</code> instruction, and the overall summary is shown in the
     status panel at the top of the IDE.</li>
   <li>Writing tests for every function is good practice: they confirm that your function implementations are correct, not only when you write them,
     but every time you reload the program from file or make changes.</li>
@@ -687,51 +737,59 @@ end test</codeblock>
 <div class="acc-body">
 
 <h4 class="no-TOC">Ghosting tests</h4>
-<p>To prevent a particular test from running, you can use <a href="IdeRef.html#EditInstructions"><code>ghosting</code> <i class="fa">&#xf08e;</i></a>.</p>
-<p>Even when a <b>test</b> or <b>assert statement</b> is <code>ghosted</code>, all the tests will be run and their status shown, but
+<p>To prevent a particular test from running, you can use <a href="IdeRef.html#EditInstructions"><code class="python">ghosting</code> <i class="fa">&#xf08e;</i></a>.</p>
+<p>Even when a <b>test</b> or <b>assert statement</b> is <code class="python">ghosted</code>, all the tests will be run and their status shown, but
 the overall summary 'test' will show the status of only the unghosted tests as (green <b>pass</b>, amber <b>warning</b> or red <b>fail</b>).</p>
 
 <p>You can ghost an entire test:</p>
 
-<codeblock>[ghosted] test test_overApple
-  variable g1 set to new Game(new Random())
-  variable g2 set to g1.withApple(new Square(23, 15))
-  assert headOverApple(g2) evaluates to false
-  variable g3 set to g2.withHead(new Square(23, 15))
-  assert headOverApple(g3) evaluates to true
-end test
+<codeblock class="python">
+class Test_overApple(unittest.TestCase):
+ def test_overApple(self: Test_overApple) -> None:
+  g1 = Game(Random()) # variable definition
+  g2 = g1.withApple(Square(23, 15)) # variable definition
+  self.assertEqual(headOverApple(g2), False)
+  g3 = g2.withHead(Square(23, 15)) # variable definition
+  self.assertEqual(headOverApple(g3), True)
+# end test
 </codeblock>
 
 <p>or you can ghost individual asserts:</p>
 
-<codeblock>test test_overApple
-  variable g1 set to new Game(new Random())
-  variable g2 set to g1.withApple(new Square(23, 15))
-  [ghosted] assert headOverApple(g2) evaluates to true
-  variable g3 set to g2.withHead(new Square(23, 15))
-  assert headOverApple(g3) evaluates to true
-end test
+<codeblock class="python">
+class Test_overApple(unittest.TestCase):
+ def test_overApple(self: Test_overApple) -> None:
+  g1 = Game(Random()) # variable definition
+  g2 = g1.withApple(Square(23, 15)) # variable definition
+  self.assertEqual(headOverApple(g2), True)
+  g3 = g2.withHead(Square(23, 15)) # variable definition
+  self.assertEqual(headOverApple(g3), True)
+# end test
 </codeblock>
 
-<h4 class="no-TOC">Testing <code>Float</code> values</h4>
-<p>When testing <code>Float</code> values it is recommend that you use method <el-method>round</el-method> to round the computed result to a fixed number of decimal places.
+<h4 class="no-TOC">Testing <code class="python">float</code> values</h4>
+<p>When testing <code class="python">float</code> values it is recommend that you use method <el-method>round</el-method> to round the computed result to a fixed number of decimal places.
 This avoids rounding errors and is easier to read. For example:</p>
 
-<codeblock>test test_round
-  assert sqrt(2).round(3) evaluates to 1.414
-end test
+<codeblock class="python">
+class Test_round(unittest.TestCase):
+ def test_round(self: Test_round) -> None:
+  self.assertEqual(sqrt(2).round(3), 1.414)
+# end test
 </codeblock>
 
 <h4 class="no-TOC">Testing for runtime errors</h4>
 <p>If the expression you are testing causes a runtime error, then the error will be displayed in the red <b>fail</b> message.</p>
-<p>If there are failures, mark the tests that you added since the last successful test as <a href="IdeRef.html#EditInstructions"><code>ghosted</code> <i class="fa">&#xf08e;</i></a> and then remove their ghosted status one by one until the cause is identified and fixed.</p>
+<p>If there are failures, mark the tests that you added since the last successful test as <a href="IdeRef.html#EditInstructions"><code class="python">ghosted</code> <i class="fa">&#xf08e;</i></a> and then remove their ghosted status one by one until the cause is identified and fixed.</p>
 
 <p>This <b>assert statement</b> shows how to test for an <i>expected</i> error message:</p>
-<codeblock>test test_message
-  variable a set to [5, 1, 7]
-  assert a[4] evaluates to 0
-  assert a[4] evaluates to "Out of range index: 4 size: 3"
-end test
+<codeblock class="python">
+class Test_message(unittest.TestCase):
+ def test_message(self: Test_message) -> None:
+  a = [5, 1, 7] # variable definition
+  self.assertEqual(a[4], 0)
+  self.assertEqual(a[4], "Out of range index: 4 size: 3")
+# end test
 </codeblock>
 
 <h4 class="no-TOC">Testing long strings</h4>
@@ -739,14 +797,18 @@ end test
  <i>first</i> character at which the actual (computed) and expected strings differ. In the following example, the
  programmer has accidentally missed out the `/` in the closing Html tag:</p>
 
-<codeblock>constant sGW set to "grid { display: flex; flex-direction: column; margin-top: 40px; width: 500px; } word { display: flex; flex-direction: row; margin: auto; }"
-function setInStyle(s as String) returns String
-  return "&lt;style&gt;" + s + "&lt;style&gt;"
-end function
-test test_setInStyle
-  assert setInStyle(sGW) evaluates to "&lt;style&gt;" + sGW + "&lt;style&gt;"
+<codeblock class="python">
+sGW = "grid { display: flex; flex-direction: column; margin-top: 40px; width: 500px; } word { display: flex; flex-direction: row; margin: auto; }"
+
+def setInStyle(s: str) -> str: # function
+  return "<style>" + s + "<style>"
+# end function
+
+class Test_setInStyle(unittest.TestCase):
+ def test_setInStyle(self: Test_setInStyle) -> None:
+  self.assertEqual(setInStyle(sGW), "<style>" + sGW + "<style>")
   # assert fail message will be "s found at [146] expected: )"
-end test
+# end test
 </codeblock>
 
 <h4 class="no-TOC">Non-terminating loops and recursion</h4>
@@ -766,23 +828,24 @@ end test
 <h3 class="no-TOC acc-title">Examples of a constant</h3>
 <div class="acc-body">
 
-<p>From the <b>Turtle Snowflake</b> demo. The constant value <code>side</code> is defined like this:</p>
+<p>From the <b>Turtle Snowflake</b> demo. The constant value <code class="python">side</code> is defined like this:</p>
 
-<codeblock>constant side set to 100
+<codeblock class="python">
+def setInStyle(s: str) -> str: # function
+  return "<style>" + s + "<style>"
+# end function
+
+side = 100
 </codeblock>
 
 <p>and used within the main routine as an argument to pass into the <el-method>drawSide</el-method> procedure:</p>
 
-<codeblock>call drawSide(side, t)
+<codeblock class="python">
+drawSide(side, t)
 </codeblock>
 <p>Here are some other examples of globally fixed values that can be referred to from anywhere in your program:</p>
-<codeblock>constant maxHits set to 10
-constant turquoise set to 0x00ced1
-constant liveCell set to black
-constant speedOfLight set to 299792.458
-constant gameOver set to true
-constant euro set to 0x20ac
-constant warningMsg set to "Limit reached"
+<codeblock class="python">
+maxHits = 10
 </codeblock>
 </div></div>
 
@@ -792,7 +855,7 @@ constant warningMsg set to "Limit reached"
 
 <ul>
   <li>A constant is a named value that never changes while a program is running.</li>
-  <li>The Elan library defines a few constants including <code>pi</code> and a handful of simple colours e.g. <code>red</code>.</li>
+  <li>The Elan library defines a few constants including <code class="python">pi</code> and a handful of simple colours e.g. <code class="python">red</code>.</li>
   <li>The <b>constant</b> instruction allows you to define your own constants.</li>
   <li class="python">Even though Python does not natively support the idea of a constant, when writing
     Python with Elan, having created a constant with <b>constant</b> instruction you will find that you
@@ -800,7 +863,7 @@ constant warningMsg set to "Limit reached"
   <li>When coding with Elan, a constant:
       <ul>
         <li>may be defined only at global (file) level,</li>
-        <li>must be given a unique name, starting lower case (<code>side</code> above),</li>
+        <li>must be given a unique name, starting lower case (<code class="python">side</code> above),</li>
         <li>must be defined by a literal value, which must be a number, string, or Boolean (i.e. true or false).</li>
       </ul></li>
   <li>If you define your own constant with the same name as a library constant, you will not be able to access
@@ -816,21 +879,26 @@ constant warningMsg set to "Limit reached"
 <p>To set up a data structure that is to be a constant in your program, you define it as the value returned by a <b>function</b>
   that requires no parameters. Such a function can then be referenced from anywhere in the program, often from within an expression,
   remembering to add empty brackets after its name.</p>
-<p>The following examples define a constant <code>List</code> of colours (using numerical hex values), and a constant dictionary that specifies
+<p>The following examples define a constant <code class="python">list</code> of colours (using numerical hex values), and a constant dictionary that specifies
   the colour for each suit in a deck of cards using system method <a href="LibRef.html#createDictionary"><el-method>createDectionary</el-method></a>
-  to set up the dictionary from a <code>List</code> of 2-tuples. In this second case, integer output is converted to a string of
+  to set up the dictionary from a <code class="python">list</code> of 2-tuples. In this second case, integer output is converted to a string of
   hexadecimal before printing by using example function <a href="LibRef.html#hex"><el-method>hex</el-method></a>:</p>
 
-<codeblock>main
-  call print($"{rainbow()[0]} (dec) is violet")
-  call print($"{hex(suitColours()["hearts"])} (hex) is red")
-end main
-function rainbow() returns List&lt;of Int&gt;
-  return [0x9400D3, 0x4B0082, 0x0000CD, 0x008000, 0xFFFF00, 0xFFA500, 0xFF0000]
-end function
-function suitColours() returns Dictionary&lt;of String, Int&gt;
+<codeblock class="python">
+def main() -> None:
+  print(f"{rainbow()[0]} (dec) is violet")
+  print(f"{hex(suitColours()["hearts"])} (hex) is red")
+# end main
+
+def rainbow() -> list[int]: # function
+  return [0x9400d3, 0x4b0082, 0x0000cd, 0x008000, 0xffff00, 0xffa500, 0xff0000]
+# end function
+
+def suitColours() -> dict[str, int]: # function
   return createDictionary([("spades", black), ("hearts", red), ("diamonds", red), ("clubs", black)])
-end function
+# end function
+
+main()
 </codeblock>
 </div></div>
 </div>
@@ -842,33 +910,80 @@ end function
 <div class="accordion">
 <h3 class="no-TOC acc-title">Examples of an enum</h3>
 <div class="acc-body">
-<p>From the <b>Snake &ndash; procedural</b> demo, this <code>enum</code> is defined:</p>
+<p>From the <b>Snake &ndash; procedural</b> demo, this <code class="python">DOES NOT PARSE enum
+</code> is defined:</p>
 
-<codeblock>enum Direction up, down, left, right
+<codeblock class="python">
+def rainbow() -> list[int]: # function
+  return [0x9400d3, 0x4b0082, 0x0000cd, 0x008000, 0xffff00, 0xffa500, 0xff0000]
+# end function
+
+class Direction(Enum):
+up = 2
+down = 3
+left = 4
+right = 5
+# end enum
 </codeblock>
 
 <p>It is used in several places in the code, for example:</p>
 
-<codeblock>function getAdjacentSquare(sq as List&lt;of Int&gt;, dir as Direction) returns List&lt;of Int&gt;
-  variable newX set to sq[0]
-  variable newY set to sq[1]
-  if dir is Direction.left then
-    assign newX to newX - 1
-  elif dir is Direction.right then
-    assign newX to newX + 1
-  elif dir is Direction.up then
-    assign newY to newY - 1
-  elif dir is Direction.down then
-    assign newY to newY + 1
-  end if
+<codeblock class="python">
+class Direction(Enum):
+up = 2
+down = 3
+left = 4
+right = 5
+# end enum
+
+def getAdjacentSquare(sq: list[int], dir: Direction) -> list[int]: # function
+  newX = sq[0] # variable definition
+  newY = sq[1] # variable definition
+  if dir == Direction.left:
+    newX = newX - 1 # assignment
+  elif dir == Direction.right:
+    newX = newX + 1 # assignment
+  elif dir == Direction.up:
+    newY = newY - 1 # assignment
+  elif dir == Direction.down:
+    newY = newY + 1 # assignment
+  # end if
   return [newX, newY]
-end function
+# end function
 </codeblock>
 
 <p>From the <b>Blackjack</b> demo:</p>
 
-<codeblock>enum Suit spades, hearts, diamonds, clubs
-enum Outcome undecided, win, lose, draw, winDouble
+<codeblock class="python">
+def getAdjacentSquare(sq: list[int], dir: Direction) -> list[int]: # function
+  newX = sq[0] # variable definition
+  newY = sq[1] # variable definition
+  if dir == Direction.left:
+    newX = newX - 1 # assignment
+  elif dir == Direction.right:
+    newX = newX + 1 # assignment
+  elif dir == Direction.up:
+    newY = newY - 1 # assignment
+  elif dir == Direction.down:
+    newY = newY + 1 # assignment
+  # end if
+  return [newX, newY]
+# end function
+
+class Suit(Enum):
+spades = 2
+hearts = 3
+diamonds = 4
+clubs = 5
+# end enum
+
+class Outcome(Enum):
+undecided = 2
+win = 3
+lose = 4
+draw = 5
+winDouble = 6
+# end enum
 </codeblock>
 </div></div>
 
@@ -878,26 +993,27 @@ enum Outcome undecided, win, lose, draw, winDouble
 
 <ul>
   <li><p>An <b>enum</b> &ndash; short for 'enumeration' &ndash; is the simplest form of <i>user-defined</i> type.</li>
-  <li>Because it is a type, the name given to the enum (e.g. <code>Direction</code> above) must start with an upper case letter.</li>
+  <li>Because it is a type, the name given to the enum (e.g. <code class="python">Direction</code> above) must start with an upper case letter.</li>
   <li>An enum forces any named value of that type to be one of the fixed number of named values listed in the enum definition.</li>
   <li>The instruction
-  <codeblock>variable currentDir set to Direction.right
-  </codeblock>
-  initialises <code>currentDir</code> with the value <code>right</code> which is valid only because it is listed
-  in the definition of the enum named <code>Direction</code>.</li>
-  <li>Because the variable <code>currentDirect</code> has the type <code>Direction</code>, it may only be assigned to
-  another of the values defined in enum <code>Direction</code></li>
+  <codeblock class="python">
+currentDir = Direction.right # variable definition
+</codeblock>
+  initialises <code class="python">currentDir</code> with the value <code class="python">right</code> which is valid only because it is listed
+  in the definition of the enum named <code class="python">Direction</code>.</li>
+  <li>Because the variable <code class="python">currentDirect</code> has the type <code class="python">Direction</code>, it may only be assigned to
+  another of the values defined in enum <code class="python">Direction</code></li>
   <li>An enum value cannot be converted to anything else.</li>
   <li>The advantages of using enums are:
     <ul>
       <li>readability,</li>
-      <li>safety, because if the four directions were defined as strings, e.g. <code>"right"</code> a mis-spelling
-      might not be picked up until runtime. Whereas with the enum, writing <code>Direction.right</code> would raise an error at compilation.</li>
+      <li>safety, because if the four directions were defined as strings, e.g. <code class="python">"right"</code> a mis-spelling
+      might not be picked up until runtime. Whereas with the enum, writing <code class="python">Direction.right</code> would raise an error at compilation.</li>
     </ul>
   </li>
   <li>In order to print an enum value, or incorporate it into an interpolated string, you should first convert the
-    value to a string using the <el-method>enumToString</el-method> function, for example <code>enumToString(Suit.hearts)</code>
-    will convert the enum value to the string <code>"hearts"</code>.</li>
+    value to a string using the <el-method>enumToString</el-method> function, for example <code class="python">enumToString(Suit.hearts)</code>
+    will convert the enum value to the string <code class="python">"hearts"</code>.</li>
 </ul>
 </div></div>
 </div>
@@ -910,26 +1026,28 @@ enum Outcome undecided, win, lose, draw, winDouble
 <div class="acc-body">
   <p>From the <b>Snake &ndash; procedural</b> demo, where a comment at global level describes how to use the program:</p>
 
-<codeblock># Use the w,a,s,d keys to change snake's direction
+<codeblock class="python">
+# Use the w,a,s,d keys to change snake's direction
 </codeblock>
 
 <p>From the <b>Bubbles</b> demo, where comments explain specific blocks of instructions</p>
 
-<codeblock>procedure moveGrowBurst(bubbles as List&lt;of CircleVG&gt;)
-  for b in bubbles
-    if random() < 0.05 then
+<codeblock class="python">
+def moveGrowBurst(bubbles: list[CircleVG]) -> None: # procedure
+  for b in bubbles:
+    if random() < 0.05:
       # 5% chance bubble 'bursts' and starts again tiny at bottom
-      call b.setRadius(0)
-      call b.setCentreY(75)
-    else
+      b.setRadius(0)
+      b.setCentreY(75)
+    else:
       # bubble rises and grows slightly
-      call b.setCentreY(b.centreY - 1)
-      call b.setRadius(b.radius + 0.2)
-    end if
-  end for
-  call displayVectorGraphics(bubbles)
-  call sleep_ms(5)
-end procedure
+      b.setCentreY(b.centreY - 1)
+      b.setRadius(b.radius + 0.2)
+    # end if
+  # end for
+  displayVectorGraphics(bubbles)
+  sleep_ms(5)
+# end procedure
 </codeblock>
 </div></div>
 
@@ -940,7 +1058,7 @@ end procedure
 <ul>
   <li>A comment is not an instruction: it is ignored by the compiler and does not change how the program works.</li>
   <li>Rather, a comment contains information <i>about</i> the program, intended to be read by a person seeking to understand or modify the code.</li>
-  <li>A comment may be entered at any <b>new code</b> prompt by typing the symbol <code># </code> which then provides a field in which you may enter text, or leave blank.</li>
+  <li>A comment may be entered at any <b>new code</b> prompt by typing the symbol <code class="python">#</code> which then provides a field in which you may enter text, or leave blank.</li>
   <li>Your text may contain any characters, except that it must not start with an open square bracket [.</li>
   <li>When coding with Elan, a comment is always on a line of its own.</li>
   <li>Comments that you see written on the same line as and after an instruction are generated by the system and may not be edited or deleted.</li>
@@ -964,24 +1082,34 @@ of a program: the main routine, functions, and procedures.</p>
 <h3 class="no-TOC acc-title">Examples of a variable definition</h3>
 <div class="acc-body">
 
-<p>From the <b>Burrow</b> demo, where variables named <code>x</code> and <code>y</code> represent the current
+<p>From the <b>Burrow</b> demo, where variables named <code class="python">x</code> and <code class="python">y</code> represent the current
   coordinates for the burrowing 'animal':</p>
 
-<codeblock>variable x set to 20</codeblock>
-<codeblock>variable y set to 15</codeblock>
+<codeblock class="python">
+x = 20 # variable definition
+</codeblock>
+<codeblock class="python">
+y = 15 # variable definition
+</codeblock>
 
 <p>and the values of these variables are used in multiple places within the program, for example here:</p>
 
-<codeblock>assign blocks[x][y] to red</codeblock>
+<codeblock class="python">
+blocks[x][y] = red # assignment
+</codeblock>
 
 <p>From the <b>Life &ndash; procedural</b> demo where a variable is initialised using an expression, in this
 case a function call:</p>
 
-<codeblock>variable colour set to nextCellValue(copy, cell)</codeblock>
+<codeblock class="python">
+colour = nextCellValue(copy, cell) # variable definition
+</codeblock>
 
-<p>Example from the <b>Ripple Sort</b> demo where a variable being initialised using a literal <code>List</code> of integers:</p>
+<p>Example from the <b>Ripple Sort</b> demo where a variable being initialised using a literal <code class="python">list</code> of integers:</p>
 
-<codeblock>variable li set to [7, 1, 0, 4, 8, 3, 6]</codeblock>
+<codeblock class="python">
+li = [7, 1, 0, 4, 8, 3, 6] # variable definition
+</codeblock>
 </div></div>
 
 <div class="accordion">
@@ -991,8 +1119,8 @@ case a function call:</p>
 <ul>
   <li>A variable is a named value, were the value may be changed during the course of running the program.</li>
   <li>The <b>variable definition</b> instruction allows you to define a <i>new</i> variable.</li>
-  <li>The instructions require a name (e.g. <code>x</code>) and an initial value.</li>
-  <li>The initial value may be specified using a literal value (such as <code>20</code>, or <code>"apple"</code>)
+  <li>The instructions require a name (e.g. <code class="python">x</code>) and an initial value.</li>
+  <li>The initial value may be specified using a literal value (such as <code class="python">20</code>, or <code class="python">"apple"</code>)
   or by an expression.</li>
   <li>The type of the initial value determines the type of the variable, so if/when the variable is later
     changed to a new value, that new value must be of that same type./li>
@@ -1010,42 +1138,45 @@ case a function call:</p>
 <h3 class="no-TOC acc-title">Examples of an assignment</h3>
 <div class="acc-body">
 
-  <p>From the <b>Ripple sort</b> demo, where the <code>hasChanged</code> variable, having been <i>defined</i> higher up,
-    is assigned to <code>false</code> at the start of the while loop,
-  and then to <code>true</code> if two values are swapped:</p>
+  <p>From the <b>Ripple sort</b> demo, where the <code class="python">hasChanged</code> variable, having been <i>defined</i> higher up,
+    is assigned to <code class="python">False</code> at the start of the while loop,
+  and then to <code class="python">True</code> if two values are swapped:</p>
 
-  <codeblock>procedure inPlaceRippleSort(li as List&lt;of Int&gt;)
-  variable hasChanged set to true
-  variable lastComp set to li.length() - 2
-  while hasChanged is true
-    assign hasChanged to false
-    for i in range(0, lastComp + 1)
-      if li[i] > li[i + 1] then
-        variable temp set to li[i]
-        assign li[i] to li[i + 1]
-        assign li[i + 1] to temp
-        assign hasChanged to true
-      end if
-    end for
-    assign lastComp to lastComp - 1
-  end while
-end procedure
-  </codeblock>
+  <codeblock class="python">
+def inPlaceRippleSort(li: list[int]) -> None: # procedure
+  hasChanged = True # variable definition
+  lastComp = li.length() - 2 # variable definition
+  while hasChanged == True:
+    hasChanged = False # assignment
+    for i in range(0, lastComp + 1):
+      if li[i] > li[i + 1]:
+        temp = li[i] # variable definition
+        li[i] = li[i + 1] # assignment
+        li[i + 1] = temp # assignment
+        hasChanged = True # assignment
+      # end if
+    # end for
+    lastComp = lastComp - 1 # assignment
+  # end while
+# end procedure
+</codeblock>
 
-  <p>From the <b>Snake -procedural</b> demo, where the variable <code>currentDef</code> is assigned to a new value by calling the function
+  <p>From the <b>Snake -procedural</b> demo, where the variable <code class="python">currentDef</code> is assigned to a new value by calling the function
     <el-method>directionByKey</el-method>, which is passed a keypress that has been read from the keyboard using the <el-method>getKey</el-method>
   system method:</p>
 
-<codeblock>procedure updateSnake(currentDirRef as AsRef&lt;of Direction&gt;, tailRef as AsRef&lt;of List&lt;of Int&gt;&gt;, headRef as AsRef&lt;of List&lt;of Int&gt;&gt;, body as List&lt;of List&lt;of Int&gt;&gt;)
-  variable head set to headRef.value()
-  variable tail set to tailRef.value()
-  variable currentDir set to currentDirRef.value()
-  assign currentDir to directionByKey(currentDir, getKey())
-  call tailRef.put(body[0])
-  call body.append(head)
-  call headRef.put(getAdjacentSquare(head, currentDir))
-  call currentDirRef.put(currentDir)
-end procedure</codeblock>
+<codeblock class="python">
+def updateSnake(currentDirRef: AsRef[Direction], tailRef: AsRef[list[int]], headRef: AsRef[list[int]], body: list[list[int]]) -> None: # procedure
+  head = headRef.value() # variable definition
+  tail = tailRef.value() # variable definition
+  currentDir = currentDirRef.value() # variable definition
+  currentDir = directionByKey(currentDir, getKey()) # assignment
+  tailRef.put(body[0])
+  body.append(head)
+  headRef.put(getAdjacentSquare(head, currentDir))
+  currentDirRef.put(currentDir)
+# end procedure
+</codeblock>
 </div></div>
 
 <div class="accordion">
@@ -1070,44 +1201,47 @@ end procedure</codeblock>
 <h3 class="no-TOC acc-title">Examples of an if statement</h3>
 <div class="acc-body">
 
-<p>From the <b>Life &ndash; procedural</b> demo, where the <code>result</code> is changed from black to white <i>if</i> a given
+<p>From the <b>Life &ndash; procedural</b> demo, where the <code class="python">result</code> is changed from black to white <i>if</i> a given
 random value (expected to be in the range 0 to 1) is greater than 0.5:</p>
 
-<codeblock>function blackOrWhite(random as Float) returns Int
-  variable result set to black
-  if random > 0.5 then
-    assign result to white
-  end if
+<codeblock class="python">
+def blackOrWhite(random: float) -> int: # function
+  result = black # variable definition
+  if random > 0.5:
+    result = white # assignment
+  # end if
   return result
-end function
+# end function
 </codeblock>
 
 <p>From the <b>Bubbles</b> demo where the <b>if statement</b> includes an <b>else clause</b>,
   so that one of two separate blocks of instructions is always executed depending on the value of a randomly-generated number.</p>
 
-<codeblock>if random() < 0.05 then
-  # 5% chance bubble 'bursts' and starts again tiny at bottom
-  call b.setRadius(0)
-  call b.setCentreY(75)
-else
-  # bubble rises and grows slightly
-  call b.setCentreY(b.centreY - 1)
-  call b.setRadius(b.radius + 0.2)
-end if
+<codeblock class="python">
+if random() < 0.05:
+    # 5% chance bubble 'bursts' and starts again tiny at bottom
+    b.setRadius(0)
+    b.setCentreY(75)
+  else:
+    # bubble rises and grows slightly
+    b.setCentreY(b.centreY - 1)
+    b.setRadius(b.radius + 0.2)
+  # end if
 </codeblock>
 
 <p>From the <b>Burrow</b> demo, where the if includes multiple <b>else if clause</b> (shortened to 'elif' in some languages) clauses, such that depending
-on the value of the <code>direction</code> variable, one of four different instructions is executed:</p>
+on the value of the <code class="python">direction</code> variable, one of four different instructions is executed:</p>
 
-<codeblock>if direction is 0 then
-  assign x to min([x + 1, 39])
-elif direction is 1 then
-  assign x to max([x - 1, 0])
-elif direction is 2 then
-  assign y to min([y + 1, 29])
-elif direction is 3 then
-  assign y to max([y - 1, 0])
-end if
+<codeblock class="python">
+if direction == 0:
+    x = min([x + 1, 39]) # assignment
+  elif direction == 1:
+    x = max([x - 1, 0]) # assignment
+  elif direction == 2:
+    y = min([y + 1, 29]) # assignment
+  elif direction == 3:
+    y = max([y - 1, 0]) # assignment
+  # end if
 </codeblock>
 
 <p>(Note: the <i>last</i> <b>else if clause</b> <i>could</i> have been written as an <b>else clause</b>,
@@ -1119,10 +1253,10 @@ end if
 <div class="acc-body">
   <ul>
     <li>The <b>if statement</b> specifies which of several blocks of instructions is to be executed next.</li>
-    <li>It requires a <i>condition</i> to be specified, which must evaluate to a Boolean value &ndash; <code>true</code> or <code>false</code>.</li>
+    <li>It requires a <i>condition</i> to be specified, which must evaluate to a Boolean value &ndash; <code class="python">True</code> or <code class="python">False</code>.</li>
     <li>That expression might take any of the following forms:
     <ul>
-      <li>comparing two values using one of the Boolean operators e.g. <code>random() < 0.05</code> or <code>direction is 0</code></li>
+      <li>comparing two values using one of the Boolean operators e.g. <code class="python">random() < 0.05</code> or <code class="python">direction == 0</code></li>
       <li>a single existing variable that is of Boolean type</li>
       <li>a function call, or any more complex expression, that evaluates to a Boolean value</li>
     </ul>
@@ -1146,46 +1280,49 @@ end if
 <div class="accordion">
 <h3 class="no-TOC acc-title">Examples of a while loop</h3>
 <div class="acc-body">
-  <p>From the <b>Ripple Sort</b> demo, where the loop is executed until a pass right through the loop has left the <code>hasChanged</code>
-  variable as <code>false</code> (meaning that no more swaps have occurred):</p>
+  <p>From the <b>Ripple Sort</b> demo, where the loop is executed until a pass right through the loop has left the <code class="python">hasChanged</code>
+  variable as <code class="python">False</code> (meaning that no more swaps have occurred):</p>
 
-  <codeblock>while hasChanged is true
-  assign hasChanged to false
-  for i in range(0, lastComp + 1)
-    if li[i] > li[i + 1] then
-      variable temp set to li[i]
-      assign li[i] to li[i + 1]
-      assign li[i + 1] to temp
-      assign hasChanged to true
-    end if
-  end for
-  assign lastComp to lastComp - 1
-end while
-  </codeblock>
+  <codeblock class="python">
+while hasChanged == True:
+    hasChanged = False # assignment
+    for i in range(0, lastComp + 1):
+      if li[i] > li[i + 1]:
+        temp = li[i] # variable definition
+        li[i] = li[i + 1] # assignment
+        li[i + 1] = temp # assignment
+        hasChanged = True # assignment
+      # end if
+    # end for
+    lastComp = lastComp - 1 # assignment
+  # end while
+</codeblock>
 
-  <p>From the <b>Bubbles</b> demo, where the condition is 'hard-wired' to <code>true</code>, which means that the loop will
+  <p>From the <b>Bubbles</b> demo, where the condition is 'hard-wired' to <code class="python">True</code>, which means that the loop will
   executive <i>indefinitely</i> (until you stop the program manually with the <b>stop</b> button):</p>
 
-  <codeblock>while true
-  call moveGrowBurst(bubbles)
-end while
-  </codeblock>
+  <codeblock class="python">
+while True:
+    moveGrowBurst(bubbles)
+  # end while
+</codeblock>
 
   <p>From the <b>Tower of Hanoi</b> demo, which uses a more complicated expression &ndash; to exit the loop only when the third stack
   has <i>all</i> the discs on it:</p>
 
-  <codeblock>while stacks[2].length() isnt nDiscs
-  if (stacks[0].length() mod 2) is 0 then
-    call moveBetween(stacks, 0, 1)
-    call moveBetween(stacks, 0, 2)
-    call moveBetween(stacks, 1, 2)
-  else
-    call moveBetween(stacks, 0, 2)
-    call moveBetween(stacks, 0, 1)
-    call moveBetween(stacks, 1, 2)
-  end if
-end while
-  </codeblock>
+  <codeblock class="python">
+while stacks[2].length() != nDiscs:
+    if (stacks[0].length() % 2) == 0:
+      moveBetween(stacks, 0, 1)
+      moveBetween(stacks, 0, 2)
+      moveBetween(stacks, 1, 2)
+    else:
+      moveBetween(stacks, 0, 2)
+      moveBetween(stacks, 0, 1)
+      moveBetween(stacks, 1, 2)
+    # end if
+  # end while
+</codeblock>
 </div></div>
 
 <div class="accordion">
@@ -1225,41 +1362,44 @@ end while
     function being <i>exclusive</i>) to create 20 bubbles of the same size, but of different (randomised) colours, and spread evenly across
   the bottom of the display:</p>
 
-  <codeblock>for i in range(1, 21)
-    variable b set to (new CircleVG()).withCentreX(i*5 + 2).withCentreY(75).withRadius(0).withFillColour(transparent).withStrokeColour(randint(0, white))
-    call bubbles.append(b)
-  end for
-  </codeblock>
+  <codeblock class="python">
+for i in range(1, 21):
+    b = (CircleVG()).withCentreX(i*5 + 2).withCentreY(75).withRadius(0).withFillColour(transparent).withStrokeColour(randint(0, white)) # variable definition
+    bubbles.append(b)
+  # end for
+</codeblock>
 
   <p>From the <b>Turtle Dragon</b> demo, where the number of times to execute the loop is calculated &ndash; based on the number of characters in
-    the string variable named <code>turns</code>:</p>
+    the string variable named <code class="python">turns</code>:</p>
 
-  <codeblock>procedure drawDragon(t as Turtle, order as Int, turns as String, side as Float, corner as Float)
-  variable p set to (200.0/order).floor()
-  variable turnI set to 0
-  for turn in turns
-    assign turnI to (if_(turn.equals(left), 1, -1))
-    call t.turn(-45*turnI)
-    call t.move(corner)
-    call t.turn(-45*turnI)
-    call t.move(side)
-    call sleep_ms(p)
-  end for
-  call t.penUp()
-  call t.hide()
-end procedure
-  </codeblock>
+  <codeblock class="python">
+def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) -> None: # procedure
+  p = (200.0/order).floor() # variable definition
+  turnI = 0 # variable definition
+  for turn in turns:
+    turnI = (1 if turn.equals(left) else -1) # assignment
+    t.turn(-45*turnI)
+    t.move(corner)
+    t.turn(-45*turnI)
+    t.move(side)
+    sleep_ms(p)
+  # end for
+  t.penUp()
+  t.hide()
+# end procedure
+</codeblock>
 
   <p>From the <b>Life &ndash; procedural</b> demo, a 'nested' <b>for loop</b> (one inside another) to apply the two inner instructions to each
   cell in the 40 x 30 grid:</p>
 
-  <codeblock>for x in range(0, 40)
-    for y in range(0, 30)
-      variable colour set to nextCellValue(grid, x, y)
-      assign nextGen[x][y] to colour
-    end for
-  end for
-  </codeblock>
+  <codeblock class="python">
+for x in range(0, 40):
+    for y in range(0, 30):
+      colour = nextCellValue(grid, x, y) # variable definition
+      nextGen[x][y] = colour # assignment
+    # end for
+  # end for
+</codeblock>
 </div></div>
 
 <div class="accordion">
@@ -1273,14 +1413,14 @@ end procedure
     <li>The second field in the instruction specifies the sequence of values that will be assigned to the variable, successively.</li>
     <li>The sequence of values may be specified:
       <ul>
-        <li>as a literal <code>List</code> (of any kind), or a variable of type <code>List</code></li>
+        <li>as a literal <code class="python">list</code> (of any kind), or a variable of type <code class="python">list</code></li>
         <li>as a string value, in which case each single character that makes up the string is assigned to the variable in succession</li>
         <li>as any expression that generates a List</li>
       </ul>
     </li>
     <li>When a sequence of consecutive integer values is needed the most common way to do this is by calling one of these two functions:
     <ul>
-      <li><el-method>range</el-method> requires two arguments: the lower and upper bound; the upper bound is 'exclusive' so that <code>range(1,11)</code>
+      <li><el-method>range</el-method> requires two arguments: the lower and upper bound; the upper bound is 'exclusive' so that <code class="python">range(1, 11)</code>
       creates the sequence 1,2,3,4,5,6,7,8,9,10</li>
       <li><el-method>rangeInSteps</el-method> requires three arguments: lower bound, upper bound (exclusive), and the 'step' or increment value, which can
       be negative provided that the upper bound is then less than the lower bound.</li>
@@ -1307,34 +1447,39 @@ end procedure
 <div class="acc-body">
 
 <p>From the <b>Burrow</b> demo: a call to the library procedure named <el-method>displayBlockGraphics</el-method>,
-  passing in the data structure held in variable <code>blocks</code>:</p>
+  passing in the data structure held in variable <code class="python">blocks</code>:</p>
 
-<codeblock>call displayBlockGraphics(blocks)</codeblock>
+<codeblock class="python">
+displayBlockGraphics(blocks)
+</codeblock>
 
 <p>From the <b>Bubbles</b> demo, a call from within the main routine to the procedure named <el-method>moveGrowBurst</el-method> procedure:</p>
 
-<codeblock>call moveGrowBurst(bubbles)</codeblock>
+<codeblock class="python">
+moveGrowBurst(bubbles)
+</codeblock>
 
 which is defined immediately below the main routine at the same (global) level.
 
 <p>From the <b>Snake &ndash; procedural</b> demo, a procedure that contains a sequence of four calls to other procedures:</p>
 
-<codeblock>procedure updateSnake(currentDirRef as AsRef&lt;of Direction&gt;, tailRef as AsRef&lt;of List&lt;of Int&gt;&gt;, headRef as AsRef&lt;of List&lt;of Int&gt;&gt;, body as List&lt;of List&lt;of Int&gt;&gt;)
-  variable head set to headRef.value()
-  variable tail set to tailRef.value()
-  variable currentDir set to currentDirRef.value()
-  assign currentDir to directionByKey(currentDir, getKey())
-  call tailRef.put(body[0])
-  call body.append(head)
-  call headRef.put(getAdjacentSquare(head, currentDir))
-  call currentDirRef.put(currentDir)
-end procedure
+<codeblock class="python">
+def updateSnake(currentDirRef: AsRef[Direction], tailRef: AsRef[list[int]], headRef: AsRef[list[int]], body: list[list[int]]) -> None: # procedure
+  head = headRef.value() # variable definition
+  tail = tailRef.value() # variable definition
+  currentDir = currentDirRef.value() # variable definition
+  currentDir = directionByKey(currentDir, getKey()) # assignment
+  tailRef.put(body[0])
+  body.append(head)
+  headRef.put(getAdjacentSquare(head, currentDir))
+  currentDirRef.put(currentDir)
+# end procedure
 </codeblock>
 
 <p>Note that in each of those
 calls, the name of the procedure being called is preceded by an variable name and dot. This is known as 'dot syntax' and is used when the
-procedure is defined as a procedure method <i>on a specified type</i>. For example, in the call to  <code>body.append(head)</code>, <el-method>append</el-method>
-is a procedure method on the type <code>List</code>, which is the type of the <code>body</code> variable.</p>
+procedure is defined as a procedure method <i>on a specified type</i>. For example, in the call to  <code class="python">body.append(head)</code>, <el-method>append</el-method>
+is a procedure method on the type <code class="python">list</code>, which is the type of the <code class="python">body</code> variable.</p>
 </div></div>
 
 <div class="accordion">
@@ -1372,30 +1517,34 @@ TODO: write afresh descriptions of mutating a (mutable) parameter, and, separate
 <h3 class="no-TOC acc-title">Examples of a try statement</h3>
 <div class="acc-body">
 
-  <!-- <p>From the <b>Date Time</b> demo, where the <el-method>input</el-method> may be <code>"Q"</code> (to quit), an empty string
-    (to get the current date/time), or may be a numeric value to be converted. The function call <code>int(reply)</code>
+  <!-- <p>From the <b>Date Time</b> demo, where the <el-method>input</el-method> may be <code class="python">"Q"</code> (to quit), an empty string
+    (to get the current date/time), or may be a numeric value to be converted. The function call <code class="python">int(reply)</code>
   attempts to read a string as an integer, but if it is not a valid integer will throw an exception. A <b>try statement</b>
 is used to intercept (or 'catch') this exception and just ignore that input:</p>
 
-<codeblock>main
-  variable reply set to ""
-  while not reply.upperCase().equals("Q")
-    assign reply to input("RETURN for time now or Unix time (positive integer) or Q to quit")
-    if reply.equals("") then
-      variable now set to divAsInt(clock(), 1000)
-      call print(now)
-      call print(getDate(now))
-    else
-      try
-        variable td set to int(reply)
-        if td >= 0 then
-          call print(getDate(td))
-        end if
-      catch e as ElanRuntimeError
-      end try
-    end if
-  end while
-end main
+<codeblock class="python">
+def main() -> None:
+  reply = "" # variable definition
+  while not reply.upperCase().equals("Q"):
+    reply = input("RETURN for time now or Unix time (positive integer) or Q to quit") # assignment
+    if reply.equals(""):
+      now = divAsInt(clock(), 1000) # variable definition
+      print(now)
+      print(getDate(now))
+    else:
+      try:
+        td = int(reply) # variable definition
+        if td >= 0:
+          print(getDate(td))
+        # end if
+      except ElanRuntimeError as e:
+
+      # end try
+    # end if
+  # end while
+# end main
+
+main()
 </codeblock> -->
 </div></div>
 
@@ -1414,8 +1563,8 @@ end main
   <li>Underneath the catch clause you may instructions to handle the exception, for example by advising the user to try again.</li>
   <li>The catch clause must specify the <i>type</i> of the exception to be caught. When working in Elan, only two types are permitted:
     <ul>
-    <li><code>ElanRuntimeError</code> which covers all errors thrown by the Elan system, including, for example 'Out of range index ...'</li>
-    <li><code>CustomError</code> an exception explicitly thrown by code by a <b>throw statement</b> in your own code (see below).</li>
+    <li><code class="python">ElanRuntimeError</code> which covers all errors thrown by the Elan system, including, for example 'Out of range index ...'</li>
+    <li><code class="python">CustomError</code> an exception explicitly thrown by code by a <b>throw statement</b> in your own code (see below).</li>
     </ul>
   </li>
   <li><i>Currently</i> Elan currently permits only one <b>catch clause</b> to be associated with each <b>try statement</b></li>
@@ -1438,15 +1587,16 @@ end main
 <p>The following function to calculate factorials <i>deliberately</i> 'throws' an exception (error) if it is given
   a <i>negative</i> value for the argument:</p>
 
-<codeblock>function factorial(n as Int) returns Int
-  variable result set to 1
-  if n > 1 then
-    assign result to n*factorial(n - 1)
-  elif n < 0 then
-    throw CustomError "Factorial cannot be called with a negative argument"
-  end if
+<codeblock class="python">
+def factorial(n: int) -> int: # function
+  result = 1 # variable definition
+  if n > 1:
+    result = n*factorial(n - 1) # assignment
+  elif n < 0:
+    raise CustomError("Factorial cannot be called with a negative argument")
+  # end if
   return result
-end function
+# end function
 </codeblock>
 </div></div>
 
@@ -1472,15 +1622,17 @@ end function
 
 <p>From the <b></b>Tower of Hanoi</p> demo, showing an assert for an error case:
 
-<codeblock>test test_colour
+<codeblock class="python">
+class Test_colour(unittest.TestCase):
+ def test_colour(self: Test_colour) -> None:
   # Normal cases
-  assert colour(5) evaluates to green
+  self.assertEqual(colour(5), green)
   # Edge cases
-  assert colour(1) evaluates to red
-  assert colour(10) evaluates to 0xFF99CC
+  self.assertEqual(colour(1), red)
+  self.assertEqual(colour(10), 0xff99cc)
   # Error cases
-  assert colour(11) evaluates to "Out of range index: 10 size: 10"
-end test
+  self.assertEqual(colour(11), "Out of range index: 10 size: 10")
+# end test
 </codeblock>
 
 </div></div>
@@ -1531,16 +1683,16 @@ end test
 
 <div id="LiteralValue">
 <h2>Literal value</h2>
-<p>A literal value is where a value is written 'literally' in the code, such as <code>3.142</code>, in contrast to a value that is referred to by a name.</p>
+<p>A literal value is where a value is written 'literally' in the code, such as <code class="python">3.142</code>, in contrast to a value that is referred to by a name.</p>
 <p>Here is a table showing some example literal values.  Follow the links for more information about each type.</p>
 <table>
 <tr><th>type</th><th>Example of literal</th></tr>
-<tr><td><a href="LibRef.html#Int">Int <i class="fa">&#xf08e;</i></a></td><td><code>3</code></td></tr>
-<tr><td><a href="LibRef.html#Float">Float <i class="fa">&#xf08e;</i></a></td><td><code>2.0</code></td></tr>
-<tr><td><a href="LibRef.html#Boolean">Boolean <i class="fa">&#xf08e;</i></a></td><td><code>true</code></td></tr>
-<tr><td><a href="LibRef.html#String">String <i class="fa">&#xf08e;</i></a></td><td><code>"Hello"</code></td></tr>
-<tr><td><a href="LibRef.html#Tuple">Tuple <i class="fa">&#xf08e;</i></a></td><td><code>(3, "banana")</code></td></tr>
-<tr><td><a href="LibRef.html#List">List <i class="fa">&#xf08e;</i></a></td><td><code>["lemon", "lime", "orange"]</code></td></tr>
+<tr><td><a href="LibRef.html#Int">Int <i class="fa">&#xf08e;</i></a></td><td><code class="python">3</code></td></tr>
+<tr><td><a href="LibRef.html#Float">Float <i class="fa">&#xf08e;</i></a></td><td><code class="python">2.0</code></td></tr>
+<tr><td><a href="LibRef.html#Boolean">Boolean <i class="fa">&#xf08e;</i></a></td><td><code class="python">True</code></td></tr>
+<tr><td><a href="LibRef.html#String">String <i class="fa">&#xf08e;</i></a></td><td><code class="python">"Hello"</code></td></tr>
+<tr><td><a href="LibRef.html#Tuple">Tuple <i class="fa">&#xf08e;</i></a></td><td><code class="python">(3, "banana")</code></td></tr>
+<tr><td><a href="LibRef.html#List">List <i class="fa">&#xf08e;</i></a></td><td><code class="python">["lemon", "lime", "orange"]</code></td></tr>
 </table>
 <p>For more about List and Dictionary literals see the <a href="LibRef.html#StandardDataStructures">Standard data structures <i class="fa">&#xf08e;</i></a> table.</p>
 </div>
@@ -1548,11 +1700,11 @@ end test
 <div id="IndexedValue">
 <div id="range"></div>
 <h2>Indexed values</h2>
-<p>If a named value is of an indexable type (<code>String</code> or <code>List</code>), then you can refer to a contiguous subset (or range) of its values
+<p>If a named value is of an indexable type (<code class="python">str</code> or <code class="python">list</code>), then you can refer to a contiguous subset (or range) of its values
  using methods <el-method>subString</el-method> and <el-method>subList</el-method> respectively.</p>
-<p>The upper index of a range is <i>exclusive</i>, so to define a range that picks items indexed from <i>i</i> to <i>j</i>, you would specify the range as <code>(i, j + 1)</code>.</p>
+<p>The upper index of a range is <i>exclusive</i>, so to define a range that picks items indexed from <i>i</i> to <i>j</i>, you would specify the range as <code class="python">(i, j + 1)</code>.</p>
 <p>If the two index values of a range are equal, or the second is smaller than the first,
-then an empty <code>String</code> or <code>List</code> is returned.</p>
+then an empty <code class="python">str</code> or <code class="python">list</code> is returned.</p>
 <p>Indexes are used only for <i>reading</i> values. Writing a value to a specific index location in a list is done using method
 <a href="LibRef.html#withPut"><el-method>withPut</el-method> <i class="fa">&#xf08e;</i></a>.</p>
 
@@ -1560,32 +1712,38 @@ then an empty <code>String</code> or <code>List</code> is returned.</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable a set to "Hello world!"
-  call print(a[4])
-  call print(a.subString(4, a.length()))
-  call print(a.subString(0, 7))
-end main
+<codeblock class="python">
+def main() -> None:
+  a = "Hello world!" # variable definition
+  print(a[4])
+  print(a.subString(4, a.length()))
+  print(a.subString(0, 7))
+# end main
+
+main()
 </codeblock>
  </td><td><br><br>&#x27f6;<br>&#x27f6;<br>&#x27f6;</td>
   <td><br><br>o<br>o world!<br>Hello w< &nbsp;&nbsp;&nbsp; (since the upper bound of a range is <i>exclusive</i>)</td>
 </tr>
 </table>
 
-<p>And on a <code>List</code>:</p>
+<p>And on a <code class="python">list</code>:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable li set to new List&lt;of Int&gt;()
-  assign li to [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  call print(li[4])
-  call print(li.subList(4, li.length()))
-  call print(li.subList(0, 7))
-end main
+<codeblock class="python">
+def main() -> None:
+  li = list[int]() # variable definition
+  li = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] # assignment
+  print(li[4])
+  print(li.subList(4, li.length()))
+  print(li.subList(0, 7))
+# end main
+
+main()
 </codeblock>
  </td><td><br><br><br>&#x27f6;<br>&#x27f6;<br>&#x27f6;</td>
-  <td><el-code><br><br><br>4</el-code> &nbsp;&nbsp;&nbsp; (the value of the <code>List</code> item)<br><el-code>[4, 5, 6, 7, 8, 9, 10, 11]</el-code> &nbsp;&nbsp;&nbsp; (a new list)<br><el-code>[0, 1, 2, 3, 4, 5, 6]</el-code> &nbsp;&nbsp;&nbsp; (since the upper bound of a range is <i>exclusive</i>)</td>
+  <td><el-code><br><br><br>4</el-code> &nbsp;&nbsp;&nbsp; (the value of the <code class="python">list</code> item)<br><el-code>[4, 5, 6, 7, 8, 9, 10, 11]</el-code> &nbsp;&nbsp;&nbsp; (a new list)<br><el-code>[0, 1, 2, 3, 4, 5, 6]</el-code> &nbsp;&nbsp;&nbsp; (since the upper bound of a range is <i>exclusive</i>)</td>
 </tr>
 </table>
 </div>
@@ -1596,36 +1754,36 @@ end main
 
 <h3 class="no-TOC" id="ArithmeticOperators">Arithmetic operators</h3>
 
-<p>Arithmetic operators can be applied to <code>Float</code> or <code>Int</code> arguments. The result may be a <code>Float</code> or an <code>Int</code> depending on the arguments.</p>
-<p>For the  + &minus; *  operators, the result is a <code>Float</code> if either of the arguments is a <code>Float</code>, and an <code>Int</code> if both arguments are <code>Int</code>.</p>
-<p>For the  /  operator, at least one of the values must be a <code>Float</code>, and the result is always a <code>Float</code>. It can be converted to an <code>Int</code> using standalone function <a href="LibRef.html#floor"><el-method>floor</el-method> <i class="fa">&#xf08e;</i></a>.</p>
+<p>Arithmetic operators can be applied to <code class="python">float</code> or <code class="python">int</code> arguments. The result may be a <code class="python">float</code> or an <code class="python">int</code> depending on the arguments.</p>
+<p>For the  + &minus; *  operators, the result is a <code class="python">float</code> if either of the arguments is a <code class="python">float</code>, and an <code class="python">int</code> if both arguments are <code class="python">int</code>.</p>
+<p>For the  /  operator, at least one of the values must be a <code class="python">float</code>, and the result is always a <code class="python">float</code>. It can be converted to an <code class="python">int</code> using standalone function <a href="LibRef.html#floor"><el-method>floor</el-method> <i class="fa">&#xf08e;</i></a>.</p>
 <p>For raising one value to the power of another, use the the library function <a href="LibRef.html#pow"><el-method>pow</el-method></a> <i class="fa">&#xf08e;</i>:<br></p>
-<code>print(pow(4, 4))</code><br>
-<code>variable c set to sqrt(pow(a, 2) + pow(b, 2))</code>
+<code class="python">print(pow(4, 4))</code><br>
+<code class="python">c = sqrt(pow(a, 2) + pow(b, 2)) # variable definition</code>
 <p>If, when including a power in an expression, it does not parse, try enclosing parts of the expression in brackets to remove potential ambiguity.</p>
 <div id="mod"></div>
-<p> The operator <b>mod</b> (integer remainder) is applied only to <code>Int</code> arguments, and the result is <code>Int</code>.</p>
+<p> The operator <b>mod</b> (integer remainder) is applied only to <code class="python">int</code> arguments, and the result is <code class="python">int</code>.</p>
 <table class="tablePlain">
 <tr>
- <td><code>2/3.0</code></td><td>&#x27f6;</td><td>0.666..</td>
+ <td><code class="python">2/3.0</code></td><td>&#x27f6;</td><td>0.666..</td>
 </tr><tr>
- <td><code>2*3</code></td><td>&#x27f6;</td><td>6</td>
+ <td><code class="python">2*3</code></td><td>&#x27f6;</td><td>6</td>
 </tr><tr>
- <td><code>2 + 3</code></td><td>&#x27f6;</td><td>5</td>
+ <td><code class="python">2 + 3</code></td><td>&#x27f6;</td><td>5</td>
 </tr><tr>
- <td><code>2 - 3</code></td><td>&#x27f6;</td><td>&minus;1</td>
+ <td><code class="python">2 - 3</code></td><td>&#x27f6;</td><td>&minus;1</td>
 </tr><tr>
- <td><code>11 mod 3</code></td><td>&#x27f6;</td><td>2</td>
+ <td><code class="python">11 % 3</code></td><td>&#x27f6;</td><td>2</td>
 </tr>
 </table>
-<p>For integer division, either use method <el-method>floor</el-method> on a <code>Float</code> result, or use method <el-method>divAsInt</el-method> on <code>Float</code> arguments (which returns an <code>Int</code>):</p>
+<p>For integer division, either use method <el-method>floor</el-method> on a <code class="python">float</code> result, or use method <el-method>divAsInt</el-method> on <code class="python">float</code> arguments (which returns an <code class="python">int</code>):</p>
 <table class="tablePlain">
 <tr>
- <td><code>(11.0/3.0).floor()</code></td><td>&#x27f6;</td><td>3</td>
+ <td><code class="python">(11.0/3.0).floor()</code></td><td>&#x27f6;</td><td>3</td>
 </tr><tr>
- <td><code>(-11.0/3.0).floor()</code></td><td>&#x27f6;</td><td>&minus;4</td>
+ <td><code class="python">(-11.0/3.0).floor()</code></td><td>&#x27f6;</td><td>&minus;4</td>
 </tr><tr>
- <td><code>divAsInt(11.0, 3.0)</code></td><td>&#x27f6;</td><td>3</td>
+ <td><code class="python">divAsInt(11.0, 3.0)</code></td><td>&#x27f6;</td><td>3</td>
 </tr>
 </table>
 <p>Note that rounding is always down.</p>
@@ -1634,7 +1792,7 @@ end main
 <p>When combining <b>mod</b> with other operators in an expression, insert brackets to avoid ambiguity e.g.:</p>
 <table class="tablePlain">
 <tr>
- <td><code>(5 + 6) mod 3</code></td><td>&#x27f6;</td><td>2</td>
+ <td><code class="python">(5 + 6) % 3</code></td><td>&#x27f6;</td><td>2</td>
 </tr>
 </table>
 <p>Note that <b>mod</b> is more of a remainder operator than a modulus operator. The result takes the sign of the first argument.
@@ -1642,7 +1800,7 @@ end main
 <p>The minus sign may also be used as a unary operator, and this takes precedence over binary operators so:</p>
 <table class="tablePlain">
 <tr>
- <td><code>2*-3</code></td><td>&#x27f6;</td><td>&minus;6</td>
+ <td><code class="python">2*-3</code></td><td>&#x27f6;</td><td>&minus;6</td>
 </tr>
 </table>
 
@@ -1654,47 +1812,57 @@ This is just to visually reinforce the precedence.</p>
 <div id="or"></div>
 <div id="LogicalOperators"></div>
 <h3 class="no-TOC">Logical operators</h3>
-<p>Logical operators are applied to <code>Boolean</code> arguments and return a <code>Boolean</code> result.</p>
-<p><code>and</code> and <code>or</code> are binary operators<br>
-<code>not</code> is a unary operator. </p>
-<p>The operator precedence is <code>not</code> &rarr; <code>and</code> &rarr; <code>or</code>, so this
+<p>Logical operators are applied to <code class="python">bool</code> arguments and return a <code class="python">bool</code> result.</p>
+<p><code class="python">and</code> and <code class="python">or</code> are binary operators<br>
+<code class="python">DOES NOT PARSE not
+</code> is a unary operator. </p>
+<p>The operator precedence is <code class="python">DOES NOT PARSE not
+</code> &rarr; <code class="python">and</code> &rarr; <code class="python">or</code>, so this
 example, which implements an 'exclusive or', need not use brackets and can rely on the operator precedence:</p>
 
-<codeblock>function exOr(a as Boolean, b as Boolean) returns Boolean
+<codeblock class="python">
+def exOr(a: bool, b: bool) -> bool: # function
   return a and not b or b and not a
-end function
+# end function
 </codeblock>
 
 <div id="StringOperator"></div>
 <h3 class="no-TOC" >String operator</h3>
-<p>The + operator is also used for concatenating <code>String</code> values.</p>
+<p>The + operator is also used for concatenating <code class="python">str</code> values.</p>
 
 <div id="EqualityTesting"></div>
 <h3 class="no-TOC">Equality testing</h3>
 
-<h4 class="no-TOC">Testing equality of Value types: <code>Int</code>, <code>Float</code> and <code>Boolean</code></h4>
-<p>Equality testing of these Value types uses the<code>is</code> and <code>isnt</code> operators between two values and returns a <code>Boolean</code> result:</p>
+<h4 class="no-TOC">Testing equality of Value types: <code class="python">int</code>, <code class="python">float</code> and <code class="python">bool</code></h4>
+<p>Equality testing of these Value types uses the<code class="python">DOES NOT PARSE is
+</code> and <code class="python">DOES NOT PARSE isnt
+</code> operators between two values and returns a <code class="python">bool</code> result:</p>
 <ul>
- <li><code>isnt</code> returns the opposite of <code>is</code>.</li>
- <li><code>(a is b)</code> returns <b><code>true</code></b>, if <code>a</code> and <code>b</code> are both of the same type and their values are equal.
- The only exception is that if one argument is of type <code>Float</code> and the other is of type <code>Int</code>,
-  then <code>is</code> will return <code>true</code> (and <code>isnt</code> will return <code>false</code>) if their values are the same,
+ <li><code class="python">DOES NOT PARSE isnt
+</code> returns the opposite of <code class="python">DOES NOT PARSE is
+</code>.</li>
+ <li><code class="python">(a == b)</code> returns <b><code class="python">True</code></b>, if <code class="python">a</code> and <code class="python">b</code> are both of the same type and their values are equal.
+ The only exception is that if one argument is of type <code class="python">float</code> and the other is of type <code class="python">int</code>,
+  then <code class="python">DOES NOT PARSE is
+</code> will return <code class="python">True</code> (and <code class="python">DOES NOT PARSE isnt
+</code> will return <code class="python">False</code>) if their values are the same,
   i.e. they are the same whole number.</li>
  <li>It is also possible to use methods <el-method>equals</el-method> and <el-method>notEqualTo</el-method> described below.</li>
 </ul>
 
 <div id="equals"></div>
 <div id="notEqualTo"></div>
-<h4 class="no-TOC">Testing equality of Reference types: including <code>String</code></h4>
+<h4 class="no-TOC">Testing equality of Reference types: including <code class="python">str</code></h4>
 <p>Equality testing of these Reference types uses <a href="LibRef.html#CommonDotMethods">common dot methods <i class="fa">&#xf08e;</i></a> <el-method>equals</el-method> and <el-method>notEqualTo</el-method>:</p>
 <ul>
 <li>
-<codeblock>if listA.equals(listB) then
+<codeblock class="python">
+if listA.equals(listB):
 
-end if
+  # end if
 </codeblock>
 </li>
-<li><code>assign differs to set1.notEqualTo(set2)</code></li>
+<li><code class="python">differs = set1.notEqualTo(set2) # assignment</code></li>
 </ul>
 <p>The comparison is made sequentially through the characters or items in the structures to see if the objects are equal.
 Two Lists compare equal if they contain the same items in the same order.
@@ -1716,31 +1884,34 @@ Two instances which are subclasses of the same abstract class compare equal only
 </tr>
 </table>
 
-<p>Each may be applied between two values of type <code>Float</code>, but any named value or expression that evaluates to an <code>Int</code> may always be used where a <code>Float</code> is expected.</p>
+<p>Each may be applied between two values of type <code class="python">float</code>, but any named value or expression that evaluates to an <code class="python">int</code> may always be used where a <code class="python">float</code> is expected.</p>
 <p>These operators cannot be applied to strings. Use the dot methods <el-method>isBefore</el-method> and <el-method>isAfter</el-method> to compare strings alphabetically. See <a href="LibRef.html#isAfter">Dot methods on a String <i class="fa">&#xf08e;</i></a>.</p>
 
 <h3 class="no-TOC">Combining operators </h3>
 <p>You can combine operators of different kinds, e.g. combining numeric comparison with logical operators in a single expression. However the rules of precedence between operators of different kinds are complex. It is strongly recommend that you always use brackets to disambiguate such expressions, for example:</p>
-<code>assign x to (a > b) and (b < c)</code><br>
-<code>assign x to (a + b) > (c - d)</code>
+<code class="python">x = (a > b) and (b < c) # assignment</code><br>
+<code class="python">x = (a + b) > (c - d) # assignment</code>
 </div>
 
 <div id="FunctionRef">
 <h2>Function reference</h2>
 An expression may simply be a reference to a function, or it may include several function references within it. Examples:
-<codeblock>main
-  call print(sin(radians(30)))
-  variable x set to pow(sin(radians(30)), 2) + pow(cos(radians(30)), 2)
-  variable name set to input("Your name")
-  call print(name.upperCase())
-end main
+<codeblock class="python">
+def main() -> None:
+  print(sin(radians(30)))
+  x = pow(sin(radians(30)), 2) + pow(cos(radians(30)), 2) # variable definition
+  name = input("Your name") # variable definition
+  print(name.upperCase())
+# end main
+
+main()
 </codeblock>
 
 <h4 class="no-TOC">Notes</h4>
 <ul>
 <li>The third example above is not strictly a function call, but is a 'system method' call.
 System methods may be used only within the <b>main routine</b> or a <b>procedure</b>, because they have external dependencies or side effects.</li>
-<li>In the fourth example, <code>upperCase</code> is a dot method that may be applied to any instance (variable or literal) of type <code>String</code>.
+<li>In the fourth example, <code class="python">upperCase</code> is a dot method that may be applied to any instance (variable or literal) of type <code class="python">str</code>.
 See <a href="LibRef.html#upperCase">Dot methods on a String <i class="fa">&#xf08e;</i></a>.</li>
 </ul>
 </div>
@@ -1755,14 +1926,16 @@ e.g. in a particular call to a Higher-order Function.</p>
 <p>A lambda may be thought of as a one-line function that is defined where it is used. Like a function it defines
   one or more parameters, and an expression that depends on the parameter value(s). Thus, the lambda:</p>
 
-  <codeblock>lambda x as Float => x.round(8)</codeblock>
+  <codeblock class="python">
+lambda x : x.round(8)
+</codeblock>
 
 <p>is equivalent to defining a function:</p>
 
-<codeblock>
-  function someName( x as Float) returns Float
-    return x.round(8)
-  end function
+<codeblock class="python">
+def someName(x: float) -> float: # function
+  return x.round(8)
+# end function
 </codeblock>
 
 <p>The lambda above is usually verbalised as 'lambda x returns x.round(8)`</p>
@@ -1774,8 +1947,12 @@ e.g. in a particular call to a Higher-order Function.</p>
 </ul>
 
 <p>Here are some more examples of the syntax for a lambda:</p>
-<codeblock>lambda n as Node => n.point.equals(p)</codeblock>
-<codeblock>lambda dd as Dictionary&lt;of String, Int&gt;, answer as String => incrementCount(dd, answer, attempt)</codeblock>
+<codeblock class="python">
+lambda n : n.point.equals(p)
+</codeblock>
+<codeblock class="python">
+lambda dd, answer : incrementCount(dd, answer, attempt)
+</codeblock>
 
 <p>Note that currently it is necessary to specify the type of each parameter in a lambda explicitly.
 We hope to remove this requirement in a future version &ndash; to make the syntax for a lambda cleaner.</p>
@@ -1799,23 +1976,28 @@ We hope to remove this requirement in a future version &ndash; to make the synta
 <h3 class="no-TOC acc-title">Examples using an 'if expression':</h3>
 <div class="acc-body">
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Choice in a <b>return</b> instruction:</p>
-<codeblock>function foo() returns Int
-  return if_(isGreen(attempt, target, n), setChar(attempt, n, "*"), attempt)
-end function
+<codeblock class="python">
+def foo() -> int: # function
+  return setChar(attempt, n, "*") if isGreen(attempt, target, n) else attempt
+# end function
 </codeblock>
 <hr>
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Using an 'if expression' in a <b>procedure call</b> <el-method>print</el-method>:</p>
 <table class="tablePlain">
 <tr>
  <td>
-<codeblock>main
-  variable p set to unicode(0x03c0)
-  call testPi(p, 3)
-  call testPi(p, 4)
-end main
-procedure testPi(p as String, v as Float)
-  call print(if_(pi > v, $"{p} > {v}", $"{p} < {v}"))
-end procedure
+<codeblock class="python">
+def main() -> None:
+  p = unicode(0x03c0) # variable definition
+  testPi(p, 3)
+  testPi(p, 4)
+# end main
+
+def testPi(p: str, v: float) -> None: # procedure
+  print(f"{p} > {v}" if pi > v else f"{p} < {v}")
+# end procedure
+
+main()
 </codeblock>
  </td><td><br><br>&#x27f6;<br>&#x27f6;</td><td><br><br>&#x03c0 &gt; 3<br>&#x03c0 &lt; 4</td>
 </tr>
@@ -1829,7 +2011,7 @@ end procedure
 <p>A 'new instance' expression is used to create a new instance of a <a href="LibRef.html#StandardDataStructures">library data structure <i class="fa">&#xf08e;</i></a>,
    or a <a href="oopRef.html#class"> user-defined class <i class="fa">&#xf14c;</i></a>, either to assign to a named value, or as part
   of a more complex expression. Example of use from demo program <b>snake &ndash; procedural</b>:</p>
-<code>variable headRef set to new AsRef&lt;of List&lt;of Int&gt;&gt;(head)</code>
+<code class="python">headRef = AsRef[list[int]](head) # variable definition</code>
 </div>
 
 <div id="Miscellaneous">
@@ -1842,9 +2024,9 @@ end procedure
 are passed around in a running program:</p>
 <ul>
  <li><i><b id="ValueTypes">Value types</b></i> that contain a single value, and are passed around directly:<br>
- <code>Int</code>, <code>Float</code>, <code>Boolean</code></li>
+ <code class="python">int</code>, <code class="python">float</code>, <code class="python">bool</code></li>
  <li><i><b id="ReferenceTypes">Reference types</b></i> that contain a more complex structure of values, and are passed around by references to them:<br>
- <code>String</code>, <code>List</code>, etc. as well as
+ <code class="python">str</code>, <code class="python">list</code>, etc. as well as
  any <b>concrete class</b> pr <b>abstract class</b>.</li>
 </ul>
 
@@ -1854,51 +2036,54 @@ are passed around in a running program:</p>
  <tr><th></th><th colspan="4">Value types</th>
  </tr><tr>
   <td>Value data</td>
-  <td><br><a href="LibRef.html#Int"><el-topic>Integer</el-topic><br><code>Int</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#Float"><el-topic>Floating point<br>(Real) number</el-topic><br><code>Float</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><br><a href="LibRef.html#Boolean"><el-topic>Truth value</el-topic><br><code>Boolean</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><br><a href="LibRef.html#Int"><el-topic>Integer</el-topic><br><code class="python">int</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#Float"><el-topic>Floating point<br>(Real) number</el-topic><br><code class="python">float</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><br><a href="LibRef.html#Boolean"><el-topic>Truth value</el-topic><br><code class="python">bool</code> <i class="fa">&#xf08e;</i></a></td>
   <td></td>
  </tr><tr>
  <th></th><th colspan="4">Reference types</th>
  </tr><tr>
   <td>Standard<br>data</td>
-  <td><a href="LibRef.html#String"><el-topic>Character string</el-topic><br><code>String</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#RegExp"><el-topic>Regular expression</el-topic><br><code>RegExp</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#List"><el-topic>List</el-topic><br><code>List</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#Dictionary"><el-topic>Look-up dictionary</el-topic><br><code>Dictionary</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#String"><el-topic>Character string</el-topic><br><code class="python">str</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#RegExp"><el-topic>Regular expression</el-topic><br><code class="python">RegExp</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#List"><el-topic>List</el-topic><br><code class="python">list</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#Dictionary"><el-topic>Look-up dictionary</el-topic><br><code class="python">dict</code> <i class="fa">&#xf08e;</i></a></td>
  </tr><tr>
   <td>structures</td>
-  <td><a href="LibRef.html#HashSet"><el-topic>HashSet</el-topic><br><code>HashSet</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#Stack"><el-topic>LIFO stack</el-topic><br><code>Stack</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#Queue"><el-topic>FIFO queue</el-topic><br><code>Queue</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#HashSet"><el-topic>HashSet</el-topic><br><code class="python">HashSet</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#Stack"><el-topic>LIFO stack</el-topic><br><code class="python">Stack</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#Queue"><el-topic>FIFO queue</el-topic><br><code class="python">Queue</code> <i class="fa">&#xf08e;</i></a></td>
   <td></td>
  </tr><tr>
   <td>Graphics</td>
-  <td><a href="LibRef.html#TurtleGraphics"><el-topic>Turtle graphics</el-topic><br><code>Turtle</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#VectorGraphics"><el-topic>SVG vector graphics</el-topic><br><code>CircleVG</code><br><code>ImageVG</code><br><code>LineVG</code>
-  <br><code>RectangleVG</code><br><code>RawVG</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#BlockGraphics"><el-topic>Block graphics<br>(2D array)</el-topic><br><code>BlockGraphics</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#TurtleGraphics"><el-topic>Turtle graphics</el-topic><br><code class="python">Turtle</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#VectorGraphics"><el-topic>SVG vector graphics</el-topic><br><code class="python">CircleVG</code><br><code class="python">ImageVG</code><br><code class="python">LineVG</code>
+  <br><code class="python">RectangleVG</code><br><code class="python">RawVG</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#BlockGraphics"><el-topic>Block graphics<br>(2D array)</el-topic><br><code class="python">BlockGraphics</code> <i class="fa">&#xf08e;</i></a></td>
   <td></td>
  </tr><tr>
   <td>Data I/O</td>
-  <td><a href="LibRef.html#TextFileWriter"><el-topic>Text file output</el-topic><br><code>TextFileWriter</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="LibRef.html#TextFileReader"><el-topic>Text file input</el-topic><br><code>TextFileReader</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#TextFileWriter"><el-topic>Text file output</el-topic><br><code class="python">TextFileWriter</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="LibRef.html#TextFileReader"><el-topic>Text file input</el-topic><br><code class="python">TextFileReader</code> <i class="fa">&#xf08e;</i></a></td>
   <td></td>
   <td></td>
  </tr><tr>
   <td>User-defined</td>
-  <td><a href="#enum"><el-topic>Enumeration</el-topic><br><code>enum</code> <i class="fa">&#xf14c;</i></a></td>
-  <td><a href="oopRef.html#class"><el-topic>Concrete class</el-topic><br><code>class</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="oopRef.html#AbstractClass"><el-topic>Abstract class</el-topic><br>abstract <code>class</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="#enum"><el-topic>Enumeration</el-topic><br><code class="python">DOES NOT PARSE enum
+</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="oopRef.html#class"><el-topic>Concrete class</el-topic><br><code class="python">DOES NOT PARSE class
+</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="oopRef.html#AbstractClass"><el-topic>Abstract class</el-topic><br>abstract <code class="python">DOES NOT PARSE class
+</code> <i class="fa">&#xf08e;</i></a></td>
   <td></td>
  </tr><tr>
   <td>Other</td>
-  <td><a href="LibRef.html#Random"><el-topic>Random number</el-topic><br><code>Random</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="#CallByRef"><el-topic>Argument reference</el-topic><br><code>AsRef</code> <i class="fa">&#xf14c;</i></a></td>
+  <td><a href="LibRef.html#Random"><el-topic>Random number</el-topic><br><code class="python">Random</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="#CallByRef"><el-topic>Argument reference</el-topic><br><code class="python">AsRef</code> <i class="fa">&#xf14c;</i></a></td>
   <td><el-topic>Error messages</el-topic><br>
-  <a href="LangRef.html#CustomError"><code>CustomError</code> <i class="fa">&#xf08e;</i></a>
-  <a href="LangRef.html#ElanRuntimeError"><br><code>ElanRuntimeError</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="oopRef.html#Maybe"><el-topic>Optional property</el-topic><br><code>Maybe</code> <i class="fa">&#xf08e;</i></a></td>
+  <a href="LangRef.html#CustomError"><code class="python">CustomError</code> <i class="fa">&#xf08e;</i></a>
+  <a href="LangRef.html#ElanRuntimeError"><br><code class="python">ElanRuntimeError</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="oopRef.html#Maybe"><el-topic>Optional property</el-topic><br><code class="python">Maybe</code> <i class="fa">&#xf08e;</i></a></td>
   </tr>
 </table>
 
@@ -1908,7 +2093,7 @@ are passed around in a running program:</p>
  <li><i>either</i> automatically inferred from the value of the literal or expression defining a value type,</li>
  <li><i>or</i> specified in the definition of:
  <ul>
-  <li>data structures whose items have a particular type, e.g. <code>List&lt;of Int&gt;</code></li>
+  <li>data structures whose items have a particular type, e.g. <code class="python">list[int]</code></li>
   <li>parameters of functions and procedures</li>
   <li><b>return</b> value of a function</li>
   <li><b>property</b> of an <b>abstract class</b> or <b>concrete class</b></li>
@@ -1920,20 +2105,34 @@ are passed around in a running program:</p>
 <h2>Dot syntax</h2>
 <p>Reference to a named value is in many cases made with <b>dot syntax</b>, also referred to as applying a <b>dot method</b>. Here are its uses:</p>
 <ul>
- <li>To apply a function method to a named value, e.g. to obtain the length of <code>String</code> <code>s</code> using a library method:<br>
- <code>variable n set to s.length()</code></li>
- <li>To apply a procedure to a named value, e.g. to initialise <code>List</code> <code>li</code> using a library procedure:<br>
- <code>call  li.initialise(10,0)</code></li>
- <li>To refer to the property (<code>body</code>) of an instance (<code>game</code>) of a class and, in this example to get the length of the property's current string value, using
+ <li>To apply a function method to a named value, e.g. to obtain the length of <code class="python">str</code> <code class="python">s</code> using a library method:<br>
+ <code class="python">n = s.length() # variable definition</code></li>
+ <li>To apply a procedure to a named value, e.g. to initialise <code class="python">list</code> <code class="python">li</code> using a library procedure:<br>
+ <code class="python">li.initialise(10, 0)</code></li>
+ <li>To refer to the property (<code class="python">body</code>) of an instance (<code class="python">game</code>) of a class and, in this example to get the length of the property's current string value, using
  library methods:<br>
- <code>variable  bodyGL set to game.body.toString().length()</code></li>
+ <code class="python">bodyGL = game.body.toString().length() # variable definition</code></li>
  <li>To extract an item from a Tuple using its special properties <el-id>item_</el-id>N, e.g. to get the first value from a 2-Tuple:<br>
- <codeblock>variable point set to (3, 7)</codeblock>
- <codeblock>variable x set to point.item_0</codeblock>
+ <codeblock class="python">
+point = (3, 7) # variable definition
+</codeblock>
+ <codeblock class="python">
+x = point.item_0 # variable definition
+</codeblock>
  </li>
- <li>To refer to a 'value' in an <b>enum</b>, e.g.to pick one of the identifiers in the <b>enum</b> <code>Suit</code>:<br>
- <codeblock>enum Suit spades, hearts, diamonds, clubs</codeblock>
- <codeblock>variable suit set to Suit.spades</codeblock>
+ <li>To refer to a 'value' in an <b>enum</b>, e.g.to pick one of the identifiers in the <b>enum</b> <code class="python">Suit</code>:<br>
+ <codeblock class="python">
+class Suit(Enum):
+spades = 2
+hearts = 3
+diamonds = 4
+clubs = 5
+# end enum
+
+</codeblock>
+ <codeblock class="python">
+suit = Suit.spades # variable definition
+</codeblock>
  </li>
 </ul>
 <p>You cannot use dot syntax with functions and procedures that you define at the global level,
@@ -1960,7 +2159,8 @@ are passed around in a running program:</p>
  instruction and then use the named value in the 'actual' field of the <b>assert statement</b> equal
  instruction. Some more complex expressions are permissible, but these two restrictions apply:</p>
  <ul>
-  <li>Any expression involving a binary operator such as +, <code>isnt</code>, etc.,
+  <li>Any expression involving a binary operator such as +, <code class="python">DOES NOT PARSE isnt
+</code>, etc.,
   must have brackets around it.</li>
   <li>You may <i>not</i> use the <b>is</b> operator within the 'actual' field, because
   the parser will confuse this with the <b>is</b> keyword that is part of the <b>assert statement</b> equal instruction.</li>
@@ -2005,15 +2205,15 @@ are passed around in a running program:</p>
 <h3 id="ProcRefField" class="no-TOC">'procedureName' in a <b>procedure call</b> instruction</h3>
  <p>Valid forms for a procedure call are
  <ul>
-  <li><code>call procedureName()</code> to call a library procedure, or user-defined procedure.</li>
-  <li><code>call instanceName.procedureMethodName()</code> to call a procedure method associated with a specific type using 'dot syntax'.</li>
+  <li><code class="python">procedureName()</code> to call a library procedure, or user-defined procedure.</li>
+  <li><code class="python">instanceName.procedureMethodName()</code> to call a procedure method associated with a specific type using 'dot syntax'.</li>
  </ul>
 
 <h3 id="TypeField" class="no-TOC">'Type' field in a function or property definition</h3>
  <p>For certain data structure types the name may be followed by a 'generic' clause, which specifies the types
   of the items that make up the data structure, for example:</p>
-<code>List&lt;of Int&gt;</code><br>
-<code>Dictionary&lt;of String, Int&gt;</code> specifies that the keys are of type <code>Sting</code> and the values of type <code>Int</code>.
+<code class="python">list[int]</code><br>
+<code class="python">dict[str, int]</code> specifies that the keys are of type <code class="python">Sting</code> and the values of type <code class="python">int</code>.
 
 <h3 id="TypeNameField" class="no-TOC">'Name' field in a class or enum definition</h3>
  <p>Type names always begin with a capital letter, optionally followed by letters of either case, numeric digits,
@@ -2022,7 +2222,7 @@ are passed around in a running program:</p>
 <h3 id="ValueDefField" class="no-TOC">'name' field in a let or variable instruction</h3>
  <p>The definition for a variable instruction is most commonly
  a simple name. Less commonly, it may take the form of a deconstruction of a
- <a href="LibRef.html#DeconstructList"><code>List</code> <i class="fa">&#xf08e;</i></a> or
+ <a href="LibRef.html#DeconstructList"><code class="python">list</code> <i class="fa">&#xf08e;</i></a> or
  <a href="LibRef.html#DeconstructTuple">Tuple <i class="fa">&#xf08e;</i></a>.</p>
 </div>
 <hr>

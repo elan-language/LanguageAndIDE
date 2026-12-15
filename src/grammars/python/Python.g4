@@ -56,8 +56,7 @@ constant:
 
 enum:
     GHOSTED_BLOCK_START? CLASS typeName OPEN_BRACKET ENUM CLOSE_BRACKET COLON commentText? NL
-        enumMemberDef* 
-    END_ENUM GHOSTED_BLOCK_END? NL
+        enumMemberDef* END_ENUM GHOSTED_BLOCK_END? NL
 ;
 
 concreteClass:
@@ -256,8 +255,10 @@ memberParamList: THIS_INSTANCE COLON type (COMMA paramList)?;
 identifierList: identifierDef (COMMA identifierDef)*;
 expressionList: expression (COMMA expression)*;
 
-enumMemberDef: GHOSTED_LINE? enumMemberName SINGLE_EQUALS litInt NL;
-enumMemberName: NAME_STARTING_LC | NAME_ALL_CAPS ;
+enumMemberDef:
+    GHOSTED_LINE? enumMemberName SINGLE_EQUALS litInt NL
+;
+enumMemberName: NAME_STARTING_LC | NAME_ALL_CAPS;
 
 type: typeTuple | typeName | typeGeneric | typeFunc;
 
@@ -391,4 +392,15 @@ keyWords:
     | ENUM
     | TESTCASE
     | TUPLE
+    | CLASS
+    | ELIF
+    | ELSE
+    | FOR
+    | IF
+    | IN
+    | LAMBDA
+    | MAIN
+    | RETURN
+    | TRY
+    | WHILE
 ;

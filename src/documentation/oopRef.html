@@ -65,7 +65,7 @@ This will still allow you to do procedural programming, but changes two things: 
         Only the 'signature' of each class is shown <i>here</i> - not the instructions contained within the classes:
 
 <codeblock>
-class Snake
+DOES NOT PARSE class Snake
 
 end class
 
@@ -76,6 +76,7 @@ end class
 class Square
 
 end class
+
 </codeblock>
 
 <p>Within the definition of each class you will find several <b>property</b> instructions. Each property has unique name (within the class).
@@ -84,8 +85,8 @@ end class
 
     <table>
       <tr><th>Name</th><th>type</th></tr>
-      <tr><td><code>x</code></td><td><code>Int</code></td></tr>
-      <tr><td><code>y</code></td><td><code>Int</code></td></tr>
+      <tr><td><code>x</code></td><td><code>int</code></td></tr>
+      <tr><td><code>y</code></td><td><code>int</code></td></tr>
     </table>
 
 <p>or properties may have different types, for example the <code>TuringMachine</code> class in the <b>Roman Numerals Turing Machine</b> demo has these:</p>
@@ -93,12 +94,12 @@ end class
 
     <table>
       <tr><th>name</th><th>type</th></tr>
-      <tr><td><code>initialState</code></td><td><code>String</code></td></tr>
-      <tr><td><code>currentState</code></td><td><code>String</code></td></tr>
-      <tr><td><code>headPosition</code></td><td><code>Int</code></td></tr>
-      <tr><td><code>haltState</code></td><td><code>String</code></td></tr>
-      <tr><td><code>rules</code></td><td><code>List&lt;of Rule&gt;</code></td></tr>
-      <tr><td><code>tape</code></td><td><code>String</code></td></tr>
+      <tr><td><code>initialState</code></td><td><code>str</code></td></tr>
+      <tr><td><code>currentState</code></td><td><code>str</code></td></tr>
+      <tr><td><code>headPosition</code></td><td><code>int</code></td></tr>
+      <tr><td><code>haltState</code></td><td><code>str</code></td></tr>
+      <tr><td><code>rules</code></td><td><code>list[Rule]</code></td></tr>
+      <tr><td><code>tape</code></td><td><code>str</code></td></tr>
     </table>
 
 <h3 class="no-TOC">Defining a class</h3>
@@ -106,16 +107,16 @@ end class
 <p>Selecting <b>concrete class</b> from the <b>new code</b> menu inserts a template like this:
 
 <codeblock>
-class Name
-  constructor()
+class Name :
+  def __init__(self: Name) -> None:
 
-  end constructor
+  # end constructor
 
-  function toString() returns String
+  def toString(self: Name) -> str:
     return "undefined"
-  end function
+  # end function
 
-end class
+# end class
 </codeblock>
 where the only thing you <i>must</i> provide is a unique name for the class, which must start with a capital letter, followed by other letters, digits or underscores.
 (We will look at the roles of the constructor, and the <el-method>toString</el-method> function later on.)</p>
@@ -127,8 +128,12 @@ where the only thing you <i>must</i> provide is a unique name for the class, whi
 
 <p>An new object may be created and assigned to a variable definition, for example:</p>
 
-<codeblock>variable apple set to new Apple()</codeblock>
-<codeblock>variable snake set to new Snake()</codeblock>
+<codeblock>
+apple = Apple() # variable definition
+</codeblock>
+<codeblock>
+snake = Snake() # variable definition
+</codeblock>
 
 <p>Note that the type of each variable is determined by the class of the instance so that the <code>apple</code> variable
     may subsequently be reassigned to a different instance of <code>Apple</code> but may not be reassigned to
@@ -137,9 +142,9 @@ where the only thing you <i>must</i> provide is a unique name for the class, whi
 <p>A new instance may also be created as part of an expression without having to be assigned to a variable, for example:
 
 <codeblock>
-function emptyPoint() returns Point
-  return new Point(-1, -1)
-end function
+def emptyPoint() -> Point: # function
+  return Point(-1, -1)
+# end function
 </codeblock>
 
 <h3 class="no-TOC">Reading properties</h3>
@@ -148,9 +153,9 @@ end function
     using 'dot syntax', for example (from the <b>Pathfinder</b> demo):
 
 <codeblock>
-if distViaCurrent < neighbour.distFromStart then
+if distViaCurrent < neighbour.distFromStart:
 
-end if
+  # end if
 </codeblock>
 
  is comparing the value of the variable <code>distViaCurrent</code> to the property named <code>distFromStart</code> of the
@@ -163,40 +168,39 @@ end if
     and which may be edited, though not deleted. The role of the constructor is to initialise the properties whenever an instance
     of that class is created.</p>
 
-<p>The only properties that don't need to be initialised are properties of type <code>Int</code>, <code>Float</code>, or <code>Boolean</code> -
-    which are automatically initialised to the default value of each type - <code>0</code>, <code>0.0</code>, or <code>false</code> respectively.
+<p>The only properties that don't need to be initialised are properties of type <code>int</code>, <code>float</code>, or <code>bool</code> -
+    which are automatically initialised to the default value of each type - <code>0</code>, <code>0.0</code>, or <code>False</code> respectively.
     All other properties <i>must</i> be explicitly initialised within the constructor. Here is simple example of properties being initialised
     within the constructor for <code>Square</code> in the <b>Snake</b> demo:</p>
 
 <codeblock>
-class Square
-  constructor(x as Int, y as Int)
-    assign this.x to x
-    assign this.y to y
-  end constructor
+class Square :
+  def __init__(self: Square, x: int, y: int) -> None:
+    self.x = x # assignment
+    self.y = y # assignment
+  # end constructor
 
-  property x as Int
+  x: int
 
-  property y as Int
+  y: int
 
   # Methods not shown here
-
-  function toString() returns String
+  def toString(self: Square) -> str:
     return "{this.x}, {this.y}"
-  end function
+  # end function
 
-end class
+# end class
 </codeblock>
 
 <h3 class="no-TOC">Note:</h3>
 <ul>
   <li>Even properties that are automatically initialised <i>may</i> be explicitly initialised in the constructor.</li>
   <li>It is quite common to initialise strings to an empty string - <code>""</code> and a list to any empty list of the appropriate member-type,
-        for example <code>new List&lt;of Int&gt;()</code> - though you may choose any value.</li>
+        for example <code>list[int]()</code> - though you may choose any value.</li>
   <li>If you don't you want every instance of a class to be initialised with the same value, the specific value for
     an instance is specified via parameters added into the constructor definition.</li>
   <li>When a new instance is created, arguments for each parameter must be specified (as they would be for a procedure or function),
-    so creating a new <code>Square</code> for example takes the form <code>variable tail set to new Square(20, 15)</code></li>
+    so creating a new <code>Square</code> for example takes the form <code>tail = Square(20, 15) # variable definition</code></li>
   <li>A property is initialised within the construction using an <b>assignment</b> instruction - since a property may be thought of as
     a named variable that holds a value specific to each instance of the class.</li>
   <li>the name of the property being reassigned must be prefixed by
@@ -218,24 +222,24 @@ end class
     both kinds of association (only relevant parts of the class are shown only here):</p>
 
 <codeblock>
-class Snake
-  constructor()
-    variable tail set to new Square(20, 15)
-    assign this.currentDir to Direction.right
-    assign this.body to [tail]
-    assign this.head to tail.getAdjacentSquare(this.currentDir)
-    assign this.priorTail to tail
-  end constructor
+class Snake :
+  def __init__(self: Snake) -> None:
+    tail = Square(20, 15) # variable definition
+    self.currentDir = Direction.right # assignment
+    self.body = [tail] # assignment
+    self.head = tail.getAdjacentSquare(self.currentDir) # assignment
+    self.priorTail = tail # assignment
+  # end constructor
 
-  private property currentDir as Direction
+  currentDir: Direction
 
-  private property head as Square
+  head: Square
 
-  private property body as List&lt;of Square&gt;
+  body: list[Square]
 
-  private property priorTail as Square
+  priorTail: Square
 
-end class
+# end class
 </codeblock>
 
 <h3 class="no-TOC">Note:</h3>
@@ -253,7 +257,7 @@ end class
 
 <h2>Classes provide behaviour through methods</h2>
 
-<p>In the last code example <code>tail.getAdjacentSquare(this.currentDir)</code> calls a function method, using 'dot syntax' on the
+<p>In the last code example <code>tail.getAdjacentSquare(self.currentDir)</code> calls a function method, using 'dot syntax' on the
     the variable <code>tail</code>, which is an instance of class <code>Square</code>. Defining a function method, or a procedure method,
     on a class has these advantages:
     <ul>
@@ -277,20 +281,20 @@ end class
 
 
 <codeblock>
-function getAdjacentSquare(d as Direction) returns Square
-    variable newX set to this.x
-    variable newY set to this.y
-    if d is Direction.left then
-      assign newX to this.x - 1
-    elif d is Direction.right then
-      assign newX to this.x + 1
-    elif d is Direction.up then
-      assign newY to this.y - 1
-    elif d is Direction.down then
-      assign newY to this.y + 1
-    end if
-    return new Square(newX, newY)
-end function
+def getAdjacentSquare(d: Direction) -> Square: # function
+  newX = self.x # variable definition
+  newY = self.y # variable definition
+  if d == Direction.left:
+    newX = self.x - 1 # assignment
+  elif d == Direction.right:
+    newX = self.x + 1 # assignment
+  elif d == Direction.up:
+    newY = self.y - 1 # assignment
+  elif d == Direction.down:
+    newY = self.y + 1 # assignment
+  # end if
+  return Square(newX, newY)
+# end function
 </codeblock>
 
 <p>The <el-method>toString</el-method> function method returns a string that represents the object in some way. It is called automatically
@@ -302,9 +306,9 @@ one or more of the object's properties to help identify the particular object. F
 defined on the <code>Snake</code> class to:
 
 <codeblock>
-function toString() returns String
-  return $"A snake with {this.body.length() + 1} segments"
-end function
+def toString() -> str: # function
+  return f"A snake with {self.body.length() + 1} segments"
+# end function
 </codeblock>
 
 (You might like to try this out, <i>temporarily</i>adding the instruction <code>print(snake)</code> into the main routine.)
@@ -320,18 +324,18 @@ end function
   procedure method on <code>apple</code>:</p>
 
 <codeblock>
-procedure clockTick(key as String, apple as Apple)
-  call this.setDirection(key)
-  assign this.priorTail to this.body[0]
-  variable body set to this.body
-  call body.append(this.head)
-  assign this.head to this.head.getAdjacentSquare(this.currentDir)
-  if this.head.equals(apple.location) then
-    call apple.newRandomPosition(this)
-  else
-    assign this.body to this.body.subList(1, this.body.length())
-  end if
-end procedure
+def clockTick(key: str, apple: Apple) -> None: # procedure
+  self.setDirection(key)
+  self.priorTail = self.body[0] # assignment
+  body = self.body # variable definition
+  body.append(self.head)
+  self.head = self.head.getAdjacentSquare(self.currentDir) # assignment
+  if self.head.equals(apple.location):
+    apple.newRandomPosition(self)
+  else:
+    self.body = self.body.subList(1, self.body.length()) # assignment
+  # end if
+# end procedure
 </codeblock>
 
 <h2 id="Representation">Objects should represent the principal nouns in the application domain</h2>
@@ -395,7 +399,7 @@ directly underneath the snake.</p>
 
     <ul>
       <li>an abstract class <i>cannot be instantiated</i>. If, using the
-example above, you were to write: <code>new Individual()</code> you will get a compile-error message: <b>Individual must be concrete to create instance.</b>
+example above, you were to write: <code>Individual()</code> you will get a compile-error message: <b>Individual must be concrete to create instance.</b>
 <li>an abstract class has no constructor (it also does not need <el-method>toString</el-method> because every concrete class <i>must</i> define one.</li>
 <li>the <b>new code</b> menus, as well as offering the <b>property</b>, <b>procedure method</b>, and <b>function method</b> options as in a concrete class, also
 offer <b>abstract procedure method</b>, and <b>abstract function method</b>. A <i>concrete</i> class must provide a concrete (normal)
@@ -472,104 +476,104 @@ two new ones: <b>concrete class</b> and <b>abstract class</b></p>
   <p>From the <b>Snake - object-oriented</b> demo:</p>
 
 <codeblock>
-class Apple
-  constructor()
-    assign this.location to new Square(0, 0)
-  end constructor
+class Apple :
+  def __init__(self: Apple) -> None:
+    self.location = Square(0, 0) # assignment
+  # end constructor
 
-  property location as Square
+  location: Square
 
-  procedure newRandomPosition(snake as Snake)
-    variable changePosition set to true
-    while changePosition
-      variable ranX set to randint(0, 39)
-      variable ranY set to randint(0, 29)
-      assign this.location to new Square(ranX, ranY)
-      if not snake.bodyCovers(this.location) then
-        assign changePosition to false
-      end if
-    end while
-  end procedure
+  def newRandomPosition(self: Apple, snake: Snake) -> None:
+    changePosition = True # variable definition
+    while changePosition:
+      ranX = randint(0, 39) # variable definition
+      ranY = randint(0, 29) # variable definition
+      self.location = Square(ranX, ranY) # assignment
+      if not snake.bodyCovers(self.location):
+        changePosition = False # assignment
+      # end if
+    # end while
+  # end procedure
 
-  procedure updateBlocks(blocks as List&lt;of List&lt;of Int&gt;&gt;)
-    assign blocks[this.location.x][this.location.y] to red
-  end procedure
+  def updateBlocks(self: Apple, blocks: list[list[int]]) -> None:
+    blocks[self.location.x][self.location.y] = red # assignment
+  # end procedure
 
-  function toString() returns String
-    return $"an Apple at {this.location}"
-  end function
+  def toString(self: Apple) -> str:
+    return f"an Apple at {self.location}"
+  # end function
 
-end class
-  </codeblock>
+# end class
+</codeblock>
 
   <p>From the <b>Blackjack</b> demo:</p>
 
 <codeblock>
-class Card
-  constructor(rank as String, suit as Suit, facedown as Boolean)
-    assign this.rank to rank
-    assign this.suit to suit
-    assign this.faceDown to facedown
-  end constructor
+class Card :
+  def __init__(self: Card, rank: str, suit: Suit, facedown: bool) -> None:
+    self.rank = rank # assignment
+    self.suit = suit # assignment
+    self.faceDown = facedown # assignment
+  # end constructor
 
-  property suit as Suit
+  suit: Suit
 
-  property rank as String
+  rank: str
 
-  property faceDown as Boolean
+  faceDown: bool
 
-  procedure turnFaceUp()
-    assign this.faceDown to false
-  end procedure
+  def turnFaceUp(self: Card) -> None:
+    self.faceDown = False # assignment
+  # end procedure
 
-  procedure turnFaceDown()
-    assign this.faceDown to true
-  end procedure
+  def turnFaceDown(self: Card) -> None:
+    self.faceDown = True # assignment
+  # end procedure
 
-  function toString() returns String
-    return $"{this.rank}{symbolForSuit(this.suit)}"
-  end function
+  def toString(self: Card) -> str:
+    return f"{self.rank}{symbolForSuit(self.suit)}"
+  # end function
 
-end class
+# end class
 </codeblock>
 
 <p>From the <b>Pathfinder</b> demo:</p>
 
 <codeblock>
-class Point
-  constructor(x as Int, y as Int)
-    if (x < 0) or (y < 0) then
-      assign this.isEmpty to true
-    else
-      assign this.x to x
-      assign this.y to y
-    end if
-  end constructor
+class Point :
+  def __init__(self: Point, x: int, y: int) -> None:
+    if (x < 0) or (y < 0):
+      self.isEmpty = True # assignment
+    else:
+      self.x = x # assignment
+      self.y = y # assignment
+    # end if
+  # end constructor
 
-  property x as Int
+  x: int
 
-  property y as Int
+  y: int
 
-  property isEmpty as Boolean
+  isEmpty: bool
 
-  function minDistTo(p as Point) returns Float
-    return sqrt(pow((p.x - this.x), 2) + pow((p.y - this.y), 2))
-  end function
+  def minDistTo(self: Point, p: Point) -> float:
+    return sqrt(pow((p.x - self.x), 2) + pow((p.y - self.y), 2))
+  # end function
 
-  function isAdjacentTo(p as Point) returns Boolean
-    return (this.minDistTo(p) is 1) or (this.minDistTo(p).round(4) is sqrt(2).round(4))
-  end function
+  def isAdjacentTo(self: Point, p: Point) -> bool:
+    return (self.minDistTo(p) == 1) or (self.minDistTo(p).round(4) == sqrt(2).round(4))
+  # end function
 
   # Returns the 8 theoretically-neighbouring points, whether or not within bounds
-  function neighbouringPoints() returns List&lt;of Point&gt;
-    return [new Point(this.x - 1, this.y - 1), new Point(this.x, this.y - 1), new Point(this.x + 1, this.y - 1), new Point(this.x - 1, this.y), new Point(this.x + 1, this.y), new Point(this.x - 1, this.y + 1), new Point(this.x, this.y + 1), new Point(this.x + 1, this.y + 1)]
-  end function
+  def neighbouringPoints(self: Point) -> list[Point]:
+    return [Point(self.x - 1, self.y - 1), Point(self.x, self.y - 1), Point(self.x + 1, self.y - 1), Point(self.x - 1, self.y), Point(self.x + 1, self.y), Point(self.x - 1, self.y + 1), Point(self.x, self.y + 1), Point(self.x + 1, self.y + 1)]
+  # end function
 
-  function toString() returns String
-    return $"{this.x},{this.y}"
-  end function
+  def toString(self: Point) -> str:
+    return f"{self.x},{self.y}"
+  # end function
 
-end class
+# end class
 </codeblock>
 
 </div></div>
@@ -585,7 +589,7 @@ end class
     <li>All concrete classes must define a constructor, and a <el-method>toString</el-method> method, but the template for the class provides minimal
     valid implementations of these which you may expand or modify.</li>
     <li>You create an instance of the class using the class name and providing any require arguments (as specified by the class' constructor) for example:
-      <code>variable apple set to new Apple()</code> or <code> variable start set to new Point(5, 5)</code>.</li>
+      <code>apple = Apple() # variable definition</code> or <code>start = Point(5, 5) # variable definition</code>.</li>
     <li>All properties must be initialised within the constructor (except for numeric or Boolean properties which have the default value for their type until changed) </li>
     <li>Function methods provide information derived from the properties of the instance, and or from parameters provided to it.</li>
     <li><el-method>toString</el-method> is an ordinary function method but with a specific name; it is called if an instance of the class is printed,
@@ -613,123 +617,129 @@ end class
   two of which are accompanied by private 'helper' methods to which subclasses may delegate part or all of their implementations.</p>
 
 <codeblock>
-abstract class Player
-  property name as String
+class Player(ABC):
+  name: str
 
-  property points as Int
+  points: int
 
-  property cards as List&lt;of Card&gt;
+  cards: list[Card]
 
-  property handTotal as Int
+  handTotal: int
 
-  property softAce as Boolean
+  softAce: bool
 
-  property status as Status
+  status: Status
 
-  property hasTurn as Boolean
+  hasTurn: bool
 
-  procedure startTurn()
-    if this.status is Status.active then
-      assign this.hasTurn to true
-    end if
-  end procedure
+  def startTurn(self: Player) -> None:
+    if self.status == Status.active:
+      self.hasTurn = True # assignment
+    # end if
+  # end procedure
 
-  procedure determineOutcomeAndUpdatePoints(dealer as Dealer)
-    variable playerOutcome set to determinePlayerOutcome(dealer, this)
-    if playerOutcome is Outcome.winDouble then
-      call this.changePointsBy(2)
-      call dealer.changePointsBy(-2)
-    elif playerOutcome is Outcome.win then
-      call this.changePointsBy(1)
-      call dealer.changePointsBy(-1)
-    elif playerOutcome is Outcome.lose then
-      call this.changePointsBy(-1)
-      call dealer.changePointsBy(1)
-    end if
-  end procedure
+  def determineOutcomeAndUpdatePoints(self: Player, dealer: Dealer) -> None:
+    playerOutcome = determinePlayerOutcome(dealer, self) # variable definition
+    if playerOutcome == Outcome.winDouble:
+      self.changePointsBy(2)
+      dealer.changePointsBy(-2)
+    elif playerOutcome == Outcome.win:
+      self.changePointsBy(1)
+      dealer.changePointsBy(-1)
+    elif playerOutcome == Outcome.lose:
+      self.changePointsBy(-1)
+      dealer.changePointsBy(1)
+    # end if
+  # end procedure
 
-  procedure evaluateStatus(newCard as Card)
-    if (this.cardCount() is 2) and (this.handTotal is 21) then
-      assign this.status to Status.blackjack
-    elif (this.handTotal > 21) and (this.softAce) then
-      assign this.handTotal to this.handTotal - 10
-      assign this.softAce to false
-    elif this.handTotal > 21 then
-      assign this.status to Status.bust
-    elif this.handTotal is 21 then
-      assign this.status to Status.standing
-    end if
-    if this.status isnt Status.active then
-      assign this.hasTurn to false
-    end if
-  end procedure
+  def evaluateStatus(self: Player, newCard: Card) -> None:
+    if (self.cardCount() == 2) and (self.handTotal == 21):
+      self.status = Status.blackjack # assignment
+    elif (self.handTotal > 21) and (self.softAce):
+      self.handTotal = self.handTotal - 10 # assignment
+      self.softAce = False # assignment
+    elif self.handTotal > 21:
+      self.status = Status.bust # assignment
+    elif self.handTotal == 21:
+      self.status = Status.standing # assignment
+    # end if
+    if self.status != Status.active:
+      self.hasTurn = False # assignment
+    # end if
+  # end procedure
 
-  procedure stand()
-    assign this.status to Status.standing
-    assign this.hasTurn to false
-  end procedure
+  def stand(self: Player) -> None:
+    self.status = Status.standing # assignment
+    self.hasTurn = False # assignment
+  # end procedure
 
-  procedure draw()
-    variable newCard set to dealCard(random())
-    variable cards set to this.cards
-    call cards.append(newCard)
-    if newCard.rank.equals("A") then
-      call this.addAce()
-    else
-      assign this.handTotal to this.handTotal + rankValue()[newCard.rank]
-    end if
-    call this.evaluateStatus(newCard)
-  end procedure
+  def draw(self: Player) -> None:
+    newCard = dealCard(random()) # variable definition
+    cards = self.cards # variable definition
+    cards.append(newCard)
+    if newCard.rank.equals("A"):
+      self.addAce()
+    else:
+      self.handTotal = self.handTotal + rankValue()[newCard.rank] # assignment
+    # end if
+    self.evaluateStatus(newCard)
+  # end procedure
 
-  procedure addAce()
-    if this.softAce then
-      assign this.handTotal to this.handTotal + 1
-    else
-      assign this.handTotal to this.handTotal + 11
-      assign this.softAce to true
-    end if
-  end procedure
+  def addAce(self: Player) -> None:
+    if self.softAce:
+      self.handTotal = self.handTotal + 1 # assignment
+    else:
+      self.handTotal = self.handTotal + 11 # assignment
+      self.softAce = True # assignment
+    # end if
+  # end procedure
 
-  function cardCount() returns Int
-    return this.cards.length()
-  end function
+  def cardCount(self: Player) -> int:
+    return self.cards.length()
+  # end function
 
-  procedure changePointsBy(amount as Int)
-    assign this.points to this.points + amount
-  end procedure
+  def changePointsBy(self: Player, amount: int) -> None:
+    self.points = self.points + amount # assignment
+  # end procedure
 
-  abstract procedure newHand()
+  @abstractmethod
+  def newHand(self: Player) -> None:
+    pass
 
-  private procedure newHandHelper()
-    assign this.hasTurn to false
-    assign this.softAce to false
-    assign this.cards to new List&lt;of Card&gt;()
-    assign this.handTotal to 0
-    assign this.status to Status.active
-    call this.draw()
-    call this.draw()
-  end procedure
+  def newHandHelper(self: Player) -> None:
+    self.hasTurn = False # assignment
+    self.softAce = False # assignment
+    self.cards = list[Card]() # assignment
+    self.handTotal = 0 # assignment
+    self.status = Status.active # assignment
+    self.draw()
+    self.draw()
+  # end procedure
 
-  abstract function getMessage() returns String
+  @abstractmethod
+  def getMessage(self: Player) -> str:
+    pass
 
-  private function getMessageHelper() returns String
-    variable msg set to ""
-    variable status set to this.status
-    if this.hasTurn then
-      assign msg to msg + " - PLAYING"
-    elif status is Status.standing then
-      assign msg to msg + " - STANDING"
-    elif status is Status.blackjack then
-      assign msg to msg + " - BLACKJACK"
-    elif status is Status.bust then
-      assign msg to msg + " - BUST"
-    end if
+  def getMessageHelper(self: Player) -> str:
+    msg = "" # variable definition
+    status = self.status # variable definition
+    if self.hasTurn:
+      msg = msg + " - PLAYING" # assignment
+    elif status == Status.standing:
+      msg = msg + " - STANDING" # assignment
+    elif status == Status.blackjack:
+      msg = msg + " - BLACKJACK" # assignment
+    elif status == Status.bust:
+      msg = msg + " - BUST" # assignment
+    # end if
     return msg
-  end function
+  # end function
 
-  abstract procedure nextAction(dealerFaceCard as Card)
+  @abstractmethod
+  def nextAction(self: Player, dealerFaceCard: Card) -> None:
+    pass
 
-end class
+# end class
 </codeblock>
 
 <div class="accordion">
@@ -749,7 +759,9 @@ end class
     </ul>
   </li>
   <li>An abstract class must be declared in the code above any class that inherits from it.</li>
-  <li>Inheritance hierarchies must form a tree, that is you must avoid creating a circular dependency where, for example, type <el-type>A</el-type> inherits from type <el-type>B</el-type>, which inherits from type <code> C</code>, which inherits from type <code>A</code>.</li>
+  <li>Inheritance hierarchies must form a tree, that is you must avoid creating a circular dependency where, for example, type <el-type>A</el-type> inherits from type <el-type>B</el-type>, which inherits from type <code>DOES NOT PARSE C
+</code>, which inherits from type <code>DOES NOT PARSE A
+</code>.</li>
 </ul>
 </div></div>
 </div>
@@ -766,10 +778,12 @@ end class
   You can see an example of this in the <b>Blackjack</b> demo:</p>
 
   <ul>
-    <li>The abstract class named <code>Player</code> defines <code>abstract procedure newHand()</code>.</li>
+    <li>The abstract class named <code>Player</code> defines <code>@abstractmethod
+  def newHand(self: TODO) -> None:
+    pass</code>.</li>
     <li>It also defines a concrete procedure method named <code>newHandHelper</code>.</li>
-    <li>The subclass <code>HumanPlayer</code> defines its implementation of <el-method>newHand</el-method> as just <code>call this.newHandHelper()</code>.</li>
-    <li>The subclass <code>Dealer</code> defines a more complex implementation of <el-method>newHand</el-method> with five instructions, but these include <code>call this.newHandHelper()</code>
+    <li>The subclass <code>HumanPlayer</code> defines its implementation of <el-method>newHand</el-method> as just <code>self.newHandHelper()</code>.</li>
+    <li>The subclass <code>Dealer</code> defines a more complex implementation of <el-method>newHand</el-method> with five instructions, but these include <code>self.newHandHelper()</code>
     to do the common part of the task.</li>
   </ul>
 </div></div>
@@ -800,18 +814,18 @@ end class
 
 <p>From the <b>Snake - object-oriented demo</b>, where the <code>Square</code> class defines this constructor:</p>
 <codeblock>
-class Square
-  constructor(x as Int, y as Int)
-    assign this.x to x
-    assign this.y to y
-  end constructor
+class Square :
+  def __init__(self: Square, x: int, y: int) -> None:
+    self.x = x # assignment
+    self.y = y # assignment
+  # end constructor
 
   # other code not shown
-  function toString() returns String
+  def toString(self: Square) -> str:
     return "{this.x}, {this.y}"
-  end function
+  # end function
 
-end class
+# end class
 </codeblock>
 
 <p>which requires you to provide values for parameters <code>x</code> and <code>y</code> when instantiating a <code>Square</code>,
@@ -820,19 +834,19 @@ and assigns these parameters to the corresponding properties of the object.</p>
 <p>From the <b>Blackjack</b> demo, where the <code>Game</code> class defines this constructor:</p>
 
 <codeblock>
-class Game
-  constructor(dealerStartPoints as Int)
-    assign this.dealer to new Dealer(dealerStartPoints)
-    assign this.players to new List&lt;of Player&gt;()
-    assign this.message to ""
-  end constructor
+class Game :
+  def __init__(self: Game, dealerStartPoints: int) -> None:
+    self.dealer = Dealer(dealerStartPoints) # assignment
+    self.players = list[Player]() # assignment
+    self.message = "" # assignment
+  # end constructor
 
   #  other code not shown
-  function toString() returns String
+  def toString(self: Game) -> str:
     return "a Game"
-  end function
+  # end function
 
-end class
+# end class
 </codeblock>
 
 <p>Note that the single parameter defined in the instructor does not correspond directly to the any property defined on <code>Game</code>,
@@ -848,7 +862,7 @@ end class
     <li>A <b>concrete class</b> must have a <b>constructor</b> - so when a new concrete class is created, it includes a minimal default implementation.</li>
     <li>The purpose of the constructor is to initialise all properties (except, optionally, for properties of numeric or Boolean types - if you are happy for them to take
       the default values for those types).</li>
-    <li>A property is initialised using an <b>assignment</b> instruction, prefixing the name of the property as in this example &ndash; <code>assign this.x to x</code> &ndash;
+    <li>A property is initialised using an <b>assignment</b> instruction, prefixing the name of the property as in this example &ndash; <code>self.x = x # assignment</code> &ndash;
       the prefix means that you can have a parameter with the same name, with no risk of ambiguity.</li>
     <li>The constructor may make use of the object's <i>function</i> methods and/or global methods to calculate values to be assigned to its properties.</li>
     <li>However, a constructor may not call any procedure - internal or external - because constructing a new instance should have no side effects.</li>
@@ -865,9 +879,15 @@ end class
 
   <p>From the <b>Snake - object-oriented</b> demo, where the <code>Game</code> class defines these properties:
 
-  <codeblock>property dealer as Dealer</codeblock>
-  <codeblock>property players as List&lt;of Player&gt;</codeblock>
-  <codeblock>property message as String</codeblock>
+  <codeblock>
+dealer: Dealer
+</codeblock>
+  <codeblock>
+players: list[Player]
+</codeblock>
+  <codeblock>
+message: str
+</codeblock>
 
 </div></div>
 
@@ -895,38 +915,47 @@ end class
   <h3 class="no-TOC">Optional ('Maybe') associations</h3>
 
 <p>When a class property is optional, it is defined with the type <code>Maybe</code>.</p>
-<p>Before reading the property's value, you must test if it has a value with function <el-method>hasValue</el-method> which returns a <code>Boolean</code>.
-If <code>true</code> is returned, then you retrieve the value with function <el-method>getValue</el-method>; if <code>false</code> is returned, then it has no current value,
+<p>Before reading the property's value, you must test if it has a value with function <el-method>hasValue</el-method> which returns a <code>bool</code>.
+If <code>True</code> is returned, then you retrieve the value with function <el-method>getValue</el-method>; if <code>False</code> is returned, then it has no current value,
 and using <el-method>getValue</el-method> will give a runtime error.</p>
 <p>To update the property's value, use function <el-method>put</el-method>. To restore it to having no value, use function <el-method>clearValue</el-method>.</p>
 
 <p>Here a pupil (of class <el-type>Pupil</el-type>) that <i>optionally</i> has a tutor (of class <el-type>Teacher</el-type>):</p>
 <codeblock>
-main
-  variable tTom set to new Teacher()
-  variable pPete set to new Pupil()
-  if pPete.tutor.hasValue() then
-    call print(pPete.tutor)
-  end if
-  call print(p)
-end main
-class Teacher
-  constructor()
-  end constructor
-  function toString() returns String
-    return "a Teacher"
-  end function
-end class
+def main() -> None:
+  tTom = Teacher() # variable definition
+  pPete = Pupil() # variable definition
+  if pPete.tutor.hasValue():
+    print(pPete.tutor)
+  # end if
+  print(p)
+# end main
 
-class Pupil
-  constructor()
-    assign this.tutor to new Maybe&lt;of Teacher&gt;()
-  end constructor
-  property tutor as Maybe&lt;of Teacher&gt;
-  function toString() returns String
+class Teacher :
+  def __init__(self: Teacher) -> None:
+
+  # end constructor
+
+  def toString(self: Teacher) -> str:
+    return "a Teacher"
+  # end function
+
+# end class
+
+class Pupil :
+  def __init__(self: Pupil) -> None:
+    self.tutor = Maybe[Teacher]() # assignment
+  # end constructor
+
+  tutor: Maybe[Teacher]
+
+  def toString(self: Pupil) -> str:
     return "a Pupil"
-  end function
-end class
+  # end function
+
+# end class
+
+main()
 </codeblock>
 </div></div>
 </div>
@@ -941,17 +970,28 @@ end class
   <p>From the <b>Roman Numerals Turing Machine</b> demo, where the <code>TuringMachine</code> class defines these two function methods:</p>
 
 <codeblock>
-  function isHalted() returns Boolean
-    return this.currentState.equals(this.haltState)
-  end function
+class Teacher :
+  def __init__(self: Teacher) -> None:
 
-  function findMatchingRule() returns Rule
-    variable matches set to this.rules.filter(lambda r as Rule => (r.currentState.equals(this.currentState)) and (r.currentSymbol.equals(this.tape[this.headPosition])))
-    if matches.length() is 0 then
-      throw ElanRuntimeError $"No rule matching state {this.currentState} and symbol {this.tape[this.headPosition]}"
-    end if
-    return matches.head()
-  end function
+  # end constructor
+
+  def toString(self: Teacher) -> str:
+    return "a Teacher"
+  # end function
+
+# end class
+
+def isHalted() -> bool: # function
+  return self.currentState.equals(self.haltState)
+# end function
+
+def findMatchingRule() -> Rule: # function
+  matches = self.rules.filter(lambda r : (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable definition
+  if matches.length() == 0:
+    raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
+  # end if
+  return matches.head()
+# end function
 </codeblock>
 
 </div></div>
@@ -967,7 +1007,7 @@ end class
   <li>A function method is public by default, but may be specified as private (visible only to code inside the class) though the <b>make private</b>
   action on the context menu (or reverted to public with <b>make public</b>).</li>
   <li>A function method may be called (within an expression) on an object in code <i>outside</i> the class using dot syntax on the variable holding the instance.</li>
-  <li>A function method may be invoked from within another method <i>inside</i> the class using, for example <code>this.methodName()</code>.</li>
+  <li>A function method may be invoked from within another method <i>inside</i> the class using, for example <code>self.methodName()</code>.</li>
 </ul>
 
 </div></div>
@@ -983,19 +1023,27 @@ end class
   <p>From the <b>Roman Numerals Turing Machine</b> demo, where the <code>TuringMachine</code> defines these procedure methods (among others):</p>
 
 <codeblock>
-  procedure setTape(tape as String)
-    assign this.tape to tape
-  end procedure
+def isHalted() -> bool: # function
+  return self.currentState.equals(self.haltState)
+# end function
+
+def setTape(tape: str) -> None: # procedure
+  self.tape = tape # assignment
+# end procedure
 </codeblock>
 
 <p>This is the simplest form of a procedure method, which allows the <code>tape</code> property (a string) to be set to a new value
 by code outside the class.</p>
 
 <codeblock>
-  procedure singleStep()
-    variable rule set to this.findMatchingRule()
-    call this.execute(rule)
-  end procedure
+def setTape(tape: str) -> None: # procedure
+  self.tape = tape # assignment
+# end procedure
+
+def singleStep() -> None: # procedure
+  rule = self.findMatchingRule() # variable definition
+  self.execute(rule)
+# end procedure
 </codeblock>
 
 <p>This method made use of a function method on the same class - <el-method>findMatchingRule()</el-method> - and then calls
@@ -1013,7 +1061,7 @@ another procedure on the same instance - <el-method>execute</el-method> - passin
   <li>A procedure method is public by default, but may be specified as private (visible only to code inside the class) though the <b>make private</b>
   action on the context menu (or reverted to public with <b>make public</b>).</li>
   <li>A procedure method may be called (using a <b>procedure call</b>) on an object in code <i>outside</i> the class using dot syntax on the variable holding the instance.</li>
-  <li>A procedure method may be called from within another method <i>inside</i> the class using, for example <code>call this.methodName()</code>.</li>
+  <li>A procedure method may be called from within another method <i>inside</i> the class using, for example <code>self.methodName()</code>.</li>
 </ul>
 
 </div></div>
@@ -1029,19 +1077,23 @@ another procedure on the same instance - <el-method>execute</el-method> - passin
   <p>From the <b>Blackjack</b> demo, where the abstract class <code>Player</code> defines this abstract function,
 which makes use of a method <el-method>getMessageHelper</el-method> that is defined as (private) concrete function method on the superclass (<code>Player</code>):</p>
 
-  <codeblock>abstract function getMessage() returns String</codeblock>
+  <codeblock>
+@abstractmethod
+  def getMessage(self: TODO) -> str:
+    pass
+</codeblock>
 
   <p>which is implemented (as a concrete function method) by the subclasses, including on <code>Dealer</code>:</p>
 
   <codeblock>
-  function getMessage() returns String
-    variable msg set to ""
-    if this.hasPlayed then
-      assign msg to this.getMessageHelper() + $" - hand total: {this.handTotal}"
-    end if
-    return msg
-  end function
-  </codeblock>
+def getMessage() -> str: # function
+  msg = "" # variable definition
+  if self.hasPlayed:
+    msg = self.getMessageHelper() + f" - hand total: {self.handTotal}" # assignment
+  # end if
+  return msg
+# end function
+</codeblock>
 </div></div>
 
 <div class="accordion">
@@ -1065,39 +1117,43 @@ which makes use of a method <el-method>getMessageHelper</el-method> that is defi
 
   <p>From the <b>Blackjack</b> demo, where the abstract class <code>Player</code> defines this abstract function:</p>
 
-  <codeblock>abstract procedure nextAction(dealerFaceCard as Card)</codeblock>
+  <codeblock>
+@abstractmethod
+  def nextAction(self: TODO, dealerFaceCard: Card) -> None:
+    pass
+</codeblock>
 
   <p>which is implemented (as a concrete function method) by the subclass <code>Dealer</code> using simple logic to implement the
   standard rules that a Blackjack dealer must always follow:</p>
 
   <codeblock>
-  procedure nextAction(faceCard as Card)
-    if this.handTotal < 17 then
-      call this.draw()
-    else
-      call this.stand()
-    end if
-  end procedure
-  </codeblock>
+def nextAction(faceCard: Card) -> None: # procedure
+  if self.handTotal < 17:
+    self.draw()
+  else:
+    self.stand()
+  # end if
+# end procedure
+</codeblock>
 
   <p>and on the subclass <code>HumanPlayer</code> by code that uses input/output methods to obtain the next action from the user:</p>
 
   <codeblock>
-  procedure nextAction(dealerFaceCard as Card)
-    variable key set to ""
-    call clearKeyBuffer()
-    while key.equals("")
-      assign key to waitForKey()
-      if key.equals("d") then
-        call this.draw()
-      elif key.equals("s") then
-        call this.stand()
-      else
-        assign key to ""
-      end if
-    end while
-  end procedure
-  </codeblock>
+def nextAction(dealerFaceCard: Card) -> None: # procedure
+  key = "" # variable definition
+  clearKeyBuffer()
+  while key.equals(""):
+    key = waitForKey() # assignment
+    if key.equals("d"):
+      self.draw()
+    elif key.equals("s"):
+      self.stand()
+    else:
+      key = "" # assignment
+    # end if
+  # end while
+# end procedure
+</codeblock>
 
 </div></div>
 
