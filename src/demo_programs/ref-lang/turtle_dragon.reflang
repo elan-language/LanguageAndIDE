@@ -1,4 +1,4 @@
-# 6a6c60155af37a42aae521e624c2535d5fef442f878b4f37abf876d65e2968b0 RefLang with Elan 3.0.0-alpha valid
+# 161628ac99a5e6cb345ece46ab1581321d8871c4febee1f7fc395b730b8f5933 RefLang with Elan 1.0.0-beta valid
 
 main
   variable order set to inputIntBetween("Enter order of dragon [1..12]: ", 1, 12)

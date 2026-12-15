@@ -1,4 +1,4 @@
-# 499cb558c8df83c22c8eece4e04d7dc19d0e8ac267d17c83ec55c96444a51f66 Python with Elan 3.0.0-alpha valid
+# 0f3c9203d025398f4c4938d6a986bf2702cd2d337763f6ea8cada2b9326f2199 Python with Elan 1.0.0-beta valid
 
 # gW, gH : grid width, height
 

@@ -1,4 +1,4 @@
-// C# with Elan 3.0.0-alpha
+// C# with Elan 1.0.0-beta
 
 // A program to investigate the Collatz Conjecture
 

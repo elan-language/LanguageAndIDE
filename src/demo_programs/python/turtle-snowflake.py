@@ -1,4 +1,4 @@
-# 58477de57221ee94e52512e753744f7ef18c641a606a0f701483b7cf958aa1f8 Python with Elan 3.0.0-alpha valid
+# 2c684946295d760c2b7ea3af089feab7d9460e39cbb659c01865bdde2d984221 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   t = Turtle() # variable definition
@@ -11,7 +11,7 @@ def main() -> None:
 # end main
 
 def drawSide(length: float, t: Turtle) -> None: # procedure
-  if (length > 1):
+  if length > 1:
     third = length/3 # variable definition
     drawSide(third, t)
     t.turn(-60)

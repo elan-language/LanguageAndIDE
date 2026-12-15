@@ -1,4 +1,4 @@
-// C# with Elan 3.0.0-alpha
+// C# with Elan 1.0.0-beta
 
 static void main() {
   var order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12);

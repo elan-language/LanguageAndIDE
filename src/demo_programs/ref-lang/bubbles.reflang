@@ -1,4 +1,4 @@
-# 622e765de242fb04d418e2772c5dc6dc274dc12ce304eaf285e7d805150ec7ef RefLang with Elan 3.0.0-alpha valid
+# 82b6562979292e544824af6015c02cfec04d7a8f549cb113599e6a89ab99f679 RefLang with Elan 1.0.0-beta valid
 
 main
   variable bubbles set to new List<of CircleVG>()

@@ -1,4 +1,4 @@
-// C# with Elan 3.0.0-alpha
+// C# with Elan 1.0.0-beta
 
 static void main() {
   var fruit = new [] {"apple", "avocado", "banana", "blueberry", "cherry", "fig", "grape", "kiwi", "lemon", "lychee", "mango", "orange", "papaya", "peach", "pear", "pineapple", "plum", "raspberry", "strawberry", "watermelon"};

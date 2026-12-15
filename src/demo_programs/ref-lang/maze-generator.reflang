@@ -1,4 +1,4 @@
-# ea819d177e489c9dcbbe583a40618321935fe48f763dc9374cf7caef38245867 RefLang with Elan 3.0.0-alpha valid
+# d6a425aa60078afe6cb7eda2dc9a005345e91ef9343c525798e195d99f2792e9 RefLang with Elan 1.0.0-beta valid
 
 main
   variable blocks set to new BlockGraphics()

@@ -1,4 +1,4 @@
-# 427a9a39e857efd526e685e490b35c84b524854d89e68291cdf0b65d9a26607e RefLang with Elan 3.0.0-alpha valid
+# f8262440c8817506afdc10f4505196606092814c8a2f0536c9980390e4815daf RefLang with Elan 1.0.0-beta valid
 
 main
   variable rng set to new Random()

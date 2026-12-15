@@ -1,4 +1,4 @@
-' VB.NET with Elan 3.0.0-alpha
+' VB.NET with Elan 1.0.0-beta
 
 <TestClass Class Test_Map_Filter_Reduce
  <TestMethod> Sub test_Map_Filter_Reduce()

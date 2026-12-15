@@ -1,4 +1,4 @@
-# f3d87ae625c8baad8102dc3001a69bb17fe951f5bd22e8444d6733b018cc94e9 Python with Elan 3.0.0-alpha valid
+# 140c8c822a05402f81bee1eb71239064d856e2031dd089d96b454e40ecfd3528 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   grid = BlockGraphics() # variable definition
@@ -220,7 +220,7 @@ class Test_liveNeighbours(unittest.TestCase):
 # end test
 
 def willLive(cell: int, liveNeighbours: int) -> bool: # function
-  return ((cell == black) and (liveNeighbours > 1) and (liveNeighbours < 4)) or ((cell == white) and (liveNeighbours == 3))
+  return cell == black and liveNeighbours > 1 and liveNeighbours < 4 or cell == white and liveNeighbours == 3
 # end function
 
 class Test_willLive(unittest.TestCase):

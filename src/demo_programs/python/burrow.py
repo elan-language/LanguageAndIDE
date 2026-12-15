@@ -1,4 +1,4 @@
-# c645960efdc252939da3a223129f2c58b38e2e252a482bbf4e7b89dfcbc1f77a Python with Elan 3.0.0-alpha valid
+# 11ceeeb6cf3fdb437406deb35f29a77d2589c7e1dc4e45ab02f29c2ab24628f0 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   blocks = BlockGraphics() # variable definition

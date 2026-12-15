@@ -1,4 +1,4 @@
-# 4aae84aad79fa4cc799cb2e1447513fc09a5acafa80aafaa4ef919f5fb03c59e Python with Elan 3.0.0-alpha valid
+# 1d68362af5f52f151a87ecb1474242fcdb136fb9159e46880b084ea193a9e032 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   vg = createVectorGraphics() # variable definition

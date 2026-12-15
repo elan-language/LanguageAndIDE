@@ -1,4 +1,4 @@
-# a651c00f53e9a689b44a2e80bb227e5056df09980bb8ef3e2f0317e6368d92e2 Python with Elan 3.0.0-alpha valid
+# 6c9797096ba3b7397b93a23a9688eaa44372bf72d4f867751bce1b417dc88b6a Python with Elan 1.0.0-beta valid
 
 # Use the W,A,S,D keys to change Snake direction
 
@@ -43,9 +43,9 @@ def moveSnake(g: Game) -> Game: # function
   row = divAsInt(g.head, width) # variable definition
   newCol = col - 1 if k == "a" else (col + 1 if k == "d" else col) # variable definition
   newRow = row - 1 if k == "w" else (row + 1 if k == "s" else row) # variable definition
-  inBounds = (newCol >= 0) and (newCol < width) and (newRow >= 0) and (newRow < height) # variable definition
+  inBounds = newCol >= 0 and newCol < width and newRow >= 0 and newRow < height # variable definition
   newHead = newRow*width + newCol if inBounds else -1 # variable definition
-  return g.with_isOn(False) if (newHead == -1) or selfCollision(newHead, g) else g.with_body(g.body.withAppend(newHead)).with_head(newHead)
+  return g.with_isOn(False) if newHead == -1 or selfCollision(newHead, g) else g.with_body(g.body.withAppend(newHead)).with_head(newHead)
 # end function
 
 def eatAppleIfPoss(g: Game) -> Game: # function

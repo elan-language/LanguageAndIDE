@@ -1,4 +1,4 @@
-' VB.NET with Elan 3.0.0-alpha
+' VB.NET with Elan 1.0.0-beta
 
 Function factorial(n As Integer) As Integer
   Return if_(n < 2, 1, n*factorial(n - 1))

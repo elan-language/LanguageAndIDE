@@ -1,4 +1,4 @@
-# db5c18e36a4bf414cefc4e23c6808218dee0315e032355cc6661cebe299a161e Python with Elan 3.0.0-alpha valid
+# 93d28cd066e64ebe36483ea0644db8d0a786c4074b7b462755e110334789f76f Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   head = 620 # variable definition
@@ -52,13 +52,13 @@ class Test_isValid(unittest.TestCase):
 
 def getAdjacentBlock(block: int, direction: str) -> int: # function
   adj = -1 # variable definition
-  if (direction == "d") and ((block % 40) < 39):
+  if direction == "d" and block % 40 < 39:
     adj = block + 1 # assignment
-  elif (direction == "s") and (block < 1160):
+  elif direction == "s" and block < 1160:
     adj = block + 40 # assignment
-  elif (direction == "w") and (block > 39):
+  elif direction == "w" and block > 39:
     adj = block - 40 # assignment
-  elif (direction == "a") and ((block % 40) > 0):
+  elif direction == "a" and block % 40 > 0:
     adj = block - 1 # assignment
   # end if
   return adj

@@ -1,4 +1,4 @@
-# 705a734ffbed727cb10fb19139cf249df9d494c3b1b46beab67bdd006968629d Python with Elan 3.0.0-alpha valid
+# e1ad30ccf61e3257dc3677564f9a538991039fe881b6aff41c6d4b3fced2e626 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   game = Game(1000) # variable definition
@@ -60,11 +60,11 @@ def determinePlayerOutcome(dealer: Dealer, player: Player) -> Outcome: # functio
   playerOutcome = draw # variable definition
   if p == bust:
     playerOutcome = lose # assignment
-  elif (p == bj) and (d != bj):
+  elif p == bj and d != bj:
     playerOutcome = winDouble # assignment
   elif d == bust:
     playerOutcome = win # assignment
-  elif (d == bj) and (p == bj):
+  elif d == bj and p == bj:
     playerOutcome = draw # assignment
   elif p == bj:
     playerOutcome = winDouble # assignment
@@ -342,9 +342,9 @@ class Player(ABC):
   # end procedure
 
   def evaluateStatus(self: Player, newCard: Card) -> None:
-    if (self.cardCount() == 2) and (self.handTotal == 21):
+    if self.cardCount() == 2 and self.handTotal == 21:
       self.status = Status.blackjack # assignment
-    elif (self.handTotal > 21) and (self.softAce):
+    elif self.handTotal > 21 and self.softAce:
       self.handTotal = self.handTotal - 10 # assignment
       self.softAce = False # assignment
     elif self.handTotal > 21:

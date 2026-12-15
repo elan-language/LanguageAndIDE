@@ -1,4 +1,4 @@
-# e020717e76920205e0f4fd12d3d2661398eb17f004b7e314e83c4eb62456edb0 Python with Elan 3.0.0-alpha valid
+# 5fe5f511071ac9d7c5327f7dd4507bfc64ef936a7cc2f210723e2871ecff48ae Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   x = 1 # variable definition

@@ -1,4 +1,4 @@
-# bfe6dce51e9e09610e5d2afdb39b7019958202d036f3eab47fc7b7fa9e1c10a8 RefLang with Elan 3.0.0-alpha valid
+# bece96a2dec0d51e5b5b60e023160db0ff37400074a269fbac9d6563e624b4e1 RefLang with Elan 1.0.0-beta valid
 
 main
   variable t set to new Turtle()

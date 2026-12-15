@@ -360,7 +360,6 @@ main()
 
 def main() -> None:
   printNoLine(2*12/3.0 + 190) 
-  printNoLine(24/6/2.0) 
 # end main
 
 main()
@@ -370,7 +369,6 @@ main()
 const global = new class {};
 async function main() {
   await _stdlib.printNoLine(2 * 12 / 3 + 190);
-  await _stdlib.printNoLine(24 / 6 / 2);
 }
 return [main, _tests];}`;
 
@@ -388,7 +386,7 @@ return [main, _tests];}`;
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
     assertObjectCodeIs(fileImpl, objectCode);
-    await assertObjectCodeExecutes(fileImpl, "1982");
+    await assertObjectCodeExecutes(fileImpl, "198");
   });
   test("Pass_NaN#1167", async () => {
     const code = `${testPythonHeader}

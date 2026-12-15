@@ -1,4 +1,4 @@
-# 6725cbe3000f757b4bac1d0718c89ec8e31fa6a3ac396bb41e82c49c62ca9453 RefLang with Elan 3.0.0-alpha valid
+# 48d3a45f17b1bd2ccbdd7de1c3b8db8cd13d150fa5b6b5c2c4b9b32f386a7550 RefLang with Elan 1.0.0-beta valid
 
 main
   variable game set to new Game(1000)
