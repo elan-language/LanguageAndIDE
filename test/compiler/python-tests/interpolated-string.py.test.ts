@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -91,14 +90,14 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "1 Apple [1, 2, 3] [a:1, b:3, z:10]");
   });
 
-  ignore_test("Fail_missingBrace", async () => {
+  test("Fail_missingBrace", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
   a = 1 # variable
   b = "Apple" # variable
   c = [1, 2, 3] # variable
-  printNoLine($"{a {b} {c}") 
+  printNoLine(f"{a {b} {c}") 
 # end main
 
 main()
@@ -118,14 +117,14 @@ main()
     assertDoesNotParse(fileImpl);
   });
 
-  ignore_test("Fail_extraBrace", async () => {
+  test("Fail_extraBrace", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
   a = 1 # variable
   b = "Apple" # variable
   c = [1, 2, 3] # variable
-  printNoLine($"{a} {b} {{c}") 
+  printNoLine(f"{a} {b} {{c}") 
 # end main
 
 main()

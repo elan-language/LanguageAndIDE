@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -656,16 +655,15 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "2");
   });
 
-  // triage: (not sure why this test is *here*, but doesn't like the [ghosted] annotation)
-  ignore_test("Pass_ghostedVariableInElse", async () => {
+  test("Pass_ghostedVariableInElse", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
   a = 2 # variable
   if a == 1:
-    printNoLine("") 
+    printNoLine("")
   else:
-    [ghosted] b = 2 # variable
+    #[ghosted] b = 2 # variable
   # end if
 # end main
 
