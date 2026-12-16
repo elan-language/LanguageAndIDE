@@ -433,7 +433,7 @@ export function frameVisitorCompiler(
     propertyAsn.type = frameVisitorCompiler(node.type, node.getHtmlId(), propertyAsn);
 
     propertyAsn.constantValue = frameVisitorCompiler(
-      node.constantValue,
+      node.initialValue,
       node.getHtmlId(),
       propertyAsn,
     );

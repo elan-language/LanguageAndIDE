@@ -17,13 +17,15 @@ export class Property extends SingleLineFrame implements PossiblyPrivateMember {
   isAbstract = false;
   name: FieldImpl;
   type: FieldImpl;
-  constantValue: FieldImpl;
+  initialValue: FieldImpl;
   public isPrivate: boolean = false;
   constructor(parent: Parent, priv = false) {
     super(parent);
     this.name = new FieldImpl(this, identifierFieldSpec);
     this.type = new FieldImpl(this, typeFieldSpec);
-    this.constantValue = new FieldImpl(this, constantValueFieldSpec);
+    this.initialValue = new FieldImpl(this, constantValueFieldSpec);
+    this.initialValue.setPlaceholder("<i>initial value</i>");
+    this.initialValue.setOptional(true);
     this.isPrivate = priv;
     this.canHaveBreakPoint = false;
   }
@@ -41,7 +43,7 @@ export class Property extends SingleLineFrame implements PossiblyPrivateMember {
   }
 
   getFields(): Field[] {
-    return [this.name, this.type];
+    return [this.name, this.type, this.initialValue];
   }
 
   getIdPrefix(): string {
