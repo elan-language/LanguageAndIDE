@@ -446,3 +446,23 @@ export function getCurrentScope(precedingNode: AstNode, currentScope: Scope) {
   }
   return currentScope;
 }
+
+export function expectedMinimumGenericParameters(st: SymbolType) {
+  if (st instanceof StringType) {
+    return 0;
+  }
+
+  if (st instanceof TupleType) {
+    return st.ofTypes.length;
+  }
+
+  if (st instanceof ClassType && isClass(st.scope)) {
+    return st.scope.ofTypes.length;
+  }
+
+  if (st instanceof FunctionType) {
+    return st.parameterTypes.length + 1;
+  }
+
+  return 0;
+}
