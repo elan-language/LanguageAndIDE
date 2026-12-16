@@ -1348,7 +1348,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "'getRange' is not defined for type 'List'.ErrorMessages.html#compile_error",
+      "'getRange' is not defined for type 'list[str]'.ErrorMessages.html#compile_error",
     ]);
   });
 
@@ -1499,7 +1499,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "'withRemove' is not defined for type 'List'.ErrorMessages.html#compile_error",
+      "'withRemove' is not defined for type 'list[str]'.ErrorMessages.html#compile_error",
     ]);
   });
 
