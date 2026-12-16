@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { StdLib } from "../compiler/standard-library/std-lib";
 import { elanVersion } from "../environment";
-import { transform } from "../ide/compile-api/ast-visitor";
+import { frameVisitorCompiler } from "../ide/compile-api/frame-visitor-compiler";
 import { Transforms } from "../ide/compile-api/transforms";
 import { FileImpl } from "../ide/frames/file-impl";
 import { Paradigm } from "../ide/frames/paradigm";
@@ -10,7 +10,7 @@ import { hash } from "../ide/util";
 
 function transforms(): Transforms {
   return {
-    transform: transform,
+    frameVisitorCompiler: frameVisitorCompiler,
   };
 }
 

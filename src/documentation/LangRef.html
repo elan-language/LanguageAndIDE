@@ -279,14 +279,14 @@ where you might encounter one, <i>you will get a clear error message that gives 
 
 <codeblock class="python">
 def main() -> None:
-  blocks = BlockGraphics() # variable definition
-  x = 20 # variable definition
-  y = 15 # variable definition
+  blocks = BlockGraphics() # variable
+  x = 20 # variable
+  y = 15 # variable
   while True:
     blocks.put(x, y, red)
     displayBlockGraphics(blocks)
     blocks.put(x, y, black)
-    direction = randint(0, 3) # variable definition
+    direction = randint(0, 3) # variable
     if direction == 0:
       x = min([x + 1, 39])
     elif direction == 1:
@@ -307,7 +307,7 @@ main()
   then prints the sorted <code class="python">list</code>:</p>
 <codeblock class="python">
 def main() -> None:
-  li = [3, 6, 1, 0, 99, 4, 67] # variable definition
+  li = [3, 6, 1, 0, 99, 4, 67] # variable
   inPlaceRippleSort(li)
   print(li)
 # end main
@@ -320,7 +320,7 @@ It is good practice to <i>keep the main routine small</i>.</p>
 
 <codeblock class="python">
 def main() -> None:
-  grid = BlockGraphics() # variable definition
+  grid = BlockGraphics() # variable
   fillRandom(grid)
   while True:
     displayBlockGraphics(grid)
@@ -448,14 +448,14 @@ This then allows use of the dot methods <el-method>put</el-method> and <el-metho
 
 <codeblock class="python">
 def main() -> None:
-  arg = "abc" # variable definition
-  argRef = AsRef[str](arg) # variable definition
+  arg = "abc" # variable
+  argRef = AsRef[str](arg) # variable
   changeArg(argRef)
   print(argRef.value())
 # end main
 
 def changeArg(pointer: AsRef[str]) -> None: # procedure
-  r = pointer.value() # variable definition
+  r = pointer.value() # variable
   pointer.put(r.upperCase())
 # end procedure
 
@@ -479,13 +479,13 @@ main()
 
 <codeblock class="python">
 def changeArg(pointer: AsRef[str]) -> None: # procedure
-  r = pointer.value() # variable definition
+  r = pointer.value() # variable
   pointer.put(r.upperCase())
 # end procedure
 
 def drawSide(length: float, t: Turtle) -> None: # procedure
   if (length > 1):
-    third = length/3 # variable definition
+    third = length/3 # variable
     drawSide(third, t)
     t.turn(-60)
     drawSide(third, t)
@@ -513,7 +513,7 @@ whether or not the head has gone outside the bounds of the 40x30 grid:</p>
 <codeblock class="python">
 def drawSide(length: float, t: Turtle) -> None: # procedure
   if (length > 1):
-    third = length/3 # variable definition
+    third = length/3 # variable
     drawSide(third, t)
     t.turn(-60)
     drawSide(third, t)
@@ -548,9 +548,9 @@ the single parameter and return value are 2-tuples, where both items are of type
 
 <codeblock class="python">
 def north(cell: tuple[int, int]) -> tuple[int, int]: # function
-  x = cell.item_0 # variable definition
-  y = cell.item_1 # variable definition
-  y2 = y - 1 # variable definition
+  x = cell.item_0 # variable
+  y = cell.item_1 # variable
+  y2 = y - 1 # variable
   if y2 == -1:
     y2 = 29
   # end if
@@ -562,10 +562,10 @@ def north(cell: tuple[int, int]) -> tuple[int, int]: # function
 
 <codeblock class="python">
 def binarySearch(li: list[str], item: str) -> bool: # function
-  result = False # variable definition
+  result = False # variable
   if li.length() > 0:
-    mid = divAsInt(li.length(), 2) # variable definition
-    value = li[mid] # variable definition
+    mid = divAsInt(li.length(), 2) # variable
+    value = li[mid] # variable
     if item.equals(value):
       result = True
     elif item.isBefore(value):
@@ -686,7 +686,7 @@ class Test_willLive(unittest.TestCase):
   <codeblock class="python">
 class Test_getAdjacentSquare(unittest.TestCase):
  def test_getAdjacentSquare(self: Test_getAdjacentSquare) -> None:
-  sq = [20, 15] # variable definition
+  sq = [20, 15] # variable
   self.assertEqual(getAdjacentSquare(sq, Direction.up), [20, 14])
   self.assertEqual(getAdjacentSquare(sq, Direction.down), [20, 16])
   self.assertEqual(getAdjacentSquare(sq, Direction.left), [19, 15])
@@ -746,10 +746,10 @@ the overall summary 'test' will show the status of only the unghosted tests as (
 <codeblock class="python">
 class Test_overApple(unittest.TestCase):
  def test_overApple(self: Test_overApple) -> None:
-  g1 = Game(Random()) # variable definition
-  g2 = g1.withApple(Square(23, 15)) # variable definition
+  g1 = Game(Random()) # variable
+  g2 = g1.withApple(Square(23, 15)) # variable
   self.assertEqual(headOverApple(g2), False)
-  g3 = g2.withHead(Square(23, 15)) # variable definition
+  g3 = g2.withHead(Square(23, 15)) # variable
   self.assertEqual(headOverApple(g3), True)
 # end test
 </codeblock>
@@ -759,10 +759,10 @@ class Test_overApple(unittest.TestCase):
 <codeblock class="python">
 class Test_overApple(unittest.TestCase):
  def test_overApple(self: Test_overApple) -> None:
-  g1 = Game(Random()) # variable definition
-  g2 = g1.withApple(Square(23, 15)) # variable definition
+  g1 = Game(Random()) # variable
+  g2 = g1.withApple(Square(23, 15)) # variable
   self.assertEqual(headOverApple(g2), True)
-  g3 = g2.withHead(Square(23, 15)) # variable definition
+  g3 = g2.withHead(Square(23, 15)) # variable
   self.assertEqual(headOverApple(g3), True)
 # end test
 </codeblock>
@@ -786,7 +786,7 @@ class Test_round(unittest.TestCase):
 <codeblock class="python">
 class Test_message(unittest.TestCase):
  def test_message(self: Test_message) -> None:
-  a = [5, 1, 7] # variable definition
+  a = [5, 1, 7] # variable
   self.assertEqual(a[4], 0)
   self.assertEqual(a[4], "Out of range index: 4 size: 3")
 # end test
@@ -937,8 +937,8 @@ right = 5
 # end enum
 
 def getAdjacentSquare(sq: list[int], dir: Direction) -> list[int]: # function
-  newX = sq[0] # variable definition
-  newY = sq[1] # variable definition
+  newX = sq[0] # variable
+  newY = sq[1] # variable
   if dir == Direction.left:
     newX = newX - 1
   elif dir == Direction.right:
@@ -956,8 +956,8 @@ def getAdjacentSquare(sq: list[int], dir: Direction) -> list[int]: # function
 
 <codeblock class="python">
 def getAdjacentSquare(sq: list[int], dir: Direction) -> list[int]: # function
-  newX = sq[0] # variable definition
-  newY = sq[1] # variable definition
+  newX = sq[0] # variable
+  newY = sq[1] # variable
   if dir == Direction.left:
     newX = newX - 1
   elif dir == Direction.right:
@@ -997,7 +997,7 @@ winDouble = 6
   <li>An enum forces any named value of that type to be one of the fixed number of named values listed in the enum definition.</li>
   <li>The instruction
   <codeblock class="python">
-currentDir = Direction.right # variable definition
+currentDir = Direction.right # variable
 </codeblock>
   initialises <code class="python">currentDir</code> with the value <code class="python">right</code> which is valid only because it is listed
   in the definition of the enum named <code class="python">Direction</code>.</li>
@@ -1086,10 +1086,10 @@ of a program: the main routine, functions, and procedures.</p>
   coordinates for the burrowing 'animal':</p>
 
 <codeblock class="python">
-x = 20 # variable definition
+x = 20 # variable
 </codeblock>
 <codeblock class="python">
-y = 15 # variable definition
+y = 15 # variable
 </codeblock>
 
 <p>and the values of these variables are used in multiple places within the program, for example here:</p>
@@ -1102,13 +1102,13 @@ blocks[x][y] = red
 case a function call:</p>
 
 <codeblock class="python">
-colour = nextCellValue(copy, cell) # variable definition
+colour = nextCellValue(copy, cell) # variable
 </codeblock>
 
 <p>Example from the <b>Ripple Sort</b> demo where a variable being initialised using a literal <code class="python">list</code> of integers:</p>
 
 <codeblock class="python">
-li = [7, 1, 0, 4, 8, 3, 6] # variable definition
+li = [7, 1, 0, 4, 8, 3, 6] # variable
 </codeblock>
 </div></div>
 
@@ -1144,13 +1144,13 @@ li = [7, 1, 0, 4, 8, 3, 6] # variable definition
 
   <codeblock class="python">
 def inPlaceRippleSort(li: list[int]) -> None: # procedure
-  hasChanged = True # variable definition
-  lastComp = li.length() - 2 # variable definition
+  hasChanged = True # variable
+  lastComp = li.length() - 2 # variable
   while hasChanged == True:
     hasChanged = False
     for i in range(0, lastComp + 1):
       if li[i] > li[i + 1]:
-        temp = li[i] # variable definition
+        temp = li[i] # variable
         li[i] = li[i + 1]
         li[i + 1] = temp
         hasChanged = True
@@ -1167,9 +1167,9 @@ def inPlaceRippleSort(li: list[int]) -> None: # procedure
 
 <codeblock class="python">
 def updateSnake(currentDirRef: AsRef[Direction], tailRef: AsRef[list[int]], headRef: AsRef[list[int]], body: list[list[int]]) -> None: # procedure
-  head = headRef.value() # variable definition
-  tail = tailRef.value() # variable definition
-  currentDir = currentDirRef.value() # variable definition
+  head = headRef.value() # variable
+  tail = tailRef.value() # variable
+  currentDir = currentDirRef.value() # variable
   currentDir = directionByKey(currentDir, getKey())
   tailRef.put(body[0])
   body.append(head)
@@ -1206,7 +1206,7 @@ random value (expected to be in the range 0 to 1) is greater than 0.5:</p>
 
 <codeblock class="python">
 def blackOrWhite(random: float) -> int: # function
-  result = black # variable definition
+  result = black # variable
   if random > 0.5:
     result = white
   # end if
@@ -1288,7 +1288,7 @@ while hasChanged == True:
     hasChanged = False
     for i in range(0, lastComp + 1):
       if li[i] > li[i + 1]:
-        temp = li[i] # variable definition
+        temp = li[i] # variable
         li[i] = li[i + 1]
         li[i + 1] = temp
         hasChanged = True
@@ -1364,7 +1364,7 @@ while stacks[2].length() != nDiscs:
 
   <codeblock class="python">
 for i in range(1, 21):
-    b = (CircleVG()).withCentreX(i*5 + 2).withCentreY(75).withRadius(0).withFillColour(transparent).withStrokeColour(randint(0, white)) # variable definition
+    b = (CircleVG()).withCentreX(i*5 + 2).withCentreY(75).withRadius(0).withFillColour(transparent).withStrokeColour(randint(0, white)) # variable
     bubbles.append(b)
   # end for
 </codeblock>
@@ -1374,8 +1374,8 @@ for i in range(1, 21):
 
   <codeblock class="python">
 def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) -> None: # procedure
-  p = (200.0/order).floor() # variable definition
-  turnI = 0 # variable definition
+  p = (200.0/order).floor() # variable
+  turnI = 0 # variable
   for turn in turns:
     turnI = (1 if turn.equals(left) else -1)
     t.turn(-45*turnI)
@@ -1395,7 +1395,7 @@ def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) ->
   <codeblock class="python">
 for x in range(0, 40):
     for y in range(0, 30):
-      colour = nextCellValue(grid, x, y) # variable definition
+      colour = nextCellValue(grid, x, y) # variable
       nextGen[x][y] = colour
     # end for
   # end for
@@ -1465,9 +1465,9 @@ which is defined immediately below the main routine at the same (global) level.
 
 <codeblock class="python">
 def updateSnake(currentDirRef: AsRef[Direction], tailRef: AsRef[list[int]], headRef: AsRef[list[int]], body: list[list[int]]) -> None: # procedure
-  head = headRef.value() # variable definition
-  tail = tailRef.value() # variable definition
-  currentDir = currentDirRef.value() # variable definition
+  head = headRef.value() # variable
+  tail = tailRef.value() # variable
+  currentDir = currentDirRef.value() # variable
   currentDir = directionByKey(currentDir, getKey())
   tailRef.put(body[0])
   body.append(head)
@@ -1524,16 +1524,16 @@ is used to intercept (or 'catch') this exception and just ignore that input:</p>
 
 <codeblock class="python">
 def main() -> None:
-  reply = "" # variable definition
+  reply = "" # variable
   while not reply.upperCase().equals("Q"):
     reply = input("RETURN for time now or Unix time (positive integer) or Q to quit")
     if reply.equals(""):
-      now = divAsInt(clock(), 1000) # variable definition
+      now = divAsInt(clock(), 1000) # variable
       print(now)
       print(getDate(now))
     else:
       try:
-        td = int(reply) # variable definition
+        td = int(reply) # variable
         if td >= 0:
           print(getDate(td))
         # end if
@@ -1589,7 +1589,7 @@ main()
 
 <codeblock class="python">
 def factorial(n: int) -> int: # function
-  result = 1 # variable definition
+  result = 1 # variable
   if n > 1:
     result = n*factorial(n - 1)
   elif n < 0:
@@ -1714,7 +1714,7 @@ then an empty <code class="python">str</code> or <code class="python">list</code
  <td>
 <codeblock class="python">
 def main() -> None:
-  a = "Hello world!" # variable definition
+  a = "Hello world!" # variable
   print(a[4])
   print(a.subString(4, a.length()))
   print(a.subString(0, 7))
@@ -1733,7 +1733,7 @@ main()
  <td>
 <codeblock class="python">
 def main() -> None:
-  li = list[int]() # variable definition
+  li = list[int]() # variable
   li = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
   print(li[4])
   print(li.subList(4, li.length()))
@@ -1759,7 +1759,7 @@ main()
 <p>For the  /  operator, at least one of the values must be a <code class="python">float</code>, and the result is always a <code class="python">float</code>. It can be converted to an <code class="python">int</code> using standalone function <a href="LibRef.html#floor"><el-method>floor</el-method> <i class="fa">&#xf08e;</i></a>.</p>
 <p>For raising one value to the power of another, use the the library function <a href="LibRef.html#pow"><el-method>pow</el-method></a> <i class="fa">&#xf08e;</i>:<br></p>
 <code class="python">print(pow(4, 4))</code><br>
-<code class="python">c = sqrt(pow(a, 2) + pow(b, 2)) # variable definition</code>
+<code class="python">c = sqrt(pow(a, 2) + pow(b, 2)) # variable</code>
 <p>If, when including a power in an expression, it does not parse, try enclosing parts of the expression in brackets to remove potential ambiguity.</p>
 <div id="mod"></div>
 <p> The operator <b>mod</b> (integer remainder) is applied only to <code class="python">int</code> arguments, and the result is <code class="python">int</code>.</p>
@@ -1899,8 +1899,8 @@ An expression may simply be a reference to a function, or it may include several
 <codeblock class="python">
 def main() -> None:
   print(sin(radians(30)))
-  x = pow(sin(radians(30)), 2) + pow(cos(radians(30)), 2) # variable definition
-  name = input("Your name") # variable definition
+  x = pow(sin(radians(30)), 2) + pow(cos(radians(30)), 2) # variable
+  name = input("Your name") # variable
   print(name.upperCase())
 # end main
 
@@ -1988,7 +1988,7 @@ def foo() -> int: # function
  <td>
 <codeblock class="python">
 def main() -> None:
-  p = unicode(0x03c0) # variable definition
+  p = unicode(0x03c0) # variable
   testPi(p, 3)
   testPi(p, 4)
 # end main
@@ -2011,7 +2011,7 @@ main()
 <p>A 'new instance' expression is used to create a new instance of a <a href="LibRef.html#StandardDataStructures">library data structure <i class="fa">&#xf08e;</i></a>,
    or a <a href="oopRef.html#class"> user-defined class <i class="fa">&#xf14c;</i></a>, either to assign to a named value, or as part
   of a more complex expression. Example of use from demo program <b>snake &ndash; procedural</b>:</p>
-<code class="python">headRef = AsRef[list[int]](head) # variable definition</code>
+<code class="python">headRef = AsRef[list[int]](head) # variable</code>
 </div>
 
 <div id="Miscellaneous">
@@ -2106,18 +2106,18 @@ are passed around in a running program:</p>
 <p>Reference to a named value is in many cases made with <b>dot syntax</b>, also referred to as applying a <b>dot method</b>. Here are its uses:</p>
 <ul>
  <li>To apply a function method to a named value, e.g. to obtain the length of <code class="python">str</code> <code class="python">s</code> using a library method:<br>
- <code class="python">n = s.length() # variable definition</code></li>
+ <code class="python">n = s.length() # variable</code></li>
  <li>To apply a procedure to a named value, e.g. to initialise <code class="python">list</code> <code class="python">li</code> using a library procedure:<br>
  <code class="python">li.initialise(10, 0)</code></li>
  <li>To refer to the property (<code class="python">body</code>) of an instance (<code class="python">game</code>) of a class and, in this example to get the length of the property's current string value, using
  library methods:<br>
- <code class="python">bodyGL = game.body.toString().length() # variable definition</code></li>
+ <code class="python">bodyGL = game.body.toString().length() # variable</code></li>
  <li>To extract an item from a Tuple using its special properties <el-id>item_</el-id>N, e.g. to get the first value from a 2-Tuple:<br>
  <codeblock class="python">
-point = (3, 7) # variable definition
+point = (3, 7) # variable
 </codeblock>
  <codeblock class="python">
-x = point.item_0 # variable definition
+x = point.item_0 # variable
 </codeblock>
  </li>
  <li>To refer to a 'value' in an <b>enum</b>, e.g.to pick one of the identifiers in the <b>enum</b> <code class="python">Suit</code>:<br>
@@ -2131,7 +2131,7 @@ clubs = 5
 
 </codeblock>
  <codeblock class="python">
-suit = Suit.spades # variable definition
+suit = Suit.spades # variable
 </codeblock>
  </li>
 </ul>

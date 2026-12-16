@@ -1,5 +1,5 @@
 import { ElanRuntimeError } from "../../compiler/standard-library/elan-runtime-error";
-import { transform } from "../compile-api/ast-visitor";
+import { frameVisitorCompiler } from "../compile-api/frame-visitor-compiler";
 import { Transforms } from "../compile-api/transforms";
 
 export async function hash(toHash: string) {
@@ -12,7 +12,7 @@ export async function hash(toHash: string) {
 
 export function transforms() {
   return {
-    transform: transform,
+    frameVisitorCompiler: frameVisitorCompiler,
   } as Transforms;
 }
 
