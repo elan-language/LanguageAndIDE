@@ -99,7 +99,7 @@ export class IdentifierUseAsn extends AbstractAstNode implements AstIdNode {
       this.scope,
     );
 
-    if (!isMemberOnFieldsClass(symbol, searchScope)) {
+    if (!isMemberOnFieldsClass(symbol, this.scope)) {
       mustBePublicMember(symbol, this.compileErrors, this.fieldId);
     }
 
