@@ -20,9 +20,9 @@ suite("Python While Loop", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 0 # variable definition
+  x = 0 # variable
   while x < 10:
-    x = x + 1 # assignment
+    x = x + 1
   # end while
   printNoLine(x) 
 # end main
@@ -62,15 +62,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  t = 0 # variable definition
-  x = 0 # variable definition
+  t = 0 # variable
+  x = 0 # variable
   while x < 3:
-    y = 0 # variable definition
+    y = 0 # variable
     while y < 4:
-      y = y + 1 # assignment
-      t = t + 1 # assignment
+      y = y + 1
+      t = t + 1
     # end while
-    x = x + 1 # assignment
+    x = x + 1
   # end while
   printNoLine(t) 
 # end main
@@ -141,7 +141,7 @@ main()
 
 def main() -> None:
   while x < 10:
-    x = x + 1 # assignment
+    x = x + 1
   # end while
 # end main
 
@@ -193,7 +193,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 0 # variable definition
+  x = 0 # variable
   while :
 
   # end while
@@ -220,9 +220,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 0 # variable definition
+  x = 0 # variable
   while x < 10:
-    x = x + 1 # assignment
+    x = x + 1
   # end while
 # end main
 
@@ -247,7 +247,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   while a:
     printNoLine(a) 
   # end while

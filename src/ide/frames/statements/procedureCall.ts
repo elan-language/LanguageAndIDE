@@ -15,7 +15,7 @@ export class ProcedureCall extends SingleLineFrame implements Statement {
   constructor(parent: Parent) {
     super(parent);
     this.procRef = new FieldImpl(this, procRefFieldSpec);
-    this.procRef.setPlaceholder("<i>procedureName</i>");
+    this.procRef.setPlaceholder("<i>procedure call e.g. 'print(a)'</i>");
   }
 
   helpId(): string {

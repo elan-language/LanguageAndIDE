@@ -218,7 +218,7 @@ a = "" # constant
 
 def main() -> None:
   printNoLine(a) 
-  printNoLine(a.equals("")) 
+  printNoLine(a == "") 
 # end main
 
 main()
@@ -231,7 +231,7 @@ const global = new class {
 };
 async function main() {
   await _stdlib.printNoLine(global.a);
-  await _stdlib.printNoLine(_stdlib.equals(global.a, ""));
+  await _stdlib.printNoLine(global.a === "");
 }
 return [main, _tests];}`;
 
@@ -362,7 +362,7 @@ class Fruit(Enum):
 a = 3 # constant
 
 def main() -> None:
-  a = 4 # assignment
+  a = 4
   printNoLine(a) 
 # end main
 
@@ -392,7 +392,7 @@ main()
 a = 3 # constant
 
 def main() -> None:
-  pi = 4 # assignment
+  pi = 4
   printNoLine(a) 
 # end main
 

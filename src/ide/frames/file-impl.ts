@@ -4,14 +4,13 @@ import { Semver } from "../../compiler/compiler-interfaces/semver";
 import { BreakpointEvent } from "../../compiler/debugging/breakpoint-event";
 import { StdLib } from "../../compiler/standard-library/std-lib";
 import { StdLibSymbols } from "../../compiler/standard-library/std-lib-symbols";
+import { NullScope } from "../../compiler/symbols/null-scope";
 import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import { TestStatus } from "../../compiler/test-status";
 import { elanVersion, isElanProduction } from "../../environment";
 import { FileContext as PythonFileContext } from "../../generated/python/PythonParser";
-import { FileContext as RefLangFileContext } from "../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../compile-api/python-visitor-frame";
-import { RefLangVisitorFrame } from "../compile-api/ref-lang-visitor-frame";
 import { Transforms } from "../compile-api/transforms";
 import { ElanFileError } from "../elan-file-error";
 import { AbstractSelector } from "./abstract-selector";
@@ -36,6 +35,7 @@ import { Frame } from "./frame-interfaces/frame";
 import { FrameFactory } from "./frame-interfaces/frame-factory";
 import { Language } from "./frame-interfaces/language";
 import { Parent } from "./frame-interfaces/parent";
+import { ParseErrorHolder } from "./frame-interfaces/parser-error-holder";
 import { Selectable } from "./frame-interfaces/selectable";
 import { Selector } from "./frame-interfaces/selector";
 import { FrameType } from "./frame-type";
@@ -48,9 +48,7 @@ import { GlobalProcedure } from "./globals/global-procedure";
 import { GlobalSelector } from "./globals/global-selector";
 import { MainRoutine } from "./globals/main-routine";
 import { TestFrame } from "./globals/test-frame";
-import { LanguageCSharp } from "./language-c-sharp";
 import { LanguagePython } from "./language-python";
-import { LanguageRefLang } from "./language-ref-lang";
 import { Paradigm } from "./paradigm";
 import {
   parentHelper_addChildAfter,
@@ -91,7 +89,7 @@ export const cannotLoadEmptyFile = `${fileErrorPrefix} no code found to load.`;
 export const cannotLoadFile = `${fileErrorPrefix} it has been created or modified outside Elan IDE`;
 export const cannotLoadUnparseableFile = `${fileErrorPrefix} cannot parse code`;
 
-export class FileImpl implements File {
+export class FileImpl implements File, ParseErrorHolder {
   frameType: FrameType = FrameType.file;
   currentHash: string = "";
   isParent: boolean = true;
@@ -115,7 +113,7 @@ export class FileImpl implements File {
   private _testError?: Error;
   private _frNo: number = 0;
   private _showFrameNos: boolean = true;
-  private _language: Language = LanguageRefLang.Instance;
+  private _language: Language = LanguagePython.Instance;
   ast: RootAstNode | undefined;
 
   private copiedSource: string[] = [];
@@ -341,9 +339,9 @@ export class FileImpl implements File {
     this.isProduction = flag;
   }
 
-  getAst(invalidate: boolean): RootAstNode | undefined {
+  getAst(invalidate: boolean): RootAstNode {
     if (!this.ast || invalidate) {
-      this.ast = this.transform.transform(this, "", undefined) as RootAstNode | undefined;
+      this.ast = this.transform.frameVisitorCompiler(this, "", NullScope.Instance) as RootAstNode;
     }
     return this.ast;
   }
@@ -648,16 +646,8 @@ export class FileImpl implements File {
     }
   }
 
-  visitFile(
-    visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonFileContext | RefLangFileContext,
-  ) {
-    if (this.language() === LanguagePython.Instance) {
-      (visitor as PythonVisitorFrame).visitFile(context as PythonFileContext);
-    }
-    if (this.language() === LanguageRefLang.Instance) {
-      (visitor as RefLangVisitorFrame).visitFile(context as RefLangFileContext);
-    }
+  visitFile(visitor: PythonVisitorFrame, context: PythonFileContext) {
+    (visitor as PythonVisitorFrame).visitFile(context as PythonFileContext);
   }
 
   parseBodyFrom(source: CodeSource): void {
@@ -681,25 +671,6 @@ export class FileImpl implements File {
     }
   }
 
-  setLanguageFromHeader(l: string) {
-    let lang: Language = LanguageRefLang.Instance;
-    switch (l) {
-      case "RefLang": {
-        lang = LanguageRefLang.Instance;
-        break;
-      }
-      case "Python": {
-        lang = LanguagePython.Instance;
-        break;
-      }
-      case "C#": {
-        lang = LanguageCSharp.Instance;
-        break;
-      }
-    }
-    this.setLanguage(lang);
-  }
-
   async parseFrom(source: CodeSource): Promise<void> {
     if (!this._stdLibSymbols.isInitialised) {
       this.parseError = this._stdLibSymbols.error;
@@ -712,15 +683,12 @@ export class FileImpl implements File {
       if (source.getRemainingCode().trim() === "") {
         throw new ElanFileError(cannotLoadEmptyFile);
       }
-
-      const language = await this.validateHeader(source.getRemainingCode());
-
-      if (source.isMatch(LanguageRefLang.Instance.mapTerminalSymbol(TerminalSymbol.Comment))) {
-        source.removeRegEx(LanguageRefLang.Instance.commentRegex(), false);
+      if (source.isMatch(LanguagePython.Instance.mapTerminalSymbol(TerminalSymbol.Comment))) {
+        source.removeRegEx(LanguagePython.Instance.commentRegex(), false);
         source.removeRegEx(Regexes.newLine, false);
         source.removeRegEx(Regexes.newLine, false);
       }
-      this.setLanguageFromHeader(language);
+      this.setLanguage(LanguagePython.Instance);
       this.parseBodyFrom(source);
     } catch (e) {
       if (e instanceof ElanFileError) {
@@ -801,7 +769,7 @@ export class FileImpl implements File {
   }
 
   validateHeaderComment(tokens: string[]) {
-    if (tokens[0] !== LanguageRefLang.Instance.mapTerminalSymbol(TerminalSymbol.Comment)) {
+    if (tokens[0] !== LanguagePython.Instance.mapTerminalSymbol(TerminalSymbol.Comment)) {
       throw new ElanFileError(cannotLoadInvalidFile);
     }
   }
@@ -952,12 +920,6 @@ export class FileImpl implements File {
       return true;
     }
     return false;
-  }
-
-  // A short function needed by AbstractSelector because importing
-  // LanguageElan.Instance there causes a dependency loop.
-  setLanguageToElan() {
-    this.setLanguage(LanguageRefLang.Instance);
   }
 
   private resetFieldText(): void {

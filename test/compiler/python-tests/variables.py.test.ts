@@ -20,7 +20,7 @@ suite("Python Variables", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   printNoLine(a) 
 # end main
 
@@ -56,8 +56,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
-  b = a # variable definition
+  a = 3 # variable
+  b = a # variable
   printNoLine(b) 
 # end main
 
@@ -94,7 +94,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 + 4 # variable definition
+  a = 3 + 4 # variable
   printNoLine(a) 
 # end main
 
@@ -130,8 +130,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
-  a = 4 # assignment
+  a = 3 # variable
+  a = 4
   printNoLine(a) 
 # end main
 
@@ -168,8 +168,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3.1 # variable definition
-  a = 4 # assignment
+  a = 3.1 # variable
+  a = 4
   printNoLine(a) 
 # end main
 
@@ -206,15 +206,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 - 4 # variable definition
-  b = 3 < 4 # variable definition
-  c = 3 <= 4 # variable definition
-  d = 3 > 4 # variable definition
-  e = 3 >= 4 # variable definition
-  f = 3 == 4 # variable definition
-  g = 3 != 4 # variable definition
-  h = not False # variable definition
-  k = 4.0/3 # variable definition
+  a = 3 - 4 # variable
+  b = 3 < 4 # variable
+  c = 3 <= 4 # variable
+  d = 3 > 4 # variable
+  e = 3 >= 4 # variable
+  f = 3 == 4 # variable
+  g = 3 != 4 # variable
+  h = not False # variable
+  k = 4.0/3 # variable
   printNoLine(a) 
   printNoLine(b) 
   printNoLine(c) 
@@ -273,7 +273,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = Fruit.apple # variable definition
+  a = Fruit.apple # variable
   printNoLine(enumToString(a)) 
 # end main
 
@@ -319,9 +319,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2] # variable definition
-  b = a.map(lambda x: x) # variable definition
-  b = [1, 2] # assignment
+  a = [1, 2] # variable
+  b = a.map(lambda x: x) # variable
+  b = [1, 2]
   printNoLine(b) 
 # end main
 
@@ -359,9 +359,9 @@ return [main, _tests];}`;
   //     const code = `${testPythonHeader}
 
   // def main() -> None:
-  //   a = [1, 2] # variable definition
-  //   b = a.map(lambda x: x) # variable definition
-  //   b = [1, 2] # assignment
+  //   a = [1, 2] # variable
+  //   b = a.map(lambda x: x) # variable
+  //   b = [1, 2]
   //   printNoLine(b)
   // # end main
 
@@ -413,7 +413,7 @@ main()
   ignore_test("Fail_GlobalVariable", async () => {
     const code = `${testPythonHeader}
 
-a = 1 # variable definition 
+a = 1 # variable 
 
 `;
 
@@ -435,8 +435,8 @@ a = 1 # variable definition
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "astring" # variable definition
-  a = 4.1 # assignment
+  a = "astring" # variable
+  a = 4.1
 # end main
 
 main()
@@ -463,7 +463,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a =  # variable definition
+  a =  # variable
 # end main
 
 main()
@@ -511,7 +511,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a =  # variable definition
+  a =  # variable
 # end main
 
 main()
@@ -535,7 +535,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  if =  # variable definition
+  if =  # variable
 # end main
 
 main()
@@ -558,7 +558,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  for = 4.1 # variable definition
+  for = 4.1 # variable
 # end main
 
 main()
@@ -581,7 +581,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  int = 4.1 # variable definition
+  int = 4.1 # variable
 # end main
 
 main()
@@ -608,14 +608,14 @@ def f() -> int: # function
 # end function
 
 def main() -> None:
-  a = True # variable definition
-  b = 1 # variable definition
-  c = "" # variable definition
-  d = f() # variable definition
-  a = 1.0 # assignment
-  b = False # assignment
-  c = [1.0, 2] # assignment
-  d = 1.0 # assignment
+  a = True # variable
+  b = 1 # variable
+  c = "" # variable
+  d = f() # variable
+  a = 1.0
+  b = False
+  c = [1.0, 2]
+  d = 1.0
 # end main
 
 main()
@@ -645,11 +645,11 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
-  b = [1.0, 2] # variable definition
-  a = [1.0, 2] # assignment
-  b = a # assignment
-  c = b # assignment
+  a = createPopulatedList(3, "") # variable
+  b = [1.0, 2] # variable
+  a = [1.0, 2]
+  b = a
+  c = b
 # end main
 
 main()
@@ -677,7 +677,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = x + 1 # variable definition
+  x = x + 1 # variable
 # end main
 
 main()
@@ -702,8 +702,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = createFileForWriting # variable definition
-  y = x("") # variable definition
+  x = createFileForWriting # variable
+  y = x("") # variable
 # end main
 
 main()
@@ -730,9 +730,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  i = 1 # variable definition
-  x = asList # variable definition
-  y = i.x() # variable definition
+  i = 1 # variable
+  x = asList # variable
+  y = i.x() # variable
 # end main
 
 main()
@@ -760,7 +760,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  copyOfThis = 1 # variable definition
+  copyOfThis = 1 # variable
 # end main
 
 main()
@@ -787,8 +787,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  name = 1 # variable definition
-  nAME = 2 # variable definition
+  name = 1 # variable
+  nAME = 2 # variable
 # end main
 
 main()
@@ -815,8 +815,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = foo().item_0 # variable definition
-  length = foo().item_1 # variable definition
+  a = foo().item_0 # variable
+  length = foo().item_1 # variable
 # end main
 
 def foo() -> tuple[int, int]: # function
@@ -860,7 +860,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ((((3)))) # variable definition
+  a = ((((3)))) # variable
   printNoLine(a) 
 # end main
 

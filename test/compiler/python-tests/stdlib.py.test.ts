@@ -24,7 +24,7 @@ suite("Python StdLib", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  arr = ["three", "four"] # variable definition
+  arr = ["three", "four"] # variable
   printNoLine(lst().contains(1)) 
   printNoLine(lst().contains(3)) 
   printNoLine(arr.contains("four")) 
@@ -117,9 +117,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = clock() # variable definition
+  a = clock() # variable
   sleep_ms(100) 
-  b = clock() # variable definition
+  b = clock() # variable
   printNoLine(b > a) 
 # end main
 
@@ -157,8 +157,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = random() # variable definition
-  b = random() # variable definition
+  a = random() # variable
+  b = random() # variable
   printNoLine(a < 1) 
   printNoLine(a != b) 
 # end main
@@ -197,7 +197,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asFloat("10.1") # variable definition
+  a = asFloat("10.1") # variable
   printNoLine(a) 
 # end main
 
@@ -233,7 +233,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asFloat("x12") # variable definition
+  a = asFloat("x12") # variable
   printNoLine(a) 
 # end main
 
@@ -269,7 +269,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asFloat("25g") # variable definition
+  a = asFloat("25g") # variable
   printNoLine(a) 
 # end main
 
@@ -305,7 +305,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asFloat("10") # variable definition
+  a = asFloat("10") # variable
   printNoLine(a) 
 # end main
 
@@ -341,10 +341,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asFloat("10.1e2") # variable definition
-  b = asFloat("10.1e+2") # variable definition
-  c = asFloat("10.1e-2") # variable definition
-  d = asFloat("0.12E2") # variable definition
+  a = asFloat("10.1e2") # variable
+  b = asFloat("10.1e+2") # variable
+  c = asFloat("10.1e-2") # variable
+  d = asFloat("0.12E2") # variable
   printNoLine([a, b, c, d]) 
 # end main
 
@@ -383,7 +383,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asInt("25g") # variable definition
+  a = asInt("25g") # variable
 # end main
 
 main()
@@ -417,7 +417,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asInt("10") # variable definition
+  a = asInt("10") # variable
   printNoLine(a) 
 # end main
 
@@ -453,7 +453,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asInt("") # variable definition
+  a = asInt("") # variable
 # end main
 
 main()
@@ -487,7 +487,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = asInt("10.1") # variable definition
+  a = asInt("10.1") # variable
 # end main
 
 main()
@@ -794,10 +794,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  results = [0, 0] # variable definition
+  results = [0, 0] # variable
   for i in range(1, 10001):
-    r = randint(0, 1) # variable definition
-    results[r] = results[r] + 1 # assignment
+    r = randint(0, 1) # variable
+    results[r] = results[r] + 1
   # end for
   printNoLine(results[0] > 0) 
   printNoLine(results[1] > 0) 
@@ -843,14 +843,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  results = [0, 0] # variable definition
-  rnd = Random() # variable definition
-  val = 0 # variable definition
+  results = [0, 0] # variable
+  rnd = Random() # variable
+  val = 0 # variable
   rnd.initialiseFromClock() 
   for i in range(1, 10001):
-    val = rnd.asInt(0, 1) # assignment
-    rnd = rnd.nextGen() # assignment
-    results[val] = results[val] + 1 # assignment
+    val = rnd.asInt(0, 1)
+    rnd = rnd.nextGen()
+    results[val] = results[val] + 1
   # end for
   printNoLine(results[0] > 0) 
   printNoLine(results[1] > 0) 
@@ -899,16 +899,16 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  results = [0, 0, 0, 0, 0, 0, 0] # variable definition
-  rnd = Random() # variable definition
-  val = 0 # variable definition
+  results = [0, 0, 0, 0, 0, 0, 0] # variable
+  rnd = Random() # variable
+  val = 0 # variable
   for i in range(1, 10001):
-    val = rnd.asInt(3, 5) # assignment
-    rnd = rnd.nextGen() # assignment
-    results[val] = results[val] + 1 # assignment
+    val = rnd.asInt(3, 5)
+    rnd = rnd.nextGen()
+    results[val] = results[val] + 1
   # end for
   for i in range(0, 7):
-    r = results[i] # variable definition
+    r = results[i] # variable
     printNoLine(r) 
     printNoLine(", ") 
   # end for
@@ -958,17 +958,17 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  results = [0, 0, 0, 0, 0, 0, 0] # variable definition
-  rnd = Random() # variable definition
-  dice = 0 # variable definition
+  results = [0, 0, 0, 0, 0, 0, 0] # variable
+  rnd = Random() # variable
+  dice = 0 # variable
   for i in range(1, 10001):
-    t = rollDice(rnd) # variable definition
-    dice = t.item_0 # assignment
-    rnd = t.item_1 # assignment
-    results[dice] = results[dice] + 1 # assignment
+    t = rollDice(rnd) # variable
+    dice = t.item_0
+    rnd = t.item_1
+    results[dice] = results[dice] + 1
   # end for
   for i in range(0, 7):
-    r = results[i] # variable definition
+    r = results[i] # variable
     printNoLine(r) 
     printNoLine(", ") 
   # end for
@@ -1029,14 +1029,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 13 # variable definition
-  b = 30 # variable definition
-  anb = bitAnd(a, b) # variable definition
-  aob = bitOr(a, b) # variable definition
-  axb = bitXor(a, b) # variable definition
-  nota = bitNot(a) # variable definition
-  aL = bitShiftL(a, 2) # variable definition
-  aR = bitShiftR(a, 2) # variable definition
+  a = 13 # variable
+  b = 30 # variable
+  anb = bitAnd(a, b) # variable
+  aob = bitOr(a, b) # variable
+  axb = bitXor(a, b) # variable
+  nota = bitNot(a) # variable
+  aL = bitShiftL(a, 2) # variable
+  aR = bitShiftR(a, 2) # variable
   printNoLine(a.asBinary() + " " + b.asBinary() + " " + anb.asBinary() + " " + aob.asBinary() + " " + axb.asBinary() + " " + nota.asBinary() + " " + aL.asBinary() + " " + aR.asBinary()) 
 # end main
 
@@ -1147,8 +1147,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2] # variable definition
-  b = [3, 4] # variable definition
+  a = [1, 2] # variable
+  b = [3, 4] # variable
   a.appendList(b) 
   printNoLine(a) 
   printNoLine(b) 
@@ -1189,8 +1189,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[Foo]() # variable definition
-  b = list[Bar]() # variable definition
+  a = list[Foo]() # variable
+  b = list[Bar]() # variable
   a.appendList(b) 
   printNoLine(a) 
   printNoLine(b) 
@@ -1265,8 +1265,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2] # variable definition
-  b = [3, 4] # variable definition
+  a = [1, 2] # variable
+  b = [3, 4] # variable
   a.prependList(b) 
   printNoLine(a) 
   printNoLine(b) 
@@ -1307,8 +1307,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2] # variable definition
-  b = 3 # variable definition
+  a = [1, 2] # variable
+  b = 3 # variable
   a.prepend(b) 
   printNoLine(a) 
 # end main
@@ -1347,8 +1347,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s = "Now is the time..." # variable definition
-  words = s.split(" ") # variable definition
+  s = "Now is the time..." # variable
+  words = s.split(" ") # variable
   printNoLine(words) 
 # end main
 
@@ -1384,8 +1384,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  words = ["Now", "is", "the", "time..."] # variable definition
-  s = words.join(".") # variable definition
+  words = ["Now", "is", "the", "time..."] # variable
+  s = words.join(".") # variable
   printNoLine(s) 
 # end main
 
@@ -1421,8 +1421,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  words = [Point(), Point()] # variable definition
-  s = words.join(",") # variable definition
+  words = [Point(), Point()] # variable
+  s = words.join(",") # variable
   printNoLine(s) 
 # end main
 
@@ -1484,8 +1484,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s1 = "[a] [b]" # variable definition
-  s2 = s1.replace("[", unicode(123)).replace("]", unicode(125)) # variable definition
+  s1 = "[a] [b]" # variable
+  s2 = s1.replace("[", unicode(123)).replace("]", unicode(125)) # variable
   printNoLine(s1) 
   printNoLine(s2) 
 # end main
@@ -1523,10 +1523,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s1 = "cbababbc" # variable definition
-  s2 = "cbabdabbc" # variable definition
-  result1 = s1.matchesRegExp("[a-c]*") # variable definition
-  result2 = s2.matchesRegExp("^[a-c]*$") # variable definition
+  s1 = "cbababbc" # variable
+  s2 = "cbabdabbc" # variable
+  result1 = s1.matchesRegExp("[a-c]*") # variable
+  result2 = s2.matchesRegExp("^[a-c]*$") # variable
   printNoLine(result1)
   printNoLine(result2)
 # end main
@@ -1566,9 +1566,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 3, 5, 7, 9] # variable definition
-  b = [2, 4, 6, 8] # variable definition
-  c = "Hello World!" # variable definition
+  a = [1, 3, 5, 7, 9] # variable
+  b = [2, 4, 6, 8] # variable
+  c = "Hello World!" # variable
   printNoLine(a.indexOf(9)) 
   printNoLine(a.indexOf(5)) 
   printNoLine(b.indexOf(2)) 
@@ -1576,8 +1576,8 @@ def main() -> None:
   printNoLine(c.indexOf("o")) 
   printNoLine(c.indexOf("ll")) 
   printNoLine(c.indexOf("x")) 
-  i = 1 # variable definition
-  i = a.indexOf(9) # assignment
+  i = 1 # variable
+  i = a.indexOf(9)
 # end main
 
 main()
@@ -1621,8 +1621,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  i = 1 # variable definition
-  i = "A".asUnicode() # assignment
+  i = 1 # variable
+  i = "A".asUnicode()
   printNoLine(i) 
 # end main
 
@@ -1734,8 +1734,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[CircleVG]() # variable definition
-  b = list[VectorGraphic]() # variable definition
+  a = list[CircleVG]() # variable
+  b = list[VectorGraphic]() # variable
   displayVectorGraphics(a) 
   displayVectorGraphics(b) 
 # end main
@@ -1774,7 +1774,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[Foo]() # variable definition
+  a = list[Foo]() # variable
   displayVectorGraphics(a) 
 # end main
 
@@ -2198,14 +2198,14 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = ["2", "7"].asHashSet() # variable definition
-  c = ["7", "2"].asHashSet() # variable definition
-  d = ["8", "2"].asHashSet() # variable definition
+  b = ["2", "7"].asHashSet() # variable
+  c = ["7", "2"].asHashSet() # variable
+  d = ["8", "2"].asHashSet() # variable
   printNoLine(b.equals(c)) 
   printNoLine(b.equals(d)) 
-  b2 = [2, 7].asHashSet() # variable definition
-  c2 = [7, 2].asHashSet() # variable definition
-  d2 = [8, 2].asHashSet() # variable definition
+  b2 = [2, 7].asHashSet() # variable
+  c2 = [7, 2].asHashSet() # variable
+  d2 = [8, 2].asHashSet() # variable
   printNoLine(b2.equals(c2)) 
   printNoLine(b2.equals(d2)) 
 # end main
@@ -2219,13 +2219,13 @@ async function main() {
   let b = system.list(["2", "7"]).asHashSet();
   let c = system.list(["7", "2"]).asHashSet();
   let d = system.list(["8", "2"]).asHashSet();
-  await _stdlib.printNoLine(_stdlib.equals(b, c));
-  await _stdlib.printNoLine(_stdlib.equals(b, d));
+  await _stdlib.printNoLine((await b.equals(c)));
+  await _stdlib.printNoLine((await b.equals(d)));
   let b2 = system.list([2, 7]).asHashSet();
   let c2 = system.list([7, 2]).asHashSet();
   let d2 = system.list([8, 2]).asHashSet();
-  await _stdlib.printNoLine(_stdlib.equals(b2, c2));
-  await _stdlib.printNoLine(_stdlib.equals(b2, d2));
+  await _stdlib.printNoLine((await b2.equals(c2)));
+  await _stdlib.printNoLine((await b2.equals(d2)));
 }
 return [main, _tests];}`;
 
@@ -2298,7 +2298,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(5, "a") # variable definition
+  a = createPopulatedList(5, "a") # variable
   printNoLine(a) 
 # end main
 
@@ -2334,7 +2334,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedListofLists(3, 2, 5) # variable definition
+  a = createPopulatedListofLists(3, 2, 5) # variable
   printNoLine(a) 
 # end main
 
@@ -2370,12 +2370,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [("a", 1), ("b", 2)] # variable definition
-  b = [(1, "a"), (2, "b")] # variable definition
-  d1 = Dictionary[str, int]() # variable definition
-  d2 = Dictionary[int, str]() # variable definition
-  d1 = createDictionary(a) # assignment
-  d2 = createDictionary(b) # assignment
+  a = [("a", 1), ("b", 2)] # variable
+  b = [(1, "a"), (2, "b")] # variable
+  d1 = Dictionary[str, int]() # variable
+  d2 = Dictionary[int, str]() # variable
+  d1 = createDictionary(a)
+  d2 = createDictionary(b)
   printNoLine(d1) 
   printNoLine(d2) 
 # end main
@@ -2418,22 +2418,22 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = CircleVG() # variable definition
-  b = Dictionary[str, int]() # variable definition
-  d = HashSet[int]() # variable definition
-  e = ImageVG("") # variable definition
-  f = LineVG() # variable definition
-  g = list[int]() # variable definition
-  h = Maybe[ImageVG]() # variable definition
-  i = Queue[int]() # variable definition
-  j = Random() # variable definition
-  k = RawVG() # variable definition
-  l = RectangleVG() # variable definition
-  m = AsRef[int](1) # variable definition
-  n = Stack[int]() # variable definition
-  o = TextFileReader() # variable definition
-  p = TextFileWriter() # variable definition
-  q = Turtle() # variable definition
+  a = CircleVG() # variable
+  b = Dictionary[str, int]() # variable
+  d = HashSet[int]() # variable
+  e = ImageVG("") # variable
+  f = LineVG() # variable
+  g = list[int]() # variable
+  h = Maybe[ImageVG]() # variable
+  i = Queue[int]() # variable
+  j = Random() # variable
+  k = RawVG() # variable
+  l = RectangleVG() # variable
+  m = AsRef[int](1) # variable
+  n = Stack[int]() # variable
+  o = TextFileReader() # variable
+  p = TextFileWriter() # variable
+  q = Turtle() # variable
 # end main
 
 def foo(r: VectorGraphic) -> None: # procedure
@@ -2487,12 +2487,12 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 1.equals(1) # variable definition
-  b = "".equals("") # variable definition
-  c = True.equals(True) # variable definition
-  d = 1.notEqualTo(2) # variable definition
-  e = "".notEqualTo("1") # variable definition
-  f = True.notEqualTo(False) # variable definition
+  a = 1 == 1 # variable
+  b = "" == "" # variable
+  c = True == True # variable
+  d = 1 != 2 # variable
+  e = "" != "1" # variable
+  f = True != False # variable
   printNoLine(a and b and c and d and e and f) 
 # end main
 
@@ -2502,12 +2502,12 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  let a = _stdlib.equals(1, 1);
-  let b = _stdlib.equals("", "");
-  let c = _stdlib.equals(true, true);
-  let d = _stdlib.notEqualTo(1, 2);
-  let e = _stdlib.notEqualTo("", "1");
-  let f = _stdlib.notEqualTo(true, false);
+  let a = 1 === 1;
+  let b = "" === "";
+  let c = true === true;
+  let d = 1 !== 2;
+  let e = "" !== "1";
+  let f = true !== false;
   await _stdlib.printNoLine(a && b && c && d && e && f);
 }
 return [main, _tests];}`;

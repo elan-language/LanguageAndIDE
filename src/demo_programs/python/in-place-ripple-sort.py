@@ -1,26 +1,26 @@
-# 9f94c14ad7bccec934ad88aa467fabfcc65832cbd7c8949c13fa6255eee77bd6 Python with Elan 3.0.0-alpha valid
+# f9c01677bb34b9a01f5c5d5d2aa4b3c1ccf9fc6aadcdbcb4ba15eebb16c945ca Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  li = [7, 1, 0, 4, 8, 3, 6] # variable definition
+  li = [7, 1, 0, 4, 8, 3, 6] # variable
   print(li)
   inPlaceRippleSort(li)
   print(li)
 # end main
 
-def inPlaceRippleSort(li: list[int]) -> None: # procedure
-  hasChanged = True # variable definition
-  lastComp = li.length() - 2 # variable definition
+def inPlaceRippleSort(li: list[int]) -> None:
+  hasChanged = True # variable
+  lastComp = li.length() - 2 # variable
   while hasChanged == True:
-    hasChanged = False # assignment
+    hasChanged = False
     for i in range(0, lastComp + 1):
       if li[i] > li[i + 1]:
-        temp = li[i] # variable definition
-        li[i] = li[i + 1] # assignment
-        li[i + 1] = temp # assignment
-        hasChanged = True # assignment
+        temp = li[i] # variable
+        li[i] = li[i + 1]
+        li[i + 1] = temp
+        hasChanged = True
       # end if
     # end for
-    lastComp = lastComp - 1 # assignment
+    lastComp = lastComp - 1
   # end while
 # end procedure
 

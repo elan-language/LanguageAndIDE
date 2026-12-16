@@ -12,7 +12,6 @@ import { Frame } from "../frames/frame-interfaces/frame";
 import { Language } from "../frames/frame-interfaces/language";
 import { Selectable } from "../frames/frame-interfaces/selectable";
 import { LanguagePython } from "../frames/language-python";
-import { LanguageRefLang } from "../frames/language-ref-lang";
 import { Paradigm } from "../frames/paradigm";
 import { CompileStatus, ParseStatus, RunStatus } from "../frames/status-enums";
 import { StubInputOutput } from "../stub-input-output";
@@ -24,7 +23,6 @@ import {
   delayMessage,
   getEditorMsg,
   getFocused,
-  getLanguageByClass,
   getModKey,
   handleMenuArrowDown,
   handleMenuArrowUp,
@@ -144,17 +142,12 @@ export class CodeEditorViewModel implements ICodeEditorViewModel {
 
   async renderAsHtmlAll() {
     const existingLanguage = this.file!.language();
-    const containers = Array.from(document.querySelectorAll(".code")) as HTMLElement[];
-    const classNames = containers.map((c) => c.className).slice(1);
 
-    const languages = classNames.map((ln) => getLanguageByClass(ln));
     const html = [await this.file!.renderAsHtml()];
 
-    for (const l of languages) {
-      this.file?.setLanguage(l);
-      this.file?.showCompletion(false);
-      html.push(await this.file!.renderAsHtml());
-    }
+    this.file?.setLanguage(LanguagePython.Instance);
+    this.file?.showCompletion(false);
+    html.push(await this.file!.renderAsHtml());
 
     this.file!.setLanguage(existingLanguage);
     this.file?.showCompletion(true);
@@ -547,7 +540,7 @@ export class CodeEditorViewModel implements ICodeEditorViewModel {
     const language = this.getLanguage();
     const f = await fetch(fileName, { mode: "same-origin" });
     const rawCode = await f.text();
-    this.recreateFile(vm, false, LanguageRefLang.Instance);
+    this.recreateFile(vm, false, LanguagePython.Instance);
     this.fileName = fileName;
     await this.readAndParse(vm, fm, tr, rawCode, fileName, ParseMode.loadNew);
     fm.reset();
@@ -557,7 +550,7 @@ export class CodeEditorViewModel implements ICodeEditorViewModel {
   async loadFromUrl(vm: IIDEViewModel, fm: FileManager, tr: TestRunner, rawCode: string) {
     this.recreateFile(vm, false);
     const code = atob(rawCode);
-    this.recreateFile(vm, false, LanguageRefLang.Instance);
+    this.recreateFile(vm, false, LanguagePython.Instance);
     await this.readAndParse(vm, fm, tr, code, this.fileName, ParseMode.loadNew);
     fm.reset();
   }

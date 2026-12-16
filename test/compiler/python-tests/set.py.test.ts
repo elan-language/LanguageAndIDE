@@ -18,14 +18,14 @@ suite("Python Set", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = HashSet[int]() # variable definition
-  st = st.add(3).add(7).add(5) # assignment
+  st = HashSet[int]() # variable
+  st = st.add(3).add(7).add(5)
   printNoLine(st.length()) 
-  st = st.add(7) # assignment
+  st = st.add(7)
   printNoLine(st.length()) 
-  st = st.remove(3) # assignment
+  st = st.remove(3)
   printNoLine(st.length()) 
-  st = st.remove(3) # assignment
+  st = st.remove(3)
   printNoLine(st.length()) 
   printNoLine(st) 
 # end main
@@ -70,11 +70,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st1 = HashSet[int]() # variable definition
-  st2 = HashSet[int]() # variable definition
-  st1 = st1.add(2).add(4).add(6) # assignment
-  st2 = st2.add(1).add(4).add(9) # assignment
-  st3 = st1.union(st2) # variable definition
+  st1 = HashSet[int]() # variable
+  st2 = HashSet[int]() # variable
+  st1 = st1.add(2).add(4).add(6)
+  st2 = st2.add(1).add(4).add(9)
+  st3 = st1.union(st2) # variable
   printNoLine(st3) 
 # end main
 
@@ -114,11 +114,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st1 = HashSet[int]() # variable definition
-  st2 = HashSet[int]() # variable definition
-  st1 = st1.add(2).add(4).add(6).add(3) # assignment
-  st2 = st2.add(3).add(1).add(4).add(9) # assignment
-  st3 = st1.intersection(st2) # variable definition
+  st1 = HashSet[int]() # variable
+  st2 = HashSet[int]() # variable
+  st1 = st1.add(2).add(4).add(6).add(3)
+  st2 = st2.add(3).add(1).add(4).add(9)
+  st3 = st1.intersection(st2) # variable
   printNoLine(st3) 
 # end main
 
@@ -158,11 +158,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st1 = HashSet[int]() # variable definition
-  st2 = HashSet[int]() # variable definition
-  st1 = st1.add(2).add(4).add(6).add(3) # assignment
-  st2 = st2.add(3).add(1).add(4).add(9) # assignment
-  st3 = st1.difference(st2) # variable definition
+  st1 = HashSet[int]() # variable
+  st2 = HashSet[int]() # variable
+  st1 = st1.add(2).add(4).add(6).add(3)
+  st2 = st2.add(3).add(1).add(4).add(9)
+  st3 = st1.difference(st2) # variable
   printNoLine(st3) 
 # end main
 
@@ -202,10 +202,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st0 = HashSet[int]() # variable definition
-  st1 = st0.add(2).add(4).add(6).add(3) # variable definition
-  st2 = st0.add(3).add(1).add(4).add(9) # variable definition
-  st3 = st0.add(8).add(9) # variable definition
+  st0 = HashSet[int]() # variable
+  st1 = st0.add(2).add(4).add(6).add(3) # variable
+  st2 = st0.add(3).add(1).add(4).add(9) # variable
+  st3 = st0.add(8).add(9) # variable
   printNoLine(st1.isDisjointFrom(st2)) 
   printNoLine(st1.isDisjointFrom(st3)) 
   printNoLine(st2.isDisjointFrom(st3)) 
@@ -248,10 +248,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st0 = HashSet[int]() # variable definition
-  st1 = st0.add(2).add(4).add(6).add(3) # variable definition
-  st2 = st0.add(4).add(6) # variable definition
-  st3 = st0.add(4).add(6).add(1) # variable definition
+  st0 = HashSet[int]() # variable
+  st1 = st0.add(2).add(4).add(6).add(3) # variable
+  st2 = st0.add(4).add(6) # variable
+  st3 = st0.add(4).add(6).add(1) # variable
   printNoLine(st2.isSubsetOf(st1)) 
   printNoLine(st2.isSupersetOf(st1)) 
   printNoLine(st1.isSupersetOf(st2)) 
@@ -299,10 +299,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st0 = HashSet[int]() # variable definition
-  st1 = st0.addFromList([2, 4, 6, 3]) # variable definition
+  st0 = HashSet[int]() # variable
+  st1 = st0.addFromList([2, 4, 6, 3]) # variable
   printNoLine(st1) 
-  st2 = st1.addFromList([2, 5, 6]) # variable definition
+  st2 = st1.addFromList([2, 5, 6]) # variable
   printNoLine(st2) 
 # end main
 
@@ -341,8 +341,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = HashSet[str]() # variable definition
-  a = a.add("foo") # assignment
+  a = HashSet[str]() # variable
+  a = a.add("foo")
   printNoLine(a.contains("foo")) 
 # end main
 
@@ -379,8 +379,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = HashSet[str]() # variable definition
-  a = a.add("bar") # assignment
+  a = HashSet[str]() # variable
+  a = a.add("bar")
   printNoLine(a.contains("foo")) 
 # end main
 
@@ -417,7 +417,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = HashSet[Foo]() # variable definition
+  st = HashSet[Foo]() # variable
 # end main
 
 class Foo: # concrete class

@@ -1,28 +1,28 @@
-# 551d03b0b6139c205fbe7ec7761c16f2bd421d176b78716ef34680c011846471 Python with Elan 3.0.0-alpha valid
+# b784cb54ef6a11044b68f3574a292c0a1c2f145bb5dd087008660957a10412dd Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  head = 620 # variable definition
-  snake = [619, head] # variable definition
-  direction = "d" # variable definition
-  apple = -1 # variable definition
-  gameOn = True # variable definition
+  head = 620 # variable
+  snake = [619, head] # variable
+  direction = "d" # variable
+  apple = -1 # variable
+  gameOn = True # variable
   while gameOn:
     if apple == -1:
-      apple = randint(0, 1200) # assignment
+      apple = randint(0, 1200)
     # end if
     display(snake, apple)
     sleep_ms(150)
-    key = getKey().lowerCase() # variable definition
+    key = getKey().lowerCase() # variable
     if isValid(key):
-      direction = key # assignment
+      direction = key
     # end if
-    head = getAdjacentBlock(head, direction) # assignment
+    head = getAdjacentBlock(head, direction)
     if (head == -1) or snake.contains(head):
-      gameOn = False # assignment
+      gameOn = False
     # end if
     snake.append(head)
-    if head.equals(apple):
-      apple = -1 # assignment
+    if head == apple:
+      apple = -1
     else:
       snake.removeAt(0)
     # end if
@@ -30,8 +30,8 @@ def main() -> None:
   print(f"Game Over! Score: {snake.length() - 2}")
 # end main
 
-def display(snake: list[int], apple: int) -> None: # procedure
-  bg = BlockGraphics() # variable definition
+def display(snake: list[int], apple: int) -> None:
+  bg = BlockGraphics() # variable
   for segment in snake:
     bg.putBlockNo(segment, green)
   # end for
@@ -39,8 +39,8 @@ def display(snake: list[int], apple: int) -> None: # procedure
   displayBlockGraphics(bg)
 # end procedure
 
-def isValid(key: str) -> bool: # function
-  return (not key.equals("")) and ("wasd".contains(key))
+def isValid(key: str) -> bool:
+  return (key != "") and ("wasd".contains(key))
 # end function
 
 class Test_isValid(unittest.TestCase):
@@ -50,16 +50,16 @@ class Test_isValid(unittest.TestCase):
   self.assertEqual(isValid("x"), False)
 # end test
 
-def getAdjacentBlock(block: int, direction: str) -> int: # function
-  adj = -1 # variable definition
-  if direction.equals("d") and ((block % 40) < 39):
-    adj = block + 1 # assignment
-  elif direction.equals("s") and (block < 1160):
-    adj = block + 40 # assignment
-  elif direction.equals("w") and (block > 39):
-    adj = block - 40 # assignment
-  elif direction.equals("a") and ((block % 40) > 0):
-    adj = block - 1 # assignment
+def getAdjacentBlock(block: int, direction: str) -> int:
+  adj = -1 # variable
+  if direction == "d" and block % 40 < 39:
+    adj = block + 1
+  elif direction == "s" and block < 1160:
+    adj = block + 40
+  elif direction == "w" and block > 39:
+    adj = block - 40
+  elif direction == "a" and block % 40 > 0:
+    adj = block - 1
   # end if
   return adj
 # end function

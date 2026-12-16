@@ -1,15 +1,17 @@
 import { TerminalNode } from "antlr4ng";
-import { OperationSymbol } from "../../compiler/syntax-nodes/operation-symbol";
 import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import {
+  AddSubtractExpressionContext,
+  AndExpressionContext,
   ArgListContext,
-  BinaryExpressionContext,
-  BinaryOperatorContext,
-  BracketedExpressionContext,
+  BracketedExpressionTermContext,
   ChainableTermContext,
   CommentTextContext,
+  ComparisonExpressionContext,
   DictionaryContext,
-  EnumValueContext,
+  EnumMemberDefContext,
+  EnumMemberNameContext,
+  EnumMemberUseContext,
   IdentifierDefContext,
   IdentifierListContext,
   IdentifierUseContext,
@@ -20,6 +22,7 @@ import {
   InterpolatedStringContext,
   InterpolatedStringExpressionContext,
   InterpolatedStringTextContext,
+  KeyWordsContext,
   KvpContext,
   LambdaContext,
   ListContext,
@@ -30,14 +33,17 @@ import {
   MemberParamListContext,
   MethodCallContext,
   MethodNameContext,
-  NegateLogicalContext,
-  NegateNumericContext,
+  MultDivModExpressionContext,
+  NegateLogicalExpressionContext,
+  NegateNumericExpressionContext,
   NewInstanceContext,
+  OrExpressionContext,
   ParamDefContext,
   ParamListContext,
+  PowerExpressionContext,
   TestNameContext,
   ThisAssignableContext,
-  ThisInstanceContext,
+  ThisInstanceTermContext,
   TupleContext,
   TypeContext,
   TypeFuncContext,
@@ -148,9 +154,6 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
       ? `"${lit(escapeHtmlChars(this.visitChildren(ctx)!.slice(1, -1)))}"`
       : "";
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
-    `${this.visit(ctx.typeName())}.${this.visit(ctx.identifierUse())}`;
-
   handleKeyword(op: string): string {
     let html = op;
     if (/^[A-Za-z]+$/.test(op.trim())) {
@@ -159,61 +162,64 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
     return html;
   }
 
-  override visitOpEQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Equals));
-  override visitOpNOT_EQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.NotEquals));
-  override visitOpREF_EQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.RefEquals));
-  override visitOpREF_NOT_EQUAL = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.RefNotEquals));
-  override visitOpGT = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.GT));
-  override visitOpLT = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.LT));
-  override visitOpGE = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.GTE));
-  override visitOpLE = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.LTE));
-  override visitOpMULT = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Multiply));
-  override visitOpDIVIDE = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Divide));
-  override visitOpPLUS = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Add));
-  override visitOpMINUS = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Minus));
-  override visitOpAND = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.And));
-  override visitOpOR = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Or));
-  override visitOpMOD = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Mod));
-  override visitOpPOWER = (_ctx: BinaryOperatorContext) =>
-    this.handleKeyword(this.language.mapOperationSymbol(OperationSymbol.Power));
+  override visitPowerExpression = (ctx: PowerExpressionContext) =>
+    `${this.visit(ctx._left!)}**${this.visit(ctx._right!)}`;
 
-  override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
-    `${this.visit(ctx.term())}${this.visit(ctx.binaryOperator())}${this.visit(ctx.expression())}`;
-
-  override visitNegateNumeric = (ctx: NegateNumericContext) =>
-    `${this.visit(ctx.MINUS())}${this.visit(ctx.term())}`;
-
-  override visitNegateLogical = (ctx: NegateLogicalContext) => {
-    let not = ctx.NOT().getText();
-    if (/^[A-Za-z]+$/.test(not)) {
-      not = kw(`${not} `);
+  override visitMultDivModExpression = (ctx: MultDivModExpressionContext) => {
+    let op = "";
+    if (ctx.MULT()) {
+      op = ctx.MULT()!.getText();
+    } else if (ctx.DIVIDE()) {
+      op = ctx.DIVIDE()!.getText();
+    } else {
+      op = ` ${ctx.MOD()!.getText()} `;
     }
-    return `${not}${this.visit(ctx.term())}`;
+    return `${this.visit(ctx._left!)}${op}${this.visit(ctx._right!)}`;
   };
 
-  override visitBracketedExpression = (ctx: BracketedExpressionContext) =>
+  override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) => {
+    const op = ctx.PLUS() ? ctx.PLUS()!.getText() : ctx.MINUS()!.getText();
+    return `${this.visit(ctx._left!)} ${op} ${this.visit(ctx._right!)}`;
+  };
+
+  override visitComparisonExpression = (ctx: ComparisonExpressionContext) => {
+    let op = "";
+    if (ctx.EQUAL()) {
+      op = ctx.EQUAL()!.getText();
+    } else if (ctx.NOT_EQUAL()) {
+      op = ctx.NOT_EQUAL()!.getText();
+    } else if (ctx.GT()) {
+      op = ctx.GT()!.getText();
+    } else if (ctx.LT()) {
+      op = ctx.LT()!.getText();
+    } else if (ctx.GE()) {
+      op = ctx.GE()!.getText();
+    } else if (ctx.LE()) {
+      op = ctx.LE()!.getText();
+    }
+    return `${this.visit(ctx._left!)} ${op} ${this.visit(ctx._right!)}`;
+  };
+
+  override visitAndExpression = (ctx: AndExpressionContext) =>
+    `${this.visit(ctx._left!)}<el-kw> and </el-kw>${this.visit(ctx._right!)}`;
+
+  override visitOrExpression = (ctx: OrExpressionContext) =>
+    `${this.visit(ctx._left!)}<el-kw> or </el-kw>${this.visit(ctx._right!)}`;
+
+  override visitNegateNumericExpression = (ctx: NegateNumericExpressionContext) =>
+    `-${this.visit(ctx.expression())}`;
+
+  override visitNegateLogicalExpression = (ctx: NegateLogicalExpressionContext) => {
+    return `<el-kw>not </el-kw>${this.visit(ctx.expression())}`;
+  };
+
+  override visitBracketedExpressionTerm = (ctx: BracketedExpressionTermContext) =>
     `(${this.visit(ctx.expression())})`;
 
   override visitLambda = (ctx: LambdaContext) => {
     const lambda = this.visit(ctx.LAMBDA()) ?? "";
-    const arrow = this.visit(ctx.COLON());
     const params = ctx.identifierList() ? this.visit(ctx.identifierList()!) : "";
-    return `${kw(lambda)} ${params} ${arrow} ${this.visit(ctx.expression())}`;
+    return `${kw(lambda)} ${params} : ${this.visit(ctx.expression())}`;
   };
 
   override visitIfExpression = (ctx: IfExpressionContext) => {
@@ -244,7 +250,7 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
   override visitChainableTerm = (ctx: ChainableTermContext) =>
     `${this.visit(ctx.term())}.${this.visit(ctx.chainable())}`;
 
-  override visitThisInstance = (_ctx: ThisInstanceContext) =>
+  override visitThisInstanceTerm = (_ctx: ThisInstanceTermContext) =>
     `<el-kw>${this.language.mapTerminalSymbol(TerminalSymbol.ThisInstance)}</el-kw>`;
 
   override visitThisAssignable = (ctx: ThisAssignableContext) =>
@@ -287,4 +293,17 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
     const additionalParams = ctx.paramList() ? `, ${this.visit(ctx.paramList()!)}` : "";
     return `${kw("self")}: ${classType}${additionalParams}`;
   };
+
+  override visitKeyWords = (ctx: KeyWordsContext) => {
+    return kw(ctx.getText());
+  };
+
+  override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
+    return `${this.visit(ctx.enumMemberName())}.${this.visit(ctx.enumMemberName())}`;
+  };
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) => `<el-id>${ctx.getText()}</el-id>`;
+
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
+    `${this.visit(ctx.typeName())}.${this.visit(ctx.enumMemberName())}`;
 }

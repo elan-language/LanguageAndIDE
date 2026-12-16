@@ -1,28 +1,28 @@
-# e020717e76920205e0f4fd12d3d2661398eb17f004b7e314e83c4eb62456edb0 Python with Elan 3.0.0-alpha valid
+# 1fb2eef5473751bac4fda8652d87c4793c115856486bcb28ed0e7a880eb1f401 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
-  x = 1 # variable definition
+  x = 1 # variable
   while x > 0:
-    x = inputInt("Enter a starting number (0 to quit)") # assignment
+    x = inputInt("Enter a starting number (0 to quit)")
     # Array of the values we have seen so far
-    p = [x] # variable definition
+    p = [x] # variable
     # capture the max value so we can scale the graph
-    max = x # variable definition
+    max = x # variable
     while x > 1:
       # Collatz sequence
       if (x % 2) == 0:
-        x = divAsInt(x, 2) # assignment
+        x = divAsInt(x, 2)
       else:
-        x = x*3 + 1 # assignment
+        x = x*3 + 1
       # end if
       if x > max:
-        max = x # assignment
+        max = x
       # end if
       p.append(x)
       # draw what we have got so far, scaled to the canvas
-      vg = createVectorGraphics() # variable definition
+      vg = createVectorGraphics() # variable
       for i in range(0, p.length() - 1):
-        vg = vg.withAppend((LineVG()).withX1(scx(i, p)).withY1(scy(p[i], max)).withX2(scx(i + 1, p)).withY2(scy(p[i + 1], max)).withStrokeWidth(1)) # assignment
+        vg = vg.withAppend((LineVG()).withX1(scx(i, p)).withY1(scy(p[i], max)).withX2(scx(i + 1, p)).withY2(scy(p[i + 1], max)).withStrokeWidth(1))
       # end for
       displayVectorGraphics(vg)
       print(x)
@@ -34,7 +34,7 @@ def main() -> None:
 
 # scale x.  We pass in p just to get its length
 
-def scx(i: int, p: list[int]) -> float: # function
+def scx(i: int, p: list[int]) -> float:
   return divAsFloat(i*100, p.length())
 # end function
 
@@ -44,7 +44,7 @@ def scx(i: int, p: list[int]) -> float: # function
 
 # subtract 1 so that 1 is always at the same place on the canvas
 
-def scy(pi: int, max: int) -> float: # function
+def scy(pi: int, max: int) -> float:
   return 70 - divAsFloat((pi - 1)*65, (max - 1))
 # end function
 

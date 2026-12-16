@@ -9,9 +9,6 @@ import { ParseMode } from "../frames/frame-interfaces/file";
 import { Frame } from "../frames/frame-interfaces/frame";
 import { Language } from "../frames/frame-interfaces/language";
 import { Selectable } from "../frames/frame-interfaces/selectable";
-import { LanguageCSharp } from "../frames/language-c-sharp";
-import { LanguagePython } from "../frames/language-python";
-import { LanguageRefLang } from "../frames/language-ref-lang";
 import { CompileStatus, ParseStatus, RunStatus } from "../frames/status-enums";
 import { FileManager } from "./file-manager";
 import { TestRunner } from "./test-runner";
@@ -610,14 +607,4 @@ export function checkForUnsavedChanges(
 
 export function useChromeFileAPI() {
   return "showOpenFilePicker" in self;
-}
-
-export function getAllLanguages() {
-  return [LanguageRefLang.Instance, LanguagePython.Instance, LanguageCSharp.Instance];
-}
-
-export function getLanguageByClass(cl: string): Language {
-  const languages = getAllLanguages();
-  cl = cl.replace("code", "").replace("running", "").trim();
-  return languages.find((l) => l.languageHtmlClass === cl) ?? LanguagePython.Instance;
 }

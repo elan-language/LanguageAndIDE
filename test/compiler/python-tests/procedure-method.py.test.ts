@@ -19,7 +19,7 @@ suite("Python Procedure Method", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   printNoLine(f.p1) 
   f.setP1(7) 
   printNoLine(f.p1) 
@@ -28,13 +28,13 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
 
   def setP1(self: Foo, value: float) -> None:
-    self.p1 = value # assignment
+    self.p1 = value
   # end procedure
 
   def toString(self: Foo) -> str:
@@ -96,14 +96,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   f.display() 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -169,15 +169,15 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  b = Bar() # variable definition
+  f = Foo() # variable
+  b = Bar() # variable
   f.times(b) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   p1: float = 0
@@ -185,12 +185,12 @@ class Foo: # concrete class
   def times(self: Foo, b: Bar) -> None:
     b.p1PlusOne() 
     self.p1PlusOne() 
-    self.p1 = self.p1 + b.p1 # assignment
+    self.p1 = self.p1 + b.p1
     printNoLine(self.p1) 
   # end procedure
 
   def p1PlusOne(self: Foo) -> None:
-    self.p1 = self.p1 + 1 # assignment
+    self.p1 = self.p1 + 1
   # end procedure
 
   def toString(self: Foo) -> str:
@@ -202,13 +202,13 @@ class Foo: # concrete class
 class Bar: # concrete class
 
   def __init__(self: Bar) -> None:
-    self.p1 = 1 # assignment
+    self.p1 = 1
   # end constructor
 
   p1: float = 0
 
   def p1PlusOne(self: Bar) -> None:
-    self.p1 = self.p1 + 1 # assignment
+    self.p1 = self.p1 + 1
   # end procedure
 
   def toString(self: Bar) -> str:
@@ -295,14 +295,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
+  f = Foo() # variable
   show(f) 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -339,14 +339,14 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = Foo() # variable definition
+  x = Foo() # variable
   x.calculate() 
 # end main
 
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    self.p1 = 5 # assignment
+    self.p1 = 5
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -438,7 +438,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  def if_(self: Foo) -> None:
+  def if(self: Foo) -> None:
 
   # end procedure
 
@@ -600,7 +600,7 @@ class Foo: # concrete class
   # end function
 
   def foo(self: Foo) -> None:
-    p1 = 4 # assignment
+    p1 = 4
   # end procedure
 
   p1:int = 0
@@ -632,7 +632,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 3 # variable definition
+  x = 3 # variable
   x.clearPrintedText() 
 # end main
 
@@ -661,7 +661,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 3 # variable definition
+  x = 3 # variable
   x.foo(x) 
 # end main
 

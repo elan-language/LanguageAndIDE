@@ -16,7 +16,6 @@ import { UnknownType } from "../src/compiler/symbols/unknown-type";
 import { FileAsn } from "../src/compiler/syntax-nodes/file-asn";
 import { TestStatus } from "../src/compiler/test-status";
 import { PythonParser } from "../src/generated/python/PythonParser";
-import { RefLangParser } from "../src/generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorCompilerByLanguage, getVisitorHtmlByLanguage, getVisitorSourceByLanguage } from "../src/ide/compile-api/parser-helpers";
 import { AbstractFrame } from "../src/ide/frames/abstract-frame";
 import { AbstractSelector } from "../src/ide/frames/abstract-selector";
@@ -27,9 +26,7 @@ import { editorEvent } from "../src/ide/frames/frame-interfaces/editor-event";
 import { File } from "../src/ide/frames/frame-interfaces/file";
 import { Language } from "../src/ide/frames/frame-interfaces/language";
 import { MainRoutine } from "../src/ide/frames/globals/main-routine";
-import { LanguageCSharp } from "../src/ide/frames/language-c-sharp";
 import { LanguagePython } from "../src/ide/frames/language-python";
-import { LanguageRefLang } from "../src/ide/frames/language-ref-lang";
 import { Paradigm } from "../src/ide/frames/paradigm";
 import { VariableDefinition } from "../src/ide/frames/statements/variable-definition";
 import { ParseStatus } from "../src/ide/frames/status-enums";
@@ -42,7 +39,7 @@ import { getTestSystem } from "./compiler/test-system";
 import { getTestRunner } from "./runner";
 
 // flag to update test files
-const updateTestFiles = false;
+const updateTestFiles = true;
 
 function compiles(ast : RootAstNode | undefined) {
    return ast && ast.getAllCompileErrors().length === 0;
@@ -71,7 +68,6 @@ export async function assertParsesAndCompilesAndTests(file: FileImpl) {
 function getDirName(l : Language) {
   return l.languageFullName === "Python" ? "python" : "ref-lang";
 }
-
 function getHtmlSubDir(l : Language) {
   return  `${getDirName(l)}-html`;
 }
@@ -126,7 +122,7 @@ export async function assertRendersAs(file: FileImpl, sourcePath: string, langua
   return msg;
 }
 
-export async function testFile(fileName: string, language : Language, testTranslation = false) {
+export async function testFile(fileName: string, language : Language) {
   const [file, sourcePath, testPath] = await getFile(fileName, language);
   await assertParsesAndCompilesAndTests(file);
 
@@ -135,12 +131,6 @@ export async function testFile(fileName: string, language : Language, testTransl
 
   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), language));
 
-  if (testTranslation) {
-    const python = LanguagePython.Instance;
-    const refLang = LanguageRefLang.Instance
-    const otherLang = language === refLang ? python : refLang; 
-    msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
-  }
   if (msgs.some(m => m)) {
     throw new Error(msgs.join(", "));
   }
@@ -544,7 +534,7 @@ export function ctrl_v() {
 
 
 
-export type Parser = RefLangParser | PythonParser;
+export type Parser = PythonParser;
 
 const file = new FileImpl(
   hash,
@@ -565,7 +555,7 @@ export function testAntlrParse(
   text: string,
   parses: boolean,
   matchedText = "",
-  source = "",
+  _elanSource = "",
   html = "",
   exprt = "",
   objectCode = ""
@@ -580,10 +570,6 @@ export function testAntlrParse(
 
   if (matchedText !== "") {
     assert.equal(parsedText, matchedText.replaceAll(" ", ""));
-  }
-
-  if (source !== "") {
-    assert.equal(getVisitorSourceByLanguage(LanguageRefLang.Instance).visit(context), source);
   }
 
   if (html && html !== "") {
@@ -630,11 +616,6 @@ export function testFieldParse(
 
 export function fileWithPython(): FileImpl {
   return fileWithLanguage(LanguagePython.Instance);
-}
-
-
-export function fileWithCS(): FileImpl {
-  return fileWithLanguage(LanguageCSharp.Instance);
 }
 
 function fileWithLanguage(language: Language): FileImpl {

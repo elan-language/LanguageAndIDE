@@ -42,14 +42,16 @@ import { TypeAsn } from "../../compiler/syntax-nodes/type-asn";
 import { TypeNameAsn } from "../../compiler/syntax-nodes/type-name-asn";
 import { UnaryExprAsn } from "../../compiler/syntax-nodes/unary-expr-asn";
 import {
+  AddSubtractExpressionContext,
+  AndExpressionContext,
   ArgListContext,
-  BinaryExpressionContext,
-  BracketedExpressionContext,
+  BracketedExpressionTermContext,
   ChainableTermContext,
+  ComparisonExpressionContext,
   DictionaryContext,
-  EnumDefValueContext,
-  EnumListContext,
-  EnumValueContext,
+  EnumMemberDefContext,
+  EnumMemberNameContext,
+  EnumMemberUseContext,
   ExpressionContext,
   IdentifierDefContext,
   IdentifierListContext,
@@ -72,15 +74,18 @@ import {
   LitStringContext,
   MethodCallContext,
   MethodNameContext,
-  NegateLogicalContext,
-  NegateNumericContext,
+  MultDivModExpressionContext,
+  NegateLogicalExpressionContext,
+  NegateNumericExpressionContext,
   NewInstanceContext,
+  OrExpressionContext,
   ParamDefContext,
   ParamListContext,
+  PowerExpressionContext,
   SimpleAssignableContext,
   TestNameContext,
   ThisAssignableContext,
-  ThisInstanceContext,
+  ThisInstanceTermContext,
   TupleContext,
   TypeFuncContext,
   TypeGenericContext,
@@ -196,13 +201,8 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     return new IdentifierListAsn(identifierDefs, this.fieldId, this.scope);
   };
 
-  override visitEnumDefValue = (ctx: EnumDefValueContext) => {
-    return this.visit(ctx.identifierDef()!)!;
-  };
-
-  override visitEnumList = (ctx: EnumListContext) => {
-    const identifierDefs = ctx.enumDefValue().map((id) => this.visit(id)!);
-    return new IdentifierListAsn(identifierDefs, this.fieldId, this.scope);
+  override visitEnumMemberDef = (ctx: EnumMemberDefContext) => {
+    return this.visit(ctx.enumMemberName()!)!;
   };
 
   // type: typeTuple | typeName | typeGeneric | typeFunc;
@@ -226,13 +226,16 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
       this.scope,
     );
 
-  override visitEnumValue = (ctx: EnumValueContext) =>
+  override visitEnumMemberUse = (ctx: EnumMemberUseContext) =>
     new EnumValueAsn(
-      this.visit(ctx.identifierUse())!,
+      this.visit(ctx.enumMemberName())!,
       new EnumType(ctx.typeName().getText()),
       this.fieldId,
       this.scope,
     );
+
+  override visitEnumMemberName = (ctx: EnumMemberNameContext) =>
+    new IdentifierDefAsn(ctx.getText(), this.fieldId, this.scope);
 
   override visitParamDef = (ctx: ParamDefContext) => {
     const idDef = ctx.identifierDef();
@@ -260,17 +263,12 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
 
   // expression
 
-  override visitNewInstanceExpression = (ctx: ExpressionContext) => {
+  override visitNewInstanceTerm = (ctx: ExpressionContext) => {
     this.precedingNode = EmptyAsn.Instance;
     return this.visitChildren(ctx)!;
   };
 
   override visitTermExpression = (ctx: ExpressionContext) => {
-    this.precedingNode = EmptyAsn.Instance;
-    return this.visitChildren(ctx)!;
-  };
-
-  override visitBinaryExpressionLabel = (ctx: ExpressionContext) => {
     this.precedingNode = EmptyAsn.Instance;
     return this.visitChildren(ctx)!;
   };
@@ -297,19 +295,19 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     );
 
   // unary expression
-  override visitNegateLogical = (ctx: NegateLogicalContext) =>
+  override visitNegateLogicalExpression = (ctx: NegateLogicalExpressionContext) =>
     new UnaryExprAsn(
       OperationSymbol.Not,
-      this.visit(ctx.term())!,
+      this.visit(ctx.expression())!,
       this.fieldId,
       this.scope,
       this.language,
     );
 
-  override visitNegateNumeric = (ctx: NegateNumericContext) =>
+  override visitNegateNumericExpression = (ctx: NegateNumericExpressionContext) =>
     new UnaryExprAsn(
       OperationSymbol.Minus,
-      this.visit(ctx.term())!,
+      this.visit(ctx.expression())!,
       this.fieldId,
       this.scope,
       this.language,
@@ -325,17 +323,91 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
     return this.visit(ctx.chainable()!)!;
   };
 
-  override visitThisInstance = (_ctx: ThisInstanceContext) =>
+  override visitThisInstanceTerm = (_ctx: ThisInstanceTermContext) =>
     new ThisInstanceAsn(this.fieldId, this.scope);
 
-  override visitBracketedExpression = (ctx: BracketedExpressionContext) =>
+  override visitBracketedExpressionTerm = (ctx: BracketedExpressionTermContext) =>
     new BracketedExpressionAsn(this.visit(ctx.expression())!, this.fieldId);
 
-  override visitBinaryExpression = (ctx: BinaryExpressionContext) =>
+  override visitPowerExpression = (ctx: PowerExpressionContext) =>
     new BinaryExpressionAsn(
-      ctx.binaryOperator().getText(),
-      this.visit(ctx.term())!,
-      this.visit(ctx.expression())!,
+      ctx.POWER().getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+
+  override visitMultDivModExpression = (ctx: MultDivModExpressionContext) => {
+    let op = "";
+    if (ctx.MULT()) {
+      op = ctx.MULT()!.getText();
+    } else if (ctx.DIVIDE()) {
+      op = ctx.DIVIDE()!.getText();
+    } else {
+      op = ctx.MOD()!.getText();
+    }
+    return new BinaryExpressionAsn(
+      op,
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+  };
+
+  override visitAddSubtractExpression = (ctx: AddSubtractExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.PLUS() ? ctx.PLUS()!.getText() : ctx.MINUS()!.getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+
+  override visitComparisonExpression = (ctx: ComparisonExpressionContext) => {
+    let op = "";
+    if (ctx.EQUAL()) {
+      op = ctx.EQUAL()!.getText();
+    } else if (ctx.NOT_EQUAL()) {
+      op = ctx.NOT_EQUAL()!.getText();
+    } else if (ctx.GT()) {
+      op = ctx.GT()!.getText();
+    } else if (ctx.LT()) {
+      op = ctx.LT()!.getText();
+    } else if (ctx.GE()) {
+      op = ctx.GE()!.getText();
+    } else if (ctx.LE()) {
+      op = ctx.LE()!.getText();
+    }
+    return new BinaryExpressionAsn(
+      op,
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+  };
+
+  override visitAndExpression = (ctx: AndExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.AND().getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
+      this.fieldId,
+      this.scope,
+      this.language,
+    );
+
+  override visitOrExpression = (ctx: OrExpressionContext) =>
+    new BinaryExpressionAsn(
+      ctx.OR().getText(),
+      this.visit(ctx._left!)!,
+      this.visit(ctx._right!)!,
       this.fieldId,
       this.scope,
       this.language,

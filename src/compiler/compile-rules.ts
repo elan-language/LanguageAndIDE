@@ -58,6 +58,7 @@ import { ProcedureType } from "./symbols/procedure-type";
 import {
   getGlobalScope,
   isClass,
+  isComparableType,
   isDoubleIndexableType,
   isEnum,
   isFunction,
@@ -71,7 +72,6 @@ import {
   isProcedure,
   isSymbol,
   isValueType,
-  isValueTypeExcludingString,
   symbolScopeToFriendlyName,
 } from "./symbols/symbol-helpers";
 import { SymbolScope } from "./symbols/symbol-scope";
@@ -167,7 +167,7 @@ export function mustBeKnownSymbol(
     compileErrors.push(new UndefinedSymbolCompileError(id, type, location));
   } else if (symbol instanceof UnknownSymbol) {
     const language = getGlobalScope(forGlobal).language;
-    const type = isClass(scope) ? scope.symbolId : onType.languageSpecificName(language);
+    const type = onType.languageSpecificName(language);
     compileErrors.push(new UndefinedSymbolCompileError(symbol.symbolId, type, location));
   }
 }
@@ -741,22 +741,31 @@ export function mustBeCoercibleType(
   mustBeAssignableType(lhs, rhs, compileErrors, location, scope);
 }
 
-export function mustBeValueType(
+export function mustBeComparableType(
   lhs: SymbolType,
   rhs: SymbolType,
   compileErrors: CompileError[],
   location: string,
 ) {
   // for compare allow int and floats
-  if (!isValueTypeExcludingString(lhs) || !isValueTypeExcludingString(rhs)) {
-    compileErrors.push(
-      new SyntaxCompileError(
-        `Can only compare value types with an operator. To compare reference types use '.equals'`,
-        location,
-        "",
-        DisplayPriority.fourth,
-      ),
-    );
+  if (!isComparableType(lhs) || !isComparableType(rhs)) {
+    if (
+      lhs instanceof ProcedureType ||
+      lhs instanceof FunctionType ||
+      rhs instanceof ProcedureType ||
+      rhs instanceof FunctionType
+    ) {
+      FailCannotCompareProcFunc(compileErrors, location);
+    } else {
+      compileErrors.push(
+        new SyntaxCompileError(
+          `Can only compare value types with an operator. To compare reference types define your own method`,
+          location,
+          "",
+          DisplayPriority.fourth,
+        ),
+      );
+    }
   }
 }
 

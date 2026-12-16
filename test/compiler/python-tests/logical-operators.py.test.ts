@@ -3,13 +3,13 @@ import { CodeSourceFromString, FileImpl } from "../../../src/ide/frames/file-imp
 import { Paradigm } from "../../../src/ide/frames/paradigm";
 import { StubInputOutput } from "../../../src/ide/stub-input-output";
 import {
-  assertCompiles,
   assertDoesNotCompile,
   assertDoesNotParse,
   assertObjectCodeExecutes,
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
+  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -20,10 +20,10 @@ suite("Python Logical Operators", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = False and False # variable definition
-  b = False and True # variable definition
-  c = True and False # variable definition
-  d = True and True # variable definition
+  a = False and False # variable
+  b = False and True # variable
+  c = True and False # variable
+  d = True and True # variable
   printNoLine(a) 
   printNoLine(b) 
   printNoLine(c) 
@@ -68,10 +68,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = False or False # variable definition
-  b = False or True # variable definition
-  c = True or False # variable definition
-  d = True or True # variable definition
+  a = False or False # variable
+  b = False or True # variable
+  c = True or False # variable
+  d = True or True # variable
   printNoLine(a) 
   printNoLine(b) 
   printNoLine(c) 
@@ -116,8 +116,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = not False # variable definition
-  b = not True # variable definition
+  a = not False # variable
+  b = not True # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -156,8 +156,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = (not False) and True # variable definition
-  b = not (False and True) # variable definition
+  a = (not False) and True # variable
+  b = not (False and True) # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -195,9 +195,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = (4 > 3) and (6 > 5) # variable definition
-  b = (3 > 4) or (6 == 6) # variable definition
-  c = not (4 > 3) # variable definition
+  a = (4 > 3) and (6 > 5) # variable
+  b = (3 > 4) or (6 == 6) # variable
+  c = not (4 > 3) # variable
   printNoLine(a) 
   printNoLine(b) 
   printNoLine(c) 
@@ -238,7 +238,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = (True and False) == (True or False) # variable definition
+  a = (True and False) == (True or False) # variable
   printNoLine(a) 
 # end main
 
@@ -274,12 +274,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = False and 1 # variable definition
-  b = 1 and True # variable definition
-  c = 1 and 1 # variable definition
-  d = True or 0 # variable definition
-  e = 0 or True # variable definition
-  f = 0 or 0 # variable definition
+  a = False and 1 # variable
+  b = 1 and True # variable
+  c = 1 and 1 # variable
+  d = True or 0 # variable
+  e = 0 or True # variable
+  f = 0 or 0 # variable
 # end main
 
 main()
@@ -314,7 +314,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 4 > 3 and 6 > 5 # variable definition
+  a = 4 > 3 and 6 > 5 # variable
   printNoLine(a) 
 # end main
 
@@ -334,17 +334,14 @@ main()
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Incompatible types. Expected: bool, Provided: int.ErrorMessages.html#TypesCompileError",
-      "Incompatible types. Expected: float or int, Provided: bool.ErrorMessages.html#TypesCompileError",
-    ]);
+    await assertObjectCodeExecutes(fileImpl, "true");
   });
 
   test("Fail_CombineLogicalOpsWithComparisonWithoutBrackets2", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = not 4 > 3 # variable definition
+  a = not 4 > 3 # variable
   printNoLine(a) 
 # end main
 
@@ -363,16 +360,14 @@ main()
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
     assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Incompatible types. Expected: bool, Provided: int.ErrorMessages.html#TypesCompileError",
-    ]);
+    assertObjectCodeExecutes(fileImpl, "false");
   });
 
   test("Fail_CombineLogicalOpsWithComparison2WithoutBrackets", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = True and False == True or False # variable definition
+  a = True and False == True or False # variable
   printNoLine(a) 
 # end main
 
@@ -408,7 +403,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = true not false # variable definition
+  a = true not false # variable
 # end main
 
 main()
@@ -432,7 +427,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = false xor false # variable definition
+  a = false xor false # variable
 # end main
 
 main()
@@ -456,7 +451,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = not 1 # variable definition
+  a = not 1 # variable
   printNoLine(a) 
 # end main
 
@@ -485,8 +480,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "fred" # variable definition
-  b = not a # variable definition
+  a = "fred" # variable
+  b = not a # variable
   printNoLine(b) 
 # end main
 
@@ -515,7 +510,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = -True # variable definition
+  a = -True # variable
   printNoLine(a) 
 # end main
 
@@ -543,8 +538,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "fred" # variable definition
-  b = -a # variable definition
+  a = "fred" # variable
+  b = -a # variable
   printNoLine(b) 
 # end main
 
@@ -567,5 +562,63 @@ main()
     assertDoesNotCompile(fileImpl, [
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
     ]);
+  });
+
+  test("Pass_comparisonAndLogicalPrecedence", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  printNoLine(3 > 4 and 5 < 6) 
+  printNoLine(3 > 4 or 5 < 6) 
+  printNoLine(3 < 4 and 5 < 6) 
+  printNoLine(True and False == True or False)
+  printNoLine(not False and not True) 
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "falsetruetruefalsefalse");
+  });
+
+  ignore_test("Pass_ifExpressionPrecedence", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  printNoLine(1 + 2 if False else 4)
+  printNoLine(" ")
+  printNoLine(11 if True else 22 if False else 33)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "4 11");
   });
 });

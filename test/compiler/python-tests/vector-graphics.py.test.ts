@@ -19,7 +19,7 @@ suite("Python Vector Graphics", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  svg = VectorGraphic() # variable definition
+  svg = VectorGraphic() # variable
 # end main
 
 main()
@@ -47,9 +47,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = createVectorGraphics() # variable definition
-  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withStrokeWidth(1) # variable definition
-  vg2 = vg.withAppend(circ) # variable definition
+  vg = createVectorGraphics() # variable
+  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withStrokeWidth(1) # variable
+  vg2 = vg.withAppend(circ) # variable
   printNoLine(vg2.vectorGraphicsAsHtml()) 
 # end main
 
@@ -93,9 +93,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withStrokeWidth(1) # variable definition
-  vg2 = vg.withAppend(circ) # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withStrokeWidth(1) # variable
+  vg2 = vg.withAppend(circ) # variable
   printNoLine(vg2.vectorGraphicsAsHtml()) 
 # end main
 
@@ -139,8 +139,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withStrokeWidth(1) # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withStrokeWidth(1) # variable
   vg.append(circ) 
   printNoLine(vg.vectorGraphicsAsHtml()) 
 # end main
@@ -185,8 +185,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = CircleVG() # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = CircleVG() # variable
   vg.append(circ) 
   circ.setRadius(20) 
   circ.setCentreX(30) 
@@ -194,7 +194,7 @@ def main() -> None:
   circ.setFillColour(blue) 
   circ.setStrokeColour(yellow) 
   circ.setStrokeWidth(2) 
-  line = LineVG() # variable definition
+  line = LineVG() # variable
   vg.append(line) 
   line.setX1(10) 
   line.setY1(15) 
@@ -202,7 +202,7 @@ def main() -> None:
   line.setY2(30) 
   line.setStrokeColour(blue) 
   line.setStrokeWidth(3) 
-  rect = RectangleVG() # variable definition
+  rect = RectangleVG() # variable
   vg.append(rect) 
   rect.setX(10) 
   rect.setY(15) 
@@ -279,32 +279,32 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = CircleVG() # variable definition
-  circ = circ.withRadius(20) # assignment
-  circ = circ.withCentreX(30) # assignment
-  circ = circ.withCentreY(40) # assignment
-  circ = circ.withFillColour(blue) # assignment
-  circ = circ.withStrokeColour(yellow) # assignment
-  circ = circ.withStrokeWidth(2) # assignment
-  vg = vg.withAppend(circ) # assignment
-  line = LineVG() # variable definition
-  line = line.withX1(10) # assignment
-  line = line.withY1(15) # assignment
-  line = line.withX2(20) # assignment
-  line = line.withY2(30) # assignment
-  line = line.withStrokeColour(blue) # assignment
-  line = line.withStrokeWidth(3) # assignment
-  vg = vg.withAppend(line) # assignment
-  rect = RectangleVG() # variable definition
-  rect = rect.withX(10) # assignment
-  rect = rect.withY(15) # assignment
-  rect = rect.withWidth(20) # assignment
-  rect = rect.withHeight(30) # assignment
-  rect = rect.withFillColour(green) # assignment
-  rect = rect.withStrokeColour(blue) # assignment
-  rect = rect.withStrokeWidth(3) # assignment
-  vg = vg.withAppend(rect) # assignment
+  vg = list[VectorGraphic]() # variable
+  circ = CircleVG() # variable
+  circ = circ.withRadius(20)
+  circ = circ.withCentreX(30)
+  circ = circ.withCentreY(40)
+  circ = circ.withFillColour(blue)
+  circ = circ.withStrokeColour(yellow)
+  circ = circ.withStrokeWidth(2)
+  vg = vg.withAppend(circ)
+  line = LineVG() # variable
+  line = line.withX1(10)
+  line = line.withY1(15)
+  line = line.withX2(20)
+  line = line.withY2(30)
+  line = line.withStrokeColour(blue)
+  line = line.withStrokeWidth(3)
+  vg = vg.withAppend(line)
+  rect = RectangleVG() # variable
+  rect = rect.withX(10)
+  rect = rect.withY(15)
+  rect = rect.withWidth(20)
+  rect = rect.withHeight(30)
+  rect = rect.withFillColour(green)
+  rect = rect.withStrokeColour(blue)
+  rect = rect.withStrokeWidth(3)
+  vg = vg.withAppend(rect)
   printNoLine(vg.vectorGraphicsAsHtml()) 
 # end main
 
@@ -373,7 +373,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withFillColour(black).withStrokeWidth(1) # variable definition
+  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(red).withFillColour(black).withStrokeWidth(1) # variable
   printNoLine(circ.centreX) 
 # end main
 
@@ -409,9 +409,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(transparent).withStrokeWidth(1) # variable definition
-  vg2 = vg.withAppend(circ) # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(transparent).withStrokeWidth(1) # variable
+  vg2 = vg.withAppend(circ) # variable
   printNoLine(vg2.vectorGraphicsAsHtml()) 
 # end main
 
@@ -455,8 +455,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withStrokeColour(transparent).withStrokeWidth(1) # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withStrokeColour(transparent).withStrokeWidth(1) # variable
   vg.append(circ) 
   printNoLine(vg.vectorGraphicsAsHtml()) 
 # end main
@@ -498,8 +498,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(white + 1).withStrokeWidth(1) # variable definition
+  vg = list[VectorGraphic]() # variable
+  circ = (CircleVG()).withCentreX(50).withCentreY(50).withRadius(10).withFillColour(white + 1).withStrokeWidth(1) # variable
   vg.append(circ) 
   printNoLine(vg.vectorGraphicsAsHtml()) 
 # end main
@@ -540,9 +540,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  vg = list[VectorGraphic]() # variable definition
-  i = ImageVG("https://elan-language.github.io/LanguageAndIDE/images/Debug.png") # variable definition
-  i = i.withX(50).withY(50).withWidth(50).withHeight(50) # assignment
+  vg = list[VectorGraphic]() # variable
+  i = ImageVG("https://elan-language.github.io/LanguageAndIDE/images/Debug.png") # variable
+  i = i.withX(50).withY(50).withWidth(50).withHeight(50)
   vg.append(i) 
   printNoLine(vg.vectorGraphicsAsHtml()) 
 # end main
@@ -588,8 +588,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  c = CircleVG() # variable definition
-  x = c.centreX # variable definition
+  c = CircleVG() # variable
+  x = c.centreX # variable
   printNoLine(x) 
 # end main
 

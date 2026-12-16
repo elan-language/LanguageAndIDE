@@ -4,13 +4,12 @@ import { AssertOutcome } from "../../src/compiler/assert-outcome";
 import { Severity } from "../../src/compiler/compile-error";
 import { StdLib } from "../../src/compiler/standard-library/std-lib";
 import { elanVersion } from "../../src/environment";
-import { transform } from "../../src/ide/compile-api/ast-visitor";
+import { frameVisitorCompiler } from "../../src/ide/compile-api/frame-visitor-compiler";
 import { Transforms } from "../../src/ide/compile-api/transforms";
 import { FileImpl } from "../../src/ide/frames/file-impl";
 import { Field } from "../../src/ide/frames/frame-interfaces/field";
 import { Frame } from "../../src/ide/frames/frame-interfaces/frame";
 import { Language } from "../../src/ide/frames/frame-interfaces/language";
-import { LanguageCSharp } from "../../src/ide/frames/language-c-sharp";
 import { LanguagePython } from "../../src/ide/frames/language-python";
 import { Paradigm } from "../../src/ide/frames/paradigm";
 import { ParseStatus } from "../../src/ide/frames/status-enums";
@@ -244,14 +243,13 @@ export function testHash(_s: string) {
 
 export function transforms() {
   return {
-    transform: transform,
+    frameVisitorCompiler: frameVisitorCompiler,
   } as Transforms;
 }
 
 const pre = elanVersion.preRelease === "" ? "" : `-${elanVersion.preRelease}`;
 export const testHeaderVersion = `${elanVersion.major}.${elanVersion.minor}.${elanVersion.patch}${pre}`;
 
-export const testRefLangHeader = `# FFFF RefLang with Elan ${testHeaderVersion} valid`;
 export const testPythonHeader = `# FFFF Python with Elan ${testHeaderVersion} valid`;
 export const testCSHeader = `// FFFF C# with Elan ${testHeaderVersion} valid`;
 
@@ -271,11 +269,6 @@ export async function assertExportedFileIs(file: FileImpl, language : Language, 
 export async function assertExportedPythonIs(file: FileImpl, code : string) {
   await assertExportedFileIs(file, LanguagePython.Instance, code);
 }
-
-export async function assertExportedCSIs(file: FileImpl, code : string) {
-  await assertExportedFileIs(file, LanguageCSharp.Instance, code);
-}
-
 
 export function newFileImpl(language: Language): FileImpl {
       const file = new FileImpl(

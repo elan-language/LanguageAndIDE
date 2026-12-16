@@ -188,8 +188,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  i = ImageVG("https://elan-language.github.io/LanguageAndIDE/images/Debug.png") # variable definition
-  i = i.withWidth(50).withHeight(50).withTitle("foo").withAlt("bar") # assignment
+  i = ImageVG("https://elan-language.github.io/LanguageAndIDE/images/Debug.png") # variable
+  i = i.withWidth(50).withHeight(50).withTitle("foo").withAlt("bar")
   printNoLine(i) 
 # end main
 

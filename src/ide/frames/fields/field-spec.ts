@@ -1,6 +1,5 @@
 import { ParserRuleContext } from "antlr4ng";
 import { PythonParser } from "../../../generated/python/PythonParser";
-import { RefLangParser } from "../../../generated/ref-lang/RefLangParser";
 
 export enum FieldType {
   argList,
@@ -12,6 +11,7 @@ export enum FieldType {
   exceptionType,
   expression,
   identifier,
+  enumMemberName,
   inheritsFrom,
   methodName,
   procRef,
@@ -22,7 +22,7 @@ export enum FieldType {
 }
 
 export class FieldSpec {
-  public getRuleContextByField: (parser: PythonParser | RefLangParser) => ParserRuleContext;
+  public getRuleContextByField: (parser: PythonParser) => ParserRuleContext;
 
   constructor(
     public fieldType: FieldType,
@@ -31,7 +31,7 @@ export class FieldSpec {
     public idPrefix: string,
     public symbolCompletion: boolean,
     public optional: boolean,
-    getRuleContextByField: (parser: PythonParser | RefLangParser) => ParserRuleContext,
+    getRuleContextByField: (parser: PythonParser) => ParserRuleContext,
   ) {
     this.getRuleContextByField = getRuleContextByField;
   }
@@ -44,7 +44,7 @@ export const typeFieldSpec: FieldSpec = new FieldSpec(
   "_type",
   true,
   false,
-  (parser: PythonParser | RefLangParser) => parser.type_(),
+  (parser: PythonParser) => parser.type_(),
 );
 
 export const argListFieldSpec: FieldSpec = new FieldSpec(
@@ -54,7 +54,7 @@ export const argListFieldSpec: FieldSpec = new FieldSpec(
   "_args",
   true,
   true,
-  (parser: PythonParser | RefLangParser) => parser.argList(),
+  (parser: PythonParser) => parser.argList(),
 );
 
 export const paramListFieldSpec: FieldSpec = new FieldSpec(
@@ -64,7 +64,7 @@ export const paramListFieldSpec: FieldSpec = new FieldSpec(
   "_params",
   true,
   true,
-  (parser: PythonParser | RefLangParser) => parser.paramList(),
+  (parser: PythonParser) => parser.paramList(),
 );
 
 export const identifierFieldSpec: FieldSpec = new FieldSpec(
@@ -74,7 +74,17 @@ export const identifierFieldSpec: FieldSpec = new FieldSpec(
   "_ident",
   true,
   false,
-  (parser: PythonParser | RefLangParser) => parser.identifierDef(),
+  (parser: PythonParser) => parser.identifierDef(),
+);
+
+export const enumMemberNameFieldSpec: FieldSpec = new FieldSpec(
+  FieldType.enumMemberName,
+  "<i>name</i>",
+  "IdentifierField",
+  "_ident",
+  true,
+  false,
+  (parser: PythonParser) => parser.enumMemberName(),
 );
 
 export const testNameFieldSpec: FieldSpec = new FieldSpec(
@@ -84,7 +94,7 @@ export const testNameFieldSpec: FieldSpec = new FieldSpec(
   "_ident",
   false,
   false,
-  (parser: PythonParser | RefLangParser) => parser.testName(),
+  (parser: PythonParser) => parser.testName(),
 );
 
 export const exceptionTypeFieldSpec: FieldSpec = new FieldSpec(
@@ -94,7 +104,7 @@ export const exceptionTypeFieldSpec: FieldSpec = new FieldSpec(
   "_type",
   true,
   false,
-  (parser: PythonParser | RefLangParser) => parser.typeName(),
+  (parser: PythonParser) => parser.typeName(),
 );
 
 export const exceptionMessageFieldSpec: FieldSpec = new FieldSpec(
@@ -104,7 +114,7 @@ export const exceptionMessageFieldSpec: FieldSpec = new FieldSpec(
   "_msg",
   false,
   false,
-  (parser: PythonParser | RefLangParser) => parser.errorMessage(),
+  (parser: PythonParser) => parser.errorMessage(),
 );
 
 export const typeNameFieldSpec: FieldSpec = new FieldSpec(
@@ -114,7 +124,7 @@ export const typeNameFieldSpec: FieldSpec = new FieldSpec(
   "_type",
   false,
   false,
-  (parser: PythonParser | RefLangParser) => parser.typeName(),
+  (parser: PythonParser) => parser.typeName(),
 );
 
 export const commentFieldSpec: FieldSpec = new FieldSpec(
@@ -124,7 +134,7 @@ export const commentFieldSpec: FieldSpec = new FieldSpec(
   "_comment",
   false,
   false,
-  (parser: PythonParser | RefLangParser) => parser.commentText(),
+  (parser: PythonParser) => parser.commentText(),
 );
 
 export const inheritsFromFieldSpec: FieldSpec = new FieldSpec(
@@ -134,7 +144,7 @@ export const inheritsFromFieldSpec: FieldSpec = new FieldSpec(
   "_text",
   true,
   true,
-  (parser: PythonParser | RefLangParser) => parser.typeName(),
+  (parser: PythonParser) => parser.typeName(),
 );
 
 export const methodNameFieldSpec: FieldSpec = new FieldSpec(
@@ -144,7 +154,7 @@ export const methodNameFieldSpec: FieldSpec = new FieldSpec(
   "_ident",
   true,
   false,
-  (parser: PythonParser | RefLangParser) => parser.methodName(),
+  (parser: PythonParser) => parser.methodName(),
 );
 
 export const procRefFieldSpec: FieldSpec = new FieldSpec(
@@ -154,19 +164,7 @@ export const procRefFieldSpec: FieldSpec = new FieldSpec(
   "_ident",
   true,
   false,
-  (parser: PythonParser | RefLangParser) => parser.term(),
-);
-
-export const enumValuesFieldSpec: FieldSpec = new FieldSpec(
-  FieldType.enumValues,
-  "<i>values</i>",
-  "AbstractField",
-  "_enumVals",
-  false,
-  false,
-  (parser: PythonParser | RefLangParser) => {
-    return parser instanceof PythonParser ? parser.enumList() : parser.identifierList();
-  },
+  (parser: PythonParser) => parser.term(),
 );
 
 export const expressionFieldSpec: FieldSpec = new FieldSpec(
@@ -176,7 +174,7 @@ export const expressionFieldSpec: FieldSpec = new FieldSpec(
   "_expr",
   true,
   false,
-  (parser: PythonParser | RefLangParser) => parser.expression(),
+  (parser: PythonParser) => parser.expression(),
 );
 
 export const assignableFieldSpec: FieldSpec = new FieldSpec(
@@ -186,7 +184,7 @@ export const assignableFieldSpec: FieldSpec = new FieldSpec(
   "_ident",
   true,
   false,
-  (parser: PythonParser | RefLangParser) => parser.assignable(),
+  (parser: PythonParser) => parser.assignable(),
 );
 
 export const constantValueFieldSpec: FieldSpec = new FieldSpec(
@@ -196,5 +194,5 @@ export const constantValueFieldSpec: FieldSpec = new FieldSpec(
   "_text",
   false,
   false,
-  (parser: PythonParser | RefLangParser) => parser.constantValue(),
+  (parser: PythonParser) => parser.constantValue(),
 );

@@ -1,4 +1,4 @@
-# Python with Elan 3.0.0-alpha
+# Python with Elan 1.0.0-beta
 
 def main() -> None:
   for n in range(1, 21):

@@ -657,14 +657,7 @@ body.procedural div.demo-file.procedural { display: revert; }
 body.oop div.demo-file.oop { display: revert; }
 body.functional div.demo-file.functional { display: revert; }
 
-
-.quad {
-  display: flex;
-  flex-grow: 1;
-  overflow-y: auto;
-}
-
-.quad .code {
+.code {
   flex-basis: auto;
   flex-grow: 1;
   position: relative;
@@ -672,66 +665,9 @@ body.functional div.demo-file.functional { display: revert; }
   padding: 5px;
 }
 
-.quad .editor-label {
+#languages {
   display: none;
 }
-
-.quad .code:not(:nth-child(3)) {
-  display: none;
-}
-
-.quad-editor #lhs {
-  width: 80%;
-}
-
-.quad-editor .quad {
-  display: grid;
-  grid-template-columns: 50% 50%; 
-  grid-template-rows: auto minmax(0, 0.5fr) auto minmax(0, 0.5fr);
-  overflow: revert;
-}
-
-.quad-editor .quad .editor-label {
-  display: block;
-  color: white;
-  font-family: var(--ideTitleFont);
-  font-size: 11pt;
-}
-
-.quad-editor .quad .code {
-  display: block;
-}
-
-.quad-editor .quad .code {
-  max-height: 45vh;
-  margin-right: 10px;
-}
-
-.quad-editor .quad .code el-header {
-  display: none;
-}
-
-.quad-editor #lang-button
-{
-  display: none;
-}
-
-.quad-editor #lhs {
-  margin-right: 0;
-}
-.quad-editor #rhs {
-  margin-left: 0;
-}
-
-#ed-2, #ed-3, #ed-4 {
-  overflow-y: hidden;
-}
-
-#ed-2 el-field.warning, #ed-3 el-field.warning, #ed-4 el-field.warning,
-#ed-2 .newcode, #ed-3 .newcode, #ed-4 .newcode {
-  display: none;
-}
-
 #languages-dialog .panes {
   height: 300px;
   width: 400px;

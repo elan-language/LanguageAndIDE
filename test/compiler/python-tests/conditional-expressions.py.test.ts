@@ -68,8 +68,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = 70 # variable definition
-  grade = "Distinction" if score > 80 else "Merit" if score > 60 else "Pass" if score > 40 else "Fail"  # variable definition
+  score = 70 # variable
+  grade = "Distinction" if score > 80 else "Merit" if score > 60 else "Pass" if score > 40 else "Fail"  # variable
   printNoLine(grade) 
 # end main
 
@@ -106,8 +106,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = 70 # variable definition
-  score = score + 1 if score == 70 else 2 # assignment
+  score = 70 # variable
+  score = score + 1 if score == 70 else 2
   printNoLine(score) 
 # end main
 
@@ -118,7 +118,7 @@ main()
 const global = new class {};
 async function main() {
   let score = 70;
-  score = score + (score === 70 ? 1 : 2);
+  score = (score === 70 ? score + 1 : 2);
   await _stdlib.printNoLine(score);
 }
 return [main, _tests];}`;
@@ -144,8 +144,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = 70.1 # variable definition
-  score = 60.1 if True else 60 # assignment
+  score = 70.1 # variable
+  score = 60.1 if True else 60
   printNoLine(score) 
 # end main
 
@@ -182,8 +182,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = 70.1 # variable definition
-  score = 60 if False else 60.1 # assignment
+  score = 70.1 # variable
+  score = 60 if False else 60.1
   printNoLine(score) 
 # end main
 
@@ -220,8 +220,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = cast(Bar()) # variable definition
-  score = Bar() if False else cast(Bar()) # assignment
+  score = cast(Bar()) # variable
+  score = Bar() if False else cast(Bar())
   printNoLine(score) 
 # end main
 
@@ -301,8 +301,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = cast(Bar()) # variable definition
-  score = cast(Bar()) if False else Bar() # assignment
+  score = cast(Bar()) # variable
+  score = cast(Bar()) if False else Bar()
   printNoLine(score) 
 # end main
 
@@ -413,7 +413,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 2 if 5 else 7 # variable definition
+  a = 2 if 5 else 7 # variable
   printNoLine(a) 
 # end main
 
@@ -442,7 +442,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "five" if True else 7 # variable definition
+  a = "five" if True else 7 # variable
   printNoLine(a) 
 # end main
 
@@ -471,8 +471,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 10 # variable definition
-  a = 0.5 if True else 10 # assignment
+  a = 10 # variable
+  a = 0.5 if True else 10
   printNoLine(a) 
 # end main
 
@@ -501,8 +501,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 10 # variable definition
-  a = 10 if True else 0.5 # assignment
+  a = 10 # variable
+  a = 10 if True else 0.5
   printNoLine(a) 
 # end main
 
@@ -531,8 +531,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = Bar() # variable definition
-  score = Foo() if False else Bar() # assignment
+  score = Bar() # variable
+  score = Foo() if False else Bar()
   printNoLine(score) 
 # end main
 
@@ -586,8 +586,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = Bar() # variable definition
-  score = Bar() if False else Foo() # assignment
+  score = Bar() # variable
+  score = Bar() if False else Foo()
   printNoLine(score) 
 # end main
 
@@ -640,8 +640,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = Bar() # variable definition
-  score =  Bar() if False else cast(Bar()) # assignment
+  score = Bar() # variable
+  score =  Bar() if False else cast(Bar())
   printNoLine(score) 
 # end main
 
@@ -691,8 +691,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  score = Bar() # variable definition
-  score = cast(Bar()) if False else Bar() # assignment
+  score = Bar() # variable
+  score = cast(Bar()) if False else Bar()
   printNoLine(score) 
 # end main
 

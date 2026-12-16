@@ -20,16 +20,16 @@ suite("Python Stack", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack[str]() # variable definition
+  st = Stack[str]() # variable
   printNoLine(st.length()) 
   st.push("apple") 
   st.push("pear") 
   printNoLine(st) 
   printNoLine(st.length()) 
   printNoLine(st.peek()) 
-  fruit = st.pop() # variable definition
+  fruit = st.pop() # variable
   printNoLine(fruit) 
-  fruit = st.pop() # assignment
+  fruit = st.pop()
   printNoLine(fruit) 
   printNoLine(st.length()) 
   printNoLine(st) 
@@ -78,20 +78,20 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack[str]() # variable definition
+  st = Stack[str]() # variable
   printNoLine(st.length()) 
-  st = st.withPush("apple") # assignment
-  st = st.withPush("pear") # assignment
+  st = st.withPush("apple")
+  st = st.withPush("pear")
   printNoLine(st) 
   printNoLine(st.length()) 
   printNoLine(st.peek()) 
-  fruit = st.peek() # variable definition
-  st = st.withPop() # assignment
+  fruit = st.peek() # variable
+  st = st.withPop()
   printNoLine(fruit) 
   printNoLine(st.length()) 
   printNoLine(st) 
-  fruit = st.peek() # assignment
-  st = st.withPop() # assignment
+  fruit = st.peek()
+  st = st.withPop()
   printNoLine(fruit) 
   printNoLine(st.length()) 
   printNoLine(st) 
@@ -144,9 +144,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack[str]() # variable definition
-  st = st.withPush("apple") # assignment
-  st = st.withPush(3) # assignment
+  st = Stack[str]() # variable
+  st = st.withPush("apple")
+  st = st.withPush(3)
 # end main
 
 main()
@@ -174,10 +174,10 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack[str]() # variable definition
+  st = Stack[str]() # variable
   st.push("apple") 
-  a = 1 # variable definition
-  a = st.peek() # assignment
+  a = 1 # variable
+  a = st.peek()
 # end main
 
 main()
@@ -205,7 +205,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack[str]() # variable definition
+  st = Stack[str]() # variable
   printNoLine(st.peek()) 
 # end main
 
@@ -244,7 +244,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack[str]() # variable definition
+  st = Stack[str]() # variable
   printNoLine(st.pop()) 
 # end main
 
@@ -284,7 +284,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack() # variable definition
+  st = Stack() # variable
 # end main
 
 main()
@@ -312,7 +312,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  st = Stack[Foo]() # variable definition
+  st = Stack[Foo]() # variable
 # end main
 
 class Foo: # concrete class

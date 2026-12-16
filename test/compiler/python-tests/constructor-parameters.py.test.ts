@@ -22,7 +22,7 @@ def main() -> None:
 class Foo: # concrete class
 
   def __init__(self: Foo, p_1: int) -> None:
-    p_1 = self.p1 # assignment
+    p_1 = self.p1
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -59,7 +59,7 @@ main()
 class Foo: # concrete class
 
   def __init__(self: Foo, a: list[float]) -> None:
-    a[0] = 4 # assignment
+    a[0] = 4
   # end constructor
 
   def toString(self: Foo) -> str:
@@ -92,7 +92,7 @@ class Foo: # concrete class
 class Foo: # concrete class
 
   def __init__(self: Foo) -> None:
-    p1 = 4 # assignment
+    p1 = 4
   # end constructor
 
   def toString(self: Foo) -> str:

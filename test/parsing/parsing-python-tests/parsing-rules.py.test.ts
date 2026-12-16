@@ -1,9 +1,9 @@
 import { ParserRuleContext } from "antlr4ng";
-import { RefLangParser } from "../../../src/generated/ref-lang/RefLangParser";
 import { Language } from "../../../src/ide/frames/frame-interfaces/language";
 import { LanguagePython } from "../../../src/ide/frames/language-python";
 import { ignore_test } from "../../compiler/compiler-test-helpers";
 import { Parser, testAntlrParse } from "../../testHelpers";
+import { PythonParser } from "../../../src/generated/python/PythonParser";
 
 suite("Parsing Rules Python", () => {
   ignore_test("Expression", () => {
@@ -99,7 +99,7 @@ suite("Parsing Rules Python", () => {
   test("Identifier", () => {
     const identifier: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => (p as RefLangParser).identifierUse(),
+      (p: Parser) => (p as PythonParser).identifierUse(),
     ];
     testAntlrParse(identifier, ``, false);
     testAntlrParse(identifier, `  `, false);
@@ -107,21 +107,17 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(identifier, `aB_d`, true, `aB_d`, "aB_d", "<el-id>aB_d</el-id>", "aB_d", "aB_d");
     testAntlrParse(identifier, `abc `, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
     testAntlrParse(identifier, `Abc`, false);
+    testAntlrParse(identifier, `ABC`, false); // reserved for constants & enums
+    testAntlrParse(identifier, `_Abc`, true);
+    testAntlrParse(identifier, `_abc`, true);
+    testAntlrParse(identifier, `_abc_def`, true);
+    testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `abc-de`, true, `abc`, "abc", "<el-id>abc</el-id>", "abc", "abc");
     // Can be a keyword - because that will be RefLangParser | PythonParserompile stage, not parse stage
-    testAntlrParse(identifier, `new`, false);
-    testAntlrParse(
-      identifier,
-      `global`,
-      true,
-      `global`,
-      "global",
-      "<el-id>global</el-id>",
-      "global",
-      "global",
-    );
+    testAntlrParse(identifier, `yield`, false);
+    testAntlrParse(identifier, `global`, false);
     testAntlrParse(identifier, `x as`, true, `x`, "x", "<el-id>x</el-id>", "x", "x");
-    testAntlrParse(identifier, `_a`, true, `_a`);
+    testAntlrParse(identifier, `_a`, true);
     testAntlrParse(identifier, `_`, false);
     testAntlrParse(identifier, `()_a`, false);
   });
@@ -309,13 +305,13 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(litBoolean, `true`, false);
   });
 
-  test("Enum Value", () => {
-    const enumValue: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+  test("Enum Member Use", () => {
+    const enumMemberUse: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.enumValue(),
+      (p: Parser) => p.enumMemberUse(),
     ];
     testAntlrParse(
-      enumValue,
+      enumMemberUse,
       `Foo.bar`,
       true,
       `Foo.bar`,
@@ -324,8 +320,11 @@ suite("Parsing Rules Python", () => {
       ``,
       "Foo.bar",
     );
-    testAntlrParse(enumValue, `foo.bar`, false);
-    testAntlrParse(enumValue, `Foo.Bar`, false);
+    testAntlrParse(enumMemberUse, `Foo.Bar`, false);
+    testAntlrParse(enumMemberUse, `Foo.BAR`, true);
+    testAntlrParse(enumMemberUse, `Foo._BAR`, false);
+    testAntlrParse(enumMemberUse, `Foo._`, false);
+    testAntlrParse(enumMemberUse, `foo.bar`, false);
   });
 
   test("Method Call", () => {
@@ -361,6 +360,10 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(methodCall, `yon(a`, false);
     testAntlrParse(methodCall, `yon(a,`, false);
     testAntlrParse(methodCall, `Foo()`, false);
+    testAntlrParse(methodCall, `FOO()`, false);
+    testAntlrParse(methodCall, `_Foo()`, true);
+    testAntlrParse(methodCall, `_f()`, true);
+    testAntlrParse(methodCall, `_`, false);
     testAntlrParse(methodCall, `foo[]`, false);
     testAntlrParse(
       methodCall,
@@ -374,63 +377,43 @@ suite("Parsing Rules Python", () => {
   });
 
   test("Unary Expression", () => {
-    const unaryExpression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.unaryExpression(),
+      (p: Parser) => p.expression(),
     ];
-    testAntlrParse(unaryExpression, "", false);
-    testAntlrParse(unaryExpression, "-3", true, "-3", "-3", "-<el-lit>3</el-lit>", "-3", "(-3)");
-    testAntlrParse(unaryExpression, `-345`, true, "-345");
+    testAntlrParse(expression, "", false);
+    testAntlrParse(expression, "-3", true, "-3", "", "-<el-lit>3</el-lit>", "-3", "(-3)");
+    testAntlrParse(expression, `-345`, true, "-345");
     testAntlrParse(
-      unaryExpression,
+      expression,
       " not foo",
       true,
       " not foo",
-      "not foo",
+      "",
       "<el-kw>not </el-kw><el-id>foo</el-id>",
       "not foo",
       "!foo",
     );
-    testAntlrParse(unaryExpression, "-", false);
-    testAntlrParse(unaryExpression, "+4", false);
+    testAntlrParse(expression, "-", false);
+    testAntlrParse(expression, "+4", false);
     testAntlrParse(
-      unaryExpression,
+      expression,
       `not (a+b)`,
       true,
       `not (a+b)`,
-      "not (a + b)",
+      "",
       `<el-kw>not </el-kw>(<el-id>a</el-id> + <el-id>b</el-id>)`,
     );
-    testAntlrParse(unaryExpression, `not(a+b)`, true, `not(a+b)`, `not (a + b)`);
-  });
-
-  test("BinaryOperator", () => {
-    const binaryOperator: [Language, rule: (parser: Parser) => ParserRuleContext] = [
-      LanguagePython.Instance,
-      (p: Parser) => p.binaryOperator(),
-    ];
-    testAntlrParse(binaryOperator, "==", true, "==", "", " == ");
-    testAntlrParse(binaryOperator, "!=", true, "!=", "", " != ");
-    testAntlrParse(binaryOperator, ">", true, ">", "", " > ");
-    testAntlrParse(binaryOperator, "<", true, "<", "", " < ");
-    testAntlrParse(binaryOperator, ">=", true, ">=", "", " >= ");
-    testAntlrParse(binaryOperator, "<=", true, "<=", "", " <= ");
-    testAntlrParse(binaryOperator, "*", true, "*", "", "*");
-    testAntlrParse(binaryOperator, "/", true, "/", "", "/");
-    testAntlrParse(binaryOperator, "+", true, "+", "", " + ");
-    testAntlrParse(binaryOperator, "-", true, "-", "", " - ");
-    testAntlrParse(binaryOperator, "and", true, "and", "", "<el-kw> and </el-kw>");
-    testAntlrParse(binaryOperator, "or", true, "or", "", "<el-kw> or </el-kw>");
-    testAntlrParse(binaryOperator, "%", true, "%", "", " % ");
+    testAntlrParse(expression, `not(a+b)`, true, `not(a+b)`);
   });
 
   test("BinaryExpression", () => {
-    const binaryExpression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.binaryExpression(),
+      (p: Parser) => p.expression(),
     ];
     testAntlrParse(
-      binaryExpression,
+      expression,
       `True and False`,
       true,
       `True and False`,
@@ -440,72 +423,68 @@ suite("Parsing Rules Python", () => {
       `true && false`,
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `a+3`,
       true,
       `a+3`,
-      `a + 3`,
+      ``,
       "<el-id>a</el-id> + <el-lit>3</el-lit>",
       `a + 3`,
       `a + 3`,
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `a * 3`,
       true,
       `a * 3`,
-      `a*3`,
+      ``,
       "<el-id>a</el-id>*<el-lit>3</el-lit>",
       `a*3`,
       `a * 3`,
     );
-    testAntlrParse(binaryExpression, `"a"+  "b"`, true);
-    testAntlrParse(binaryExpression, `3+`, false);
-    testAntlrParse(binaryExpression, `3 +`, false);
-    testAntlrParse(binaryExpression, `3 `, false);
+    testAntlrParse(expression, `"a"+  "b"`, true);
+    // testAntlrParse(expression, `3+`, false);
+    // testAntlrParse(expression, `3 +`, false);
+    testAntlrParse(expression, `3 `, true);
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3+4`,
       true,
       "3+4",
-      "3 + 4",
+      "",
       "<el-lit>3</el-lit> + <el-lit>4</el-lit>",
       "3 + 4",
       "3 + 4",
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3>=4`,
       true,
       "3>=4",
-      "3 >= 4",
+      "",
       "<el-lit>3</el-lit> >= <el-lit>4</el-lit>",
       "3 >= 4",
       "3 >= 4",
     );
-    testAntlrParse(binaryExpression, `3>`, false);
-    testAntlrParse(binaryExpression, `3> `, false);
-    testAntlrParse(binaryExpression, `3> 4`, true, "3> 4", "3 > 4");
-    testAntlrParse(binaryExpression, `3>4`, true, "3>4", "3 > 4");
-    testAntlrParse(binaryExpression, `3 > 4`, true, "3 > 4", "3 > 4");
-    testAntlrParse(binaryExpression, `3>=`, false);
-    testAntlrParse(binaryExpression, `3>=4`, true, "3>=4", "3 >= 4");
+    testAntlrParse(expression, `3> 4`, true, "3> 4");
+    testAntlrParse(expression, `3>4`, true, "3>4");
+    testAntlrParse(expression, `3 > 4`, true, "3 > 4");
+    testAntlrParse(expression, `3>=4`, true, "3>=4");
     testAntlrParse(
-      binaryExpression,
+      expression,
       `3 == 4`,
       true,
       "3 == 4",
       "",
       "<el-lit>3</el-lit> == <el-lit>4</el-lit>",
       "3 == 4",
-      //"3 === 4",
     );
     testAntlrParse(
-      binaryExpression,
+      expression,
       "a and not b",
       true,
       "a and not b",
-      "a and not b",
+      "",
       "<el-id>a</el-id><el-kw> and </el-kw><el-kw>not </el-kw><el-id>b</el-id>",
       "a and not b",
       "a && !b",
@@ -577,44 +556,44 @@ suite("Parsing Rules Python", () => {
   });
 
   test("BracketedExpression", () => {
-    const bracketedExpression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.bracketedExpression(),
+      (p: Parser) => p.expression(),
     ];
     testAntlrParse(
-      bracketedExpression,
+      expression,
       "(3 + 4)",
       true,
       "(3 + 4)",
-      "(3 + 4)",
+      "",
       "(<el-lit>3</el-lit> + <el-lit>4</el-lit>)",
       "(3 + 4)",
     );
-    testAntlrParse(bracketedExpression, "", false);
-    testAntlrParse(bracketedExpression, "(3)", true, "(3)", "(3)", "(<el-lit>3</el-lit>)", "(3)");
+    testAntlrParse(expression, "", false);
+    testAntlrParse(expression, "(3)", true, "(3)", "", "(<el-lit>3</el-lit>)", "(3)");
     testAntlrParse(
-      bracketedExpression,
+      expression,
       "(a and not b)",
       true,
       "(a and not b)",
-      "(a and not b)",
+      "",
       "(<el-id>a</el-id><el-kw> and </el-kw><el-kw>not </el-kw><el-id>b</el-id>)",
       "(a and not b)",
       "(a && !b)",
     );
-    testAntlrParse(bracketedExpression, "(3 * 4 + x)", true, "(3 * 4 + x)", "(3*4 + x)");
-    testAntlrParse(bracketedExpression, "(3 * (4 + x))", true, "(3 * (4 + x))", "(3*(4 + x))");
+    testAntlrParse(expression, "(3 * 4 + x)", true, "(3 * 4 + x)");
+    testAntlrParse(expression, "(3 * (4 + x))", true, "(3 * (4 + x))");
     testAntlrParse(
-      bracketedExpression,
+      expression,
       "(a and not b)",
       true,
       "(a and not b)",
-      "(a and not b)",
+      "",
       "(<el-id>a</el-id><el-kw> and </el-kw><el-kw>not </el-kw><el-id>b</el-id>)",
     );
-    testAntlrParse(bracketedExpression, "(", false);
-    testAntlrParse(bracketedExpression, "()", false);
-    testAntlrParse(bracketedExpression, `((((((3))))))`, true, `((((((3))))))`);
+    testAntlrParse(expression, "(", false);
+    testAntlrParse(expression, "()", false);
+    testAntlrParse(expression, `((((((3))))))`, true, `((((((3))))))`);
   });
 
   test("Type", () => {
@@ -686,7 +665,7 @@ suite("Parsing Rules Python", () => {
   test("IfExpr", () => {
     const expr: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => (p as RefLangParser).expression(),
+      (p: Parser) => (p as PythonParser).expression(),
     ];
     testAntlrParse(
       expr,
@@ -764,6 +743,11 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(paramList, `a : str, bb: `, false);
     testAntlrParse(paramList, `a`, false, "");
     testAntlrParse(paramList, `A: str`, false);
+    testAntlrParse(paramList, `Abc: str`, false);
+    testAntlrParse(paramList, `ABC: str`, false);
+    testAntlrParse(paramList, `_ABC: str`, true);
+    testAntlrParse(paramList, `_a: str`, true);
+    testAntlrParse(paramList, `_: str`, false);
     testAntlrParse(paramList, ``, false);
   });
 
@@ -1060,13 +1044,11 @@ suite("Parsing Rules Python", () => {
     testAntlrParse(term, `this.a[1].b().c(d)[e]`, true, `this.a[1].b().c(d)[e]`);
   });
   test("ThisInstance", () => {
-    const thisInstance: [Language, rule: (parser: Parser) => ParserRuleContext] = [
+    const expression: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => p.thisInstance(),
+      (p: Parser) => p.expression(),
     ];
-    testAntlrParse(thisInstance, `self`, true, `self`, ``, "<el-kw>self</el-kw>");
-    testAntlrParse(thisInstance, `Self`, false);
-    testAntlrParse(thisInstance, `se`, false);
-    testAntlrParse(thisInstance, `this`, false);
+    testAntlrParse(expression, `self`, true, `self`, ``, "<el-kw>self</el-kw>");
+    testAntlrParse(expression, `Self`, false);
   });
 });

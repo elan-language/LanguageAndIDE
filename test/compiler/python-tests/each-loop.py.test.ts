@@ -19,10 +19,10 @@ suite("Python Each Loop", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
-  n = 0 # variable definition
+  a = [7, 8, 9] # variable
+  n = 0 # variable
   for x in a:
-    n = n + x # assignment
+    n = n + x
   # end for
   printNoLine(n) 
 # end main
@@ -64,10 +64,10 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
-  n = 0 # variable definition
+  a = [7, 8, 9] # variable
+  n = 0 # variable
   for x in a:
-    n = n + x # assignment
+    n = n + x
   # end for
   printNoLine(n) 
 # end main
@@ -109,7 +109,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = "hello" # variable definition
+  a = "hello" # variable
   for x in a:
     printNoLine(x) 
   # end for
@@ -242,7 +242,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  ints = [1, 2, 3] # variable definition
+  ints = [1, 2, 3] # variable
   for i1 in ints:
 
   # end for
@@ -283,7 +283,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3] # variable definition
+  a = [1, 2, 3] # variable
   for item in a:
     a.append(item) 
     printNoLine(item) 
@@ -354,14 +354,14 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  bar = Bar([1, 2]) # variable definition
+  bar = Bar([1, 2]) # variable
   bar.display() 
 # end main
 
 class Bar: # concrete class
 
   def __init__(self: Bar, li: list[int]) -> None:
-    self.l = li # assignment
+    self.l = li
   # end constructor
 
   l: list[int] # private
@@ -401,8 +401,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
-  x = "hello" # variable definition
+  a = [7, 8, 9] # variable
+  x = "hello" # variable
   for x in a:
     printNoLine(x) 
   # end for
@@ -433,7 +433,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
+  a = [7, 8, 9] # variable
   for x in a:
     printNoLine(x) 
   # end for
@@ -462,8 +462,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
-  xx = "hello" # variable definition
+  a = [7, 8, 9] # variable
+  xx = "hello" # variable
   for xX in a:
     printNoLine(x) 
   # end for
@@ -494,7 +494,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  ids = [7, 8, 9] # variable definition
+  ids = [7, 8, 9] # variable
   for id in id:
     printNoLine(id) 
   # end for
@@ -523,7 +523,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [7, 8, 9] # variable definition
+  a = [7, 8, 9] # variable
   for x in a:
     printNoLine(x) 
 # end main
@@ -549,7 +549,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  y = 10 # variable definition
+  y = 10 # variable
   for x in y:
     printNoLine(x) 
   # end for
@@ -579,10 +579,10 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  s = "hello" # variable definition
+  s = "hello" # variable
   for ch in s:
     printNoLine(ch) 
-    s = "fred" # assignment
+    s = "fred"
   # end for
 # end main
 
@@ -622,9 +622,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3, 4, 5] # variable definition
+  a = [1, 2, 3, 4, 5] # variable
   for x in a:
-    a = a.withAppend(x) # assignment
+    a = a.withAppend(x)
     printNoLine(x) 
   # end for
 # end main
@@ -666,7 +666,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   for x in a:
-    b = x.z # variable definition
+    b = x.z # variable
   # end for
 # end main
 

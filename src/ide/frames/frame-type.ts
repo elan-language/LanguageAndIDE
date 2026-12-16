@@ -4,6 +4,7 @@ export enum FrameType {
   concreteClass,
   constant,
   enum,
+  enumMemberDefinition,
   globalFunction,
   globalProcedure,
   mainRoutine,

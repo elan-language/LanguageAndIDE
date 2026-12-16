@@ -1,7 +1,6 @@
 import { OperationSymbol } from "../../../compiler/syntax-nodes/operation-symbol";
 import { TerminalSymbol } from "../../../compiler/syntax-nodes/terminal-symbol";
 import { FileImpl } from "../file-impl";
-import { FrameType } from "../frame-type";
 import { Field } from "./field";
 import { Frame } from "./frame";
 
@@ -33,8 +32,6 @@ export interface Language {
   getFields(node: Frame): Field[];
 
   postProcessHtml(html: string): string;
-
-  customiseStatementOptions(options: [FrameType, string, string, boolean][]): void;
 
   mapOperation(op: string): OperationSymbol;
 

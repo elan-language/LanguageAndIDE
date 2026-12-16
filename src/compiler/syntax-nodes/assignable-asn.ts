@@ -19,7 +19,7 @@ import {
 import { SymbolScope } from "../symbols/symbol-scope";
 import { UnknownType } from "../symbols/unknown-type";
 import { AbstractAstNode } from "./abstract-ast-node";
-import { compileSimpleSubscript, getIndexAndOfType, isAstIdNode, isEmptyNode } from "./ast-helpers";
+import { getIndexAndOfType, isAstIdNode, isEmptyNode } from "./ast-helpers";
 import { EmptyAsn } from "./empty-asn";
 import { IndexAsn } from "./index-asn";
 
@@ -53,20 +53,6 @@ export class AssignableAsn extends AbstractAstNode implements AstIndexableNode {
   getSymbol() {
     const currentScope = updateScope(this.qualifier, this.scope);
     return currentScope.resolveSymbol(this.id, true, this.scope);
-  }
-
-  compileSimpleSubscript(id: string, prefix: string, postfix: string) {
-    return compileSimpleSubscript(
-      id,
-      this.rootSymbolType(),
-      this.indices,
-      prefix,
-      this.id,
-      postfix,
-      this.compileErrors,
-      this.fieldId,
-      this.scope,
-    );
   }
 
   compileAssignSubscript(symbol: ElanSymbol, prefix: string, postfix: string) {
@@ -128,9 +114,7 @@ export class AssignableAsn extends AbstractAstNode implements AstIndexableNode {
 
     const code = this.rhs
       ? this.compileAssignSubscript(symbol, prefix, postfix)
-      : this.isSimpleSubscript()
-        ? this.compileSimpleSubscript(symbol.symbolId, prefix, postfix)
-        : `${prefix}${this.id}${postfix}`;
+      : `${prefix}${this.id}${postfix}`;
 
     getGlobalScope(this.scope).addCompileErrors(this.compileErrors);
 

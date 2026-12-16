@@ -1,8 +1,8 @@
 import * as antlr from "antlr4ng";
 import { ParserRuleContext } from "antlr4ng";
 import { ElanSymbol } from "../../../compiler/compiler-interfaces/elan-symbol";
+import { TerminalSymbol } from "../../../compiler/syntax-nodes/terminal-symbol";
 import { PythonParser } from "../../../generated/python/PythonParser";
-import { RefLangParser } from "../../../generated/ref-lang/RefLangParser";
 import {
   getParserByLanguage,
   getVisitorHtmlByLanguage,
@@ -20,6 +20,7 @@ import { Field } from "../frame-interfaces/field";
 import { File } from "../frame-interfaces/file";
 import { Frame } from "../frame-interfaces/frame";
 import { Language } from "../frame-interfaces/language";
+import { ParseErrorHolder } from "../frame-interfaces/parser-error-holder";
 import { Selectable } from "../frame-interfaces/selectable";
 import { CompileStatus, DisplayColour, ParseStatus } from "../status-enums";
 import {
@@ -30,9 +31,8 @@ import {
 } from "../symbol-completion-helpers";
 import { SymbolWrapper } from "../symbol-wrapper";
 import { FieldSpec } from "./field-spec";
-import { TerminalSymbol } from "../../../compiler/syntax-nodes/terminal-symbol";
 
-export class FieldImpl implements Selectable, Field {
+export class FieldImpl implements Selectable, Field, ParseErrorHolder {
   // interface Field
   public readonly isField: boolean = true;
   public allPossibleSymbolCompletions: SymbolWrapper[] = [];
@@ -110,6 +110,7 @@ export class FieldImpl implements Selectable, Field {
 
   addParseError(msg: string) {
     this._parserErrorMessages.push(msg);
+    this.getFile().addParseError(msg);
   }
 
   getParserErrors() {
@@ -590,6 +591,7 @@ export class FieldImpl implements Selectable, Field {
   }
   defocus(): void {
     this.focused = false;
+    this.text = this.renderAsSource(); // so as to pick up any auto-reformatting
   }
 
   deselectAll() {
@@ -925,7 +927,7 @@ export class FieldImpl implements Selectable, Field {
     }
   }
 
-  getRuleContextByField(parser: PythonParser | RefLangParser): ParserRuleContext {
+  getRuleContextByField(parser: PythonParser): ParserRuleContext {
     if (this.fieldSpec) {
       return this.fieldSpec.getRuleContextByField(parser);
     } else {

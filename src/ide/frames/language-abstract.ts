@@ -8,10 +8,10 @@ import { FileImpl } from "./file-impl";
 import { Field } from "./frame-interfaces/field";
 import { Frame } from "./frame-interfaces/frame";
 import { Language } from "./frame-interfaces/language";
-import { FrameType } from "./frame-type";
 import { AbstractClass } from "./globals/abstract-class";
 import { ClassFrame } from "./globals/class-frame";
 import { ConcreteClass } from "./globals/concrete-class";
+import { Enum } from "./globals/enum";
 import { FunctionFrame } from "./globals/function-frame";
 import { GlobalFunction } from "./globals/global-function";
 import { GlobalProcedure } from "./globals/global-procedure";
@@ -126,6 +126,8 @@ export abstract class LanguageAbstract implements Language {
       source += "end function";
     } else if (frame instanceof ProcedureMethod) {
       source += "end procedure";
+    } else if (frame instanceof Enum) {
+      source += "end enum";
     } else if (frame instanceof ForLoop) {
       source += "end for";
     } else if (frame instanceof GlobalFunction) {
@@ -145,8 +147,6 @@ export abstract class LanguageAbstract implements Language {
     }
     return source;
   }
-
-  abstract customiseStatementOptions(options: [FrameType, string, string, boolean][]): void;
 
   mapOperation(_op: string): OperationSymbol {
     return OperationSymbol.Unknown;

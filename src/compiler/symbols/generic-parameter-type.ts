@@ -1,5 +1,5 @@
 import { Language } from "../../ide/frames/frame-interfaces/language";
-import { LanguageRefLang } from "../../ide/frames/language-ref-lang";
+import { LanguagePython } from "../../ide/frames/language-python";
 import { SymbolType } from "../compiler-interfaces/symbol-type";
 import { noTypeOptions } from "../compiler-interfaces/type-options";
 import { TerminalSymbol } from "../syntax-nodes/terminal-symbol";
@@ -11,8 +11,12 @@ export class GenericParameterType implements SymbolType {
   ) {}
 
   languageSpecificName(language: Language): string {
-    const terminal = LanguageRefLang.Instance.mapTerminal(this.name);
-    return terminal === TerminalSymbol.Unknown ? this.name : language.mapTerminalSymbol(terminal);
+    const terminal = LanguagePython.Instance.mapTerminal(this.name);
+    return terminal === TerminalSymbol.Unknown
+      ? this.constraint
+        ? this.constraint.languageSpecificName(language)
+        : this.name
+      : language.mapTerminalSymbol(terminal);
   }
 
   typeOptions = noTypeOptions;

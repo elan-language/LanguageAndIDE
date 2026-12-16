@@ -17,7 +17,7 @@ suite("Python Loop Variable", () => {
 
 def removeLetters(wordAsPlayed: str) -> None: # procedure
   for letter in wordAsPlayed:
-    x = letter # variable definition
+    x = letter # variable
     removeLetter(x) 
   # end for
 # end procedure

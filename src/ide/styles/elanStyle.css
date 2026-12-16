@@ -126,7 +126,7 @@ el-statement, el-constructor, el-prop, el-class > el-func, el-class > el-proc, e
     border-color: transparent;
 }
 
-el-statement:not(.multiline), el-const, el-enum{
+el-statement:not(.multiline), el-const {
     display: block;
     padding-left: 1ch; /* Indent 2nd and subsequent lines if el-txt wraps */
     text-indent: -1ch;
@@ -456,8 +456,7 @@ el-fr {
     text-indent: 0;
 }
 
-el-const el-fr, el-const.multiline.collapsed el-fr,
-el-enum el-fr, el-enum.multiline.collapsed el-fr {
+el-const el-fr, el-const.multiline.collapsed el-fr {
     display: inline-block;
 }
 
@@ -465,7 +464,6 @@ el-statement.selected:not(.multiline) el-fr,
 .multiline.selected > el-top el-fr, 
 el-prop.selected el-fr,
 el-const.selected el-fr, 
-el-enum.selected el-fr, 
 .selected ~ el-fr, 
 el-method:has(el-field.selected) ~ el-fr,
 el-fr:has(~ el-field.selected), /* this and next clause specifically for 'repeat expression' el-field */

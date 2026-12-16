@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -334,11 +333,11 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "truetruefalse");
   });
 
-  ignore_test("Fail_not_is", async () => {
+  test("Fail_not_equal", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(3 not is 3) 
+  printNoLine(3 not == 3) 
 # end main
 
 main()
@@ -382,7 +381,6 @@ main()
     assertDoesNotParse(fileImpl);
   });
 
-  // triage: this should parse and run
   test("Pass_notEqual", async () => {
     const code = `${testPythonHeader}
 
@@ -483,8 +481,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(3.equals("3")) 
-  printNoLine(not 3.equals("3")) 
+  printNoLine(3 == "3") 
+  printNoLine(3 != "3") 
   printNoLine(3 < "3") 
   printNoLine(3 <= "3") 
   printNoLine(3 > "3") 
@@ -507,8 +505,8 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: parameter1 (int), Provided: str.ErrorMessages.html#compile_error",
-      "Argument types. Expected: parameter1 (int), Provided: str.ErrorMessages.html#compile_error",
+      "Incompatible types. Expected: int, Provided: str.ErrorMessages.html#TypesCompileError",
+      "Incompatible types. Expected: int, Provided: str.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
       "Incompatible types. Expected: float or int, Provided: str.ErrorMessages.html#TypesCompileError",
@@ -564,7 +562,7 @@ main()
     assertParses(fileImpl);
   });
 
-  test("Fail_combineComparisonWithArithmeticWithoutBrackets", async () => {
+  test("Pass_combineComparisonWithArithmeticWithoutBrackets", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -585,8 +583,6 @@ main()
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
     assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Incompatible types. Expected: float or int, Provided: bool.ErrorMessages.html#TypesCompileError",
-    ]);
+    await assertObjectCodeExecutes(fileImpl, "true");
   });
 });

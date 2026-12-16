@@ -42,7 +42,7 @@
  an argument into a method call.</p>
 
 <h6 id="ThisCompileError" class="no-TOC"><el-msg class="error">Cannot use 'this' outside class context</el-msg></h6>
- <p><code>this</code> may only be used within an instance method on a class to refer to the current instance.</p>
+ <p><code>self</code> may only be used within an instance method on a class to refer to the current instance.</p>
 
 <h6 id="DeclaredAboveCompileError" class="no-TOC"><el-msg class="error">Abstract class ... must be declared before it is used</el-msg></h6>
  <p>If a class inherits from one or more abstract classes, then the latter must all have already been declared (defined) earlier in the code file.</p>
@@ -81,11 +81,11 @@
  <p>The code is attempting to use a free-standing method (function or procedure) as a 'dot method' on a named value or the result of an expression.</p>
 
 <h6 id="NotIndexableCompileError" class="no-TOC"><el-msg class="error">Cannot ...index ...</el-msg></h6>
- <p>An index (in square brackets) may be applied only to certain data structure types: <code>String</code>, <code>List</code>
- and <code>Dictionary</code>.</p>
+ <p>An index (in square brackets) may be applied only to certain data structure types: <code>str</code>, <code>list</code>
+ and <code>dict</code>.</p>
 
 <h6 id="NotRangeableCompileError" class="no-TOC"><el-msg class="error">Cannot range ...</el-msg></h6>
- <p>A range may be applied only to certain data structure types: <code>String</code> and <code>List</code>.</p>
+ <p>A range may be applied only to certain data structure types: <code>str</code> and <code>list</code>.</p>
 
 <h6 id="NotNewableCompileError" class="no-TOC"><el-msg class="error">Cannot new ...</el-msg></h6>
  <p>The type specified cannot be instantiated. Either the type is a standard language value type,
@@ -129,10 +129,10 @@
  <p>One or more arguments provided to the method are of the wrong type.</p>
 
 <h6 id="GenericParametersCompileError" class="no-TOC"><el-msg class="error">...&lt;of type&gt;...</el-msg></h6>
- <p>Certain data structure types, including <code>List</code>, must specify the type of their members, for example <code>List</code>&lt;<b>of</b> <code>Int</code>&gt;.
+ <p>Certain data structure types, including <code>list</code>, must specify the type of their members, for example <code>list</code>&lt;<b>of</b> <code>int</code>&gt;.
  Failure to specify the '&lt;of type&gt;' on these types will give an error, as will specifying 'of type' where it is <i>not</i> required.
  Dictionaries require types to be specified for both the keys and the values,
- for example: <code>Dictionary</code>&lt;of <code>String</code>, <code>Float</code>&gt;.</p>
+ for example: <code>dict</code>&lt;of <code>str</code>, <code>float</code>&gt;.</p>
 
 <h6 id="MutateCompileError" class="no-TOC"><el-msg class="error">May not reassign the ...</el-msg></h6>
  <p>Attempting to assign, or mutate, a named value that may not be assigned in the current context.</p>
@@ -147,7 +147,7 @@
  <p>An existing named value may not be defined again within the same scope.</p>
 
 <h6 id="DuplicateKeyCompileError" class="no-TOC"><el-msg class="error">Duplicate Dictionary key(s)</el-msg></h6>
- <p>Attempting to define a literal <code>Dictionary</code> <!--or <code>DictionaryImmutable</code>-->
+ <p>Attempting to define a literal <code>dict</code> <!--or <code>DictionaryImmutable</code>-->
  with one or more duplicated keys in the definition.</p>
 
 <h6 id="UnknownCompilerDirectiveCompileError" class="no-TOC"><el-msg class="error">a comment may not start with [ unless it is a recognised compiler directive</el-msg></h6>

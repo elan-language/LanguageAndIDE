@@ -38,10 +38,10 @@ export const help = "help";
 export const helpTag = `<${help}>`;
 export const helpEndTag = `</${help}>`;
 export const code = "code";
-export const codeTag = `<${code}>`;
+export const codeTag = `<${code} class="python">`;
 export const codeEndTag = `</${code}>`;
 export const codeblock = "codeblock";
-export const codeBlockTag = `<${codeblock}>`;
+export const codeBlockTag = `<${codeblock} class="python">`;
 export const codeBlockEndTag = `</${codeblock}>`;
 
 export const question = "question";

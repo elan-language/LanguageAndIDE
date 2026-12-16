@@ -52,11 +52,11 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
 # end main
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
 # end main
 
 main()

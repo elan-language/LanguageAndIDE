@@ -10,7 +10,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -21,7 +20,7 @@ suite("Python List", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
+  a = [4, 5, 6, 7, 8] # variable
   printNoLine(a) 
 # end main
 
@@ -57,8 +56,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = [9, 10, 11] # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = [9, 10, 11] # variable
   a.appendList(b) 
   printNoLine(a) 
 # end main
@@ -97,8 +96,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = 9 # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = 9 # variable
   a.appendList(b) 
   printNoLine(a) 
 # end main
@@ -120,15 +119,15 @@ main()
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
       "Argument types. Expected: other (list[int]), Provided: int.ErrorMessages.html#compile_error",
-    ]);
+    ]); // RP: message is other (list[Int]), Provided: int  i.e. Int is capitalised in the generic type (though correctly lower-case standalone)
   });
 
   test("Pass_prependList", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = [9, 10, 11] # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = [9, 10, 11] # variable
   a.prependList(b) 
   printNoLine(a) 
 # end main
@@ -167,7 +166,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [[4], [5]] # variable definition
+  a = [[4], [5]] # variable
   printNoLine(a) 
 # end main
 
@@ -203,7 +202,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[str]() # variable definition
+  a = list[str]() # variable
   printNoLine(a.length()) 
 # end main
 
@@ -239,7 +238,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
+  a = createPopulatedList(3, "") # variable
   printNoLine(a[0].length()) 
   printNoLine(a) 
 # end main
@@ -277,7 +276,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, Fruit.apple) # variable definition
+  a = createPopulatedList(3, Fruit.apple) # variable
   printNoLine(a) 
 # end main
 
@@ -323,8 +322,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3] # variable definition
-  a[0] = a[1] # assignment
+  a = [1, 2, 3] # variable
+  a[0] = a[1]
   printNoLine(a) 
 # end main
 
@@ -361,9 +360,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = list[int]() # variable definition
-  b = a.subList(2, 5) # assignment
+  a = [4, 5, 6, 7, 8] # variable
+  b = list[int]() # variable
+  b = a.subList(2, 5)
   printNoLine(b) 
   printNoLine(a.subList(1, 3)) 
   printNoLine(a.subList(0, 2)) 
@@ -405,7 +404,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, list[int]()) # variable definition
+  a = createPopulatedList(3, list[int]()) # variable
   printNoLine(a) 
 # end main
 
@@ -432,9 +431,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
-  a[0] = "foo" # assignment
-  a[2] = "yon" # assignment
+  a = createPopulatedList(3, "") # variable
+  a[0] = "foo"
+  a[2] = "yon"
   printNoLine(a[0]) 
   printNoLine(a[2]) 
 # end main
@@ -474,8 +473,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["foo", "bar", "yon"] # variable definition
-  a = a.subList(1, a.length()) # assignment
+  a = ["foo", "bar", "yon"] # variable
+  a = a.subList(1, a.length())
   printNoLine(a) 
 # end main
 
@@ -512,7 +511,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
+  a = createPopulatedList(3, "") # variable
   a.append("foo") 
   a.append("yon") 
   printNoLine(a[3]) 
@@ -554,13 +553,13 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
+  a = createPopulatedList(3, "") # variable
   a.append("foo") 
   a.append("yon") 
-  c = "" # variable definition
-  d = "" # variable definition
-  c = a[3] # assignment
-  d = a[4] # assignment
+  c = "" # variable
+  d = "" # variable
+  c = a[3]
+  d = a[4]
   printNoLine(c) 
   printNoLine(d) 
 # end main
@@ -604,7 +603,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
+  a = ["one", "two", "three"] # variable
   a.insert(1, "foo") 
   a.insert(3, "yon") 
   printNoLine(a) 
@@ -644,7 +643,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
+  a = ["one", "two", "three"] # variable
   a.removeAt(0) 
   a.removeAt(1) 
   printNoLine(a) 
@@ -684,7 +683,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three", "one", "two", "three"] # variable definition
+  a = ["one", "two", "three", "one", "two", "three"] # variable
   a.removeFirst("two") 
   printNoLine(a) 
 # end main
@@ -722,7 +721,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three", "one", "two", "three"] # variable definition
+  a = ["one", "two", "three", "one", "two", "three"] # variable
   a.removeAll("two") 
   printNoLine(a) 
 # end main
@@ -760,14 +759,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[int]() # variable definition
-  b = list[int]() # variable definition
+  a = list[int]() # variable
+  b = list[int]() # variable
   a.append(3) 
   printNoLine(a) 
   printNoLine(b) 
-  printNoLine(a.equals(b)) 
-  printNoLine(a.equals(list[int]())) 
-  printNoLine(b.equals(list[int]())) 
+  printNoLine(a == b) 
+  printNoLine(a == list[int]()) 
+  printNoLine(b == list[int]()) 
 # end main
 
 main()
@@ -781,9 +780,9 @@ async function main() {
   a.append(3);
   await _stdlib.printNoLine(a);
   await _stdlib.printNoLine(b);
-  await _stdlib.printNoLine(_stdlib.equals(a, b));
-  await _stdlib.printNoLine(_stdlib.equals(a, system.initialise(await new _stdlib.List()._initialise())));
-  await _stdlib.printNoLine(_stdlib.equals(b, system.initialise(await new _stdlib.List()._initialise())));
+  await _stdlib.printNoLine(system.objectEquals(a, b));
+  await _stdlib.printNoLine(system.objectEquals(a, system.initialise(await new _stdlib.List()._initialise())));
+  await _stdlib.printNoLine(system.objectEquals(b, system.initialise(await new _stdlib.List()._initialise())));
 }
 return [main, _tests];}`;
 
@@ -808,8 +807,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [2, 2] # variable definition
-  a[0] = 1 # assignment
+  a = [2, 2] # variable
+  a[0] = 1
   print(a[0])
 # end main
 
@@ -850,8 +849,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = [2, 2] # variable definition
-  a[0] = 1 # assignment
+  a = [2, 2] # variable
+  a[0] = 1
   print(a[0])
 # end procedure
 
@@ -897,8 +896,8 @@ def main() -> None:
 # end main
 
 def foo() -> int: # function
-  a = [2, 2] # variable definition
-  a[0] = 1 # assignment
+  a = [2, 2] # variable
+  a[0] = 1
   return a[0]
 # end function
 
@@ -926,8 +925,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [2, 2] # variable definition
-  a[0] = "fred" # assignment
+  a = [2, 2] # variable
+  a[0] = "fred"
   print(a[0])
 # end main
 
@@ -955,8 +954,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[int]() # variable definition
-  a[0] = 3 # assignment
+  a = list[int]() # variable
+  a[0] = 3
 # end main
 
 main()
@@ -982,8 +981,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
-  b = a(0) # variable definition
+  a = createPopulatedList(3, "") # variable
+  b = a(0) # variable
 # end main
 
 main()
@@ -1010,8 +1009,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
-  b = a[0] # variable definition
+  a = 3 # variable
+  b = a[0] # variable
 # end main
 
 main()
@@ -1036,7 +1035,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  b = a[0] # variable definition
+  b = a[0] # variable
 # end main
 
 main()
@@ -1061,7 +1060,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = new List<of str>[3][4] # variable definition
+  a = new List<of str>[3][4] # variable
 # end main
 
 main()
@@ -1085,8 +1084,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
-  b = a[3] # variable definition
+  a = createPopulatedList(3, "") # variable
+  b = a[3] # variable
 # end main
 
 main()
@@ -1112,8 +1111,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3, "") # variable definition
-  a[0] = True # assignment
+  a = createPopulatedList(3, "") # variable
+  a[0] = True
 # end main
 
 main()
@@ -1140,7 +1139,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[int]() # variable definition
+  a = list[int]() # variable
   printNoLine(a[0, 0]) 
 # end main
 
@@ -1165,11 +1164,11 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[str]() # variable definition
-  a[0] = "fred" # assignment
-  a[1] = "bill" # assignment
-  b = 0 # variable definition
-  b = a[0] # assignment
+  a = list[str]() # variable
+  a[0] = "fred"
+  a[1] = "bill"
+  b = 0 # variable
+  b = a[0]
 # end main
 
 main()
@@ -1196,7 +1195,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[str]() # variable definition
+  a = list[str]() # variable
   a.append(1) 
 # end main
 
@@ -1224,8 +1223,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list[str]() # variable definition
-  a["b"] = "fred" # assignment
+  a = list[str]() # variable
+  a["b"] = "fred"
 # end main
 
 main()
@@ -1252,7 +1251,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = createPopulatedList(3.1, 1) # variable definition
+  a = createPopulatedList(3.1, 1) # variable
 # end main
 
 main()
@@ -1279,7 +1278,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = new List<of str>[3] # variable definition
+  a = new List<of str>[3] # variable
 # end main
 
 main()
@@ -1304,7 +1303,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = new List<of str>() {"foo","bar","yon"} # variable definition
+  a = new List<of str>() {"foo","bar","yon"} # variable
 # end main
 
 main()
@@ -1328,7 +1327,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
+  a = ["one", "two", "three"] # variable
   printNoLine(a.getRange(1, 2)) 
 # end main
 
@@ -1348,7 +1347,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "'getRange' is not defined for type 'List'.ErrorMessages.html#compile_error",
+      "'getRange' is not defined for type 'list[str]'.ErrorMessages.html#compile_error",
     ]);
   });
 
@@ -1356,9 +1355,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  a = a.withPut(1, "TWO") # assignment
-  b = a.withPut(0, "ONE") # variable definition
+  a = ["one", "two", "three"] # variable
+  a = a.withPut(1, "TWO")
+  b = a.withPut(0, "ONE") # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -1398,8 +1397,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  a = a.withPut(3, "THREE") # assignment
+  a = ["one", "two", "three"] # variable
+  a = a.withPut(3, "THREE")
   printNoLine(a) 
 # end main
 
@@ -1436,9 +1435,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  a = a.withInsert(1, "TWO") # assignment
-  b = a.withInsert(0, "ONE") # variable definition
+  a = ["one", "two", "three"] # variable
+  a = a.withInsert(1, "TWO")
+  b = a.withInsert(0, "ONE") # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -1478,8 +1477,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  a = a.withRemove(1) # assignment
+  a = ["one", "two", "three"] # variable
+  a = a.withRemove(1)
   printNoLine(a) 
 # end main
 
@@ -1499,7 +1498,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "'withRemove' is not defined for type 'List'.ErrorMessages.html#compile_error",
+      "'withRemove' is not defined for type 'list[str]'.ErrorMessages.html#compile_error",
     ]);
   });
 
@@ -1507,8 +1506,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  a = a + "four" # assignment
+  a = ["one", "two", "three"] # variable
+  a = a + "four"
   printNoLine(a) 
 # end main
 
@@ -1536,8 +1535,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  a = "four" + a # assignment
+  a = ["one", "two", "three"] # variable
+  a = "four" + a
   printNoLine(a) 
 # end main
 
@@ -1567,8 +1566,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three", "one", "two", "three"] # variable definition
-  a = a.withRemoveFirst("two") # assignment
+  a = ["one", "two", "three", "one", "two", "three"] # variable
+  a = a.withRemoveFirst("two")
   printNoLine(a) 
 # end main
 
@@ -1605,8 +1604,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three", "one", "two", "three"] # variable definition
-  a = a.withRemoveAll("two") # assignment
+  a = ["one", "two", "three", "one", "two", "three"] # variable
+  a = a.withRemoveAll("two")
   printNoLine(a) 
 # end main
 
@@ -1643,9 +1642,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  a = a.withRemoveAt(1) # assignment
-  b = a.withRemoveAt(0) # variable definition
+  a = ["one", "two", "three"] # variable
+  a = a.withRemoveAt(1)
+  b = a.withRemoveAt(0) # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -1685,9 +1684,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  b = "" # variable definition
-  b = a.head() # assignment
+  a = ["one", "two", "three"] # variable
+  b = "" # variable
+  b = a.head()
   printNoLine(b) 
 # end main
 
@@ -1725,9 +1724,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  b = [""] # variable definition
-  b = a.tail() # assignment
+  a = ["one", "two", "three"] # variable
+  b = [""] # variable
+  b = a.tail()
   printNoLine(b) 
 # end main
 
@@ -1765,9 +1764,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo1 = foo # variable definition
-  body = [foo, foo1] # variable definition
-  foo2 = body[0] # variable definition
+  foo1 = foo # variable
+  body = [foo, foo1] # variable
+  foo2 = body[0] # variable
   printNoLine(foo2(1)) 
 # end main
 
@@ -1800,8 +1799,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = a.withAppend(9) # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = a.withAppend(9) # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -1840,9 +1839,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = [1, 2, 3, 4, 5] # variable definition
-  c = a.withAppendList(b) # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = [1, 2, 3, 4, 5] # variable
+  c = a.withAppendList(b) # variable
   printNoLine(a) 
   printNoLine(c) 
 # end main
@@ -1882,8 +1881,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = a.withPrepend(9) # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = a.withPrepend(9) # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -1922,9 +1921,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = [1, 2, 3, 4, 5] # variable definition
-  c = a.withPrependList(b) # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = [1, 2, 3, 4, 5] # variable
+  c = a.withPrependList(b) # variable
   printNoLine(a) 
   printNoLine(c) 
 # end main
@@ -1961,11 +1960,11 @@ return [main, _tests];}`;
   });
 
   // triage: this fails but not in the required way
-  ignore_test("Fail_withoutGenericType", async () => {
+  test("Fail_withoutGenericType", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = list() # variable definition
+  a = list() # variable
   printNoLine(a) 
 # end main
 
@@ -1990,12 +1989,12 @@ main()
   });
 
   //triage: test should be re-written when we support index ranges again
-  ignore_test("Fail_assignRange", async () => {
+  test("Fail_assignRange", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3, 4] # variable definition
-  a.subList(1, 2) = a # assignment
+  a = [1, 2, 3, 4] # variable
+  a[1, 2] = a
 # end main
 
 main()
@@ -2012,18 +2011,15 @@ main()
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Cannot mutate set a ranged valueErrorMessages.html#compile_error",
-    ]);
+    assertDoesNotParse(fileImpl);
   });
 
   test("Fail_negativeIndexCompile", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3, 4] # variable definition
-  b = a[-1] # variable definition
+  a = [1, 2, 3, 4] # variable
+  b = a[-1] # variable
   printNoLine(b) 
 # end main
 
@@ -2049,9 +2045,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3, 4] # variable definition
-  b = -1 # variable definition
-  c = a[b] # variable definition
+  a = [1, 2, 3, 4] # variable
+  b = -1 # variable
+  c = a[b] # variable
   printNoLine(c) 
 # end main
 
@@ -2077,7 +2073,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  body = [getKey] # variable definition
+  body = [getKey] # variable
 # end main
 
 main()
@@ -2104,8 +2100,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  body = [f.bar] # variable definition
+  f = Foo() # variable
+  body = [f.bar] # variable
 # end main
 
 class Foo: # concrete class
@@ -2148,7 +2144,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = list[]() # variable definition
+  f = list[]() # variable
 # end main
 
 main()
@@ -2172,8 +2168,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  points = list[tuple[int, int]]() # variable definition
-  points = points + (1, 2) # assignment
+  points = list[tuple[int, int]]() # variable
+  points = points + (1, 2)
   printNoLine(points) 
 # end main
 
@@ -2201,7 +2197,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  points = list[tuple[int, int]]() # variable definition
+  points = list[tuple[int, int]]() # variable
   points.appendList((1, 2)) 
   printNoLine(points) 
 # end main
@@ -2222,7 +2218,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: other (list[(Int, Int)]), Provided: (int, int).ErrorMessages.html#compile_error",
+      "Argument types. Expected: other (list[(int, int)]), Provided: (int, int).ErrorMessages.html#compile_error",
     ]);
   });
 
@@ -2230,8 +2226,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["one", "two", "three"] # variable definition
-  b = a.withPut(3, "THREE") # variable definition
+  a = ["one", "two", "three"] # variable
+  b = a.withPut(3, "THREE") # variable
   printNoLine(b) 
 # end main
 
@@ -2268,8 +2264,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [4, 5, 6, 7, 8] # variable definition
-  b = a[5] # variable definition
+  a = [4, 5, 6, 7, 8] # variable
+  b = a[5] # variable
 # end main
 
 main()
@@ -2295,9 +2291,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = [1, 2, 3, 4] # variable definition
-  b = -1 # variable definition
-  a[b] = 3 # assignment
+  a = [1, 2, 3, 4] # variable
+  b = -1 # variable
+  a[b] = 3
   printNoLine(a) 
 # end main
 

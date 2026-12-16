@@ -10,7 +10,6 @@ import {
   assertObjectCodeIsWithAdvisories,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -21,7 +20,7 @@ suite("Python Dictionary", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a)
 # end main
 
@@ -57,7 +56,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
+  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable
   printNoLine(a)
 # end main
 
@@ -99,7 +98,7 @@ class Fruit(Enum):
 # end enum
 
 def main() -> None:
-  a = {Fruit.apple:1, Fruit.orange:3, Fruit.pear:10} # variable definition
+  a = {Fruit.apple:1, Fruit.orange:3, Fruit.pear:10} # variable
   printNoLine(a)
 # end main
 
@@ -139,7 +138,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a["z"])
 # end main
 
@@ -175,7 +174,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
+  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable
   printNoLine(a["b"]["z"])
 # end main
 
@@ -211,9 +210,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
-  b = list[str]() # variable definition
-  b = a.keys() # assignment
+  a = {"a":1, "b":3, "z":10} # variable
+  b = list[str]() # variable
+  b = a.keys()
   printNoLine(b)
 # end main
 
@@ -251,7 +250,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a.hasKey("b")) 
   printNoLine(a.hasKey("d")) 
 # end main
@@ -289,7 +288,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a.values()) 
 # end main
 
@@ -321,25 +320,18 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "[1, 3, 10]");
   });
 
-  ignore_test("Pass_set", async () => {
+  test("Fail_put", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
+  a.put("b", 4)
+  a.put("d", 2)
+  printNoLine(a)
 # end main
 
 main()
 `;
-
-    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
-const global = new class {};
-async function main() {
-  let a = system.dictionary([["a", 1], ["b", 3], ["z", 10]]);
-  a.put("b", 4);
-  a.put("d", 2);
-  await _stdlib.printNoLine(a);
-}
-return [main, _tests];}`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -354,56 +346,16 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertObjectCodeIsWithAdvisories(fileImpl, objectCode, [
-      "Advisory: Code change suggested. Method was deprecated in v1.9.LibRef.html#Xxxx",
+    assertDoesNotCompile(fileImpl, [
+      "'put' is not defined for type 'dict[str, int]'.ErrorMessages.html#compile_error",
     ]);
-    await assertObjectCodeExecutes(fileImpl, "[a:1, b:4, z:10, d:2]");
-  });
-
-  ignore_test("Pass_set2d", async () => {
-    const code = `${testPythonHeader}
-
-def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
-# end main
-
-main()
-`;
-
-    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
-const global = new class {};
-async function main() {
-  let a = system.dictionary([["a", system.dictionary([["a", 1]])], ["b", system.dictionary([["b", 3], ["z", 10]])]]);
-  a.put("b", system.dictionary([["c", 4]]));
-  system.safeIndex(a, "a").put("x", 2);
-  await _stdlib.printNoLine(a);
-}
-return [main, _tests];}`;
-
-    const fileImpl = new FileImpl(
-      testHash,
-      new Paradigm(""),
-      "",
-      transforms(),
-      new StdLib(new StubInputOutput()),
-      false,
-      true,
-    );
-    await fileImpl.parseFrom(new CodeSourceFromString(code));
-
-    assertParses(fileImpl);
-    assertStatusIsValid(fileImpl);
-    assertObjectCodeIsWithAdvisories(fileImpl, objectCode, [
-      "Advisory: Code change suggested. Method was deprecated in v1.9.LibRef.html#Xxxx",
-    ]);
-    await assertObjectCodeExecutes(fileImpl, "[a:[a:1, x:2], b:[c:4]]");
   });
 
   test("Pass_removeKey", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   a.removeAt("b") 
   printNoLine(a) 
 # end main
@@ -441,7 +393,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable definition
+  a = {"a":{"a":1}, "b":{"b":3, "z":10}} # variable
   a["b"].removeAt("b") 
   printNoLine(a) 
 # end main
@@ -479,7 +431,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   a.removeAt("c") 
   printNoLine(a) 
 # end main
@@ -513,14 +465,14 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "[a:1, b:3, z:10]");
   });
 
-  ignore_test("Pass_CreateEmptyDictionary", async () => {
+  test("Pass_CreateEmptyDictionary", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[str, int]() # variable definition
-  a.put("Foo", 1) 
-  a.put("Bar", 3) 
-  k = a.keys() # variable definition
+  a = dict[str, int]() # variable
+  a["Foo"] = 1 
+  a["Bar"] = 3 
+  k = a.keys() # variable
   printNoLine(k.length()) 
   printNoLine(a["Foo"]) 
   printNoLine(a["Bar"]) 
@@ -533,8 +485,8 @@ main()
 const global = new class {};
 async function main() {
   let a = system.initialise(await new _stdlib.Dictionary()._initialise());
-  a.put("Foo", 1);
-  a.put("Bar", 3);
+  system.safeSet(a, 1, ["Foo"]);
+  system.safeSet(a, 3, ["Bar"]);
   let k = a.keys();
   await _stdlib.printNoLine(k.length());
   await _stdlib.printNoLine(system.safeIndex(a, "Foo"));
@@ -555,18 +507,21 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertObjectCodeIsWithAdvisories(fileImpl, objectCode, [
-      "Advisory: Code change suggested. Method was deprecated in v1.9.LibRef.html#Xxxx",
-    ]);
+    assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "213");
   });
 
-  ignore_test("Pass_CreateEmptyDictionaryOfDictionary", async () => {
+  test("Pass_CreateEmptyDictionaryOfDictionary", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[str, dict[str, int]]() # variable definition
-  a.put("Foo", ["ff":1]) 
+  a = dict[str, dict[str, int]]() # variable
+  a["Foo"] = {"ff":1}
+  a["Bar"] = {"bb":3}
+  k = a.keys() # variable
+  printNoLine(k.length()) 
+  printNoLine(a["Foo"]) 
+  printNoLine(a["Bar"]) 
 # end main
 
 main()
@@ -576,9 +531,8 @@ main()
 const global = new class {};
 async function main() {
   let a = system.initialise(await new _stdlib.Dictionary()._initialise());
-  a.put("Foo", system.dictionary([["ff", 1]]));
-  a.put("Bar", system.initialise(await new _stdlib.Dictionary()._initialise()));
-  system.safeIndex(a, "Bar").put("bb", 3);
+  system.safeSet(a, system.dictionary([["ff", 1]]), ["Foo"]);
+  system.safeSet(a, system.dictionary([["bb", 3]]), ["Bar"]);
   let k = a.keys();
   await _stdlib.printNoLine(k.length());
   await _stdlib.printNoLine(system.safeIndex(a, "Foo"));
@@ -599,25 +553,24 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertObjectCodeIsWithAdvisories(fileImpl, objectCode, [
-      "Advisory: Code change suggested. Method was deprecated in v1.9.LibRef.html#Xxxx",
-    ]);
+    assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "2[ff:1][bb:3]");
   });
 
-  ignore_test("Pass_EnumKey", async () => {
+  test("Pass_EnumKey", async () => {
     const code = `${testPythonHeader}
 
 class Fruit(Enum):
   apple = 1
   orange = 2
   pear = 3
+# end enum
 
 def main() -> None:
-  a = dict[Fruit, int]() # variable definition
-  a.put(Fruit.apple, 1) 
-  a.put(Fruit.orange, 3) 
-  k = a.keys() # variable definition
+  a = dict[Fruit, int]() # variable
+  a[Fruit.apple] = 1 
+  a[Fruit.orange] = 3 
+  k = a.keys() # variable
   printNoLine(k.length()) 
   printNoLine(a[Fruit.apple]) 
   printNoLine(a[Fruit.orange]) 
@@ -634,8 +587,8 @@ const Fruit = {
 const global = new class {};
 async function main() {
   let a = system.initialise(await new _stdlib.Dictionary()._initialise());
-  a.put(Fruit.apple, 1);
-  a.put(Fruit.orange, 3);
+  system.safeSet(a, 1, [Fruit.apple]);
+  system.safeSet(a, 3, [Fruit.orange]);
   let k = a.keys();
   await _stdlib.printNoLine(k.length());
   await _stdlib.printNoLine(system.safeIndex(a, Fruit.apple));
@@ -656,9 +609,7 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertObjectCodeIsWithAdvisories(fileImpl, objectCode, [
-      "Advisory: Code change suggested. Method was deprecated in v1.9.LibRef.html#Xxxx",
-    ]);
+    assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "213");
   });
 
@@ -666,8 +617,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":2, "b":2} # variable definition
-  a["a"] = 1 # assignment
+  a = {"a":2, "b":2} # variable
+  a["a"] = 1
   print(a["a"]) 
 # end main
 
@@ -708,8 +659,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":2,"b":2} # variable definition
-  a["a"] = 1 # assignment
+  a = {"a":2,"b":2} # variable
+  a["a"] = 1
   print(a["a"]) 
 # end procedure
 
@@ -755,8 +706,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":{"c":2},"b":{"d":3}} # variable definition
-  a["a"]["c"] = 1 # assignment
+  a = {"a":{"c":2},"b":{"d":3}} # variable
+  a["a"]["c"] = 1
   print(a["a"]["c"]) 
 # end procedure
 
@@ -802,8 +753,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":{"c":{"e":""}},"b":{"d":{"f":""}}} # variable definition
-  a["a"]["c"]["e"] = "1" # assignment
+  a = {"a":{"c":{"e":""}},"b":{"d":{"f":""}}} # variable
+  a["a"]["c"]["e"] = "1"
   print(a["a"]["c"]["e"]) 
 # end procedure
 
@@ -849,8 +800,8 @@ def main() -> None:
 # end main
 
 def foo() -> None: # procedure
-  a = {"a":{"c":2},"b":{"d":3}} # variable definition
-  a["a"]["c"] = "" # assignment
+  a = {"a":{"c":2},"b":{"d":3}} # variable
+  a["a"]["c"] = ""
   print(a["a"]["c"]) 
 # end procedure
 
@@ -882,8 +833,8 @@ def main() -> None:
 # end main
 
 def foo() -> int: # function
-  a = {"a":2,"b":2} # variable definition
-  a["a"] = 1 # assignment
+  a = {"a":2,"b":2} # variable
+  a["a"] = 1
   return a["a"] 
 # end function
 
@@ -911,8 +862,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":2,"b":2} # variable definition
-  a["a"] = "fred" # assignment
+  a = {"a":2,"b":2} # variable
+  a["a"] = "fred"
   print(a["a"]) 
 # end main
 
@@ -940,7 +891,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "a":10} # variable definition
+  a = {"a":1, "b":3, "a":10} # variable
   printNoLine(a) 
 # end main
 
@@ -966,7 +917,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3.1, "c":10} # variable definition
+  a = {"a":1, "b":3.1, "c":10} # variable
   printNoLine(a) 
 # end main
 
@@ -994,7 +945,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, 10:10} # variable definition
+  a = {"a":1, "b":3, 10:10} # variable
   printNoLine(a) 
 # end main
 
@@ -1022,7 +973,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a["c"]) 
 # end main
 
@@ -1048,7 +999,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   a.removeAt(10) 
 # end main
 
@@ -1072,11 +1023,12 @@ main()
     ]);
   });
 
-  ignore_test("Fail_SetInvalidKeyType", async () => {
+  test("Fail_SetInvalidKeyType", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
+  a[1] = 1
 # end main
 
 main()
@@ -1095,7 +1047,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: key (str), value (int), Provided: int, int.ErrorMessages.html#compile_error",
+      "Incompatible types. Expected: str, Provided: int.ErrorMessages.html#TypesCompileError",
     ]);
   });
 
@@ -1103,9 +1055,9 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
-  b = a.withPut("b", 4) # variable definition
-  c = b.withPut("d", 2) # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
+  b = a.withPut("b", 4) # variable
+  c = b.withPut("d", 2) # variable
   printNoLine(a) 
   printNoLine(c) 
 # end main
@@ -1145,8 +1097,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
-  b = a.withRemoveAt("b") # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
+  b = a.withRemoveAt("b") # variable
   printNoLine(a) 
   printNoLine(b) 
 # end main
@@ -1181,16 +1133,16 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "[a:1, b:3, z:10][a:1, z:10]");
   });
 
-  ignore_test("Pass_checkKeys(#1196)", async () => {
+  test("Pass_checkKeys(#1196)", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  di = dict[int, int]() # variable definition
-  ds = dict[str, int]() # variable definition
-  i42 = 42 # variable definition
-  s42 = "42" # variable definition
-  di.put(i42, 99) 
-  ds.put(s42, 98) 
+  di = dict[int, int]() # variable
+  ds = dict[str, int]() # variable
+  i42 = 42 # variable
+  s42 = "42" # variable
+  di[i42] = 99 
+  ds[s42] = 98 
   printNoLine(f"{di.hasKey(i42)} {di[i42]} {ds.hasKey(s42)} {ds[s42]}") 
   printNoLine(f"{di} {ds}") 
   printNoLine(f"{di.keys()} {di.keys().contains(42)}") 
@@ -1206,8 +1158,8 @@ async function main() {
   let ds = system.initialise(await new _stdlib.Dictionary()._initialise());
   let i42 = 42;
   let s42 = "42";
-  di.put(i42, 99);
-  ds.put(s42, 98);
+  system.safeSet(di, 99, [i42]);
+  system.safeSet(ds, 98, [s42]);
   await _stdlib.printNoLine(\`\${await _stdlib.toString(di.hasKey(i42))} \${await _stdlib.toString(system.safeIndex(di, i42))} \${await _stdlib.toString(ds.hasKey(s42))} \${await _stdlib.toString(system.safeIndex(ds, s42))}\`);
   await _stdlib.printNoLine(\`\${await _stdlib.toString(di)} \${await _stdlib.toString(ds)}\`);
   await _stdlib.printNoLine(\`\${await _stdlib.toString(di.keys())} \${await _stdlib.toString(di.keys().contains(42))}\`);
@@ -1227,9 +1179,7 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertObjectCodeIsWithAdvisories(fileImpl, objectCode, [
-      "Advisory: Code change suggested. Method was deprecated in v1.9.LibRef.html#Xxxx",
-    ]);
+    assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeExecutes(fileImpl, "true 99 true 98[42:99] [42:98][42] true");
   });
 
@@ -1237,7 +1187,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
   printNoLine(a) 
 # end main
 
@@ -1269,11 +1219,12 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "[a:1, b:3, z:10]");
   });
 
-  ignore_test("Fail_SetInvalidValueType", async () => {
+  test("Fail_SetInvalidValueType", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":1, "b":3, "z":10} # variable definition
+  a = {"a":1, "b":3, "z":10} # variable
+  a["a"] = 1.5
 # end main
 
 main()
@@ -1292,15 +1243,15 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: key (str), value (int), Provided: str, float.ErrorMessages.html#compile_error",
+      "Incompatible types. Expected: int, Provided: float.ErrorMessages.html#TypesCompileError",
     ]);
   });
 
-  ignore_test("Fail_withoutGenericType", async () => {
+  test("Fail_withoutGenericType", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict() # variable definition
+  a = dict() # variable
   printNoLine(a) 
 # end main
 
@@ -1324,38 +1275,12 @@ main()
     ]);
   });
 
-  ignore_test("Fail_IndexWrongType1", async () => {
+  test("Fail_IndexWrongType1", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = ["a":1, "d":2] # variable definition
-# end main
-
-main()
-`;
-
-    const fileImpl = new FileImpl(
-      testHash,
-      new Paradigm(""),
-      "",
-      transforms(),
-      new StdLib(new StubInputOutput()),
-      false,
-      true,
-    );
-    await fileImpl.parseFrom(new CodeSourceFromString(code));
-
-    assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: key (str), value (int), Provided: int, int.ErrorMessages.html#compile_error",
-    ]);
-  });
-
-  ignore_test("Fail_IndexWrongType2", async () => {
-    const code = `${testPythonHeader}
-
-def main() -> None:
-  a = {"a":{"a":1, "d":2}} # variable definition
+  a = {"a":1, "d":2} # variable
+  b = a[1] # variable
 # end main
 
 main()
@@ -1378,11 +1303,12 @@ main()
     ]);
   });
 
-  ignore_test("Fail_IndexWrongType3", async () => {
+  test("Fail_IndexWrongType2", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = {"a":{"a":1, "d":2}} # variable definition
+  a = {"a":{"a":1, "d":2}} # variable
+  b = a[1] # variable
 # end main
 
 main()
@@ -1401,15 +1327,44 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: key (str), value (int), Provided: int, int.ErrorMessages.html#compile_error",
+      "Incompatible types. Expected: str, Provided: int.ErrorMessages.html#TypesCompileError",
     ]);
   });
 
-  ignore_test("Fail_LiteralDictionaryOfDictionaryKey", async () => {
+  test("Fail_IndexWrongType3", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = {"a":1} # variable definition
+  a = {"a":{"a":1, "d":2}} # variable
+  b = a["a"][1] # variable
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "Incompatible types. Expected: str, Provided: int.ErrorMessages.html#TypesCompileError",
+    ]);
+  });
+
+  test("Fail_LiteralDictionaryOfDictionaryKey", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  f = {"a":1} # variable
+  a = {f : 1} # variable
 # end main
 
 main()
@@ -1432,12 +1387,12 @@ main()
     ]);
   });
 
-  ignore_test("Fail_LiteralDictionaryOfListKey", async () => {
+  test("Fail_LiteralDictionaryOfListKey", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = list[int]() # variable definition
-  a = {f:1} # variable definition
+  f = list[int]() # variable
+  a = {f:1} # variable
 # end main
 
 main()
@@ -1460,13 +1415,29 @@ main()
     ]);
   });
 
-  ignore_test("Fail_LiteralDictionaryOfMutableClassKey", async () => {
+  test("Fail_LiteralDictionaryOfMutableClassKey", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  f = Foo() # variable definition
-  a = {f:1} # variable definition
+  f = Foo() # variable
+  a = {f:1} # variable
 # end main
+
+class Foo: # concrete class
+
+  def __init__(self: Foo) -> None:
+
+  # end constructor
+
+  def toString(self: Foo) -> str:
+    return ""
+  # end function
+
+  prop1:int = 0
+
+# end class
+
+
 
 main()
 `;
@@ -1492,7 +1463,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[dict[int, int], int]() # variable definition
+  a = dict[dict[int, int], int]() # variable
 # end main
 
 main()
@@ -1519,7 +1490,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[dict[int, int], int]() # variable definition
+  a = dict[dict[int, int], int]() # variable
 # end main
 
 main()
@@ -1546,7 +1517,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[list[int], int]() # variable definition
+  a = dict[list[int], int]() # variable
 # end main
 
 main()
@@ -1573,7 +1544,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[list[int], int]() # variable definition
+  a = dict[list[int], int]() # variable
 # end main
 
 main()
@@ -1600,7 +1571,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = dict[Foo, int]() # variable definition
+  a = dict[Foo, int]() # variable
 # end main
 
 class Foo: # concrete class

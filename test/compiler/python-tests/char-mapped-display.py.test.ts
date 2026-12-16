@@ -18,7 +18,7 @@ suite("Python Char Mapped Display", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  g = BlockGraphics() # variable definition
+  g = BlockGraphics() # variable
   displayBlockGraphics(g) 
 # end main
 
@@ -54,7 +54,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  g = BlockGraphics() # variable definition
+  g = BlockGraphics() # variable
   g.put(1, 0, 4)
   displayBlockGraphics(g)
 # end main
@@ -92,7 +92,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  g = BlockGraphics() # variable definition
+  g = BlockGraphics() # variable
   displayBlockGraphics(g)
   clearBlocks()
 # end main
@@ -130,8 +130,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  gr = BlockGraphics() # variable definition
-  a = getKey() # variable definition
+  gr = BlockGraphics() # variable
+  a = getKey() # variable
   printNoLine(a)
 # end main
 
@@ -168,8 +168,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 0 # variable definition
-  a = getNumericKey() # assignment
+  a = 0 # variable
+  a = getNumericKey()
   printNoLine(a)
 # end main
 
@@ -206,7 +206,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = waitForKey() # variable definition
+  a = waitForKey() # variable
   printNoLine(a)
 # end main
 
@@ -242,8 +242,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  gr = BlockGraphics() # variable definition
-  a = getKeyWithModifier() # variable definition
+  gr = BlockGraphics() # variable
+  a = getKeyWithModifier() # variable
   printNoLine(a)
 # end main
 
@@ -280,7 +280,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  gr = BlockGraphics() # variable definition
+  gr = BlockGraphics() # variable
   clearKeyBuffer()
 # end main
 
@@ -316,7 +316,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = BlockGraphics() # variable definition
+  a = BlockGraphics() # variable
 # end main
 
 main()

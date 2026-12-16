@@ -1,11 +1,11 @@
-# 776d0c617d529603b4434844351dfdf9aaef82db67d18569823beaefbf3794fe Python with Elan 3.0.0-alpha valid
+# 819b5207851cf953b3364ba0256a1a3a0cfbc65a5b30ced7ceca0bda5ea2068c Python with Elan 1.0.0-beta valid
 
 nDiscs = 7
 
 delay_ms = 300
 
 def main() -> None:
-  stacks = create3Stacks(nDiscs) # variable definition
+  stacks = create3Stacks(nDiscs) # variable
   display(stacks)
   while stacks[2].length() != nDiscs:
     if (stacks[0].length() % 2) == 0:
@@ -20,16 +20,16 @@ def main() -> None:
   # end while
 # end main
 
-def moveBetween(stacks: list[list[int]], fromStack: int, toStack: int) -> None: # procedure
-  a = stacks[fromStack] # variable definition
-  b = stacks[toStack] # variable definition
+def moveBetween(stacks: list[list[int]], fromStack: int, toStack: int) -> None:
+  a = stacks[fromStack] # variable
+  b = stacks[toStack] # variable
   if b.length() < nDiscs:
     if (a.length() > 0) and ((b.length() == 0) or (top(a) < top(b))):
-      disc = top(a) # variable definition
+      disc = top(a) # variable
       a.removeFirst(disc)
       b.append(disc)
     elif b.length() > 0:
-      disc = top(b) # variable definition
+      disc = top(b) # variable
       b.removeFirst(disc)
       a.append(disc)
     # end if
@@ -37,9 +37,9 @@ def moveBetween(stacks: list[list[int]], fromStack: int, toStack: int) -> None: 
   display(stacks)
 # end procedure
 
-def display(stacks: list[list[int]]) -> None: # procedure
+def display(stacks: list[list[int]]) -> None:
   clearAllDisplays()
-  vg = createVectorGraphics() # variable definition
+  vg = createVectorGraphics() # variable
   for i in range(0, 3):
     drawStack(stacks[i], i + 1, vg)
   # end for
@@ -47,22 +47,22 @@ def display(stacks: list[list[int]]) -> None: # procedure
   sleep_ms(delay_ms)
 # end procedure
 
-def drawStack(s: list[int], peg: int, vg: list[VectorGraphic]) -> None: # procedure
+def drawStack(s: list[int], peg: int, vg: list[VectorGraphic]) -> None:
   for n in range(0, s.length()):
-    discVG = createDisc(s[n], peg, n) # variable definition
+    discVG = createDisc(s[n], peg, n) # variable
     vg.append(discVG)
   # end for
 # end procedure
 
-def createDisc(disc: int, peg: int, vertical: int) -> RectangleVG: # function
-  r = RectangleVG() # variable definition
+def createDisc(disc: int, peg: int, vertical: int) -> RectangleVG:
+  r = RectangleVG() # variable
   return r.withFillColour(colour(disc)).withHeight(3).withWidth(disc*2 + 2).withX((peg - 1)*30 + 20 - disc).withY(50 - vertical*3).withStrokeWidth(0.25)
 # end function
 
 class Test_createDisc(unittest.TestCase):
  def test_createDisc(self: Test_createDisc) -> None:
   # Normal cases
-  d = createDisc(5, 2, 4) # variable definition
+  d = createDisc(5, 2, 4) # variable
   self.assertEqual(d.fillColour, green)
   self.assertEqual(d.strokeWidth, 0.25)
   self.assertEqual(d.height, 3)
@@ -70,7 +70,7 @@ class Test_createDisc(unittest.TestCase):
   self.assertEqual(d.x, 45)
   self.assertEqual(d.y, 38)
   # Edge cases
-  d2 = createDisc(1, 1, 0) # variable definition
+  d2 = createDisc(1, 1, 0) # variable
   self.assertEqual(d2.fillColour, red)
   self.assertEqual(d2.strokeWidth, 0.25)
   self.assertEqual(d2.height, 3)
@@ -80,16 +80,16 @@ class Test_createDisc(unittest.TestCase):
   # Error cases - none identified
 # end test
 
-def create3Stacks(nDiscs: int) -> list[list[int]]: # function
-  s0 = rangeInSteps(nDiscs, 0, -1) # variable definition
-  s1 = list[int]() # variable definition
-  s2 = list[int]() # variable definition
+def create3Stacks(nDiscs: int) -> list[list[int]]:
+  s0 = rangeInSteps(nDiscs, 0, -1) # variable
+  s1 = list[int]() # variable
+  s2 = list[int]() # variable
   return [s0, s1, s2]
 # end function
 
 class Test_create3Stacks(unittest.TestCase):
  def test_create3Stacks(self: Test_create3Stacks) -> None:
-  empty = list[int]() # variable definition
+  empty = list[int]() # variable
   # Normal case(s)
   self.assertEqual(create3Stacks(7), [[7, 6, 5, 4, 3, 2, 1], empty, empty])
   # Edge case(s)
@@ -99,8 +99,8 @@ class Test_create3Stacks(unittest.TestCase):
   self.assertEqual(create3Stacks(-1), "Loop will not terminate when start < end start with negative step")
 # end test
 
-def colour(disc: int) -> int: # function
-  colours = [red, yellow, blue, brown, green, 0xff9900, 0x6600ff, 0x00cc00, 0x3399ff, 0xff99cc] # variable definition
+def colour(disc: int) -> int:
+  colours = [red, yellow, blue, brown, green, 0xff9900, 0x6600ff, 0x00cc00, 0x3399ff, 0xff99cc] # variable
   return colours[disc - 1]
 # end function
 
@@ -115,7 +115,7 @@ class Test_colour(unittest.TestCase):
   self.assertEqual(colour(11), "Out of range index: 10 size: 10")
 # end test
 
-def top(s: list[int]) -> int: # function
+def top(s: list[int]) -> int:
   return s[s.length() - 1]
 # end function
 

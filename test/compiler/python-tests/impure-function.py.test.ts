@@ -19,16 +19,16 @@ suite("Python Impure Function", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  k = getKey() # variable definition
-  r = randint(1, 6) # variable definition
-  r = randint(1, 6)*10 # assignment
+  k = getKey() # variable
+  r = randint(1, 6) # variable
+  r = randint(1, 6)*10
   bar(randint(1, 6)) 
 # end main
 
 def foo() -> None: # procedure
-  k = getKey() # variable definition
-  r = randint(1, 6) # variable definition
-  r = randint(1, 6)*10 # assignment
+  k = getKey() # variable
+  r = randint(1, 6) # variable
+  r = randint(1, 6)*10
 # end procedure
 
 def bar(x: int) -> None: # procedure
@@ -81,7 +81,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  k = foo() # variable definition
+  k = foo() # variable
 # end main
 
 def foo() -> None: # procedure
@@ -144,7 +144,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  k = foo() # variable definition
+  k = foo() # variable
 # end main
 
 def foo(x: int) -> None: # procedure
@@ -179,7 +179,7 @@ def main() -> None:
 # end main
 
 def square(z: int) -> int: # function
-  x = randint(1, 6) # variable definition
+  x = randint(1, 6) # variable
   return x*x
 # end function
 

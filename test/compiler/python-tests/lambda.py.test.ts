@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -63,7 +62,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   printModified(4, lambda x: x * a)
 # end main
 
@@ -105,7 +104,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = 3 # variable definition
+  a = 3 # variable
   foo(a)
 # end main
 
@@ -156,12 +155,12 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = BlockGraphics() # variable definition
-  b = liveNeighbours(a, 1) # variable definition
+  a = BlockGraphics() # variable
+  b = liveNeighbours(a, 1) # variable
 # end main
 
 def liveNeighbours(grid: BlockGraphics, cell: int) -> int: # function
-  neighbours = [1, 2] # variable definition
+  neighbours = [1, 2] # variable
   return neighbours.filter(lambda c: grid.getBlockNo(c) == black).length()
 # end function`;
 
@@ -204,7 +203,7 @@ def main() -> None:
 # end main
 
 def first(t: tuple[int, int]) -> int: # function
-  a = t.item_0 # variable definition
+  a = t.item_0 # variable
   return a
 # end function
 
@@ -297,7 +296,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x => x * 5 # variable definition
+  l = lambda x => x * 5 # variable
 # end main
 
 main()
@@ -321,7 +320,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  foo = Foo() # variable definition
+  foo = Foo() # variable
   foo.setP1(lambda x => x) 
 # end main
 
@@ -346,7 +345,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x => x * 5 # variable definition
+  l = lambda x => x * 5 # variable
 # end main
 
 main()
@@ -370,7 +369,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc() # variable definition
+  l = getFunc() # variable
   printNoLine(l(5)) 
 # end main
 
@@ -399,8 +398,8 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = 3 # variable definition
-  l = lambda => x * 5 # variable definition
+  x = 3 # variable
+  l = lambda => x * 5 # variable
 # end main
 
 main()
@@ -424,7 +423,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc(5) # variable definition
+  l = getFunc(5) # variable
   printNoLine(l()) 
 # end main
 
@@ -453,7 +452,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc(5) # variable definition
+  l = getFunc(5) # variable
   printNoLine(l([5])) 
 # end main
 
@@ -482,7 +481,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x<of int => int> => x(2) # variable definition
+  l = lambda x<of int => int> => x(2) # variable
 # end main
 
 main()
@@ -506,7 +505,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = getFunc()(5) # variable definition
+  l = getFunc()(5) # variable
 # end main
 
 main()
@@ -588,19 +587,14 @@ main()
     ]);
   });
 
-  // no longer supported
-  ignore_test("Fail_PassLambdaWithWrongTypes1", async () => {
+  test("Fail_PassLambdaWithWrongTypes1", async () => {
     const code = `${testPythonHeader}
-
-def main() -> None:
-  printModified("4", lambda x: x + 3) 
-# end main
 
 def main() -> None:
   printModified(4, lambda x: x) 
 # end main
 
-def printModified(i as int, f as Func<of => int>) -> None: # procedure
+def printModified(i: int, f: Callable[[int, int], int]) -> None: # procedure
 
 # end procedure
 
@@ -620,15 +614,15 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: i (int), f (function that takes no parameters - returning a int), Provided: int, lambda that takes parameter - int - returning a int.ErrorMessages.html#compile_error",
+      "Argument types. Expected: i (int), f (function that takes parameters - int, int - returning a int), Provided: int, lambda that takes parameter - int - returning a int.ErrorMessages.html#compile_error",
     ]);
   });
 
-  ignore_test("Fail_PassLambdaWithWrongTypes2", async () => {
+  test("Fail_PassLambdaWithWrongTypes2", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified(4, lambda : 0) 
+  printModified(4, lambda x, y: 0) 
 # end main
 
 def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
@@ -651,23 +645,18 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: i (int), f (function that takes parameter - int - returning a int), Provided: int, lambda that takes no parameters - returning a int.ErrorMessages.html#compile_error",
+      "Argument types. Expected: i (int), f (function that takes parameter - int - returning a int), Provided: int, lambda that takes parameters - int, Unknown - returning a int.ErrorMessages.html#compile_error",
     ]);
   });
 
-  // no longer supported
-  ignore_test("Fail_InvokeLambdaWithWrongTypes", async () => {
+  test("Fail_InvokeLambdaWithWrongTypes", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified(4, lambda : 0) 
+  printModified(4, lambda x : "a string") 
 # end main
 
-def main() -> None:
-  printModified(4, lambda : 0) 
-# end main
-
-def printModified(i as int, f as Func<of => int>) -> None: # procedure
+def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
 
 # end procedure
 
@@ -687,7 +676,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Too many argument(s). Expected: none.ErrorMessages.html#compile_error",
+      "Argument types. Expected: i (int), f (function that takes parameter - int - returning a int), Provided: int, lambda that takes parameter - int - returning a str.ErrorMessages.html#compile_error",
     ]);
   });
 
@@ -695,7 +684,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  aa = lambda x => aa # variable definition
+  aa = lambda x => aa # variable
 # end main
 
 main()
@@ -719,7 +708,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  l = lambda x => if_(x is 1, x, l(x-1)) # variable definition
+  l = lambda x => if_(x is 1, x, l(x-1)) # variable
 # end main
 
 main()
