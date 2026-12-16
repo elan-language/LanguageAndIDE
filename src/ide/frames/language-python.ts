@@ -84,7 +84,7 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof ThrowStatement) {
       html = `<el-kw>raise </el-kw>${frame.type.renderAsHtml()}<span>(</span>${frame.text.renderAsHtml()}<span>)</span>`;
     } else if (frame instanceof VariableDefinition) {
-      html = `${frame.name.renderAsHtml()}<span> = </span>${frame.expr.renderAsHtml()} <el-comment># variable</el-comment>`;
+      html = `${frame.name.renderAsHtml()}<span> = </span>${frame.expr.renderAsHtml()}<el-comment> # variable</el-comment>`;
     }
     return html;
   }
@@ -165,7 +165,7 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof ProcedureMethod) {
       html = `<el-kw>def </el-kw>${frame.name.renderAsHtml()}<span>(</span>${this.memberParamListAsHtml(frame, frame.params)}<span>) -> </span><el-kw>None</el-kw><span>:</span>${this.privateHtml(frame)}`;
     } else if (frame instanceof TestFrame) {
-      html = `<el-kw>class </el-kw>${this.testClassNameAsHtml(frame)}<span>(</span><el-id>unittest</el-id><span>.</span><el-type>TestCase</el-type><span>):</span><br>&nbsp;<el-kw>def</el-kw> ${this.testMethodNameAsHtml(frame)}<span>(</span><el-kw>self</el-kw><span>: </span>${this.testClassNameAsHtml(frame)}<span>) -> </span><el-kw>None</el-kw><span>:</span>`;
+      html = `<el-kw>class </el-kw>${this.testClassNameAsHtml(frame)}<span>(</span><el-id>unittest</el-id><span>.</span><el-type>TestCase</el-type><span>):</span><br>&nbsp;<el-kw>def </el-kw>${this.testMethodNameAsHtml(frame)}<span>(</span><el-kw>self</el-kw><span>: </span>${this.testClassNameAsHtml(frame)}<span>) -> </span><el-kw>None</el-kw><span>:</span>`;
     } else if (frame instanceof ThenClause) {
       html = ``; // no top to ThenClause
     } else if (frame instanceof TryClause) {
@@ -231,7 +231,8 @@ export class LanguagePython extends LanguageAbstract {
     // if no params, wrap the comma to make it only appear
     // when the line (or parts of it) are selected
     // if there are params, the comma appears unconditionally
-    const comma = field.text === "" ? `<el-place class="trailingcomma">, </el-place>` : "<span>, </span>";
+    const comma =
+      field.text === "" ? `<el-place class="trailingcomma">, </el-place>` : "<span>, </span>";
     return `${self}${comma}${field.renderAsHtml()}`;
   }
 
