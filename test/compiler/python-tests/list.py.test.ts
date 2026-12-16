@@ -10,7 +10,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -93,7 +92,7 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "[4, 5, 6, 7, 8, 9, 10, 11]");
   });
 
-  ignore_test("Fail_appendValueAsList", async () => {
+  test("Fail_appendValueAsList", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -1961,7 +1960,7 @@ return [main, _tests];}`;
   });
 
   // triage: this fails but not in the required way
-  ignore_test("Fail_withoutGenericType", async () => {
+  test("Fail_withoutGenericType", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -1990,12 +1989,12 @@ main()
   });
 
   //triage: test should be re-written when we support index ranges again
-  ignore_test("Fail_assignRange", async () => {
+  test("Fail_assignRange", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
   a = [1, 2, 3, 4] # variable
-  a.subList(1, 2) = a
+  a[1, 2] = a
 # end main
 
 main()
@@ -2012,10 +2011,7 @@ main()
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Cannot mutate set a ranged valueErrorMessages.html#compile_error",
-    ]);
+    assertDoesNotParse(fileImpl);
   });
 
   test("Fail_negativeIndexCompile", async () => {
@@ -2222,7 +2218,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: other (list[(Int, Int)]), Provided: (int, int).ErrorMessages.html#compile_error",
+      "Argument types. Expected: other (list[(int, int)]), Provided: (int, int).ErrorMessages.html#compile_error",
     ]);
   });
 

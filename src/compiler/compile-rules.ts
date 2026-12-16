@@ -749,14 +749,23 @@ export function mustBeComparableType(
 ) {
   // for compare allow int and floats
   if (!isComparableType(lhs) || !isComparableType(rhs)) {
-    compileErrors.push(
-      new SyntaxCompileError(
-        `Can only compare value types with an operator. To compare reference types define your own method`,
-        location,
-        "",
-        DisplayPriority.fourth,
-      ),
-    );
+    if (
+      lhs instanceof ProcedureType ||
+      lhs instanceof FunctionType ||
+      rhs instanceof ProcedureType ||
+      rhs instanceof FunctionType
+    ) {
+      FailCannotCompareProcFunc(compileErrors, location);
+    } else {
+      compileErrors.push(
+        new SyntaxCompileError(
+          `Can only compare value types with an operator. To compare reference types define your own method`,
+          location,
+          "",
+          DisplayPriority.fourth,
+        ),
+      );
+    }
   }
 }
 

@@ -80,7 +80,7 @@ export class LambdaSigAsn extends AbstractAstNode implements Scope, AstNode {
                 parameterTypes = parameterTypes.map((pt) => generateType(pt, this.matches!));
               }
 
-              const parameterType = parameterTypes[argIndex];
+              const parameterType = parameterTypes[argIndex] ?? UnknownType.Instance;
 
               return {
                 symbolId: id,
