@@ -3413,18 +3413,17 @@ class Test_bitwise(unittest.TestCase):
     <p>The method <el-method>matchesRegExp</el-method> is applied to a <code>str</code> using <a href="LangRef.html#DotSyntax">dot syntax <i class="fa">&#xf08e;</i></a> and requires a <code>RegExp</code> parameter specified as a literal or as variable. It returns a <code>bool</code>. For example:</p>
 
 <codeblock>
-DOES NOT PARSE test test_matchesRegExp
-  variable s1 set to "hello"
-  variable s2 set to "World"
-  variable r set to /^[a-z]*$/
-  assert s1.matchesRegExp(r) evaluates to true
-  assert s2.matchesRegExp(r) evaluates to false
+class Test_regex(unittest.TestCase):
+ def test_regex(self: Test_bitwise) -> None:
+  s1 = "hello" # variable
+  s2 = "World"  # variable
+  r = "^[a-z]*$" # variable
+  self.assertEqual(s1.matchesRegExp(r), True)
+  self.assertEqual(s2.matchesRegExp(r), False)
 end test
 
 </codeblock>
 
-<p>You can convert a valid string without <code>DOES NOT PARSE /../
-</code> delimiters to a <code>RegExp</code> using function <el-method>asRegExp</el-method>:</p>
 <codeblock>
 class Test_bitwise(unittest.TestCase):
  def test_bitwise(self: Test_bitwise) -> None:
@@ -3455,9 +3454,6 @@ class Test_matchesRegExp(unittest.TestCase):
   self.assertEqual(s2.matchesRegExp(r), False)
 # end test
 </codeblock>
-
-<p>Although it is recommended that literal regular expressions are written with <code>DOES NOT PARSE /../
-</code> delimiters, the ability to convert a <code>string</code> allows you to input a regular expression into a running program.</p>
 
 <h1 id="SystemMethods">System methods</h1>
 

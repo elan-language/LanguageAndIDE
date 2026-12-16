@@ -910,8 +910,7 @@ main()
 <div class="accordion">
 <h3 class="no-TOC acc-title">Examples of an enum</h3>
 <div class="acc-body">
-<p>From the <b>Snake &ndash; procedural</b> demo, this <code class="python">DOES NOT PARSE enum
-</code> is defined:</p>
+<p>From the <b>Snake &ndash; procedural</b> demo, this <el-type>Enum</el-type> is defined:</p>
 
 <codeblock class="python">
 def rainbow() -> list[int]: # function
@@ -1814,10 +1813,8 @@ This is just to visually reinforce the precedence.</p>
 <h3 class="no-TOC">Logical operators</h3>
 <p>Logical operators are applied to <code class="python">bool</code> arguments and return a <code class="python">bool</code> result.</p>
 <p><code class="python">and</code> and <code class="python">or</code> are binary operators<br>
-<code class="python">DOES NOT PARSE not
-</code> is a unary operator. </p>
-<p>The operator precedence is <code class="python">DOES NOT PARSE not
-</code> &rarr; <code class="python">and</code> &rarr; <code class="python">or</code>, so this
+<el-kw>not</el-kw> is a unary operator. </p>
+<p>The operator precedence is <el-kw>not</el-kw> &rarr; <el-kw>and</el-kw> &rarr; <el-kw>or</el-kw>, so this
 example, which implements an 'exclusive or', need not use brackets and can rely on the operator precedence:</p>
 
 <codeblock class="python">
@@ -1834,20 +1831,12 @@ def exOr(a: bool, b: bool) -> bool: # function
 <h3 class="no-TOC">Equality testing</h3>
 
 <h4 class="no-TOC">Testing equality of Value types: <code class="python">int</code>, <code class="python">float</code> and <code class="python">bool</code></h4>
-<p>Equality testing of these Value types uses the<code class="python">DOES NOT PARSE is
-</code> and <code class="python">DOES NOT PARSE isnt
-</code> operators between two values and returns a <code class="python">bool</code> result:</p>
+<p>Equality testing of these Value types uses the <b>=</b> and <b>!=</b> operators between two values and returns a <code class="python">bool</code> result:</p>
 <ul>
- <li><code class="python">DOES NOT PARSE isnt
-</code> returns the opposite of <code class="python">DOES NOT PARSE is
-</code>.</li>
  <li><code class="python">(a == b)</code> returns <b><code class="python">True</code></b>, if <code class="python">a</code> and <code class="python">b</code> are both of the same type and their values are equal.
  The only exception is that if one argument is of type <code class="python">float</code> and the other is of type <code class="python">int</code>,
-  then <code class="python">DOES NOT PARSE is
-</code> will return <code class="python">True</code> (and <code class="python">DOES NOT PARSE isnt
-</code> will return <code class="python">False</code>) if their values are the same,
+  then it will return <code class="python">True</code> if their values are the same,
   i.e. they are the same whole number.</li>
- <li>It is also possible to use methods <el-method>equals</el-method> and <el-method>notEqualTo</el-method> described below.</li>
 </ul>
 
 <div id="equals"></div>
@@ -2069,12 +2058,9 @@ are passed around in a running program:</p>
   <td></td>
  </tr><tr>
   <td>User-defined</td>
-  <td><a href="#enum"><el-topic>Enumeration</el-topic><br><code class="python">DOES NOT PARSE enum
-</code> <i class="fa">&#xf14c;</i></a></td>
-  <td><a href="oopRef.html#class"><el-topic>Concrete class</el-topic><br><code class="python">DOES NOT PARSE class
-</code> <i class="fa">&#xf08e;</i></a></td>
-  <td><a href="oopRef.html#AbstractClass"><el-topic>Abstract class</el-topic><br>abstract <code class="python">DOES NOT PARSE class
-</code> <i class="fa">&#xf08e;</i></a></td>
+  <td><a href="#enum"><el-topic>Enumeration</el-topic><br> or 'enum'</a></td>
+  <td><a href="oopRef.html#class"><el-topic>Concrete class</el-topic><br><el-kw>class</el-kw></a></td>
+  <td><a href="oopRef.html#AbstractClass"><el-topic>Abstract class</el-topic><br>abstract <el-kw>class</el-kw><i class="fa">&#xf08e;</i></a></td>
   <td></td>
  </tr><tr>
   <td>Other</td>
@@ -2159,8 +2145,7 @@ suit = Suit.spades # variable
  instruction and then use the named value in the 'actual' field of the <b>assert statement</b> equal
  instruction. Some more complex expressions are permissible, but these two restrictions apply:</p>
  <ul>
-  <li>Any expression involving a binary operator such as +, <code class="python">DOES NOT PARSE isnt
-</code>, etc.,
+  <li>Any expression involving a binary operator such as + etc.,
   must have brackets around it.</li>
   <li>You may <i>not</i> use the <b>is</b> operator within the 'actual' field, because
   the parser will confuse this with the <b>is</b> keyword that is part of the <b>assert statement</b> equal instruction.</li>
