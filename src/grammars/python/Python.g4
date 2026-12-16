@@ -308,7 +308,7 @@ expression:
     | NOT expression # negateLogicalExpression
     | left = expression AND right = expression # andExpression
     | left = expression OR right = expression # orExpression
-    | trueExpr = expression IF condition = expression (
+    | <assoc=right> trueExpr = expression IF condition = expression (
         ELIF elifCondition = expression
     )* ELSE falseExpr = expression # ifExpression
 ;

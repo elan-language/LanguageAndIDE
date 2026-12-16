@@ -33,7 +33,7 @@ const global = new class {};
 async function main() {
   await _stdlib.printNoLine((true ? 1 : 2));
   await _stdlib.printNoLine((false ? 3 : 4));
-  await _stdlib.printNoLine((true ? (true ? (true ? "A" : "B") : "C") : "D"));
+  await _stdlib.printNoLine((true ? "A" : (true ? "B" : (true ? "C" : "D"))));
   await _stdlib.printNoLine((true ? ((false ? "A" : "B")) : ((true ? "C" : "D"))));
   await _stdlib.printNoLine((false ? ((true ? "A" : "B")) : ((true ? "C" : "D"))));
   await _stdlib.printNoLine((false ? ((true ? "A" : "B")) : ((false ? "C" : "D"))));
