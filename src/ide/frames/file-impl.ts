@@ -49,7 +49,6 @@ import { GlobalSelector } from "./globals/global-selector";
 import { MainRoutine } from "./globals/main-routine";
 import { TestFrame } from "./globals/test-frame";
 import { LanguagePython } from "./language-python";
-import { LanguageRefLang } from "./language-ref-lang";
 import { Paradigm } from "./paradigm";
 import {
   parentHelper_addChildAfter,
@@ -114,7 +113,7 @@ export class FileImpl implements File, ParseErrorHolder {
   private _testError?: Error;
   private _frNo: number = 0;
   private _showFrameNos: boolean = true;
-  private _language: Language = LanguageRefLang.Instance;
+  private _language: Language = LanguagePython.Instance;
   ast: RootAstNode | undefined;
 
   private copiedSource: string[] = [];
@@ -672,21 +671,6 @@ export class FileImpl implements File, ParseErrorHolder {
     }
   }
 
-  setLanguageFromHeader(l: string) {
-    let lang: Language = LanguageRefLang.Instance;
-    switch (l) {
-      case "RefLang": {
-        lang = LanguageRefLang.Instance;
-        break;
-      }
-      case "Python": {
-        lang = LanguagePython.Instance;
-        break;
-      }
-    }
-    this.setLanguage(lang);
-  }
-
   async parseFrom(source: CodeSource): Promise<void> {
     if (!this._stdLibSymbols.isInitialised) {
       this.parseError = this._stdLibSymbols.error;
@@ -699,15 +683,12 @@ export class FileImpl implements File, ParseErrorHolder {
       if (source.getRemainingCode().trim() === "") {
         throw new ElanFileError(cannotLoadEmptyFile);
       }
-
-      const language = await this.validateHeader(source.getRemainingCode());
-
-      if (source.isMatch(LanguageRefLang.Instance.mapTerminalSymbol(TerminalSymbol.Comment))) {
-        source.removeRegEx(LanguageRefLang.Instance.commentRegex(), false);
+      if (source.isMatch(LanguagePython.Instance.mapTerminalSymbol(TerminalSymbol.Comment))) {
+        source.removeRegEx(LanguagePython.Instance.commentRegex(), false);
         source.removeRegEx(Regexes.newLine, false);
         source.removeRegEx(Regexes.newLine, false);
       }
-      this.setLanguageFromHeader(language);
+      this.setLanguage(LanguagePython.Instance);
       this.parseBodyFrom(source);
     } catch (e) {
       if (e instanceof ElanFileError) {
@@ -788,7 +769,7 @@ export class FileImpl implements File, ParseErrorHolder {
   }
 
   validateHeaderComment(tokens: string[]) {
-    if (tokens[0] !== LanguageRefLang.Instance.mapTerminalSymbol(TerminalSymbol.Comment)) {
+    if (tokens[0] !== LanguagePython.Instance.mapTerminalSymbol(TerminalSymbol.Comment)) {
       throw new ElanFileError(cannotLoadInvalidFile);
     }
   }
@@ -939,12 +920,6 @@ export class FileImpl implements File, ParseErrorHolder {
       return true;
     }
     return false;
-  }
-
-  // A short function needed by AbstractSelector because importing
-  // LanguageElan.Instance there causes a dependency loop.
-  setLanguageToElan() {
-    this.setLanguage(LanguageRefLang.Instance);
   }
 
   private resetFieldText(): void {
