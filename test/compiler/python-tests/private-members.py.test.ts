@@ -8,7 +8,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -247,7 +246,7 @@ return [main, _tests];}`;
   });
 
   //triage: should be correct - not yet working in RefLang
-  ignore_test("Fail_PrivatePropertyCannotBeAccessed", async () => {
+  test("Fail_PrivatePropertyCannotBeAccessed", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -292,7 +291,7 @@ main()
     ]);
   });
 
-  ignore_test("Fail_PrivatePropertyCannotBeAccessedViaAbstract", async () => {
+  test("Fail_PrivatePropertyCannotBeAccessedViaAbstract", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -340,7 +339,7 @@ main()
     ]);
   });
 
-  ignore_test("Fail_PrivateProcedureCannotBeAccessed", async () => {
+  test("Fail_PrivateProcedureCannotBeAccessed", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -386,7 +385,7 @@ main()
     ]);
   });
 
-  ignore_test("Fail_PrivateFunctionCannotBeAccessed", async () => {
+  test("Fail_PrivateFunctionCannotBeAccessed", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -432,7 +431,7 @@ main()
     ]);
   });
 
-  ignore_test("Fail_PrivatePropertyCannotBePrinted", async () => {
+  test("Fail_PrivatePropertyCannotBePrinted", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -477,9 +476,8 @@ main()
     ]);
   });
 
-  ignore_test("Fail_PrivateFunctionCannotBePrinted", async () => {
+  test("Fail_PrivateFunctionCannotBePrinted", async () => {
     const code = `${testPythonHeader}
-
 
 def main() -> None:
   foo = Foo() # variable
