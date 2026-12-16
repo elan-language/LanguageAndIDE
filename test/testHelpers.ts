@@ -131,12 +131,6 @@ export async function testFile(fileName: string, language : Language) {
 
   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), language));
 
-  // if (testTranslation) {
-  //   const python = LanguagePython.Instance;
-  //   const refLang = LanguageRefLang.Instance;
-  //   const otherLang = language === refLang ? python : refLang; 
-  //   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
-  // }
   if (msgs.some(m => m)) {
     throw new Error(msgs.join(", "));
   }

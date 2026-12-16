@@ -8,6 +8,7 @@ import { cannotLoadUnparseableFile, fileErrorPrefix, parseErrorPrefix } from "..
 import { editorEvent, toDebugString } from "../frames/frame-interfaces/editor-event";
 import { ParseMode } from "../frames/frame-interfaces/file";
 import { Language } from "../frames/frame-interfaces/language";
+import { LanguagePython } from "../frames/language-python";
 import { Paradigm } from "../frames/paradigm";
 import { CompileStatus, ParseStatus, RunStatus } from "../frames/status-enums";
 import { CodeEditorViewModel } from "./code-editor-view-model";
@@ -24,7 +25,6 @@ import {
   confirmContinueOnNonChromeBrowser,
   cursorWait,
   domEventType,
-  getLanguageByClass,
   handleClickDropDownButton,
   handleKeyDropDownButton,
   handleMenuKey,
@@ -1053,7 +1053,6 @@ function setUrl() {
 
 async function setup() {
   const sp = new URL(window.location.href).searchParams;
-  const lang = "python";
   const paradigm = new Paradigm(sp.get("paradigm") ?? undefined);
   let cvd = sp.get("cvd") ?? "colourScheme";
   const code = sp.get("code");
@@ -1076,7 +1075,7 @@ async function setup() {
   // and reassign the text on the button to match
   paradigmButton.textContent = document.getElementById("paradigm-" + paradigm.name)!.textContent;
 
-  codeViewModel.recreateFile(ideViewModel, true, getLanguageByClass(lang));
+  codeViewModel.recreateFile(ideViewModel, true, LanguagePython.Instance);
 
   setUrl();
 
