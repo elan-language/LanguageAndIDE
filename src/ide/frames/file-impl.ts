@@ -9,10 +9,8 @@ import { TerminalSymbol } from "../../compiler/syntax-nodes/terminal-symbol";
 import { TestStatus } from "../../compiler/test-status";
 import { elanVersion, isElanProduction } from "../../environment";
 import { FileContext as PythonFileContext } from "../../generated/python/PythonParser";
-import { FileContext as RefLangFileContext } from "../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../compile-api/python-visitor-frame";
-import { RefLangVisitorFrame } from "../compile-api/ref-lang-visitor-frame";
 import { Transforms } from "../compile-api/transforms";
 import { ElanFileError } from "../elan-file-error";
 import { AbstractSelector } from "./abstract-selector";
@@ -649,16 +647,8 @@ export class FileImpl implements File, ParseErrorHolder {
     }
   }
 
-  visitFile(
-    visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonFileContext | RefLangFileContext,
-  ) {
-    if (this.language() === LanguagePython.Instance) {
-      (visitor as PythonVisitorFrame).visitFile(context as PythonFileContext);
-    }
-    if (this.language() === LanguageRefLang.Instance) {
-      (visitor as RefLangVisitorFrame).visitFile(context as RefLangFileContext);
-    }
+  visitFile(visitor: PythonVisitorFrame, context: PythonFileContext) {
+    (visitor as PythonVisitorFrame).visitFile(context as PythonFileContext);
   }
 
   parseBodyFrom(source: CodeSource): void {

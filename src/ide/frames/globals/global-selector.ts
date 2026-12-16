@@ -1,16 +1,12 @@
 import { PasteableGlobalsContext as PythonPasteableGlobalsContext } from "../../../generated/python/PythonParser";
-import { PasteableGlobalsContext as RefLangPasteableGlobalsContext } from "../../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../../compile-api/python-visitor-frame";
-import { RefLangVisitorFrame } from "../../compile-api/ref-lang-visitor-frame";
 import { AbstractSelector } from "../abstract-selector";
 import { File } from "../frame-interfaces/file";
 import { Frame } from "../frame-interfaces/frame";
 import { GlobalFrame } from "../frame-interfaces/global-frame";
 import { Parent } from "../frame-interfaces/parent";
 import { FrameType } from "../frame-type";
-import { LanguagePython } from "../language-python";
-import { LanguageRefLang } from "../language-ref-lang";
 import { ParseStatus } from "../status-enums";
 
 export class GlobalSelector extends AbstractSelector implements GlobalFrame {
@@ -68,20 +64,12 @@ export class GlobalSelector extends AbstractSelector implements GlobalFrame {
   }
 
   visitPasteableGlobals(
-    visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonPasteableGlobalsContext | RefLangPasteableGlobalsContext,
+    visitor: PythonVisitorFrame,
+    context: PythonPasteableGlobalsContext,
   ): Frame[] {
-    if (this.language() === LanguagePython.Instance) {
-      return (visitor as PythonVisitorFrame).visitPasteableGlobals(
-        context as PythonPasteableGlobalsContext,
-      );
-    }
-    if (this.language() === LanguageRefLang.Instance) {
-      return (visitor as RefLangVisitorFrame).visitPasteableGlobals(
-        context as RefLangPasteableGlobalsContext,
-      );
-    }
-    return [];
+    return (visitor as PythonVisitorFrame).visitPasteableGlobals(
+      context as PythonPasteableGlobalsContext,
+    );
   }
 
   parseFrames(code: string): Frame[] {

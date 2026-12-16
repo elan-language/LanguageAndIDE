@@ -1,4 +1,4 @@
-# f06198852c5c68f664384a940e25cde2c265b4d20f8589ea2dc98c4aae2b4f46 Python with Elan 1.0.0-beta valid
+# 72eea41a971a1d37c242a36546c6f31013dca142928a3243edac749793822949 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   rng = Random() # variable
@@ -11,13 +11,13 @@ def main() -> None:
   # end while
 # end main
 
-def initialGrid(rng: Random) -> BlockGraphics: # function
+def initialGrid(rng: Random) -> BlockGraphics:
   grid = BlockGraphics() # variable
   cells = range(0, 1199) # variable
   return cells.reduce((grid, rng), initialCell).item_0
 # end function
 
-def initialCell(acc: tuple[BlockGraphics, Random], cell: int) -> tuple[BlockGraphics, Random]: # function
+def initialCell(acc: tuple[BlockGraphics, Random], cell: int) -> tuple[BlockGraphics, Random]:
   bg = acc.item_0 # variable
   rng = acc.item_1 # variable
   colour = blackOrWhite(rng) # variable
@@ -38,7 +38,7 @@ class Test_initialGrid(unittest.TestCase):
   self.assertEqual(grid.get(2, 2), black)
 # end test
 
-def blackOrWhite(rng: Random) -> int: # function
+def blackOrWhite(rng: Random) -> int:
   return white if rng.asFloat() > 0.5 else black
 # end function
 
@@ -54,19 +54,19 @@ class Test_blackOrWhite(unittest.TestCase):
   self.assertEqual(blackOrWhite(rng3), black)
 # end test
 
-def x(cell: int) -> int: # function
+def x(cell: int) -> int:
   return cell % 40
 # end function
 
-def y(cell: int) -> int: # function
+def y(cell: int) -> int:
   return divAsInt(cell, 40)
 # end function
 
-def cellNo(x: int, y: int) -> int: # function
+def cellNo(x: int, y: int) -> int:
   return y*40 + x
 # end function
 
-def north(cell: int) -> int: # function
+def north(cell: int) -> int:
   x = x(cell) # variable
   y = y(cell) # variable
   y2 = 29 if y == 0 else y - 1 # variable
@@ -82,7 +82,7 @@ class Test_north(unittest.TestCase):
   self.assertEqual(north(1160), 1120)
 # end test
 
-def south(cell: int) -> int: # function
+def south(cell: int) -> int:
   x = x(cell) # variable
   y = y(cell) # variable
   y2 = 0 if y == 29 else y + 1 # variable
@@ -98,7 +98,7 @@ class Test_south(unittest.TestCase):
   self.assertEqual(south(1160), 0)
 # end test
 
-def east(cell: int) -> int: # function
+def east(cell: int) -> int:
   x = x(cell) # variable
   y = y(cell) # variable
   x2 = 0 if x == 39 else x + 1 # variable
@@ -114,7 +114,7 @@ class Test_east(unittest.TestCase):
   self.assertEqual(east(1160), 1161)
 # end test
 
-def west(cell: int) -> int: # function
+def west(cell: int) -> int:
   x = x(cell) # variable
   y = y(cell) # variable
   x2 = 39 if x == 0 else x - 1 # variable
@@ -130,7 +130,7 @@ class Test_west(unittest.TestCase):
   self.assertEqual(west(1160), 1199)
 # end test
 
-def northEast(cell: int) -> int: # function
+def northEast(cell: int) -> int:
   return north(east(cell))
 # end function
 
@@ -143,7 +143,7 @@ class Test_northEast(unittest.TestCase):
   self.assertEqual(northEast(1160), 1121)
 # end test
 
-def northWest(cell: int) -> int: # function
+def northWest(cell: int) -> int:
   return north(west(cell))
 # end function
 
@@ -156,7 +156,7 @@ class Test_northWest(unittest.TestCase):
   self.assertEqual(northWest(1160), 1159)
 # end test
 
-def southEast(cell: int) -> int: # function
+def southEast(cell: int) -> int:
   return south(east(cell))
 # end function
 
@@ -169,7 +169,7 @@ class Test_southEast(unittest.TestCase):
   self.assertEqual(southEast(1160), 1)
 # end test
 
-def southWest(cell: int) -> int: # function
+def southWest(cell: int) -> int:
   return south(west(cell))
 # end function
 
@@ -182,7 +182,7 @@ class Test_southWest(unittest.TestCase):
   self.assertEqual(southWest(1160), 39)
 # end test
 
-def neighbourCells(c: int) -> list[int]: # function
+def neighbourCells(c: int) -> list[int]:
   return [northWest(c), north(c), northEast(c), west(c), east(c), southWest(c), south(c), southEast(c)]
 # end function
 
@@ -191,7 +191,7 @@ class Test_neighbourCells(unittest.TestCase):
   self.assertEqual(neighbourCells(124), [83, 84, 85, 123, 125, 163, 164, 165])
 # end test
 
-def liveNeighbours(grid: BlockGraphics, cell: int) -> int: # function
+def liveNeighbours(grid: BlockGraphics, cell: int) -> int:
   neighbours = neighbourCells(cell) # variable
   return neighbours.filter(lambda c : grid.getBlockNo(c) == black).length()
 # end function
@@ -203,7 +203,7 @@ class Test_liveNeighbours(unittest.TestCase):
   self.assertEqual(live, 4)
 # end test
 
-def willLive(cell: int, liveNeighbours: int) -> bool: # function
+def willLive(cell: int, liveNeighbours: int) -> bool:
   return cell == black and liveNeighbours > 1 and liveNeighbours < 4 or cell == white and liveNeighbours == 3
 # end function
 
@@ -229,12 +229,12 @@ class Test_willLive(unittest.TestCase):
   self.assertEqual(willLive(black, 8), False)
 # end test
 
-def nextCellValue(grid: BlockGraphics, cell: int) -> int: # function
+def nextCellValue(grid: BlockGraphics, cell: int) -> int:
   live = willLive(grid.getBlockNo(cell), liveNeighbours(grid, cell)) # variable
   return black if live else white
 # end function
 
-def updateCellValue(oldGrid: BlockGraphics, newGrid: BlockGraphics, cell: int) -> BlockGraphics: # function
+def updateCellValue(oldGrid: BlockGraphics, newGrid: BlockGraphics, cell: int) -> BlockGraphics:
   return newGrid.withPutBlockNo(cell, nextCellValue(oldGrid, cell))
 # end function
 
@@ -245,7 +245,7 @@ class Test_nextCellValue(unittest.TestCase):
   self.assertEqual(nxt, white)
 # end test
 
-def nextGeneration(oldGrid: BlockGraphics) -> BlockGraphics: # function
+def nextGeneration(oldGrid: BlockGraphics) -> BlockGraphics:
   emptyGrid = BlockGraphics() # variable
   return range(0, 1199).reduce(emptyGrid, lambda newGrid, c : updateCellValue(oldGrid, newGrid, c))
 # end function

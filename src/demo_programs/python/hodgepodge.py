@@ -1,4 +1,4 @@
-# 4b1fd45bb4b34d36539f6a59fcca519989c2d063ad0496ba6bd9deed0ba4727c Python with Elan 1.0.0-beta valid
+# 1bc335ceff6678909e399e567fc7db55de72733c065045b6b930a3b6f2e8cf6e Python with Elan 1.0.0-beta valid
 
 # gW, gH : grid width, height
 
@@ -26,7 +26,7 @@ healthy = 0xffffff
 
 ill = 0x000000
 
-def getColours() -> list[int]: # function
+def getColours() -> list[int]:
   return [healthy, 0xffe6ff, 0xffccff, 0xffb3ff, 0xff99ff, 0xff80ff, 0xff66ff, 0xff4dff, 0xff33ff, 0xff1aff, 0xff00ff, 0xe600e6, 0xcc00cc, 0xb300b3, 0x990099, 0x800080, 0x660066, 0x4d004d, 0x330033, 0x1a001a, ill]
 # end function
 
@@ -48,7 +48,7 @@ def main() -> None:
   # end while
 # end main
 
-def updateGrid(hodge: BlockGraphics, podge: BlockGraphics, initial: bool) -> None: # procedure
+def updateGrid(hodge: BlockGraphics, podge: BlockGraphics, initial: bool) -> None:
   colours = getColours() # variable
   for j in range(0, gH):
     for i in range(0, gW):
@@ -72,7 +72,7 @@ def updateGrid(hodge: BlockGraphics, podge: BlockGraphics, initial: bool) -> Non
   sleep_ms(50)
 # end procedure
 
-def uniform(grid: BlockGraphics) -> bool: # function
+def uniform(grid: BlockGraphics) -> bool:
   cell0 = grid.get(0, 0) # variable
   isUniform = True # variable
   for j in range(0, gH):
@@ -85,7 +85,7 @@ def uniform(grid: BlockGraphics) -> bool: # function
   return isUniform
 # end function
 
-def getNeighbourColours(grid: BlockGraphics, i: int, j: int) -> list[int]: # function
+def getNeighbourColours(grid: BlockGraphics, i: int, j: int) -> list[int]:
   # grid wraps around: all cells have the same number of neighbours
   # H and V neighbours(von Neumann)
   sL = grid.get((i - 1 + gW) % gW, j) # variable
@@ -104,7 +104,7 @@ def getNeighbourColours(grid: BlockGraphics, i: int, j: int) -> list[int]: # fun
   return neighbourColours
 # end function
 
-def newColour(neighbourColours: list[int], nowColour: int) -> int: # function
+def newColour(neighbourColours: list[int], nowColour: int) -> int:
   colours = getColours() # variable
   nInfected = 0 # variable
   nIll = 0 # variable
@@ -121,7 +121,7 @@ def newColour(neighbourColours: list[int], nowColour: int) -> int: # function
   return updateColour(nowColour, sumStates, nInfected, nIll)
 # end function
 
-def updateColour(nowColour: int, sumStates: int, nInfected: int, nIll: int) -> int: # function
+def updateColour(nowColour: int, sumStates: int, nInfected: int, nIll: int) -> int:
   colours = getColours() # variable
   state = 0 # variable
   if nowColour == healthy:

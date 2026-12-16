@@ -1,9 +1,9 @@
 import { ParserRuleContext } from "antlr4ng";
-import { RefLangParser } from "../../../src/generated/ref-lang/RefLangParser";
 import { Language } from "../../../src/ide/frames/frame-interfaces/language";
 import { LanguagePython } from "../../../src/ide/frames/language-python";
 import { ignore_test } from "../../compiler/compiler-test-helpers";
 import { Parser, testAntlrParse } from "../../testHelpers";
+import { PythonParser } from "../../../src/generated/python/PythonParser";
 
 suite("Parsing Rules Python", () => {
   ignore_test("Expression", () => {
@@ -99,7 +99,7 @@ suite("Parsing Rules Python", () => {
   test("Identifier", () => {
     const identifier: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => (p as RefLangParser).identifierUse(),
+      (p: Parser) => (p as PythonParser).identifierUse(),
     ];
     testAntlrParse(identifier, ``, false);
     testAntlrParse(identifier, `  `, false);
@@ -665,7 +665,7 @@ suite("Parsing Rules Python", () => {
   test("IfExpr", () => {
     const expr: [Language, rule: (parser: Parser) => ParserRuleContext] = [
       LanguagePython.Instance,
-      (p: Parser) => (p as RefLangParser).expression(),
+      (p: Parser) => (p as PythonParser).expression(),
     ];
     testAntlrParse(
       expr,

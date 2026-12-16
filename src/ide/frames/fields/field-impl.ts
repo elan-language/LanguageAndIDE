@@ -2,7 +2,6 @@ import * as antlr from "antlr4ng";
 import { ParserRuleContext } from "antlr4ng";
 import { ElanSymbol } from "../../../compiler/compiler-interfaces/elan-symbol";
 import { PythonParser } from "../../../generated/python/PythonParser";
-import { RefLangParser } from "../../../generated/ref-lang/RefLangParser";
 import {
   getParserByLanguage,
   getVisitorHtmlByLanguage,
@@ -927,7 +926,7 @@ export class FieldImpl implements Selectable, Field, ParseErrorHolder {
     }
   }
 
-  getRuleContextByField(parser: PythonParser | RefLangParser): ParserRuleContext {
+  getRuleContextByField(parser: PythonParser): ParserRuleContext {
     if (this.fieldSpec) {
       return this.fieldSpec.getRuleContextByField(parser);
     } else {

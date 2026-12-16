@@ -1,4 +1,4 @@
-# a90e4a0f3d67b4441e388652b6cfbfdcf52c420edd52376a5cde5bd190135667 Python with Elan 1.0.0-beta valid
+# d75c3b703065e7bb2a461955e392932788a6bd9c002bdbd293f5f98c185cea58 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   start = Point(5, 5) # variable
@@ -19,7 +19,7 @@ def main() -> None:
   # end while
 # end main
 
-def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[Point], solver: Solver, alg: Algorithm) -> None: # procedure
+def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[Point], solver: Solver, alg: Algorithm) -> None:
   solver.initialise(alg)
   gr2 = initialiseGraphics(start, destination, rocks) # variable
   while solver.running:
@@ -40,7 +40,7 @@ def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[P
   # end if
 # end procedure
 
-def createRocksAndNodes(percentRocks: int, rocks: list[Point], nodes: list[Node], start: Point, dest: Point) -> None: # procedure
+def createRocksAndNodes(percentRocks: int, rocks: list[Point], nodes: list[Node], start: Point, dest: Point) -> None:
   for x in range(0, 40):
     for y in range(1, 30):
       p = Point(x, y) # variable
@@ -57,7 +57,7 @@ def createRocksAndNodes(percentRocks: int, rocks: list[Point], nodes: list[Node]
   # end for
 # end procedure
 
-def initialiseGraphics(start: Point, dest: Point, rocks: list[Point]) -> BlockGraphics: # function
+def initialiseGraphics(start: Point, dest: Point, rocks: list[Point]) -> BlockGraphics:
   gr = BlockGraphics() # variable
   for rock in rocks:
     gr = gr.withPut(rock.x, rock.y, black)
@@ -67,15 +67,15 @@ def initialiseGraphics(start: Point, dest: Point, rocks: list[Point]) -> BlockGr
   return gr
 # end function
 
-def withPut(graphics: list[list[int]], x: int, y: int, colour: int) -> list[list[int]]: # function
+def withPut(graphics: list[list[int]], x: int, y: int, colour: int) -> list[list[int]]:
   return graphics.withPut(x, graphics[x].withPut(y, colour))
 # end function
 
-def addVisited(gr: BlockGraphics, visited: Point) -> BlockGraphics: # function
+def addVisited(gr: BlockGraphics, visited: Point) -> BlockGraphics:
   return gr.withPut(visited.x, visited.y, lightBlue)
 # end function
 
-def addRoute(gr: BlockGraphics, route: list[Point]) -> BlockGraphics: # function
+def addRoute(gr: BlockGraphics, route: list[Point]) -> BlockGraphics:
   gr2 = gr # variable
   for p in route:
     gr2 = gr2.withPut(p.x, p.y, orange)
@@ -215,7 +215,7 @@ class Solver :
 
 # end class
 
-def emptyNode() -> Node: # function
+def emptyNode() -> Node:
   return Node(emptyPoint(), 0, 0)
 # end function
 
@@ -262,7 +262,7 @@ class Node :
 
 # end class
 
-def emptyPoint() -> Point: # function
+def emptyPoint() -> Point:
   return Point(-1, -1)
 # end function
 
@@ -306,9 +306,9 @@ class Point :
 # end class
 
 class Algorithm(Enum):
-dijkstra = 1
-aStar = 2
-heuristic = 3
+  dijkstra = 1
+  aStar = 2
+  heuristic = 3
 # end enum
 
 # 'infinity' need only be larger than longest possible route
@@ -321,7 +321,7 @@ lightBlue = 0x80abff
 
 orange = 0xe97132
 
-def getAlgFromLetter(letter: str) -> Algorithm: # function
+def getAlgFromLetter(letter: str) -> Algorithm:
   alg = Algorithm.heuristic # variable
   if letter == "a":
     alg = Algorithm.aStar

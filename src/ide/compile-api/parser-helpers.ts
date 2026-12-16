@@ -12,15 +12,6 @@ import {
   PythonParser,
   TypeContext as PythonTypeContext,
 } from "../../generated/python/PythonParser";
-import { RefLang_Lexer } from "../../generated/ref-lang/RefLang_Lexer";
-import {
-  ArgumentContext as RefLangArgumentContext,
-  ExpressionContext as RefLangExpressionContext,
-  KvpContext as RefLangKvpContext,
-  ParamDefContext as RefLangParamDefContext,
-  RefLangParser,
-  TypeContext as RefLangTypeContext,
-} from "../../generated/ref-lang/RefLangParser";
 import { File } from "../frames/frame-interfaces/file";
 import { Frame } from "../frames/frame-interfaces/frame";
 import { Language } from "../frames/frame-interfaces/language";
@@ -30,10 +21,6 @@ import { PythonVisitorCompiler } from "./python-visitor-compiler";
 import { PythonVisitorFrame } from "./python-visitor-frame";
 import { PythonVisitorHtml } from "./python-visitor-html";
 import { PythonVisitorSource } from "./python-visitor-source";
-import { RefLangVisitorCompiler } from "./ref-lang-visitor-compiler";
-import { RefLangVisitorFrame } from "./ref-lang-visitor-frame";
-import { RefLangVisitorHtml } from "./ref-lang-visitor-html";
-import { RefLangVisitorSource } from "./ref-lang-visitor-source";
 
 export function getPythonParser(input: string, errorHolder?: ParseErrorHolder) {
   input = input + "\n";
@@ -50,71 +37,31 @@ export function getPythonParser(input: string, errorHolder?: ParseErrorHolder) {
   return parser;
 }
 
-export function getRefLangParser(input: string, errorHolder?: ParseErrorHolder) {
-  input = input + "\n";
-
-  const chars = CharStream.fromString(input);
-  const lexer = new RefLang_Lexer(chars);
-  const tokens = new CommonTokenStream(lexer);
-  const parser = new RefLangParser(tokens);
-  parser.removeParseListeners();
-  parser.removeErrorListeners();
-  if (errorHolder) {
-    parser.addErrorListener(new ErrorListener(errorHolder));
-  }
-  return parser;
-}
-
 export function getParserByLanguage(l: Language, input: string, errorHolder?: ParseErrorHolder) {
   switch (l.languageFullName) {
     case "Python":
       return getPythonParser(input, errorHolder);
-    case "RefLang":
-      return getRefLangParser(input, errorHolder);
     default:
       throw Error("Unsupported language " + l.languageFullName);
   }
 }
 
 export function getVisitorCompilerByLanguage(l: Language, fieldId: string, scope: Scope) {
-  switch (l.languageFullName) {
-    case "Python":
-      return new PythonVisitorCompiler(l, scope, fieldId);
-    case "RefLang":
-      return new RefLangVisitorCompiler(l, scope, fieldId);
-    default:
-      throw Error("Unsupported language " + l.languageFullName);
-  }
+  return new PythonVisitorCompiler(l, scope, fieldId);
 }
 
 export function getVisitorHtmlByLanguage(l: Language) {
-  switch (l.languageFullName) {
-    case "Python":
-      return new PythonVisitorHtml(l);
-    case "RefLang":
-      return new RefLangVisitorHtml(l);
-    default:
-      throw Error("Unsupported language " + l.languageFullName);
-  }
+  return new PythonVisitorHtml(l);
 }
 
-export function getVisitorFrameByLanguage(l: Language, file: File) {
-  switch (l.languageFullName) {
-    case "Python":
-      return new PythonVisitorFrame(file);
-    case "RefLang":
-      return new RefLangVisitorFrame(file);
-    default:
-      throw Error("Unsupported language " + l.languageFullName);
-  }
+export function getVisitorFrameByLanguage(_l: Language, file: File) {
+  return new PythonVisitorFrame(file);
 }
 
 export function getVisitorSourceByLanguage(l: Language) {
   switch (l.languageFullName) {
     case "Python":
       return new PythonVisitorSource(l);
-    case "RefLang":
-      return new RefLangVisitorSource(l);
     default:
       throw Error("Unsupported language " + l.languageFullName);
   }
@@ -129,10 +76,7 @@ export function filterTokens(s: string | null) {
   return s && s.trim() && s !== "(" && s !== ")" && s !== ",";
 }
 
-export function visitTypeHelper<T>(
-  visitor: ParseTreeVisitor<T>,
-  context: PythonTypeContext | RefLangTypeContext,
-) {
+export function visitTypeHelper<T>(visitor: ParseTreeVisitor<T>, context: PythonTypeContext) {
   const typeTuple = context.typeTuple();
   const typeName = context.typeName();
   const typeGeneric = context.typeGeneric();
@@ -159,14 +103,14 @@ export function visitTypeHelper<T>(
 
 export function getTypes<T>(
   visitor: ParseTreeVisitor<T>,
-  context: { type_: () => (PythonTypeContext | RefLangTypeContext)[] },
+  context: { type_: () => PythonTypeContext[] },
 ) {
   return context.type_().map((t) => visitor.visit(t)!);
 }
 
 export function getParamDefs<T>(
   visitor: ParseTreeVisitor<T>,
-  context: { paramDef: () => (PythonParamDefContext | RefLangParamDefContext)[] },
+  context: { paramDef: () => PythonParamDefContext[] },
 ): AstNode[] {
   return (context
     .paramDef()
@@ -176,7 +120,7 @@ export function getParamDefs<T>(
 
 export function getArgs<T>(
   visitor: ParseTreeVisitor<T>,
-  context: { argument: () => (PythonArgumentContext | RefLangArgumentContext)[] } | null,
+  context: { argument: () => PythonArgumentContext[] } | null,
 ) {
   return (
     (context
@@ -188,28 +132,28 @@ export function getArgs<T>(
 
 export function getExpressions<T>(
   visitor: ParseTreeVisitor<T>,
-  context: { expression: () => (PythonExpressionContext | RefLangExpressionContext)[] },
+  context: { expression: () => PythonExpressionContext[] },
 ) {
   return context.expression()?.map((t) => visitor.visit(t)!) ?? [];
 }
 
 export function getKVPs<T>(
   visitor: ParseTreeVisitor<T>,
-  context: { kvp: () => (PythonKvpContext | RefLangKvpContext)[] }, //TODO add Python equiv
+  context: { kvp: () => PythonKvpContext[] }, //TODO add Python equiv
 ) {
   return context.kvp()?.map((t) => visitor.visit(t)!) ?? [];
 }
 
 export function getFilteredTypes(
   visitor: ParseTreeVisitor<string | File | Frame>,
-  context: { type_: () => (PythonTypeContext | RefLangTypeContext)[] },
+  context: { type_: () => PythonTypeContext[] },
 ) {
   return getTypes<string | File | Frame>(visitor, context).filter((s) => filterTokens(s as string));
 }
 
 export function getFuncTypes(
   visitor: ParseTreeVisitor<string | File | Frame>,
-  context: { type_: () => (PythonTypeContext | RefLangTypeContext)[] },
+  context: { type_: () => PythonTypeContext[] },
 ) {
   const types = getFilteredTypes(visitor, context);
   const returnType = types[types.length - 1];

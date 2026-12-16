@@ -1,4 +1,4 @@
-# 199cc064a52b686fecbe442b2821ffa30ce5a8f6f3c7414cb0407628c1215f8f Python with Elan 1.0.0-beta valid
+# d26fdeb2c7b2ab2cd1cd6f516cab40ba3159bcb2bb5eab1e7da3757aefef8538 Python with Elan 1.0.0-beta valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
@@ -27,81 +27,81 @@ def main() -> None:
   # end while
 # end main
 
-def isGreen(attempt: str, target: str, n: int) -> bool: # function
+def isGreen(attempt: str, target: str, n: int) -> bool:
   return target[n] == attempt[n]
 # end function
 
-def setChar(word: str, n: int, newChar: str) -> str: # function
+def setChar(word: str, n: int, newChar: str) -> str:
   return word.subString(0, n) + newChar + word.subString(n + 1, word.length())
 # end function
 
-def setAttemptIfGreen(attempt: str, target: str, n: int) -> str: # function
+def setAttemptIfGreen(attempt: str, target: str, n: int) -> str:
   return setChar(attempt, n, "*") if isGreen(attempt, target, n) else attempt
 # end function
 
-def setTargetIfGreen(attempt: str, target: str, n: int) -> str: # function
+def setTargetIfGreen(attempt: str, target: str, n: int) -> str:
   return setChar(target, n, ".") if isGreen(attempt, target, n) else target
 # end function
 
-def evaluateGreens(attempt: str, target: str) -> list[str]: # function
+def evaluateGreens(attempt: str, target: str) -> list[str]:
   return range(0, 5).reduce([attempt, target], lambda a, x : [setAttemptIfGreen(a[0], a[1], x), setTargetIfGreen(a[0], a[1], x)])
 # end function
 
-def isYellow(attempt: str, target: str, n: int) -> bool: # function
+def isYellow(attempt: str, target: str, n: int) -> bool:
   return target.contains(attempt[n])
 # end function
 
-def setAttemptIfYellow(attempt: str, target: str, n: int) -> str: # function
+def setAttemptIfYellow(attempt: str, target: str, n: int) -> str:
   return attempt if attempt[n] == "*" else (setChar(attempt, n, "+") if isYellow(attempt, target, n) else setChar(attempt, n, "_"))
 # end function
 
-def isAlreadyMarkedGreen(attempt: str, n: int) -> bool: # function
+def isAlreadyMarkedGreen(attempt: str, n: int) -> bool:
   return attempt[n] == "*"
 # end function
 
-def setTargetIfYellow(attempt: str, target: str, n: int) -> str: # function
+def setTargetIfYellow(attempt: str, target: str, n: int) -> str:
   return target if isAlreadyMarkedGreen(attempt, n) else (setChar(target, target.indexOf(attempt[n]), ".") if isYellow(attempt, target, n) else target)
 # end function
 
-def evaluateYellows(attempt: str, target: str) -> list[str]: # function
+def evaluateYellows(attempt: str, target: str) -> list[str]:
   return range(0, 5).reduce([attempt, target], lambda a, x : [setAttemptIfYellow(a[0], a[1], x), setTargetIfYellow(a[0], a[1], x)])
 # end function
 
-def markAttempt(attempt: str, target: str) -> str: # function
+def markAttempt(attempt: str, target: str) -> str:
   greens = evaluateGreens(attempt, target) # variable
   markedAttempt = evaluateYellows(greens[0], greens[1]) # variable
   return markedAttempt[0]
 # end function
 
-def possibleAnswersAfterAttempt(prior: list[str], attempt: str, mark: str) -> list[str]: # function
+def possibleAnswersAfterAttempt(prior: list[str], attempt: str, mark: str) -> list[str]:
   return prior.filter(lambda w : markAttempt(attempt, w) == mark)
 # end function
 
-def maxWordCountRemainingAfterAttempt(possAnswers: list[str], attempt: str) -> int: # function
+def maxWordCountRemainingAfterAttempt(possAnswers: list[str], attempt: str) -> int:
   d = Dictionary[str, int]() # variable
   d2 = possAnswers.reduce(d, lambda dd, answer : incrementCount(dd, answer, attempt)) # variable
   keys = d2.keys() # variable
   return keys.reduce(0, lambda maxSoFar, mark : d2[mark] if d2[mark] > maxSoFar else maxSoFar)
 # end function
 
-def incrementCount(d: Dictionary[str, int], possAnswer: str, attempt: str) -> Dictionary[str, int]: # function
+def incrementCount(d: Dictionary[str, int], possAnswer: str, attempt: str) -> Dictionary[str, int]:
   mark = markAttempt(attempt, possAnswer) # variable
   keys = d.keys() # variable
   count = d[mark] if keys.contains(mark) else 0 # variable
   return d.withPut(mark, count + 1)
 # end function
 
-def allRemainingWordCounts(possAnswers: list[str]) -> list[WordCount]: # function
+def allRemainingWordCounts(possAnswers: list[str]) -> list[WordCount]:
   return possAnswers.map(lambda w : WordCount(w, maxWordCountRemainingAfterAttempt(possAnswers, w)))
 # end function
 
-def betterOf(wc1: WordCount, wc2: WordCount, possAnswers: list[str]) -> WordCount: # function
+def betterOf(wc1: WordCount, wc2: WordCount, possAnswers: list[str]) -> WordCount:
   isBetter = wc2.count < wc1.count # variable
   isEqualAndPossAnswer = (wc2.count == wc1.count) and possAnswers.contains(wc2.word) # variable
   return wc2 if isBetter or isEqualAndPossAnswer else wc1
 # end function
 
-def bestAttempt(possAnswers: list[str]) -> str: # function
+def bestAttempt(possAnswers: list[str]) -> str:
   wordCounts = allRemainingWordCounts(possAnswers) # variable
   best = wordCounts.reduce(wordCounts.head(), lambda bestSoFar, newWord : betterOf(bestSoFar, newWord, possAnswers)) # variable
   return best.word
