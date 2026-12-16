@@ -4,6 +4,7 @@ import { Paradigm } from "../../../src/ide/frames/paradigm";
 import { StubInputOutput } from "../../../src/ide/stub-input-output";
 import {
   assertDoesNotCompile,
+  assertDoesNotParse,
   assertObjectCodeExecutes,
   assertObjectCodeIs,
   assertParses,
@@ -67,45 +68,23 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "6");
   });
 
-  // no longer supported
-  ignore_test("Pass_PassAsParam1", async () => {
+  test("Fail_PassAsParam1", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified(3, twice) 
+  printModified(3, twice)
 # end main
 
-def twice(x: float) -> float: # function
-  return x*2
+def twice() -> float: # function
+  return 2*2
 # end function
 
-def main() -> None:
-  printModified(3, twice) 
-# end main
-
-def printModified(i as float, f as Func<of => float>) -> None: # procedure
+def printModified(i: float, f: Callable[[], float]) -> None: # procedure
 
 # end procedure
 
 main()
 `;
-
-    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
-const global = new class {};
-async function main() {
-  await printModified(3, global.twice);
-}
-
-async function printModified(i, f) {
-  await _stdlib.printNoLine((await f()));
-}
-global["printModified"] = printModified;
-
-async function twice() {
-  return 2;
-}
-global["twice"] = twice;
-return [main, _tests];}`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -118,10 +97,7 @@ return [main, _tests];}`;
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
-    assertParses(fileImpl);
-    assertStatusIsValid(fileImpl);
-    assertObjectCodeIs(fileImpl, objectCode);
-    await assertObjectCodeExecutes(fileImpl, "2");
+    assertDoesNotParse(fileImpl);
   });
 
   test("Pass_PassAsParam2", async () => {
@@ -176,7 +152,7 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "1");
   });
 
-  test("Fail_ReturnAFunction", async () => {
+  test("Pass_ReturnAFunction", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -195,24 +171,6 @@ def twice(x: float) -> float: # function
 main()
 `;
 
-    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
-const global = new class {};
-async function main() {
-  let f = (await global.getFunc());
-  await _stdlib.printNoLine((await f(5)));
-}
-
-async function getFunc() {
-  return global.twice;
-}
-global["getFunc"] = getFunc;
-
-async function twice(x) {
-  return x * 2;
-}
-global["twice"] = twice;
-return [main, _tests];}`;
-
     const fileImpl = new FileImpl(
       testHash,
       new Paradigm(""),
@@ -226,6 +184,9 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
+    assertDoesNotCompile(fileImpl, [
+      "To evaluate a function in an expression it must have brackets and arguments for required parameters.ErrorMessages.html#compile_error",
+    ]);
   });
 
   test("Fail_SetAsVariable", async () => {

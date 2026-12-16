@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -1378,11 +1377,11 @@ main()
   });
 
   // triage: this test needs to be revised once #3553 is completed
-  ignore_test("Fail_OperatorsAndProcedures1", async () => {
+  test("Fail_OperatorsAndProcedures1", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = p1.equals(p2) # variable
+  a = p1 == p2 # variable
 # end main
 
 def p1() -> int: # function
@@ -1409,7 +1408,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Cannot do equality operations on Procedures or Functions.LangRef.html#CannotCompareProcFunc",
+      "Cannot do equality operations on Procedures or Functions.ErrorMessages.html#CannotCompareProcFunc",
     ]);
   });
 
