@@ -74,8 +74,9 @@ export class LanguagePython extends LanguageAbstract {
       const index = peers.indexOf(frame);
       html = `${frame.memberName.renderAsHtml()} = <el-lit>${index + 1}</el-lit>`;
     } else if (frame instanceof Property) {
-      const init = frame.constantValue.renderAsSource();
-      html = `${frame.name.renderAsHtml()}: ${frame.type.renderAsHtml()}${init ? " = " + init + " " : ""}${this.privateHtml(frame)}`;
+      const field = frame.initialValue.renderAsHtml();
+      const initSpecified = frame.initialValue.text.length > 0;
+      html = `${frame.name.renderAsHtml()}: ${frame.type.renderAsHtml()}${initSpecified ? " = " + field : " " + field}${this.privateHtml(frame)}`;
     } else if (frame instanceof ReturnStatement) {
       html = `<el-kw>return </el-kw>${frame.expr.renderAsHtml()}`;
     } else if (frame instanceof Assignment) {
@@ -107,7 +108,7 @@ export class LanguagePython extends LanguageAbstract {
       const index = peers.indexOf(frame);
       source = `${frame.indent()}${frame.memberName.renderAsSource()} = ${index + 1}`;
     } else if (frame instanceof Property) {
-      const init = frame.constantValue.renderAsSource();
+      const init = frame.initialValue.renderAsSource();
       source = `${frame.indent()}${this.ghostSingle(frame)}${frame.name.renderAsSource()}: ${frame.type.renderAsSource()}${init ? " = " + init + " " : ""}${this.privateSource(frame)}`;
     } else if (frame instanceof ReturnStatement) {
       source = `${frame.indent()}${this.ghostSingle(frame)}return ${frame.expr.renderAsSource()}`;
