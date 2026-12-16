@@ -12,7 +12,11 @@ export class GenericParameterType implements SymbolType {
 
   languageSpecificName(language: Language): string {
     const terminal = LanguagePython.Instance.mapTerminal(this.name);
-    return terminal === TerminalSymbol.Unknown ? this.name : language.mapTerminalSymbol(terminal);
+    return terminal === TerminalSymbol.Unknown
+      ? this.constraint
+        ? this.constraint.languageSpecificName(language)
+        : this.name
+      : language.mapTerminalSymbol(terminal);
   }
 
   typeOptions = noTypeOptions;
