@@ -6,9 +6,9 @@ import { FileImpl } from "../../../src/ide/frames/file-impl";
 import { LanguagePython } from "../../../src/ide/frames/language-python";
 import { Paradigm } from "../../../src/ide/frames/paradigm";
 import { StubInputOutput } from "../../../src/ide/stub-input-output";
-import { ignore_test, testRefLangHeader, transforms } from "../../compiler/compiler-test-helpers";
+import { testPythonHeader, transforms } from "../../compiler/compiler-test-helpers";
 
-export function fileImplForRefLang(): FileImpl {
+export function fileImplForPython(): FileImpl {
   const file = new FileImpl(
     () => Promise.resolve("FFFF"),
     new Paradigm(""),
@@ -24,67 +24,72 @@ export function fileImplForRefLang(): FileImpl {
 
 suite("Parsing Frames Python", async () => {
   test("parse Frames - header file", async () => {
-    const code = `${testRefLangHeader}
+    const code = `${testPythonHeader}
 
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
   test("parse Frames - constant only", async () => {
-    const code = `${testRefLangHeader}
+    const code = `${testPythonHeader}
 
-constant pi set to 3.142
+pi = 3.142
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
   test("parse Frames - two constants", async () => {
-    const code = `${testRefLangHeader}
+    const code = `${testPythonHeader}
 
-constant pi set to 3.142
+pi = 3.142
 
-constant e set to 2.718
+e = 2.718
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
   test("parse Frames - main only", async () => {
-    const code = `${testRefLangHeader}
+    const code = `${testPythonHeader}
 
-main
+def main() -> None:
 
-end main
+# end main
+
+main()
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("parse Frames - hello world", async () => {
-    const code = `${testRefLangHeader}
+  test("parse Frames - hello world", async () => {
+    const code = `${testPythonHeader}
 
 # my comment
-main
+
+def main() -> None:
   # My first program
-  call printNoLine("Hello World!")
-end main
+  printNoLine("Hello World!")
+# end main
+
+main()
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     if (fl.parseError) {
       throw new Error(fl.parseError);
@@ -94,237 +99,259 @@ end main
   });
 
   test("parse Frames - main with all single-line statements", async () => {
-    const code = `${testRefLangHeader}
+    const code = `${testPythonHeader}
 
-main
-  variable name set to value or expression
-  assign a to 3 + 4
-  throw ElanRuntimeError "message"
-  call signIn(rwp, password)
-  call printNoLine("Hello World!")
-end main
+def main() -> None:
+  name = 0 # variable
+  a = 3 + 4
+  raise ElanRuntimeError("message")
+  signIn(rwp, password)
+  printNoLine("Hello World!")
+# end main
+
+main()
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("parse Frames - all globals except class", async () => {
-    const code = `${testRefLangHeader}
+  test("parse Frames - all globals except class", async () => {
+    const code = `${testPythonHeader}
 
-constant phi set to 1.618
+phi = 1.618
 
-main
+def main() -> None:
 
-end main
+# end main
 
-procedure signIn(password as str)
+def signIn(password: str) -> None:
 
-end procedure
+# end procedure
 
-function hypotenuse(sideB as float, sideC as float) returns float
+def hypotenuse(sideB: float, sideC: float) -> float:
   return 0.0
-end function
+# end function
 
-enum Fruit
-  apple
-  orange
-  pear
-end enum
+class Fruit(Enum):
+  apple = 1
+  orange = 2
+  pear = 3
+# end enum
 
+main()
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("parse Frames - class", async () => {
-    const code = `${testRefLangHeader}
+  test("parse Frames - class", async () => {
+    const code = `${testPythonHeader}
 
-class Player inherits Foo
-  constructor()
+class Player(Foo):
+  def __init__(self: Player) -> None:
+    self.score = 0
+  # end constructor
 
-  end constructor
+  def toString(self: Player) -> str:
+    return "undefined"
+  # end function
 
-  function toString() returns str
-    return ""
-  end function
+  score: int
 
-  property score as Int set to 0
+  def foo(self: Player) -> None:
 
-  procedure foo()
-    call printNoLine(1)
-  end procedure
+  # end procedure
 
-  function bar() returns int
+  def bar(self: Player) -> int:
     return 1
-  end function
+  # end function
 
-end class
+# end class
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("parse Frames - abstract class", async () => {
-    const code = `${testRefLangHeader}
+  test("parse Frames - abstract class", async () => {
+    const code = `${testPythonHeader}
 
-abstract class Foo
-  property p1 as Int set to 0
+class Foo(ABC):
+  p1: int
 
-  property p2 as Int set to 0
+  p2: int
 
-  abstract procedure setP1(v as int)
+  @abstractmethod
+  def setP1(self: Foo, v: int) -> None:
+    pass
 
-  abstract function product() returns int
+  @abstractmethod
+  def product(self: Foo) -> int:
+    pass
 
-end class
+# end class
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("parse Frames - with method", async () => {
-    const code = `${testRefLangHeader}
+  test("parse Frames - with method", async () => {
+    const code = `${testPythonHeader}
 
-class Player inherits Foo
-  constructor()
+class Player(Foo):
+  def __init__(self: Player) -> None:
+    self.score = 0
+  # end constructor
 
-  end constructor
-
-  function toString() returns str
+  def toString(self: Player) -> str:
     return ""
-  end function
+  # end function
 
-  property score as Int set to 0
+  score: int
 
-  function with_score(score as int) returns Player
-    return copyWith(this, "score", score)
-  end function
+  def with_score(self: Player, score: int) -> Player:
+    return copyWith(self, "score", score)
+  # end function
 
-end class
+# end class
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
   test("parse Frames - else with and without if", async () => {
-    const code = `${testRefLangHeader}
+    const code = `${testPythonHeader}
 
-main
-  if true then
+def main() -> None:
+  if true:
 
-  elif true then
+  elif true:
 
-  else
+  else:
 
-  end if
-end main
+  # end if
+# end main
+
+main()
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
   test("parse Frames - try catch", async () => {
-    const code = `${testRefLangHeader}
+    const code = `${testPythonHeader}
 
-main
-  try
-    call print("")
-  catch e as ElanRuntimeError
-    call print("")
-  end try
-end main
+def main() -> None:
+  try:
+    print("")
+  except ElanRuntimeError as e:
+    print("")
+  # end try
+# end main
+
+main()
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("abstract class can contain concrete property", async () => {
-    const code = `${testRefLangHeader}
+  test("abstract class can contain concrete property", async () => {
+    const code = `${testPythonHeader}
 
-abstract class Card
-  property value as Int set to 0
+class Card(ABC):
+  value: int
 
-end class
+  @abstractmethod
+  def product(self: Card) -> int:
+    pass
+
+# end class
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
-    assert.equal(source.getRemainingCode(), "");
+    const elan = await fl.renderAsSource();
+    assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("abstract class can contain concrete method", async () => {
-    const code = `${testRefLangHeader}
+  test("abstract class can contain concrete method", async () => {
+    const code = `${testPythonHeader}
 
-abstract class Card
-  function bar() returns int
+class Card(ABC):
+  def bar(self: Card) -> int:
     return 0
-  end function
+  # end function
 
-end class
+  @abstractmethod
+  def product(self: Card) -> int:
+    pass
+
+# end class
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
-    assert.equal(source.getRemainingCode(), "");
+    const elan = await fl.renderAsSource();
+    assert.equal(elan, code.replaceAll("\n", "\r\n"));
   });
 
-  ignore_test("#367 abstract class cannot contain constructor", async () => {
-    const code = `${testRefLangHeader}
+  test("#367 abstract class cannot contain constructor", async () => {
+    const code = `${testPythonHeader}
 
-abstract class Card
-  constructor()
+class Card(ABC):
+  __init__(self: Card) -> None:
 
-  end constructor
-  function toString() returns str
-    return ""
-  end function
+  # end constructor
+
+  @abstractmethod
+  def product(self: Foo) -> int:
+    pass
 	  
- end class
+ # end class
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
-    assert.equal(fl.parseError!.includes(`0 matches found at constructor()`), true);
+    assert.equal(fl.parseError === "invalid", true);
   });
-  ignore_test("#942 private members", async () => {
-    const code = `${testRefLangHeader}
+  test("#942 private members", async () => {
+    const code = `${testPythonHeader}
 
-class Foo
-  constructor()
+class Foo :
+  def __init__(self: Foo) -> None:
+    self.bar = 0
+  # end constructor
 
-  end constructor
-
-  function toString() returns str
+  def toString(self: Foo) -> str:
     return ""
-  end function
+  # end function
 
-  private property bar as Int set to 0
+  bar: int # private
 
-end class
+# end class
 `;
     const source = new CodeSourceFromString(code);
-    const fl = fileImplForRefLang();
+    const fl = fileImplForPython();
     await fl.parseFrom(source);
     const elan = await fl.renderAsSource();
     assert.equal(elan, code.replaceAll("\n", "\r\n"));

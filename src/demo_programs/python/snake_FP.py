@@ -1,4 +1,4 @@
-# c4b9a7706772363668b307ff519b4d85089417733f84847f4e16698ed994c738 Python with Elan 1.0.0-beta valid
+# da346b354fca88b5084a41f4f8a5be68228ffd1480d67dc29acfcc2d7eb05230 Python with Elan 1.0.0-beta valid
 
 # Use the W,A,S,D keys to change Snake direction
 
@@ -21,23 +21,23 @@ def main() -> None:
   print(f"Game Over! Score: {score(game)}")
 # end main
 
-def clockTick(g: Game, k: str) -> Game: # function
+def clockTick(g: Game, k: str) -> Game:
   g2 = g if k == "" else g.with_key(k) # variable
   g3 = moveSnake(g2) # variable
   g4 = eatAppleIfPoss(g3) # variable
   return g4.with_isOn(False) if gameOver(g4) else g4
 # end function
 
-def updateGraphics(g: Game, bg: BlockGraphics) -> BlockGraphics: # function
+def updateGraphics(g: Game, bg: BlockGraphics) -> BlockGraphics:
   bg2 = g.body.reduce(bg, lambda b, bl : b.withPutBlockNo(bl, green)) # variable
   return bg2.withPutBlockNo(g.apple, red)
 # end function
 
-def score(g: Game) -> int: # function
+def score(g: Game) -> int:
   return g.body.length() - 1
 # end function
 
-def moveSnake(g: Game) -> Game: # function
+def moveSnake(g: Game) -> Game:
   k = g.key # variable
   col = g.head % width # variable
   row = divAsInt(g.head, width) # variable
@@ -48,32 +48,32 @@ def moveSnake(g: Game) -> Game: # function
   return g.with_isOn(False) if newHead == -1 or selfCollision(newHead, g) else g.with_body(g.body.withAppend(newHead)).with_head(newHead)
 # end function
 
-def eatAppleIfPoss(g: Game) -> Game: # function
+def eatAppleIfPoss(g: Game) -> Game:
   return withNewApple(g) if headOverApple(g) else g.with_body(g.body.withRemoveAt(0))
 # end function
 
-def headOverApple(g: Game) -> bool: # function
+def headOverApple(g: Game) -> bool:
   return g.head == g.apple
 # end function
 
-def gameOver(g: Game) -> bool: # function
+def gameOver(g: Game) -> bool:
   # TODO not currently checking for self-collision
   return hasHitEdge(g)
 # end function
 
-def selfCollision(newHead: int, g: Game) -> bool: # function
+def selfCollision(newHead: int, g: Game) -> bool:
   return g.body.contains(newHead)
 # end function
 
-def hasHitEdge(g: Game) -> bool: # function
+def hasHitEdge(g: Game) -> bool:
   return g.head == -1
 # end function
 
-def appleIsUnderBody(g: Game) -> bool: # function
+def appleIsUnderBody(g: Game) -> bool:
   return g.body.contains(g.apple)
 # end function
 
-def withNewApple(g: Game) -> Game: # function
+def withNewApple(g: Game) -> Game:
   apple2 = g.rnd.asInt(0, width*height - 1) # variable
   rnd2 = g.rnd.nextGen() # variable
   g2 = g.with_apple(apple2).with_rnd(rnd2) # variable

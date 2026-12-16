@@ -1,4 +1,4 @@
-# 1634cbabaa76a9614307e2ee5ec8e1be4084bb0d18fceca29e546e1449e40db4 Python with Elan 1.0.0-beta valid
+# 4d74927346274118b6209d0865dfaa30a5bfa4439e3f21241b0e9b14fc5df3c3 Python with Elan 1.0.0-beta valid
 
 # Acknowledgements:
 
@@ -16,7 +16,7 @@ def main() -> None:
   # end while
 # end main
 
-def allpoints(p: Coords) -> list[VectorGraphic]: # function
+def allpoints(p: Coords) -> list[VectorGraphic]:
   vg2 = createVectorGraphics() # variable
   for xp in range(0, width):
     for yp in range(0, height):
@@ -31,7 +31,7 @@ def allpoints(p: Coords) -> list[VectorGraphic]: # function
   return vg2
 # end function
 
-def onepoint(x: float, y: float, maxnum: int, p: Coords) -> int: # function
+def onepoint(x: float, y: float, maxnum: int, p: Coords) -> int:
   done = False # variable
   a = x # variable
   b = y # variable

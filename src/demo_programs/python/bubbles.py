@@ -1,4 +1,4 @@
-# ae6b2add1ec9a03a571905d21b4e3bb87d1f7a89a2ab92651a840f9a0636a317 Python with Elan 1.0.0-beta valid
+# 67edc8de4b5b47963700cfc67964f3e67bb069083c351e4825d20befc0db1cb1 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   bubbles = list[CircleVG]() # variable
@@ -13,7 +13,7 @@ def main() -> None:
   # end while
 # end main
 
-def moveGrowBurst(bubbles: list[CircleVG]) -> None: # procedure
+def moveGrowBurst(bubbles: list[CircleVG]) -> None:
   for b in bubbles:
     if random() < 0.05:
       # 5% chance bubble 'bursts' and starts again tiny at bottom

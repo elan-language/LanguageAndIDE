@@ -1,4 +1,4 @@
-# e394259e2929a9f9839f42ea7709ec5c3702359e191e5d53098bfce6240eab6a Python with Elan 1.0.0-beta valid
+# 81668cc0d87ec21d24fba84d146f785805ff27769f0a30fa7541fe13e7ea9f85 Python with Elan 1.0.0-beta valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -136,13 +136,13 @@ class Rule :
 # end class
 
 class Dir(Enum):
-left = 1
-right = 2
+  left = 1
+  right = 2
 # end enum
 
 # rename this method and define new transition rules to solve a different problem
 
-def addRulesForRomanNumeralsInto(tm: TuringMachine) -> None: # procedure
+def addRulesForRomanNumeralsInto(tm: TuringMachine) -> None:
   # name: Denary to Roman "Numerals", initial state = "init", accept state = "halt"
   # Example tape input:  2024 (between 1 and 3999)
   tm.append(Rule("init", "0", "init", "0", Dir.right))
