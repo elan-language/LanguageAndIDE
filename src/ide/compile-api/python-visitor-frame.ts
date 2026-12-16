@@ -467,7 +467,7 @@ export class PythonVisitorFrame extends PythonVisitor<File | Frame | Frame[]> {
 
     const initValue = ctx.constantValue();
     if (initValue) {
-      prop.constantValue.setFieldToKnownValidText(this.sourceVisitor.visit(initValue)!);
+      prop.initialValue.setFieldToKnownValidText(this.sourceVisitor.visit(initValue)!);
     }
 
     prop.updateParseStatus();
