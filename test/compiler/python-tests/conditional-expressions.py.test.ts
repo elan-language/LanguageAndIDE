@@ -15,6 +15,45 @@ import {
 } from "../compiler-test-helpers";
 
 suite("Python Conditional Expressions", () => {
+  //response to #3694
+  test("Pass_right_association", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  printNoLine(1 + 2 if False else 4) 
+  printNoLine(" ")
+  printNoLine(11 if True else 22 if False else 33)
+# end main
+
+main()
+`;
+
+    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
+const global = new class {};
+async function main() {
+  await _stdlib.printNoLine((false ? 1 + 2 : 4));
+  await _stdlib.printNoLine(" ");
+  await _stdlib.printNoLine((true ? 11 : (false ? 22 : 33)));
+}
+return [main, _tests];}`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertObjectCodeIs(fileImpl, objectCode);
+    await assertObjectCodeExecutes(fileImpl, "4 11");
+  });
+
   test("Pass_InFunction", async () => {
     const code = `${testPythonHeader}
 
@@ -42,7 +81,7 @@ async function main() {
 }
 
 async function grade(score) {
-  return (score > 40 ? (score > 60 ? (score > 80 ? "Distinction" : "Merit") : "Pass") : "Fail");
+  return (score > 80 ? "Distinction" : (score > 60 ? "Merit" : (score > 40 ? "Pass" : "Fail")));
 }
 global["grade"] = grade;
 return [main, _tests];}`;
@@ -80,7 +119,7 @@ main()
 const global = new class {};
 async function main() {
   let score = 70;
-  let grade = (score > 40 ? (score > 60 ? (score > 80 ? "Distinction" : "Merit") : "Pass") : "Fail");
+  let grade = (score > 80 ? "Distinction" : (score > 60 ? "Merit" : (score > 40 ? "Pass" : "Fail")));
   await _stdlib.printNoLine(grade);
 }
 return [main, _tests];}`;
