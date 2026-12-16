@@ -3,12 +3,7 @@ import { Scope } from "../../compiler/compiler-interfaces/scope";
 import { isAnyDictionary } from "../../compiler/compiler-interfaces/type-options";
 import { ClassType } from "../../compiler/symbols/class-type";
 import { FunctionType } from "../../compiler/symbols/function-type";
-import { StringType } from "../../compiler/symbols/string-type";
-import {
-  getGlobalScope,
-  isClass,
-  isReifyableSymbolType,
-} from "../../compiler/symbols/symbol-helpers";
+import { getGlobalScope, isReifyableSymbolType } from "../../compiler/symbols/symbol-helpers";
 import { TupleType } from "../../compiler/symbols/tuple-type";
 import { UnknownType } from "../../compiler/symbols/unknown-type";
 import {
@@ -19,7 +14,7 @@ import {
   mustMatchGenericParameters,
 } from "../compile-rules";
 import { AbstractAstNode } from "./abstract-ast-node";
-import { isAstIdNode } from "./ast-helpers";
+import { expectedMinimumGenericParameters, isAstIdNode } from "./ast-helpers";
 
 export class TypeAsn extends AbstractAstNode {
   constructor(
@@ -36,25 +31,7 @@ export class TypeAsn extends AbstractAstNode {
   }
 
   expectedMinimumGenericParameters() {
-    const st = this.symbolType();
-
-    if (st instanceof StringType) {
-      return 0;
-    }
-
-    if (st instanceof TupleType) {
-      return st.ofTypes.length;
-    }
-
-    if (st instanceof ClassType && isClass(st.scope)) {
-      return st.scope.ofTypes.length;
-    }
-
-    if (st instanceof FunctionType) {
-      return st.parameterTypes.length + 1;
-    }
-
-    return 0;
+    return expectedMinimumGenericParameters(this.symbolType());
   }
 
   commonCompile() {

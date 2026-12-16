@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -334,11 +333,11 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "truetruefalse");
   });
 
-  ignore_test("Fail_not_is", async () => {
+  test("Fail_not_equal", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(3 not is 3) 
+  printNoLine(3 not == 3) 
 # end main
 
 main()
@@ -382,7 +381,6 @@ main()
     assertDoesNotParse(fileImpl);
   });
 
-  // triage: this should parse and run
   test("Pass_notEqual", async () => {
     const code = `${testPythonHeader}
 

@@ -2,6 +2,7 @@ import {
   mustBeConcreteClass,
   mustBeKnownSymbolType,
   mustBeNewable,
+  mustMatchGenericParameters,
   mustMatchParameters,
 } from "../compile-rules";
 import { AstNode } from "../compiler-interfaces/ast-node";
@@ -12,6 +13,8 @@ import { getGlobalScope, parameterNamesWithTypes } from "../symbols/symbol-helpe
 import { SymbolScope } from "../symbols/symbol-scope";
 import { ctorWellKnownId } from "../well-known-ids";
 import { AbstractAstNode } from "./abstract-ast-node";
+import { expectedMinimumGenericParameters } from "./ast-helpers";
+import { TypeAsn } from "./type-asn";
 
 export class NewInstanceAsn extends AbstractAstNode implements AstNode {
   constructor(
@@ -31,7 +34,16 @@ export class NewInstanceAsn extends AbstractAstNode implements AstNode {
     const type = this.typeNode.symbolType();
     let libScope = false;
 
+    const genericParams = this.typeNode instanceof TypeAsn ? this.typeNode.genericParameters : [];
+
     mustBeKnownSymbolType(type, typeAsString, this.compileErrors, this.fieldId);
+
+    mustMatchGenericParameters(
+      genericParams,
+      expectedMinimumGenericParameters(type),
+      this.compileErrors,
+      this.fieldId,
+    );
 
     let code: string;
 
