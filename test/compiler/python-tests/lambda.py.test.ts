@@ -9,7 +9,6 @@ import {
   assertObjectCodeIs,
   assertParses,
   assertStatusIsValid,
-  ignore_test,
   testHash,
   testPythonHeader,
   transforms,
@@ -588,19 +587,14 @@ main()
     ]);
   });
 
-  // no longer supported
-  ignore_test("Fail_PassLambdaWithWrongTypes1", async () => {
+  test("Fail_PassLambdaWithWrongTypes1", async () => {
     const code = `${testPythonHeader}
-
-def main() -> None:
-  printModified("4", lambda x: x + 3) 
-# end main
 
 def main() -> None:
   printModified(4, lambda x: x) 
 # end main
 
-def printModified(i as int, f as Func<of => int>) -> None: # procedure
+def printModified(i: int, f: Callable[[int, int], int]) -> None: # procedure
 
 # end procedure
 
@@ -620,15 +614,15 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: i (int), f (function that takes no parameters - returning a int), Provided: int, lambda that takes parameter - int - returning a int.ErrorMessages.html#compile_error",
+      "Argument types. Expected: i (int), f (function that takes parameters - int, int - returning a int), Provided: int, lambda that takes parameter - int - returning a int.ErrorMessages.html#compile_error",
     ]);
   });
 
-  ignore_test("Fail_PassLambdaWithWrongTypes2", async () => {
+  test("Fail_PassLambdaWithWrongTypes2", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified(4, lambda : 0) 
+  printModified(4, lambda x, y: 0) 
 # end main
 
 def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
@@ -651,23 +645,18 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Argument types. Expected: i (int), f (function that takes parameter - int - returning a int), Provided: int, lambda that takes no parameters - returning a int.ErrorMessages.html#compile_error",
+      "Argument types. Expected: i (int), f (function that takes parameter - int - returning a int), Provided: int, lambda that takes parameters - int, Unknown - returning a int.ErrorMessages.html#compile_error",
     ]);
   });
 
-  // no longer supported
-  ignore_test("Fail_InvokeLambdaWithWrongTypes", async () => {
+  test("Fail_InvokeLambdaWithWrongTypes", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printModified(4, lambda : 0) 
+  printModified(4, lambda x : "a string") 
 # end main
 
-def main() -> None:
-  printModified(4, lambda : 0) 
-# end main
-
-def printModified(i as int, f as Func<of => int>) -> None: # procedure
+def printModified(i: int, f: Callable[[int], int]) -> None: # procedure
 
 # end procedure
 
@@ -687,7 +676,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Too many argument(s). Expected: none.ErrorMessages.html#compile_error",
+      "Argument types. Expected: i (int), f (function that takes parameter - int - returning a int), Provided: int, lambda that takes parameter - int - returning a str.ErrorMessages.html#compile_error",
     ]);
   });
 
