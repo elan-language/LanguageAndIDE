@@ -61,22 +61,73 @@ This will still allow you to do procedural programming, but changes two things: 
     is to define a <b>concrete class</b> which is one of the new options made available at global (file) level
     when using Elan with the <b>object-oriented</b> paradigm selected.</p>
 
-        In the <b>Snake object-oriented</b> demo you can find three examples of concrete classes.
-        Only the 'signature' of each class is shown <i>here</i> - not the instructions contained within the classes:
+        In the <b>Snake object-oriented</b> demo you can find two examples of concrete classes: <el-type>Snake</el-type> and <el-type>Game</el-type>
+        The first one is shown here:
 
 <codeblock>
-DOES NOT PARSE class Snake
+class Snake :
+  def __init__(self: Snake, head: int) -> None:
+    self.head = head
+    self._body = [self.head - 1, self.head]
+    self.dead = False
+  # end constructor
 
-end class
+  head: int
 
-class Apple
+  _body: list[int] # private
 
-end class
+  dead: bool
 
-class Square
+  def moveHead(self: Snake, dir: str) -> None:
+    newCol = self.head % width # variable
+    newRow = divAsInt(self.head, width) # variable
+    if dir == "w":
+      newRow = newRow - 1
+    elif dir == "a":
+      newCol = newCol - 1
+    elif dir == "s":
+      newRow = newRow + 1
+    elif dir == "d":
+      newCol = newCol + 1
+    # end if
+    self.head = -1
+    if (newCol >= 0) and (newCol < width) and (newRow >= 0) and (newRow < height):
+      self.head = newRow*width + newCol
+    # end if
+    if (self.head == -1) or self._body.contains(self.head):
+      self.dead = True
+    else:
+      #  3502
+      body = self._body # variable
+      body.append(self.head)
+    # end if
+  # end procedure
 
-end class
+  def moveTail(self: Snake) -> None:
+    # 3502
+    body = self._body # variable
+    body.removeAt(0)
+  # end procedure
 
+  def addToBlocks(self: Snake, blocks: BlockGraphics) -> None:
+    for block in self._body:
+      blocks.putBlockNo(block, green)
+    # end for
+  # end procedure
+
+  def bodyCovers(self: Snake, sq: int) -> bool:
+    return self._body.contains(sq)
+  # end function
+
+  def length(self: Snake) -> int:
+    return self._body.length()
+  # end function
+
+  def toString(self: Snake) -> str:
+    return f"a Snake"
+  # end function
+
+# end class
 </codeblock>
 
 <p>Within the definition of each class you will find several <b>property</b> instructions. Each property has unique name (within the class).
@@ -759,9 +810,7 @@ class Player(ABC):
     </ul>
   </li>
   <li>An abstract class must be declared in the code above any class that inherits from it.</li>
-  <li>Inheritance hierarchies must form a tree, that is you must avoid creating a circular dependency where, for example, type <el-type>A</el-type> inherits from type <el-type>B</el-type>, which inherits from type <code>DOES NOT PARSE C
-</code>, which inherits from type <code>DOES NOT PARSE A
-</code>.</li>
+  <li>Inheritance hierarchies must form a tree, that is you must avoid creating a circular dependency where, for example, type <el-type>A</el-type> inherits from type <el-type>B</el-type>, which inherits from type <el-type>C</el-type>, which inherits from type <el-type>A</el-type>.</li>
 </ul>
 </div></div>
 </div>
