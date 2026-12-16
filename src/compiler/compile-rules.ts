@@ -167,7 +167,7 @@ export function mustBeKnownSymbol(
     compileErrors.push(new UndefinedSymbolCompileError(id, type, location));
   } else if (symbol instanceof UnknownSymbol) {
     const language = getGlobalScope(forGlobal).language;
-    const type = isClass(scope) ? scope.symbolId : onType.languageSpecificName(language);
+    const type = onType.languageSpecificName(language);
     compileErrors.push(new UndefinedSymbolCompileError(symbol.symbolId, type, location));
   }
 }

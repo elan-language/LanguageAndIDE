@@ -321,25 +321,18 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "[1, 3, 10]");
   });
 
-  ignore_test("Pass_set", async () => {
+  test("Fail_put", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
   a = {"a":1, "b":3, "z":10} # variable
+  a.put("b", 4)
+  a.put("d", 2)
+  printNoLine(a)
 # end main
 
 main()
 `;
-
-    const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
-const global = new class {};
-async function main() {
-  let a = system.dictionary([["a", 1], ["b", 3], ["z", 10]]);
-  a.put("b", 4);
-  a.put("d", 2);
-  await _stdlib.printNoLine(a);
-}
-return [main, _tests];}`;
 
     const fileImpl = new FileImpl(
       testHash,
@@ -354,10 +347,9 @@ return [main, _tests];}`;
 
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
-    assertObjectCodeIsWithAdvisories(fileImpl, objectCode, [
-      "Advisory: Code change suggested. Method was deprecated in v1.9.LibRef.html#Xxxx",
+    assertDoesNotCompile(fileImpl, [
+      "'put' is not defined for type 'dict[str, int]'.ErrorMessages.html#compile_error",
     ]);
-    await assertObjectCodeExecutes(fileImpl, "[a:1, b:4, z:10, d:2]");
   });
 
   ignore_test("Pass_set2d", async () => {
