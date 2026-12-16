@@ -1,4 +1,4 @@
-# 1b5dfdce59e9672b3e65c369ca7b2d0afa4f0dfc7205416a90d8cd8e15371587 Python with Elan 1.0.0-beta valid
+# f9c01677bb34b9a01f5c5d5d2aa4b3c1ccf9fc6aadcdbcb4ba15eebb16c945ca Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   li = [7, 1, 0, 4, 8, 3, 6] # variable
@@ -7,7 +7,7 @@ def main() -> None:
   print(li)
 # end main
 
-def inPlaceRippleSort(li: list[int]) -> None: # procedure
+def inPlaceRippleSort(li: list[int]) -> None:
   hasChanged = True # variable
   lastComp = li.length() - 2 # variable
   while hasChanged == True:

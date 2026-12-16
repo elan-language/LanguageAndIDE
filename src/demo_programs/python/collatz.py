@@ -1,4 +1,4 @@
-# 71201cdc667ef06e4ecc79b3c444dd32b16eb65840df2fc31883ea4d18b23ffb Python with Elan 1.0.0-beta valid
+# 1fb2eef5473751bac4fda8652d87c4793c115856486bcb28ed0e7a880eb1f401 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   x = 1 # variable
@@ -34,7 +34,7 @@ def main() -> None:
 
 # scale x.  We pass in p just to get its length
 
-def scx(i: int, p: list[int]) -> float: # function
+def scx(i: int, p: list[int]) -> float:
   return divAsFloat(i*100, p.length())
 # end function
 
@@ -44,7 +44,7 @@ def scx(i: int, p: list[int]) -> float: # function
 
 # subtract 1 so that 1 is always at the same place on the canvas
 
-def scy(pi: int, max: int) -> float: # function
+def scy(pi: int, max: int) -> float:
   return 70 - divAsFloat((pi - 1)*65, (max - 1))
 # end function
 

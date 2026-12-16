@@ -1,4 +1,4 @@
-# 8da295edf57831b44a51cc4c9fe764dde1d2a5389d39130df08ac93eff4c5822 Python with Elan 1.0.0-beta valid
+# 94cc09a63aa37ee9db34346f61a219bd0cfb216224fe388dbf21eeef222f8f35 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable
@@ -23,7 +23,7 @@ def main() -> None:
   # end while
 # end main
 
-def getDate(unixSecs: int) -> str: # function
+def getDate(unixSecs: int) -> str:
   dt = dateTime(unixSecs) # variable
   hour = dt.item_0 # variable
   minute = dt.item_1 # variable
@@ -51,7 +51,7 @@ class Test_getDate(unittest.TestCase):
   self.assertEqual(getDate(1774946991), "Tue, 31 Mar 2026 08:49:51 UTC")
 # end test
 
-def dateTime(unixSecs: int) -> tuple[int, int, int, int, int, int]: # function
+def dateTime(unixSecs: int) -> tuple[int, int, int, int, int, int]:
   # get separate values from Unix time
   hour = (divAsInt(divAsInt(unixSecs, 60), 60) % 24) # variable
   minute = divAsInt(unixSecs, 60) % 60 # variable
@@ -72,7 +72,7 @@ class Test_dateTime(unittest.TestCase):
   self.assertEqual(dateTime(1774946991), (8, 49, 51, 90, 2026, 2))
 # end test
 
-def dayInYear(year: int, unixDays: int) -> int: # function
+def dayInYear(year: int, unixDays: int) -> int:
   # unixDays start at 0, months, day numbers start at 1
   dayNumber = unixDays + 1 # variable
   if year > unixYear:
@@ -93,7 +93,7 @@ class Test_dayInYear(unittest.TestCase):
   self.assertEqual(dayInYear(2025, 1), -20087)
 # end test
 
-def leap(year: int) -> bool: # function
+def leap(year: int) -> bool:
   return (((year % 4) == 0) and ((year % 100) != 0)) or ((year % 400) == 0)
 # end function
 
@@ -107,7 +107,7 @@ class Test_leap(unittest.TestCase):
   self.assertEqual(leap(2000), True)
 # end test
 
-def monthDay(startDays: list[int], dayNumber: int) -> tuple[int, int]: # function
+def monthDay(startDays: list[int], dayNumber: int) -> tuple[int, int]:
   # get month (1-12) & day (1-31) from dayNumber (1-365 or 1-366)
   month = 1 # variable
   day = 0 # variable
@@ -123,7 +123,7 @@ def monthDay(startDays: list[int], dayNumber: int) -> tuple[int, int]: # functio
   return (month, day)
 # end function
 
-def startDaysList(year: int, startDays: list[int]) -> list[int]: # function
+def startDaysList(year: int, startDays: list[int]) -> list[int]:
   # alter month start days if leap year
   startDaysL = getStartDays() # variable
   if leap(year):
@@ -144,7 +144,7 @@ daySecs = 86400
 
 # day and month names, and day numbers
 
-def getWeekdayName(weekDay: int) -> str: # function
+def getWeekdayName(weekDay: int) -> str:
   names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] # variable
   return names[weekDay]
 # end function
@@ -155,7 +155,7 @@ class Test_getWeekdayName(unittest.TestCase):
   self.assertEqual(getWeekdayName(6), "Sat")
 # end test
 
-def getMonthName(month: int) -> str: # function
+def getMonthName(month: int) -> str:
   names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] # variable
   return names[month - 1]
 # end function
@@ -166,11 +166,11 @@ class Test_getMonthName(unittest.TestCase):
   self.assertEqual(getMonthName(12), "Dec")
 # end test
 
-def getStartDays() -> list[int]: # function
+def getStartDays() -> list[int]:
   return [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366]
 # end function
 
-def padLwithZero(i: int) -> str: # function
+def padLwithZero(i: int) -> str:
   return pad("L", "00", i.toString())
 # end function
 
@@ -181,7 +181,7 @@ class Test_padLwithZero(unittest.TestCase):
   self.assertEqual(padLwithZero(0), "00")
 # end test
 
-def pad(d: str, p: str, s: str) -> str: # function
+def pad(d: str, p: str, s: str) -> str:
   # d: L or R for pad left or right
   # p: output string pattern of pad characters and of length
   # s: variable string

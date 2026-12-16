@@ -1,4 +1,4 @@
-# bee0788b3e6336c4b59289cd7aadcbe7393349677a28aa16ee738c4d3d205ba5 Python with Elan 1.0.0-beta valid
+# b784cb54ef6a11044b68f3574a292c0a1c2f145bb5dd087008660957a10412dd Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   head = 620 # variable
@@ -30,7 +30,7 @@ def main() -> None:
   print(f"Game Over! Score: {snake.length() - 2}")
 # end main
 
-def display(snake: list[int], apple: int) -> None: # procedure
+def display(snake: list[int], apple: int) -> None:
   bg = BlockGraphics() # variable
   for segment in snake:
     bg.putBlockNo(segment, green)
@@ -39,7 +39,7 @@ def display(snake: list[int], apple: int) -> None: # procedure
   displayBlockGraphics(bg)
 # end procedure
 
-def isValid(key: str) -> bool: # function
+def isValid(key: str) -> bool:
   return (key != "") and ("wasd".contains(key))
 # end function
 
@@ -50,7 +50,7 @@ class Test_isValid(unittest.TestCase):
   self.assertEqual(isValid("x"), False)
 # end test
 
-def getAdjacentBlock(block: int, direction: str) -> int: # function
+def getAdjacentBlock(block: int, direction: str) -> int:
   adj = -1 # variable
   if direction == "d" and block % 40 < 39:
     adj = block + 1

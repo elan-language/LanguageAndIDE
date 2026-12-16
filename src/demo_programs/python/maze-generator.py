@@ -1,4 +1,4 @@
-# 1533df17e84d233a86aa183519808f2c5fc6001ea9a22eecf15b6cb4f95e5a4b Python with Elan 1.0.0-beta valid
+# 87c23be38ac485d3084ca8bcaeaecd79dcf65054df50320275dc80fbc88e1c04 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   blocks = BlockGraphics() # variable
@@ -24,7 +24,7 @@ def main() -> None:
 
 displayWidth = 150
 
-def saveAsFile(name: str, b: BlockGraphics) -> None: # procedure
+def saveAsFile(name: str, b: BlockGraphics) -> None:
   file = createFileForWriting(name) # variable
   for row in range(0, 30):
     line = "" # variable
@@ -38,7 +38,7 @@ def saveAsFile(name: str, b: BlockGraphics) -> None: # procedure
   file.saveAndClose()
 # end procedure
 
-def createStart(b: BlockGraphics) -> BlockGraphics: # function
+def createStart(b: BlockGraphics) -> BlockGraphics:
   b2 = b # variable
   for i in rangeInSteps(0, 16, 2):
     b2 = addRectangle(b2, i, i, 39 - 2*i, 29 - 2*i)
@@ -46,7 +46,7 @@ def createStart(b: BlockGraphics) -> BlockGraphics: # function
   return b2
 # end function
 
-def addRectangle(b: BlockGraphics, startX: int, startY: int, width: int, depth: int) -> BlockGraphics: # function
+def addRectangle(b: BlockGraphics, startX: int, startY: int, width: int, depth: int) -> BlockGraphics:
   paint = white # variable
   b2 = b # variable
   for x in range(startX, startX + width + 1):
@@ -62,7 +62,7 @@ def addRectangle(b: BlockGraphics, startX: int, startY: int, width: int, depth: 
 
 # colour: 0 for black, 1 for white
 
-def okToSet(p: Point, colour: int, g: BlockGraphics) -> bool: # function
+def okToSet(p: Point, colour: int, g: BlockGraphics) -> bool:
   n = p.neighbouringPoints().map(lambda p : getValue(p, g)) # variable
   q1 = isValidQuadrant(n[0] + n[1]*2 + colour*4 + n[3]*8) # variable
   q2 = isValidQuadrant(n[1] + n[2]*2 + n[4]*4 + colour*8) # variable
@@ -71,7 +71,7 @@ def okToSet(p: Point, colour: int, g: BlockGraphics) -> bool: # function
   return q1 and q2 and q3 and q4
 # end function
 
-def getValue(p: Point, b: BlockGraphics) -> int: # function
+def getValue(p: Point, b: BlockGraphics) -> int:
   result = 0 # variable
   if (p.x > -1) and (p.x < 40) and (p.y > -1) and (p.y < 30):
     colour = b.get(p.x, p.y) # variable
@@ -80,7 +80,7 @@ def getValue(p: Point, b: BlockGraphics) -> int: # function
   return result
 # end function
 
-def flip01(v: int) -> int: # function
+def flip01(v: int) -> int:
   return 1 if v == 0 else 0
 # end function
 
@@ -90,7 +90,7 @@ class Test_flip01(unittest.TestCase):
   self.assertEqual(flip01(1), 0)
 # end test
 
-def isValidQuadrant(q: int) -> bool: # function
+def isValidQuadrant(q: int) -> bool:
   return (q % 5) != 0
 # end function
 

@@ -16,7 +16,6 @@ import { UnknownType } from "../src/compiler/symbols/unknown-type";
 import { FileAsn } from "../src/compiler/syntax-nodes/file-asn";
 import { TestStatus } from "../src/compiler/test-status";
 import { PythonParser } from "../src/generated/python/PythonParser";
-import { RefLangParser } from "../src/generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorCompilerByLanguage, getVisitorHtmlByLanguage, getVisitorSourceByLanguage } from "../src/ide/compile-api/parser-helpers";
 import { AbstractFrame } from "../src/ide/frames/abstract-frame";
 import { AbstractSelector } from "../src/ide/frames/abstract-selector";
@@ -28,7 +27,6 @@ import { File } from "../src/ide/frames/frame-interfaces/file";
 import { Language } from "../src/ide/frames/frame-interfaces/language";
 import { MainRoutine } from "../src/ide/frames/globals/main-routine";
 import { LanguagePython } from "../src/ide/frames/language-python";
-import { LanguageRefLang } from "../src/ide/frames/language-ref-lang";
 import { Paradigm } from "../src/ide/frames/paradigm";
 import { VariableDefinition } from "../src/ide/frames/statements/variable-definition";
 import { ParseStatus } from "../src/ide/frames/status-enums";
@@ -133,12 +131,6 @@ export async function testFile(fileName: string, language : Language) {
 
   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), language));
 
-  // if (testTranslation) {
-  //   const python = LanguagePython.Instance;
-  //   const refLang = LanguageRefLang.Instance;
-  //   const otherLang = language === refLang ? python : refLang; 
-  //   msgs.push(await assertRendersAs(file, sourcePath.slice(0, sourcePath.lastIndexOf(".")), otherLang));
-  // }
   if (msgs.some(m => m)) {
     throw new Error(msgs.join(", "));
   }
@@ -542,7 +534,7 @@ export function ctrl_v() {
 
 
 
-export type Parser = RefLangParser | PythonParser;
+export type Parser = PythonParser;
 
 const file = new FileImpl(
   hash,
@@ -563,7 +555,7 @@ export function testAntlrParse(
   text: string,
   parses: boolean,
   matchedText = "",
-  elanSource = "",
+  _elanSource = "",
   html = "",
   exprt = "",
   objectCode = ""
@@ -578,10 +570,6 @@ export function testAntlrParse(
 
   if (matchedText !== "") {
     assert.equal(parsedText, matchedText.replaceAll(" ", ""));
-  }
-
-  if (elanSource !== "") {
-    assert.equal(getVisitorSourceByLanguage(LanguageRefLang.Instance).visit(context), elanSource);
   }
 
   if (html && html !== "") {

@@ -1,16 +1,12 @@
 import { PasteableStatementsContext as PythonPasteableStatementsContext } from "../../../generated/python/PythonParser";
-import { PasteableStatementsContext as RefLangPasteableStatementsContext } from "../../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../../compile-api/python-visitor-frame";
-import { RefLangVisitorFrame } from "../../compile-api/ref-lang-visitor-frame";
 import { AbstractSelector } from "../abstract-selector";
 import { Frame } from "../frame-interfaces/frame";
 import { FrameFactory } from "../frame-interfaces/frame-factory";
 import { Parent } from "../frame-interfaces/parent";
 import { Selector } from "../frame-interfaces/selector";
 import { FrameType } from "../frame-type";
-import { LanguagePython } from "../language-python";
-import { LanguageRefLang } from "../language-ref-lang";
 import { IfStatement } from "./if-statement";
 
 export class StatementSelector extends AbstractSelector implements Selector {
@@ -153,20 +149,12 @@ export class StatementSelector extends AbstractSelector implements Selector {
   }
 
   visitPasteableStatements(
-    visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonPasteableStatementsContext | RefLangPasteableStatementsContext,
+    visitor: PythonVisitorFrame,
+    context: PythonPasteableStatementsContext,
   ): Frame[] {
-    if (this.language() === LanguagePython.Instance) {
-      return (visitor as PythonVisitorFrame).visitPasteableStatements(
-        context as PythonPasteableStatementsContext,
-      );
-    }
-    if (this.language() === LanguageRefLang.Instance) {
-      return (visitor as RefLangVisitorFrame).visitPasteableStatements(
-        context as RefLangPasteableStatementsContext,
-      );
-    }
-    return [];
+    return (visitor as PythonVisitorFrame).visitPasteableStatements(
+      context as PythonPasteableStatementsContext,
+    );
   }
 
   parseFrames(code: string): Frame[] {

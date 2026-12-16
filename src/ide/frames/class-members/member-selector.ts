@@ -1,8 +1,6 @@
 import { PasteableMembersContext as PythonPasteableMembersContext } from "../../../generated/python/PythonParser";
-import { PasteableMembersContext as RefLangPasteableMembersContext } from "../../../generated/ref-lang/RefLangParser";
 import { getParserByLanguage, getVisitorFrameByLanguage } from "../../compile-api/parser-helpers";
 import { PythonVisitorFrame } from "../../compile-api/python-visitor-frame";
-import { RefLangVisitorFrame } from "../../compile-api/ref-lang-visitor-frame";
 import { AbstractSelector } from "../abstract-selector";
 import { singleIndent } from "../frame-helpers";
 import { Frame } from "../frame-interfaces/frame";
@@ -11,7 +9,6 @@ import { MemberFrame } from "../frame-interfaces/member-frame";
 import { Parent } from "../frame-interfaces/parent";
 import { FrameType } from "../frame-type";
 import { LanguagePython } from "../language-python";
-import { LanguageRefLang } from "../language-ref-lang";
 
 export class MemberSelector extends AbstractSelector implements MemberFrame {
   isMember: boolean = true;
@@ -74,17 +71,12 @@ export class MemberSelector extends AbstractSelector implements MemberFrame {
   }
 
   visitPasteableMembers(
-    visitor: PythonVisitorFrame | RefLangVisitorFrame,
-    context: PythonPasteableMembersContext | RefLangPasteableMembersContext,
+    visitor: PythonVisitorFrame,
+    context: PythonPasteableMembersContext,
   ): Frame[] {
     if (this.language() === LanguagePython.Instance) {
       return (visitor as PythonVisitorFrame).visitPasteableMembers(
         context as PythonPasteableMembersContext,
-      );
-    }
-    if (this.language() === LanguageRefLang.Instance) {
-      return (visitor as RefLangVisitorFrame).visitPasteableMembers(
-        context as RefLangPasteableMembersContext,
       );
     }
     return [];

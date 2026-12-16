@@ -1,4 +1,4 @@
-# 7f167f0b6c326bc568676c8437ee4b0ec6ac42c8f386babeb2c1300d1ba60ef3 Python with Elan 1.0.0-beta valid
+# f31db53da2c353bb3c7d31160e939315a144f5259b8d3e5ca722cc758a751bdc Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   t = Turtle() # variable
@@ -10,7 +10,7 @@ def main() -> None:
   # end for
 # end main
 
-def drawSide(length: float, t: Turtle) -> None: # procedure
+def drawSide(length: float, t: Turtle) -> None:
   if length > 1:
     third = length/3 # variable
     drawSide(third, t)

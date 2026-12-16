@@ -1,4 +1,4 @@
-# 6252166b50258dcb657bd49207a04ecf6dcf4f0ab2b756f54325f40dacb32ce8 Python with Elan 1.0.0-beta valid
+# ff5ebdc38cf7b200e85e361184f3167ef8c858374bc9bedad91443447d2a2ba8 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   game = Game(1000) # variable
@@ -18,7 +18,7 @@ def main() -> None:
   # end while
 # end main
 
-def playOneRound(game: Game) -> None: # procedure
+def playOneRound(game: Game) -> None:
   game.newRound()
   display(game)
   dealer = game.dealer # variable
@@ -40,13 +40,13 @@ def playOneRound(game: Game) -> None: # procedure
   game.updatePoints()
 # end procedure
 
-def display(game: Game) -> None: # procedure
+def display(game: Game) -> None:
   html = f"<style>{styleSheet}</style>{htmlForGame(game)}" # variable
   displayHtml(html)
   sleep(1.5)
 # end procedure
 
-def determinePlayerOutcome(dealer: Dealer, player: Player) -> Outcome: # function
+def determinePlayerOutcome(dealer: Dealer, player: Player) -> Outcome:
   d = dealer.status # variable
   dTotal = dealer.handTotal # variable
   p = player.status # variable
@@ -107,7 +107,7 @@ class Test_determinePlayerOutcome(unittest.TestCase):
   self.assertEqual(determinePlayerOutcome(dbu, pbu), Outcome.lose)
 # end test
 
-def dealCard(random: float) -> Card: # function
+def dealCard(random: float) -> Card:
   number = (random*52).floor() # variable
   rank = ranks()[divAsInt(number, 4)] # variable
   suit = number % 4 # variable
@@ -130,7 +130,7 @@ class Test_dealCard(unittest.TestCase):
   self.assertEqual(c4.suit, Suit.clubs)
 # end test
 
-def intAsSuit(n: int) -> Suit: # function
+def intAsSuit(n: int) -> Suit:
   suit = Suit.clubs # variable
   if n == 1:
     suit = Suit.diamonds
@@ -150,7 +150,7 @@ class Test_intAsSuit(unittest.TestCase):
   self.assertEqual(intAsSuit(3), Suit.spades)
 # end test
 
-def htmlForGame(game: Game) -> str: # function
+def htmlForGame(game: Game) -> str:
   html = "<div class='game'>" # variable
   html = html + htmlForPlayer(game.dealer)
   for player in game.players:
@@ -170,7 +170,7 @@ class Test_htmlForGame(unittest.TestCase):
   self.assertEqual(htmlForGame(g2), "<div class='game'><div class='player'><div class='details'>Dealer - 1 points </div><div class='hand'></div></div><div class='player'><div class='details'>fred - 10 points - hand total: 0</div><div class='hand'><div class='card black'><div class='u'>3</div><div class='v'>&clubs;</div><div class='a'>&clubs;</div><div class='b'>&clubs;</div><div class='c'>&clubs;</div></div><div class='card reversed'></div></div></div><div class='message'></div></div>")
 # end test
 
-def htmlForPlayer(player: Player) -> str: # function
+def htmlForPlayer(player: Player) -> str:
   html = "<div class='player'>" # variable
   html = html + f"<div class='details'>{player.name} - {player.points} points {player.getMessage()}</div>"
   html = html + "<div class='hand'>"
@@ -190,7 +190,7 @@ class Test_htmlForPlayer(unittest.TestCase):
   self.assertEqual(htmlForPlayer(p), "<div class='player'><div class='details'>charlie - 10 points - hand total: 0</div><div class='hand'><div class='card black'><div class='u'>3</div><div class='v'>&clubs;</div><div class='a'>&clubs;</div><div class='b'>&clubs;</div><div class='c'>&clubs;</div></div><div class='card reversed'></div></div></div>")
 # end test
 
-def htmlForCard(card: Card) -> str: # function
+def htmlForCard(card: Card) -> str:
   html = "" # variable
   if card.faceDown:
     html = "<div class='card reversed'>"
@@ -223,7 +223,7 @@ class Test_htmlForCard(unittest.TestCase):
   self.assertEqual(htmlForCard(c2), "<div class='card reversed'></div>")
 # end test
 
-def htmlForSpot(id: str, content: str) -> str: # function
+def htmlForSpot(id: str, content: str) -> str:
   return f"<div class='{id}'>{content}</div>"
 # end function
 
@@ -549,53 +549,53 @@ class HumanPlayer(Player):
 # end class
 
 class Choice(Enum):
-stand = 1
-draw = 2
+  stand = 1
+  draw = 2
 # end enum
 
 class Outcome(Enum):
-undecided = 1
-lose = 2
-draw = 3
-win = 4
-winDouble = 5
+  undecided = 1
+  lose = 2
+  draw = 3
+  win = 4
+  winDouble = 5
 # end enum
 
 class Status(Enum):
-active = 1
-standing = 2
-blackjack = 3
-bust = 4
+  active = 1
+  standing = 2
+  blackjack = 3
+  bust = 4
 # end enum
 
 class Suit(Enum):
-clubs = 1
-diamonds = 2
-hearts = 3
-spades = 4
+  clubs = 1
+  diamonds = 2
+  hearts = 3
+  spades = 4
 # end enum
 
-def symbolForSuit(suit: Suit) -> str: # function
+def symbolForSuit(suit: Suit) -> str:
   suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable
   symbols = ["&clubs;", "&diams;", "&hearts;", "&spades;"] # variable
   return symbols[suits.indexOf(suit)]
 # end function
 
-def ranks() -> list[str]: # function
+def ranks() -> list[str]:
   return ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
 # end function
 
-def valueForRank(rank: str) -> int: # function
+def valueForRank(rank: str) -> int:
   values = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11] # variable
   return values[ranks().indexOf(rank)]
 # end function
 
-def gridForRank(rank: str) -> list[str]: # function
+def gridForRank(rank: str) -> list[str]:
   grids = [["b", "c"], ["a", "b", "c"], ["d", "e", "f", "g"], ["a", "d", "e", "f", "g"], ["d", "e", "f", "g", "h", "i"], ["d", "e", "f", "g", "h", "i", "l"], ["d", "e", "f", "g", "h", "i", "l", "m"], ["a", "d", "e", "f", "g", "n", "o", "p", "r"], ["d", "e", "f", "g", "n", "o", "p", "r", "s", "t"], ["royal"], ["royal"], ["royal"], ["royal"]] # variable
   return grids[ranks().indexOf(rank)]
 # end function
 
-def colourForSuit(suit: Suit) -> str: # function
+def colourForSuit(suit: Suit) -> str:
   suits = [Suit.clubs, Suit.diamonds, Suit.hearts, Suit.spades] # variable
   colours = ["black", "red", "red", "black"] # variable
   return colours[suits.indexOf(suit)]

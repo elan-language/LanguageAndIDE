@@ -1,6 +1,6 @@
-# 5a5bf87188f8873f35b66a72f7619ecfb32b9c3a58981060c3808ee5f1ff9a95 Python with Elan 1.0.0-beta valid
+# 21073ec5497711e0eb09cc620943e152adef596f3ba971ca1665545308bddf53 Python with Elan 1.0.0-beta valid
 
-def factorial(n: int) -> int: # function
+def factorial(n: int) -> int:
   return 1 if n < 2 else n*factorial(n - 1)
 # end function
 
@@ -15,7 +15,7 @@ class Test_factorial(unittest.TestCase):
   self.assertEqual(factorial(0), 1)
 # end test
 
-def sum(li: list[float]) -> float: # function
+def sum(li: list[float]) -> float:
   return 0.0 if li.length() == 0 else li.head() + sum(li.tail())
 # end function
 
@@ -30,7 +30,7 @@ class Test_sum(unittest.TestCase):
   self.assertEqual(sum(l1), 0.6)
 # end test
 
-def reverse(li: list[float]) -> list[float]: # function
+def reverse(li: list[float]) -> list[float]:
   return li if li.length() < 2 else reverse(li.tail()).withAppend(li.head())
 # end function
 

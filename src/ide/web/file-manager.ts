@@ -2,7 +2,7 @@
 
 import { editorEvent } from "../frames/frame-interfaces/editor-event";
 import { ParseMode } from "../frames/frame-interfaces/file";
-import { LanguageRefLang } from "../frames/language-ref-lang";
+import { LanguagePython } from "../frames/language-python";
 import { ParseStatus } from "../frames/status-enums";
 import { TestRunner } from "./test-runner";
 import { cursorWait, ICodeEditorViewModel, IIDEViewModel, lastDirId } from "./ui-helpers";
@@ -328,7 +328,7 @@ export class FileManager {
       const fileName = mode === ParseMode.loadNew ? codeFile.name : cvm.fileName;
       const rawCode = await codeFile.text();
       if (mode === ParseMode.loadNew) {
-        cvm.recreateFile(vm, false, LanguageRefLang.Instance);
+        cvm.recreateFile(vm, false, LanguagePython.Instance);
         this.reset();
       }
       await cvm.readAndParse(vm, this, tr, rawCode, fileName, mode);

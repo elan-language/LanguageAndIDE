@@ -1,4 +1,4 @@
-# bcc5d8539e9a77bb1355264f5d525a67eb52be9f41b88e92bc65e07103aa4a83 Python with Elan 1.0.0-beta valid
+# 0c9e90291692bc2b27f16af2eb4609c21d1e12f49be826631af38db0a73b85e6 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   vg = createVectorGraphics() # variable
@@ -22,7 +22,7 @@ def main() -> None:
 
 # it is just the RectangleVG from last time.
 
-def onepoint(s: State) -> State: # function
+def onepoint(s: State) -> State:
   # s.r.asFloat() is the current random number between 0 and 1
   nx_ny = onestep(s.x, s.y, s.r.asFloat()) # variable
   nx = nx_ny.item_0 # variable
@@ -38,7 +38,7 @@ def onepoint(s: State) -> State: # function
 
 # written in a data-driven style
 
-def onestep(x: float, y: float, r: float) -> tuple[float, float]: # function
+def onestep(x: float, y: float, r: float) -> tuple[float, float]:
   # Currently you can't make the params into one long line
   # as it makes the browser use 100% CPU
   # xx xy yx yy cx cy probablity
@@ -61,7 +61,7 @@ def onestep(x: float, y: float, r: float) -> tuple[float, float]: # function
 
 # otherwise recurse with the rest of the list of params
 
-def getparams(r: float, prms: list[list[float]], cumuprob: float) -> list[float]: # function
+def getparams(r: float, prms: list[list[float]], cumuprob: float) -> list[float]:
   head = prms.head() # variable
   cp2 = cumuprob + head[6] # variable
   return head if r < cp2 else getparams(r, prms.tail(), cp2)
@@ -106,11 +106,11 @@ class Test_one(unittest.TestCase):
 
 # two approaches to rounding a tuple to N decimal places
 
-def roundtuple1(n: tuple[float, float]) -> tuple[float, float]: # function
+def roundtuple1(n: tuple[float, float]) -> tuple[float, float]:
   return (n.item_0.round(8), n.item_1.round(8))
 # end function
 
-def roundtuple2(n: tuple[float, float]) -> list[float]: # function
+def roundtuple2(n: tuple[float, float]) -> list[float]:
   return [n.item_0, n.item_1].map(lambda x : x.round(8))
 # end function
 

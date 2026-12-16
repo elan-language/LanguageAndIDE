@@ -91,9 +91,9 @@ export class LanguagePython extends LanguageAbstract {
   renderSingleLineAsSource(frame: Frame): string {
     let source = `Source not specified for ${typeof frame}`;
     if (frame instanceof AbstractFunction) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> ${frame.returnType.renderAsSource()}:\n${frame.indent()}  pass`;
+      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\r\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> ${frame.returnType.renderAsSource()}:\r\n${frame.indent()}  pass`;
     } else if (frame instanceof AbstractProcedure) {
-      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> None:\n${frame.indent()}  pass`;
+      source = `${frame.indent()}${this.ghostSingle(frame)}@abstractmethod\r\n${frame.indent()}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> None:\r\n${frame.indent()}  pass`;
     } else if (frame instanceof AssertStatement) {
       source = `${frame.indent()}${this.ghostSingle(frame)}self.assertEqual(${frame.actual.renderAsSource()}, ${frame.expected.renderAsSource()})`;
     } else if (frame instanceof ProcedureCall) {
@@ -105,7 +105,7 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof EnumMemberDefinition) {
       const peers = frame.getParent().getChildren();
       const index = peers.indexOf(frame);
-      source = `${frame.memberName.renderAsSource()} = ${index + 1}`;
+      source = `${frame.indent()}${frame.memberName.renderAsSource()} = ${index + 1}`;
     } else if (frame instanceof Property) {
       const init = frame.constantValue.renderAsSource();
       source = `${frame.indent()}${this.ghostSingle(frame)}${frame.name.renderAsSource()}: ${frame.type.renderAsSource()}${init ? " = " + init + " " : ""}${this.privateSource(frame)}`;
@@ -196,9 +196,9 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof ForLoop) {
       source = `${this.ghostTop(frame)}for ${frame.variable.renderAsSource()} in ${frame.iter.renderAsSource()}:`;
     } else if (frame instanceof GlobalFunction) {
-      source = `${this.ghostTop(frame)}def ${frame.name.renderAsSource()}(${frame.params.renderAsSource()}) -> ${frame.returnType.renderAsSource()}: # function`;
+      source = `${this.ghostTop(frame)}def ${frame.name.renderAsSource()}(${frame.params.renderAsSource()}) -> ${frame.returnType.renderAsSource()}:`;
     } else if (frame instanceof GlobalProcedure) {
-      source = `${this.ghostTop(frame)}def ${frame.name.renderAsSource()}(${frame.params.renderAsSource()}) -> None: # procedure`;
+      source = `${this.ghostTop(frame)}def ${frame.name.renderAsSource()}(${frame.params.renderAsSource()}) -> None:`;
     } else if (frame instanceof IfStatement) {
       source = `${this.ghostTop(frame)}if ${frame.condition.renderAsSource()}:`;
     } else if (frame instanceof MainRoutine) {
@@ -208,7 +208,7 @@ export class LanguagePython extends LanguageAbstract {
     } else if (frame instanceof ProcedureMethod) {
       source = `${this.ghostTop(frame)}def ${frame.name.renderAsSource()}(${this.memberParamListAsSource(frame, frame.params)}) -> None:${this.privateSource(frame)}`;
     } else if (frame instanceof TestFrame) {
-      source = `${this.ghostTop(frame)}class ${this.testClassNameAsSource(frame)}(unittest.TestCase):\n def ${frame.testName.renderAsSource()}(self: ${this.testClassNameAsSource(frame)}) -> None:`;
+      source = `${this.ghostTop(frame)}class ${this.testClassNameAsSource(frame)}(unittest.TestCase):\r\n def ${frame.testName.renderAsSource()}(self: ${this.testClassNameAsSource(frame)}) -> None:`;
     } else if (frame instanceof ThenClause) {
       source = ``; // no top to ThenClause
     } else if (frame instanceof TryClause) {
@@ -312,7 +312,7 @@ export class LanguagePython extends LanguageAbstract {
   }
 
   ghostBottom(frame: Frame) {
-    return frame.isGhostedExplicitly() ? `\n'''` : ``;
+    return frame.isGhostedExplicitly() ? `\r\n'''` : ``;
   }
 
   renderFileImportsAsHtml(): string {
@@ -328,7 +328,7 @@ export class LanguagePython extends LanguageAbstract {
     return "";
   }
   renderFileTrailerAsSource(f: FileImpl): string {
-    return f.containsMain() ? "\n\nmain()" : "";
+    return f.containsMain() ? "\r\n\r\nmain()" : "";
   }
 
   // make instances of the two classes needed for export of expressions
