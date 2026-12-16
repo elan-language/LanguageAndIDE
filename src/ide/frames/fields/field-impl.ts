@@ -1,6 +1,7 @@
 import * as antlr from "antlr4ng";
 import { ParserRuleContext } from "antlr4ng";
 import { ElanSymbol } from "../../../compiler/compiler-interfaces/elan-symbol";
+import { TerminalSymbol } from "../../../compiler/syntax-nodes/terminal-symbol";
 import { PythonParser } from "../../../generated/python/PythonParser";
 import {
   getParserByLanguage,
@@ -19,6 +20,7 @@ import { Field } from "../frame-interfaces/field";
 import { File } from "../frame-interfaces/file";
 import { Frame } from "../frame-interfaces/frame";
 import { Language } from "../frame-interfaces/language";
+import { ParseErrorHolder } from "../frame-interfaces/parser-error-holder";
 import { Selectable } from "../frame-interfaces/selectable";
 import { CompileStatus, DisplayColour, ParseStatus } from "../status-enums";
 import {
@@ -29,8 +31,6 @@ import {
 } from "../symbol-completion-helpers";
 import { SymbolWrapper } from "../symbol-wrapper";
 import { FieldSpec } from "./field-spec";
-import { TerminalSymbol } from "../../../compiler/syntax-nodes/terminal-symbol";
-import { ParseErrorHolder } from "../frame-interfaces/parser-error-holder";
 
 export class FieldImpl implements Selectable, Field, ParseErrorHolder {
   // interface Field
@@ -591,6 +591,7 @@ export class FieldImpl implements Selectable, Field, ParseErrorHolder {
   }
   defocus(): void {
     this.focused = false;
+    this.text = this.renderAsSource(); // so as to pick up any auto-reformatting
   }
 
   deselectAll() {
