@@ -27,7 +27,6 @@ import { editorEvent } from "../src/ide/frames/frame-interfaces/editor-event";
 import { File } from "../src/ide/frames/frame-interfaces/file";
 import { Language } from "../src/ide/frames/frame-interfaces/language";
 import { MainRoutine } from "../src/ide/frames/globals/main-routine";
-import { LanguageCSharp } from "../src/ide/frames/language-c-sharp";
 import { LanguagePython } from "../src/ide/frames/language-python";
 import { LanguageRefLang } from "../src/ide/frames/language-ref-lang";
 import { Paradigm } from "../src/ide/frames/paradigm";
@@ -629,11 +628,6 @@ export function testFieldParse(
 
 export function fileWithPython(): FileImpl {
   return fileWithLanguage(LanguagePython.Instance);
-}
-
-
-export function fileWithCS(): FileImpl {
-  return fileWithLanguage(LanguageCSharp.Instance);
 }
 
 function fileWithLanguage(language: Language): FileImpl {

@@ -438,7 +438,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  def if_(self: Foo) -> None:
+  def if(self: Foo) -> None:
 
   # end procedure
 

@@ -50,7 +50,6 @@ import { GlobalProcedure } from "./globals/global-procedure";
 import { GlobalSelector } from "./globals/global-selector";
 import { MainRoutine } from "./globals/main-routine";
 import { TestFrame } from "./globals/test-frame";
-import { LanguageCSharp } from "./language-c-sharp";
 import { LanguagePython } from "./language-python";
 import { LanguageRefLang } from "./language-ref-lang";
 import { Paradigm } from "./paradigm";
@@ -692,10 +691,6 @@ export class FileImpl implements File, ParseErrorHolder {
       }
       case "Python": {
         lang = LanguagePython.Instance;
-        break;
-      }
-      case "C#": {
-        lang = LanguageCSharp.Instance;
         break;
       }
     }
