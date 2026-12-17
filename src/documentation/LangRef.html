@@ -1418,7 +1418,7 @@ procedure is defined as a procedure method <i>on a specified type</i>, in this c
     and to catch that exception without the program being automatically halted.</li>
   <li>When you add a <b>try statement</b> instruction in Python with Elan, the 'except' clause is automatically included in the instruction frame (template).</li>
   <li>When you add a new <b>try statement</b> the instructions that you want to <i>try</i> to execute are specified immediately underneath the first line.</li>
-  <li>Underneath the <b>except clause</p> you may add instructions to handle the exception, for example by advising the user to try again.</li>
+  <li>Underneath the <b>except clause</b> you may add instructions to handle the exception, for example by advising the user to try again.</li>
   <li>The except clause must specify the <i>type</i> of the exception to be caught. When working in Elan, only two types are permitted:
     <ul>
     <li><code class="python">ElanRuntimeError</code> which covers all errors thrown by the Elan system, including, for example 'Out of range index ...'</li>
@@ -1560,8 +1560,6 @@ class Test_colour(unittest.TestCase):
 <p>The upper index of a range is <i>exclusive</i>, so to define a range that picks items indexed from <i>i</i> to <i>j</i>, you would specify the range as <code class="python">(i, j + 1)</code>.</p>
 <p>If the two index values of a range are equal, or the second is smaller than the first,
 then an empty <code class="python">str</code> or <code class="python">list</code> is returned.</p>
-<p>Indexes are used only for <i>reading</i> values. Writing a value to a specific index location in a list is done using method
-<a href="LibRef.html#withPut"><el-method>withPut</el-method> <i class="fa">&#xf08e;</i></a>.</p>
 
 <p>Example using indexing on a string:</p>
 <table class="tablePlain">
@@ -1614,8 +1612,8 @@ main()
 <p>For the  /  operator, at least one of the values must be a <code class="python">float</code>, and the result is always a <code class="python">float</code>. It can be converted to an <code class="python">int</code> using standalone function <a href="LibRef.html#floor"><el-method>floor</el-method> <i class="fa">&#xf08e;</i></a>.</p>
 <p>For raising one value to the power of another, use the the library function <a href="LibRef.html#pow"><el-method>pow</el-method></a> <i class="fa">&#xf08e;</i>:<br></p>
 <code class="python">print(pow(4, 4))</code><br>
-<code class="python">c = sqrt(pow(a, 2) + pow(b, 2)) # variable</code>
-<p>If, when including a power in an expression, it does not parse, try enclosing parts of the expression in brackets to remove potential ambiguity.</p>
+<code class="python">c = sqrt(a**2 + b**2) # variable</code>
+
 <div id="mod"></div>
 <p> The operator <b>mod</b> (integer remainder) is applied only to <code class="python">int</code> arguments, and the result is <code class="python">int</code>.</p>
 <table class="tablePlain">
@@ -1629,24 +1627,7 @@ main()
  <td><code class="python">2 - 3</code></td><td>&#x27f6;</td><td>&minus;1</td>
 </tr><tr>
  <td><code class="python">11 % 3</code></td><td>&#x27f6;</td><td>2</td>
-</tr>
-</table>
-<p>For integer division, either use method <el-method>floor</el-method> on a <code class="python">float</code> result, or use method <el-method>divAsInt</el-method> on <code class="python">float</code> arguments (which returns an <code class="python">int</code>):</p>
-<table class="tablePlain">
-<tr>
- <td><code class="python">(11.0/3.0).floor()</code></td><td>&#x27f6;</td><td>3</td>
 </tr><tr>
- <td><code class="python">(-11.0/3.0).floor()</code></td><td>&#x27f6;</td><td>&minus;4</td>
-</tr><tr>
- <td><code class="python">divAsInt(11.0, 3.0)</code></td><td>&#x27f6;</td><td>3</td>
-</tr>
-</table>
-<p>Note that rounding is always down.</p>
-
-<p>Arithmetic operators follow the conventional rules for precedence i.e. 'BIDMAS' (or 'BODMAS').</p>
-<p>When combining <b>mod</b> with other operators in an expression, insert brackets to avoid ambiguity e.g.:</p>
-<table class="tablePlain">
-<tr>
  <td><code class="python">(5 + 6) % 3</code></td><td>&#x27f6;</td><td>2</td>
 </tr>
 </table>
@@ -1654,10 +1635,7 @@ main()
  If both arguments are positive, there is no difference.</p>
 <p>The minus sign may also be used as a unary operator, and this takes precedence over binary operators so:</p>
 <table class="tablePlain">
-<tr>
- <td><code class="python">2*-3</code></td><td>&#x27f6;</td><td>&minus;6</td>
-</tr>
-</table>
+<code class="python">2*-3</code></td><td>&#x27f6;</td><td>&minus;6</td>
 
 <p>The editor automatically puts spaces around the operators + and &minus;, but not around / or *.
 This is just to visually reinforce the precedence.</p>
@@ -1668,7 +1646,7 @@ This is just to visually reinforce the precedence.</p>
 <div id="LogicalOperators"></div>
 <h3 class="no-TOC">Logical operators</h3>
 <p>Logical operators are applied to <code class="python">bool</code> arguments and return a <code class="python">bool</code> result.</p>
-<p><code class="python">and</code> and <code class="python">or</code> are binary operators<br>
+<p><el-kw>and</el-kw> and <el-kw>>or</el-kw> are binary operators<br>
 <el-kw>not</el-kw> is a unary operator. </p>
 <p>The operator precedence is <el-kw>not</el-kw> &rarr; <el-kw>and</el-kw> &rarr; <el-kw>or</el-kw>, so this
 example, which implements an 'exclusive or', need not use brackets and can rely on the operator precedence:</p>
@@ -1683,42 +1661,14 @@ def exOr(a: bool, b: bool) -> bool: # function
 <h3 class="no-TOC" >String operator</h3>
 <p>The + operator is also used for concatenating <code class="python">str</code> values.</p>
 
-<div id="EqualityTesting"></div>
-<h3 class="no-TOC">Equality testing</h3>
-
-<h4 class="no-TOC">Testing equality of Value types: <code class="python">int</code>, <code class="python">float</code> and <code class="python">bool</code></h4>
-<p>Equality testing of these Value types uses the <b>=</b> and <b>!=</b> operators between two values and returns a <code class="python">bool</code> result:</p>
-<ul>
- <li><code class="python">(a == b)</code> returns <b><code class="python">True</code></b>, if <code class="python">a</code> and <code class="python">b</code> are both of the same type and their values are equal.
- The only exception is that if one argument is of type <code class="python">float</code> and the other is of type <code class="python">int</code>,
-  then it will return <code class="python">True</code> if their values are the same,
-  i.e. they are the same whole number.</li>
-</ul>
-
-<div id="equals"></div>
-<div id="notEqualTo"></div>
-<h4 class="no-TOC">Testing equality of Reference types: including <code class="python">str</code></h4>
-<p>Equality testing of these Reference types uses <a href="LibRef.html#CommonDotMethods">common dot methods <i class="fa">&#xf08e;</i></a> <el-method>equals</el-method> and <el-method>notEqualTo</el-method>:</p>
-<ul>
-<li>
-<codeblock class="python">
-if listA.equals(listB):
-
-  # end if
-</codeblock>
-</li>
-<li><code class="python">differs = set1.notEqualTo(set2)</code></li>
-</ul>
-<p>The comparison is made sequentially through the characters or items in the structures to see if the objects are equal.
-Two Lists compare equal if they contain the same items in the same order.
-And two instances of the same class compare equal if the values of all their properties compare equal.</p>
-<p>The compiler rejects any attempt to compare instances of different classes unless abstract classes and inheritance are involved.
-Two instances which are subclasses of the same abstract class compare equal only if they are of the same class (and have the same property values).</p>
-
-<h3 class="no-TOC">Numeric comparison</h3>
+<h3 class="no-TOC">Comparison</h3>
 <p>The numeric comparison operators are:</p>
 <table class="tablePlain">
-<tr>
+  <tr>
+ <td>!=</td><td>for</td><td>not equal by value</td>
+</tr> <tr>
+ <td>==</td><td>for</td><td>equal by value</td>
+</tr><tr>
  <td>&gt;</td><td>for</td><td>greater than</td>
 </tr><tr>
  <td>&lt;</td><td>for</td><td>less than</td>
@@ -1728,19 +1678,11 @@ Two instances which are subclasses of the same abstract class compare equal only
  <td>&lt;=</td><td>for</td><td>less than or equal to</td>
 </tr>
 </table>
-
-<p>Each may be applied between two values of type <code class="python">float</code>, but any named value or expression that evaluates to an <code class="python">int</code> may always be used where a <code class="python">float</code> is expected.</p>
-<p>These operators cannot be applied to strings. Use the dot methods <el-method>isBefore</el-method> and <el-method>isAfter</el-method> to compare strings alphabetically. See <a href="LibRef.html#isAfter">Dot methods on a String <i class="fa">&#xf08e;</i></a>.</p>
-
-<h3 class="no-TOC">Combining operators </h3>
-<p>You can combine operators of different kinds, e.g. combining numeric comparison with logical operators in a single expression. However the rules of precedence between operators of different kinds are complex. It is strongly recommend that you always use brackets to disambiguate such expressions, for example:</p>
-<code class="python">x = (a > b) and (b < c)</code><br>
-<code class="python">x = (a + b) > (c - d)</code>
 </div>
 
 <div id="FunctionRef">
 <h2>Function reference</h2>
-An expression may simply be a reference to a function, or it may include several function references within it. Examples:
+An expression may simply be a function call, or it may include several function references within it. Examples:
 <codeblock class="python">
 def main() -> None:
   print(sin(radians(30)))
@@ -1764,7 +1706,7 @@ See <a href="LibRef.html#upperCase">Dot methods on a String <i class="fa">&#xf08
 <div id="lambda">
 <h2><b>lambda</b></h2>
 <p>A <b>lambda</b> is a lightweight means of defining a function 'inline' and without a name (i.e. an anonymous function).</p>
-<p>You can use a lambda only as an argument to a <a href="LibRef.html#HoFs">Higher-order Function <i class="fa">&#xf08e;</i></a>.</p>
+<p>You can use a lambda only as an argument to a function that expects another function as an argument (known as a 'higher order function').</p>
 <p>You would typically define a <b>lambda</b> when the functionality it defines is needed in only one location,
 e.g. in a particular call to a Higher-order Function.</p>
 
@@ -1788,7 +1730,6 @@ def someName(x: float) -> float: # function
 <ul>
   <li>it is more succinct,</li>
   <li>it is defined exactly where it is used, so you don't need to navigate to the function to see what it does,</li>
-<!--  <li>the expression.</li> -->
 </ul>
 
 <p>Here are some more examples of the syntax for a lambda:</p>
@@ -1798,9 +1739,6 @@ lambda n : n.point.equals(p)
 <codeblock class="python">
 lambda dd, answer : incrementCount(dd, answer, attempt)
 </codeblock>
-
-<p>Note that currently it is necessary to specify the type of each parameter in a lambda explicitly.
-We hope to remove this requirement in a future version &ndash; to make the syntax for a lambda cleaner.</p>
 
 <p>For examples of using lambda in Higher-order Functions, see <a href="LibRef.html#libraryHoFs">Library functions that process Lists <i class="fa">&#xf08e;</i></a></p>
 </div>
@@ -1826,38 +1764,6 @@ def foo() -> int: # function
   return setChar(attempt, n, "*") if isGreen(attempt, target, n) else attempt
 # end function
 </codeblock>
-<hr>
-<p>&nbsp;&nbsp;&nbsp;&#x25cf; Using an 'if expression' in a <b>procedure call</b> <el-method>print</el-method>:</p>
-<table class="tablePlain">
-<tr>
- <td>
-<codeblock class="python">
-def main() -> None:
-  p = unicode(0x03c0) # variable
-  testPi(p, 3)
-  testPi(p, 4)
-# end main
-
-def testPi(p: str, v: float) -> None: # procedure
-  print(f"{p} > {v}" if pi > v else f"{p} < {v}")
-# end procedure
-
-main()
-</codeblock>
- </td><td><br><br>&#x27f6;<br>&#x27f6;</td><td><br><br>&#x03c0 &gt; 3<br>&#x03c0 &lt; 4</td>
-</tr>
-</table>
-<hr>
-</div></div>
-</div>
-
-<div id="new">
-<h2><b>new</b></h2>
-<p>A 'new instance' expression is used to create a new instance of a <a href="LibRef.html#StandardDataStructures">library data structure <i class="fa">&#xf08e;</i></a>,
-   or a <a href="oopRef.html#class"> user-defined class <i class="fa">&#xf14c;</i></a>, either to assign to a named value, or as part
-  of a more complex expression. Example of use from demo program <b>snake &ndash; procedural</b>:</p>
-<code class="python">headRef = AsRef[list[int]](head) # variable</code>
-</div>
 
 <div id="Miscellaneous">
 <h1>Miscellaneous</h1>
@@ -1872,7 +1778,7 @@ are passed around in a running program:</p>
  <code class="python">int</code>, <code class="python">float</code>, <code class="python">bool</code></li>
  <li><i><b id="ReferenceTypes">Reference types</b></i> that contain a more complex structure of values, and are passed around by references to them:<br>
  <code class="python">str</code>, <code class="python">list</code>, etc. as well as
- any <b>concrete class</b> pr <b>abstract class</b>.</li>
+ any user-defined <b>concrete class</b>.</li>
 </ul>
 
 <div id="TypeName"></div>
@@ -1948,7 +1854,7 @@ are passed around in a running program:</p>
 <p>Reference to a named value is in many cases made with <b>dot syntax</b>, also referred to as applying a <b>dot method</b>. Here are its uses:</p>
 <ul>
  <li>To apply a function method to a named value, e.g. to obtain the length of <code class="python">str</code> <code class="python">s</code> using a library method:<br>
- <code class="python">n = s.length() # variable</code></li>
+ <code class="python">n = s.len() # variable</code></li>
  <li>To apply a procedure to a named value, e.g. to initialise <code class="python">list</code> <code class="python">li</code> using a library procedure:<br>
  <code class="python">li.initialise(10, 0)</code></li>
  <li>To refer to the property (<code class="python">body</code>) of an instance (<code class="python">game</code>) of a class and, in this example to get the length of the property's current string value, using
@@ -1965,10 +1871,10 @@ x = point.item_0 # variable
  <li>To refer to a 'value' in an <b>enum</b>, e.g.to pick one of the identifiers in the <b>enum</b> <code class="python">Suit</code>:<br>
  <codeblock class="python">
 class Suit(Enum):
-spades = 2
-hearts = 3
-diamonds = 4
-clubs = 5
+  spades = 1
+  hearts = 2
+  diamonds = 3
+  clubs = 4
 # end enum
 
 </codeblock>
