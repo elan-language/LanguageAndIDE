@@ -27,7 +27,7 @@
 
 <h2>Select the procedural programming paradigm</h2>
 
- <p>To undertake procedural programming (PP) in Elan, ensure that Elan is set to the <b>procedural</b> paradigm
+ <p>To undertake procedural programming (PP) in Python <i>with Elan</i>, select the <b>procedural</b> paradigm
   from the menu at the top of the IDE. This will ensure that:</p>
 <ul>
  <li>The list of demo programs will now show only programs that use PP.</li>
@@ -46,30 +46,9 @@
 <p>To start programming with Elan, first familiarise yourself with using the Elan IDE, especially for
   entering and editing code. Do this by watching the videos <a href="StartHere.html#Videos">here <i class="fa">&#xf08e;</i></a>.
   
-  If you have previously programmed in <span class="python">Python</span><span class="cs">C#</span> you will find that Elan enforces
-  best practice by means of the following constraints on how code is written.
-  There are three forms of constraint, which are described in more detail in these sections:</p>
+  If you have previously programmed in Python you will find that Elan supports, and in many cases <i>enforces</i> good programming practices, 
+  even when Python (when used outside Elan) would normally allow you to do otherwise.:</p>
 
-<ol>
-  <li><a href="#BestPractices">Best practices in coding that Elan encourages<i class="fa">&#xf14c;</i></a></li>
-  <li><a href="#CommonLibrary">Use of a common library across all the supported languages <i class="fa">&#xf14c;</i></a></li>
-  <li><a href="#OtherConstraints">Some, generally smaller, constraints needed for portability between the supported languages <i class="fa">&#xf14c;</i></a></li>
-</ol>
-
-<div id="BestPractices">
-<h2>Best practices in coding that Elan encourages</h2>
-
-<p>Elan supports, and in many cases <i>enforces</i> good programming practices, which
-  are automatically applied across all the supported languages, even where
-  a language ( when used outside Elan) would allow you to do otherwise. In the context of procedural programming
-  (the <b>procedural</b> paradigm having been selected in the IDE), there are seven such best practices,
-  some widely recognised, others less so.</p>
-  <p>Some programmers will argue that there are specific circumstances where
-  breaking the rules <i>should</i> be acceptable. The problem with this is that most of the places where
-  even professional programmers break the rules don't fit those circumstances: they are broken because the programmer just finds
-  it more convenient. It is far better to learn to program without breaking these rules than that to adopt
-  bad habits from the beginning. This will result in you writing better code and encountering fewer unexpected problems.</p>
-  <p>The six best practices enforced by Elan for procedural programming are:</p>
 <ol>
   <li><a href="#NoGlobalVars">No global variables <i class="fa">&#xf14c;</i></a></li>
   <li><a href="#StaticTyping">Static typing <i class="fa">&#xf14c;</i></a></li>
@@ -78,7 +57,14 @@
   <li><a href="#FunctionReturn">Return from a function or procedure only after the final instruction <i class="fa">&#xf14c;</i></a></li>
   <li><a href="#PureFunctions">All functions must be pure <i class="fa">&#xf14c;</i></a></li>
 </ol>
-together with this seventh best practice that is supported and encouraged by Elan:
+
+  <p>(Some programmers will argue that there are specific circumstances where
+  breaking the rules <i>should</i> be acceptable. The problem with this is that most of the places where
+  even professional programmers break the rules don't fit those circumstances: they are broken because the programmer just finds
+  it more convenient. It is far better to learn to program without breaking these rules than that to adopt
+  bad habits from the beginning. This will result in you writing better code and encountering fewer unexpected problems.)</p>
+
+<p>Elan also <i>encourages</i> the practice that:</p>
 <ol start="7">
   <li><a href="#UnitTesting">Every function should be unit tested <i class="fa">&#xf14c;</i></a></li>
 </ol>
@@ -86,14 +72,16 @@ together with this seventh best practice that is supported and encouraged by Ela
 <h3 class="no-TOC" id="NoGlobalVars">No global variables</h3>
  <p>It is widely recognised that global variables are a bad idea: they encourage poor program structure and lead to unexpected
   behaviour. Although most programming languages permit them, the Elan editor solves this by offering the <a href="#VariableDefinition"><b>variable definition</b> <i class="fa">&#xf14c;</i></a>
-  instruction only within the <b>main routine</b>, <b>functions</b>, and <b>procedures</b>. At global level the only permitted definition of a named value
-  is a <a href="#constant"><b>constant</b></a> and that, too, is constrained to be of a type that cannot be mutated by any instruction in the program.</p>
+  instruction only <i>within</i> a routine (<b>main</b>, <b>function</b>, <b>procedure</b> or <b>test</b>). At <i>global</i> level the only permitted definition of a named value
+  is a <a href="#constant"><b>constant</b></a> and that, too, is constrained to be of a type that cannot be mutated by any instruction in the program. In Python, all 'named values '
+   - variable or constant - are defined with the same syntax, but Elan enforces that a named value at global level can never be changed, elsewhere in the program.</p>
+
 
 <h3 class="no-TOC" id="StaticTyping">Static typing</h3>
 <p>Static typing means that the <i>type</i> of every variable, parameter, or value returned by a function, is known at <i>compile</i> time,
  and that type never changes, even though the value may change.</p>
 
-<p class="python">Python is dynamically typed, but since Python 3.5 it has become possible to emulate static typing by adding Python 'type hints'.
+<p class="python">Python is 'dynamically typed', but since Python 3.5 it has become possible to emulate static typing by adding Python 'type hints'.
 Python with Elan therefore enforces the use of these type hints. While some programmers like the idea of dynamic typing, there is almost no need for it in most forms of programming, and it is well established that
  dynamic typing does not work well when building large, complex systems. Moreover, in a purely educational context, using static typing gives a stronger
  understanding that, in all modern languages (whether with static or dynamic types), all data items always have an associated type, and static typing makes clearer the nature of those types.</p>
@@ -104,49 +92,49 @@ initial value given to it.</p>
 <h3 class="no-TOC" id="NoNullRefs">No null references</h3>
 <p>All programmers have encountered the notorious 'Null Reference ...` (or 'Null Pointer ...`) error message, and the cause can sometimes be
   very hard to track down. Tony Hoare, Turing Medal recipient and one of Britain's greatest computer scientists, magnanimously described his invention
-  of 'null' as a <a href="https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/">Billion Dollar Mistake</a>.</p>
+  of 'null' as a <a href="https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/">Billion Dollar Mistake</a>!</p>
 
-<p>All the supported programming languages inherently permit null reference errors, though when you are coding in Elan it is impossible for one
+<p>Python, like most programming languages, naturally permit null reference errors. But when you are coding with Elan it is impossible for one
   to arise because:</p>
   <ul>
     <li>Every variable definition must specify an initial value</li>
-    <li>It may never be assigned to null</li>
-    <li>(Additional, related rules are enforced in object-oriented programming)</li>
+    <li>It may never be assigned to <el-kw>None</el-kw></li>
   </ul>
 
 <h3 class="no-TOC" id="NoEarlyBreaks">No breaking out of loops before they have completed</h3>
 
-<p><span class="python">Python</span><span class="cs">C#</span> has a <b>break</b> instruction which allows you to break out of
-a loop before its completion. Elan does not permit that instruction to be used for the following reasons.</p>
+<p>Python has a <el-kw>break</el-kw> instruction which would allow you to break out of
+a loop before its completion. Elan does not permit that instruction to be created for the following reasons.</p>
 <p>The <b>break</b> instruction was invented when the only possible kind of loop that a programming language
 offered executed a specified number of times; there were no 'conditional loops'. With the advent of structured programming
-came proper <i>conditional</i> loops, of which the most common form is the <b>while loop</b>.
-With properly structured programming, it is never <i>necessary</i> to break out from a loop before its natural termination.</p>
+came proper conditional loops, of which the most common form is the <b>while loop</b>.
+With properly structured programming, it is never <i>necessary</i> to break out from a loop before its natural termination 
+- and to do so breaks the clean structure of the code.</p>
 
 <div id="return"></div>
 <h3 class="no-TOC" id="FunctionReturn">Return from a function or procedure only after the final instruction</h3>
 
 <p>This principle is somewhat analogous to the previous one, in that programmers find it convenient to include multiple
- <code class="python">return</code> instructions within a procedure or a function. All the supported languages permit this.
+ <b>return</b> instructions within a procedure or a function. Like many languages, Python permits this.
  Elan, however, deliberately prevents this practice. An Elan <b>function</b> always has one <b>return</b> instruction as its <i>last</i>
  instruction (which specifies the value to be returned), and there is no option to add another one earlier.
- An Elan <b>procedure</b> cannot have a <b>return</b> instruction: the procedure exits after its last instruction.</p>
+ An Elan <b>procedure</b> cannot have any <b>return</b> instruction: the procedure always exits after its last instruction.</p>
 <p>Some programmers may argue that the constraint of no early returns in a function means you have to write an extra line of code at the start
- to define a variable to hold the result. This is true but it's a small price to pay and makes your code more readable</p>
+ to define a variable to hold the result. This is true but it's a small price to pay - and makes your code more readable.</p>
 <p>In summary, here are four reasons to avoid early returns:</p>
 <ul>
- <li>You cannot jump <i>into</i> the middle of a procedure or function, nor should you be able to jump out of it in the middle,</li>
- <li>They lead to poorly structured code,</li>
- <li>They make it harder to debug code because you may need to find, and put separate breakpoints on, every <b>return statement</b>,</li>
- <li>When you change the requirements of the function &ndash; for example so that a returned string is always
+ <li>you cannot jump <i>into</i> the middle of a procedure or function, nor should you be able to jump out of it in the middle,</li>
+ <li>early returns lead to poorly structured code,</li>
+ <li>they make it harder to debug code because you may need to find, and put separate breakpoints on, every <b>return</b> instruction,</li>
+ <li>when you change the requirements of the function &ndash; for example so that a returned string is always
   upper case &ndash; you would need to enforce this in several places, running the risk of overlooking some.
-  (Some languages offer a 'finally' clause to make that easier, but this is just a kludge to paper over
+  (Some languages offer a 'finally' clause to make that easier, but this is just a kludge to paper-over
   the cracks of poor structure).</li>
 </ul>
 
 <h3 class="no-TOC" id="PureFunctions">All functions must be pure</h3>
 
-<p>Many textbooks draw no distinction between procedures and functions, except that the latter return a value to the code that references it.
+<p>Many textbooks draw no distinction between procedures and functions, except that the latter return a value to the code that calls it.
   Used properly, the two are distinct in other, very important, respects.</p>
 
 <p>A procedure:</p>
@@ -154,7 +142,7 @@ With properly structured programming, it is never <i>necessary</i> to break out 
 <ul>
   <li>can be thought of as a way of adding you own custom <i>instruction</i> to the language,</li>
   <li>can make a change to the state of the system: which might be by printing a result on the screen, saving data to a file,
-or <i>mutating</i> a data structure passed into it, such as sorting a <code class="python">list</code> 'in place' (see the <b>Ripple Sort</b> demo),</li>
+or <i>mutating</i> a data structure passed into it, such as sorting a list 'in place' (see the <b>Ripple Sort</b> demo),</li>
   <li><i>may</i> depend on the system in others ways, for example requesting a response from the user, or reading the system clock,</li>
   <li>must be called directly, never as part of an expression.</li>
 </ul>
@@ -162,36 +150,36 @@ or <i>mutating</i> a data structure passed into it, such as sorting a <code clas
 <p>By contrast, a <i>proper</i> function:</p>
 <ul>
   <li>can be thought of as a way of adding a custom <i>operator</i> to the language &ndash; a way to derive a new value from one or more arguments,</li>
-  <li>does <i>not</i> make any change to the state of the system. The only observable effect of referencing a function is the returned
+  <li>does <i>not</i> make any change to the state of the system. The only observable effect of calling a function is the returned
   value, which is held, temporarily, on the system stack, to be consumed by something else. Another way to say this is that a function creates <i>no side effects</i>,</li>
   <li>may <i>not</i>  depend on the system: the value returned must depend solely, and deterministically, on the values provided as parameters,</li>
-  <li>should always be called where an expression is required, never in isolation (though the function call <i>may</i> constitute the complete expression).
-  (Referencing a function in isolation &ndash; as you would for a procedure &ndash; is known as a 'hanging function call' because the returned value is not captured and used).</li>
+  <li>should always be called in the context of an expression, never in isolation (though the function call <i>may</i> constitute the complete expression).
+  (Referencing a function in isolation &ndash; as you would for a procedure &ndash; is known as a 'hanging function call' because the returned value would not be captured by anything).</li>
 </ul>
 
-   <p>Although some programming languages make a <i>syntactic</i> distinction between a procedure and a function (some don't), the
-   only ones that enforce the distinctions made above are the 'pure' functional programming languages, such as Haskell, OCAML, and F#.</p>
+   <p>Python does not inherently make any distinction between a function and a procedure. However, if you use type hints (as Elan enforces) then 
+    a procedure always returns <el-kw>None</el-kw>, whereas a function returns a value of a specified type. 
+   </p>
 
     <p>Elan ensures that all functions are proper functions, but places no restrictions on what you can do in a procedure (except return a value).
       In the long term, if you wish to progress further with programming, laying this foundation will make it far easier for you to
       transition to functional programming than otherwise. But making this distinction from the outset offers more immediate benefits:</p>
-
       <ul>
         <li>Fewer bugs &ndash;  specifically those arising from the unforeseen clashes between the side effects of procedures.</li>
         <li>Easier to reason about the correctness of the program, because functions behave more like mathematical functions.
           Specifically, if function <el-method>foo</el-method> is correct, and function <el-method>bar</el-method> is correct, then
-          combining them in any way is also correct code. That cannot be inferred from combining two procedures.</li>
+          combining them in any way is also correct code. That cannot be inferred from combining two procedures, because their side-effects might interfere with one another.</li>
         <li>Functions can be more easily tested, which leads us on to our final best practice, as follows.</li>
       </ul>
 
   <h3 class="no-TOC" id="UnitTesting">Every function should be unit tested</h3>
 
   <p>Historically, most testing of programs was done by humans, manually running through a large number of 'test scripts' (or 'cases') to check that
-    the delivered system worked correctly, then again after every single change or extension to the system, to ensure that
+    the delivered system worked correctly. This had to be repeated after every single change or extension to the system, to ensure that
     existing functionality had not been broken accidentally. </p>
 
     <p>In recent years, the emphasis has shifted to automated testing. Although writing the test scripts or cases still takes time, once written all the
-      tests can be run repeatedly at the touch of a button, and even triggered automatically by any change to the code.</p>
+      tests can be run repeatedly at the touch of a button, or even triggered automatically by any change to the code.</p>
 
     <p>There are many forms of automated testing, but 'unit testing' is the most popular. All modern languages offer a 'unit testing framework',
       but they vary considerably in how easy they are to write and use.</p>
@@ -202,71 +190,23 @@ or <i>mutating</i> a data structure passed into it, such as sorting a <code clas
       (known as 'end to end testing'), but these frameworks are much harder to use.</p>
 
     <p>Many professional software development teams <i>enforce</i> the writing of unit tests for <i>every</i> function, but this is typically something
-    that most programmers don't discover unless they turn professional. But it is a practice that even complete beginners can benefit from:</p>
+    that most programmers don't discover unless they turn professional. However, it is a practice that even complete beginners can benefit from:</p>
 
     <ul>
       <li>it gives you confidence that code is correct, especially code that you haven't looked at recently,</li>
-      <li>it gives you an immediate sense of reward when all the tests pass &ndash; by going green,</li>
+      <li>it gives you an immediate sense of reward when all the tests pass &ndash; (or 'turn green'),</li>
       <li>it gives you confidence to improve existing code (also known as 'refactoring') without the fear of unknowingly breaking it in subtle ways.</li>
     </ul>
 
-    <p>Elan provides unit testing for all the supported languages, and it is even simpler to use (both for writing the tests and running them) than most
-      other tools. Although it does not <i>enforce</i> the rule that every function written should have automated unit tests, it does make it
-    so easy that it hopefully encourages learners to use the practice.</p>
-</div>
-
-<div id="CommonLibrary">
-<h2>Use of a common library across all the supported languages</h2>
-
-<p>All programming languages have their own standard libraries for:</p>
-
-<ul>
-  <li>mathematical and scientific functions,</li>
-  <li>manipulating strings, lists, and other data structures,</li>
-  <li>textual input/output,</li>
-  <li>graphics.</li>
-</ul>
-
-<p>and more. There are many similarities between the libraries of different languages, but also significant differences. Elan defines its own library
-  which offers identical functions in each of the supported languages. The Elan library has been designed to find as much common ground as possible but,
-   inevitably, it is not identical to the standard library for any of the supported languages.</p>
-
-<p>One consequence of this is that even though the <span class="python">Python</span><span class="cs">C#</span> code generated within Elan is always syntactically valid for the language,
-  you won't <i>typically</i> be able to run exported code in another environment without editing the library calls.</p>
-</div>
-
-<div id="OtherConstraints">
-<div id="Identifier"></div>
-<h2>Other constraints</h2>
-
-<p>Elan enforces a few other constraints that aren't driven by best practices, or by the common library, but because of small arbitrary differences between
-  the target languages. Fortunately these are quite small both in number and impact. There is no need to learn them explicitly, because <i>in all cases</i>
-where you might encounter one, <i>you will get a clear error message that gives you the solution</i>. But here is a list of the most important ones:</p>
-
-<ul>
-  <li>Elan is <i>case-sensitive</i> for identifiers, but you deliberately cannot define two identifiers <i>in the same scope</i> that differ <i>only by case</i>.</li>
-  <li>All languages disallow the use of certain reserved words as identifiers. Elan deliberately disallows the reserved words from all the supported languages,
-   so translations are guaranteed to run.</li>
-  <li>Literal strings must be bounded by double quotes, not by single quotes</li>
-  <li class="cs">C# distinguishes between a 'for loop' and a 'for each loop'. When you add a <b>for loop</b> in Elan, the syntax will be that of a C# 'for each' loop.</li>
-  <li>Individual values are extracted from a tuple using the syntax <code class="python">myTuple.item_0</code>, <code class="python">myTuple.item_1</code>, etc.
-     Special 'tuple deconstruction' syntax is not recognised for any of the languages.</li>
-  <li>Equality testing of <i>value types</i> uses the equality operator for each language e.g. <code class="python">a == b</code>, but if the types
-  are <i>reference types</i> (e.g. lists or strings) you must use the syntax <code class="python">a.equals(b)</code></li>
-  <li>Division of two floating point numbers (or one floating point and one integer) may use the division operator <code class="python">a/b</code> and
-    the result will always be floating point.
-    But if <i>both</i> values are of integer type then you must use either <code class="python">divAsInt(a, b)</code> or <code class="python">divAsFloat(a, b)</code>
-    to make clear which result you are looking for (<el-method>divAsInt</el-method> will round <i>down</i> the result if necessary).</li>
-  <li>A 2-dimensional array is implemented as a list of lists.</li>
-  <li>Negative index values and index <i>ranges</i> are not supported.</li>
-  <li>Passing by reference is done by wrapping a parameter of type <code class="python">int</code>, say, in <code class="python">AsRef[int]</code>.</li>
-</ul>
+    <p>Elan provides unit testing for Python, and it is very simple to use &ndash; both for writing the tests and running them.
+       Although Elan does not <i>enforce</i> the rule that every function written should have automated unit tests, it does make it
+    so easy that it hopefully encourages learners to adopt the practice.</p>
 </div>
 </div>
 
 <div id="GlobalInstructions">
 <h1>Global instructions</h1>
-<p>Global instructions are placed <em>directly</em> in your code file, not within other code, and are therefore not indented.</p>
+<p>Global instructions are placed <em>directly</em> in your code file, not inside other code.</p>
 
 <div id="main">
 <h2>Main routine</h2>
@@ -302,9 +242,9 @@ def main() -> None:
 main()
 </codeblock>
 
-<p>From the <b>Ripple Sort</b> demo. The main routine defines the <code class="python">list</code> to be sorted,
+<p>From the <b>Ripple Sort</b> demo. The main routine defines the list to be sorted,
   delegates most of the work to the <el-method>inPlaceRippleSort</el-method> procedure (not shown here),
-  then prints the sorted <code class="python">list</code>:</p>
+  then prints the sorted list:</p>
 <codeblock class="python">
 def main() -> None:
   li = [3, 6, 1, 0, 99, 4, 67] # variable
@@ -315,7 +255,7 @@ def main() -> None:
 main()
 </codeblock>
 
-<p>From the <b>Life &ndash; procedural</b> demo. The whole program is 157 instructions (including tests), but the main routine contains just 9.
+<p>From the <b>Life &ndash; procedural</b> demo. The whole program is 176 instructions (including tests), but the main routine contains just 9.
 It is good practice to <i>keep the main routine small</i>.</p>
 
 <codeblock class="python">
@@ -353,7 +293,7 @@ main()
 <div class="accordion">
 <h3 class="no-TOC acc-title">Examples of a procedure</h3>
 <div class="acc-body">
-<p>From the <b>Bubbles</b> demo, this procedure changes the vertical position, and the size, of each bubble in the provided <code class="python">list</code>:</p>
+<p>From the <b>Bubbles</b> demo, this procedure changes the vertical position, and the size, of each bubble in the provided list:</p>
 
 <codeblock class="python">
 def moveGrowBurst(bubbles: list[CircleVG]) -> None: # procedure
@@ -373,7 +313,7 @@ def moveGrowBurst(bubbles: list[CircleVG]) -> None: # procedure
 # end procedure
 </codeblock>
 
-<p>It is called within the main routine by this instruction:</p>
+<p>It is called from within the main routine by this instruction:</p>
 <code class="python">moveGrowBurst(bubbles)</code>
 
 <p>From the <b>Turtle Dragon</b> demo, this procedure defines two parameters of different types. The body of this procedure consists
@@ -394,11 +334,11 @@ def setupTurtle(t: Turtle, order: int) -> None: # procedure
 <p>From the <b>Life &ndash; procedural</b> demo, this code sets each of the cells in the 40&times;30 <code class="python">grid</code></p>
 
 <codeblock class="python">
-def fillRandom(grid: list[list[int]]) -> None: # procedure
-  for col in range(0, 40):
-    for row in range(0, 30):
-      grid[col][row] = blackOrWhite(random())
-    # end for
+def fillRandom(grid: BlockGraphics) -> None:
+  colours = [black, white] # variable
+  for cell in range(0, 1199):
+    colour = colours[randint(0, 1)] # variable
+    grid.putBlockNo(cell, colour)
   # end for
 # end procedure
 </codeblock>
@@ -413,54 +353,26 @@ def fillRandom(grid: list[list[int]]) -> None: # procedure
 <ul>
   <li>A procedure (also known as a 'subroutine') defines a <i>part</i> of the program to which work
   is delegated, either by the main routine, or by another procedure.</li>
-  <li>The Elan library provides some ready-made procedures such as <el-method>print</el-method> and <el-method>pause</el-method>.</li>
-  <li>The <b>procedure</b> instruction allows you to define your own procedures.</li>
+  <li>The Python library provides some ready-made procedures such as <el-method>print</el-method> and <el-method>sleep</el-method>.</li>
+  <li>The <b>procedure</b> instruction allows you to define <i>your own</i> procedures.</li>
   <li>A procedure is defined with a unique name, starting lower case (e.g. <el-method>moveGrowBurst</el-method>).</li>
-  <li>It may optionally define one or more parameters (one in moveGrowBurst, two in setupTurtle), comma-separated if more than one.</li>
-  <li>Each parameter specifies a name, starting lower case (<code class="python">bubbles</code> above) and a type (<code class="python">list[CircleVG]</code> above) using the syntax
-    <code class="python">bubbles: list[CircleVG]</code></li>
-  <li>The procedure is called from elsewhere using a <b>procedure call</b>,
+  <li>It may optionally define one or more parameters (one in <el-method>moveGrowBurst</el-method>, two in <el-method>setupTurtle</el-method>), comma-separated if more than one.</li>
+  <li>Each parameter specifies a name, starting lower case and a type, separated by a colon.
+  <li>The procedure is called from elsewhere using a <b>procedure call</b> instruction,
   which specifies the name of the procedure to be called and includes values or expressions (known as <i>arguments</i>) that match the types of the parameters.</li>
-  <li>The procedure always finishes on the last instruction defined within it, at which point the program continues from where the <b>call instruction</b>
+  <li>The procedure always finishes on the last instruction defined within it, at which point the program continues from where the <b>procedure call</b> instruction
     is located.</li>
   <li>Changes made to parameter values (where possible) within the procedure (such as changing the radius and centre of each bubble
-     in the <code class="python">list</code> <code class="python">bubbles</code>) will be visible to the calling code when the procedure exits.</li>
+     in the list <code class="python">bubbles</code>) will be visible to the calling code when the procedure exits.</li>
   <li>Functions may be called from within a procedure, but not <i>vice versa</i>.</li>
   <li>Instructions within a procedure &ndash; unlike within a function &ndash; may call other procedures, undertake input/output, and use system methods.</li>
 </ul>
 </div></div>
 
-<div id="AsRef"></div>
-<div id="put_Ref"></div>
-<div id="value_Ref"></div>
-<div id="CallByRef"></div>
 
 <div class="accordion">
 <h3 class="no-TOC acc-title">More advanced techniques</h3>
 <div class="acc-body">
-
-<h4 class="no-TOC">Call by reference</h4>
-<p>To change the value in named value <code class="python">arg</code> supplied as an argument in a procedure call, both the call argument and the procedure parameter
-must use a reference (or pointer) to it defined as of type <code class="python">AsRef</code>.
-This then allows use of the dot methods <el-method>put</el-method> and <el-method>value</el-method> on it to change and then read its value,
- as in this example where <code class="python">argRef</code> is a pointer to variable <code class="python">arg</code> in the <b>main routine</b>,
- so that <code class="python">arg</code> can be accessed elsewhere <i>by reference</i>:</p>
-
-<codeblock class="python">
-def main() -> None:
-  arg = "abc" # variable
-  argRef = AsRef[str](arg) # variable
-  changeArg(argRef)
-  print(argRef.value())
-# end main
-
-def changeArg(pointer: AsRef[str]) -> None: # procedure
-  r = pointer.value() # variable
-  pointer.put(r.upperCase())
-# end procedure
-
-main()
-</codeblock>
 
 <div id="Recursion"></div>
 <h3 class="no-TOC">Recursive procedure calls</h3>
@@ -478,11 +390,6 @@ main()
   </ul>
 
 <codeblock class="python">
-def changeArg(pointer: AsRef[str]) -> None: # procedure
-  r = pointer.value() # variable
-  pointer.put(r.upperCase())
-# end procedure
-
 def drawSide(length: float, t: Turtle) -> None: # procedure
   if (length > 1):
     third = length/3 # variable
@@ -1160,23 +1067,31 @@ def inPlaceRippleSort(li: list[int]) -> None: # procedure
 # end procedure
 </codeblock>
 
-  <p>From the <b>Snake -procedural</b> demo, where the variable <code class="python">currentDef</code> is assigned to a new value by calling the function
-    <el-method>directionByKey</el-method>, which is passed a keypress that has been read from the keyboard using the <el-method>getKey</el-method>
-  system method:</p>
+<p>From the <b>Burrow</b> demo, the <el-id>x</el-id> and <el-id>y</el-id> are reassigned each time through the loop based on the
+  <el-id>direction</el-id> of movement.</p>
 
-<codeblock class="python">
-def updateSnake(currentDirRef: AsRef[Direction], tailRef: AsRef[list[int]], headRef: AsRef[list[int]], body: list[list[int]]) -> None: # procedure
-  head = headRef.value() # variable
-  tail = tailRef.value() # variable
-  currentDir = currentDirRef.value() # variable
-  currentDir = directionByKey(currentDir, getKey())
-  tailRef.put(body[0])
-  body.append(head)
-  headRef.put(getAdjacentSquare(head, currentDir))
-  currentDirRef.put(currentDir)
-# end procedure
+<codeblock>
+def main() -> None:
+  blocks = BlockGraphics() # variable
+  x = 20 # variable
+  y = 15 # variable
+  while True:
+    blocks.put(x, y, red)
+    displayBlockGraphics(blocks)
+    blocks.put(x, y, black)
+    direction = randint(0, 3) # variable
+    if direction == 0:
+      x = min([x + 1, 39])
+    elif direction == 1:
+      x = max([x - 1, 0])
+    elif direction == 2:
+      y = min([y + 1, 29])
+    elif direction == 3:
+      y = max([y - 1, 0])
+    # end if
+  # end while
+# end main
 </codeblock>
-</div></div>
 
 <div class="accordion">
 <h3 class="no-TOC acc-title">What you need to know about an assignment</h3>

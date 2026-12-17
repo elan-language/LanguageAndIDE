@@ -29,7 +29,6 @@ import {
   elanStringType,
 } from "../elan-type-annotations";
 import { System } from "../system";
-import { AsRef } from "./as-ref";
 import { BlockGraphics } from "./block-graphics";
 import { CircleVG } from "./circle-vg";
 import { Dictionary } from "./dictionary";
@@ -108,9 +107,6 @@ export class StdLib {
 
   @elanClassExport(Dictionary)
   Dictionary = Dictionary;
-
-  @elanClassExport(AsRef)
-  AsRef = AsRef;
 
   @elanClassExport(Maybe)
   Maybe = Maybe;
