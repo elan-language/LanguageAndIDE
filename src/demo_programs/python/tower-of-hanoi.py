@@ -1,4 +1,4 @@
-# 819b5207851cf953b3364ba0256a1a3a0cfbc65a5b30ced7ceca0bda5ea2068c Python with Elan 1.0.0-beta valid
+# 7d1fb889dfaa67abe4a02554e280c6388e2a90e9187cd325104238166094899a Python with Elan 1.0.0-beta valid
 
 nDiscs = 7
 
@@ -8,7 +8,7 @@ def main() -> None:
   stacks = create3Stacks(nDiscs) # variable
   display(stacks)
   while stacks[2].length() != nDiscs:
-    if (stacks[0].length() % 2) == 0:
+    if stacks[0].length() % 2 == 0:
       moveBetween(stacks, 0, 1)
       moveBetween(stacks, 0, 2)
       moveBetween(stacks, 1, 2)
@@ -24,7 +24,7 @@ def moveBetween(stacks: list[list[int]], fromStack: int, toStack: int) -> None:
   a = stacks[fromStack] # variable
   b = stacks[toStack] # variable
   if b.length() < nDiscs:
-    if (a.length() > 0) and ((b.length() == 0) or (top(a) < top(b))):
+    if a.length() > 0 and (b.length() == 0 or top(a) < top(b)):
       disc = top(a) # variable
       a.removeFirst(disc)
       b.append(disc)

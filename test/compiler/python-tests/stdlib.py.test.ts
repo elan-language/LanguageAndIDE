@@ -2429,7 +2429,6 @@ def main() -> None:
   j = Random() # variable
   k = RawVG() # variable
   l = RectangleVG() # variable
-  m = AsRef[int](1) # variable
   n = Stack[int]() # variable
   o = TextFileReader() # variable
   p = TextFileWriter() # variable
