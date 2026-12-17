@@ -1067,7 +1067,6 @@ async function setup() {
   }
 
   fileManager.reset();
-  codeViewModel.setParadigm(paradigm);
 
   // add "procedural", "oop" or "functional" to body
   // to control which demos are visible
@@ -1087,6 +1086,7 @@ async function setup() {
   if (code) {
     await codeViewModel.loadFromUrl(ideViewModel, fileManager, testRunner, code);
   }
+  codeViewModel.setParadigm(paradigm);
 }
 
 function chooser(uploader: (event: Event) => void, noCheck: boolean) {
