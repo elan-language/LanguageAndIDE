@@ -1,4 +1,4 @@
-# 1bc335ceff6678909e399e567fc7db55de72733c065045b6b930a3b6f2e8cf6e Python with Elan 1.0.0-beta valid
+# 7ed09b6922be2f31f96d44fa80bf404fda6a58ee33538d86845ec514f704664d Python with Elan 1.0.0-beta valid
 
 # gW, gH : grid width, height
 
@@ -125,9 +125,9 @@ def updateColour(nowColour: int, sumStates: int, nInfected: int, nIll: int) -> i
   colours = getColours() # variable
   state = 0 # variable
   if nowColour == healthy:
-    state = divAsInt(nInfected, w1) + divAsInt(nIll, w2)
+    state = floor(nInfected/w1) + floor(nIll/w2)
   elif nowColour != ill:
-    state = divAsInt(sumStates, (nInfected + 1)) + iR
+    state = floor(sumStates/(nInfected + 1)) + iR
   # end if
   return ill if state > (colours.length() - 1) else colours[state]
 # end function

@@ -2250,14 +2250,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(divAsInt(1, 2)) 
-  printNoLine(divAsInt(1.0, 2.0)) 
-  printNoLine(divAsInt(1, 2.0)) 
-  printNoLine(divAsInt(1.0, 2)) 
-  printNoLine(divAsFloat(1, 2)) 
-  printNoLine(divAsFloat(1.0, 2.0)) 
-  printNoLine(divAsFloat(1, 2.0)) 
-  printNoLine(divAsFloat(1.0, 2)) 
+  printNoLine(floor(1/2)) 
+  printNoLine(floor(1.0/2.0)) 
+  printNoLine(floor(1/2.0)) 
+  printNoLine(floor(1.0/2)) 
+  printNoLine(1/2) 
+  printNoLine(1.0/2.0) 
+  printNoLine(1/2.0) 
+  printNoLine(1.0/2) 
 # end main
 
 main()
@@ -2266,14 +2266,14 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(1 / 2);
+  await _stdlib.printNoLine(1 / 2);
+  await _stdlib.printNoLine(1 / 2);
+  await _stdlib.printNoLine(1 / 2);
 }
 return [main, _tests];}`;
 

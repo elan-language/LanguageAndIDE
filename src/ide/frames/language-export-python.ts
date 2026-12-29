@@ -51,8 +51,6 @@ export class LanguageExportPython implements LanguageExport {
     // there is no confusion with "if" statements
     // as this code is only run for expressions
     if: "($1 if $0 else $2)",
-    divAsInt: "math.floor(($0)/($1))",
-    divAsFloat: "(($0)/($1))",
     createPopulatedList: "[$1 for n in range($0)]",
     bitAnd: "(($0) & ($1))",
     bitOr: "($0 | $1)",

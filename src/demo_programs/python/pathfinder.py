@@ -1,4 +1,4 @@
-# d75c3b703065e7bb2a461955e392932788a6bd9c002bdbd293f5f98c185cea58 Python with Elan 1.0.0-beta valid
+# 3349f40a5d62fd1a8429f421d54b2ff137cc7a447f53b2f75cac58f66c75b1ec Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   start = Point(5, 5) # variable
@@ -48,7 +48,7 @@ def createRocksAndNodes(percentRocks: int, rocks: list[Point], nodes: list[Node]
         nodes.append(Node(p, 0, p.minDistTo(dest)))
       elif p.equals(dest):
         nodes.append(Node(p, infinity, 0))
-      elif random() < divAsFloat(percentRocks, 100):
+      elif random() < percentRocks/100:
         rocks.append(p)
       else:
         nodes.append(Node(p, infinity, p.minDistTo(dest)))

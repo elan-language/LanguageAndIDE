@@ -100,7 +100,7 @@ def hex(n: int) -> str: # function
     m = n # variable
     while m > 0:
       h = hexDigit(m % 16) + h
-      m = divAsInt(m, 16)
+      m = floor(m/16)
     # end while
   # end if
   return h
@@ -3158,12 +3158,10 @@ main()
 
 <h2 id="MathsFunctions">Maths functions</h2>
 <p>All the maths functions expect <code>float</code> arguments, but <code>int</code> arguments are accepted.
-They all return a value of type <code>float</code>, except for <el-method>divAsInt</el-method> which returns an <code>int</code>.
+They all return a value of type <code>float</code>, except for <el-method>floor</el-method> which returns an <code>int</code>.
 <table class="tableMethod">
 <tr><th>function</th><th>argument<br>type</th><th>input<br>unit</th><th>returns</th><th>output<br>unit</th></tr>
 <tr id="abs"><td><el-method>abs</el-method></td><td><code>float</code></td><td></td><td>absolute value of the input</td><td></td></tr>
-<tr id="divAsFloat"><td><el-method>divAsFloat</el-method></td><td><code>float</code>, <code>float</code></td><td></td><td>first input value divided by second input value</td><td></td></tr>
-<tr id="divAsInt"><td><el-method>divAsInt</el-method></td><td><code>float</code>, <code>float</code></td><td></td><td>first input value divided by second input value<br>and result rounded down to integer</td><td></td></tr>
 <tr id="pow"><td><el-method>pow</el-method></td><td><code>float</code>, <code>float</code></td><td></td><td>result of raising first input to the power of the second</td><td></td></tr>
 <tr id="sqrt"><td><el-method>sqrt</el-method></td><td><code>float</code></td><td></td><td>positive square root of the input</td><td></td></tr>
 <tr>

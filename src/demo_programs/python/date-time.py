@@ -1,4 +1,4 @@
-# 5832524b73a04f06d869240acc95b33598e3bd9c769746942e09ed68449a3276 Python with Elan 1.0.0-beta valid
+# e8705ce3fadc3e49214da7dfe820a98d18f6bac31a5289b2f828dc47c0a56822 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable
@@ -7,7 +7,7 @@ def main() -> None:
     if reply.upperCase() == "Q":
       quit = True
     elif reply.upperCase() == "T":
-      now = divAsInt(clock(), 1000) # variable
+      now = floor(clock()/1000) # variable
       print(now)
       print(getDate(now))
     else:
@@ -53,11 +53,11 @@ class Test_getDate(unittest.TestCase):
 
 def dateTime(unixSecs: int) -> tuple[int, int, int, int, int, int]:
   # get separate values from Unix time
-  hour = (divAsInt(divAsInt(unixSecs, 60), 60) % 24) # variable
-  minute = divAsInt(unixSecs, 60) % 60 # variable
+  hour = floor(unixSecs/60/60/24) # variable
+  minute = floor(unixSecs/60) % 60 # variable
   second = (unixSecs % 60) # variable
   # days and years from Unix epoch
-  unixDay = divAsInt(unixSecs, daySecs) # variable
+  unixDay = floor(unixSecs/daySecs) # variable
   years = floor((unixDay + 1)/365.24) # variable
   # this year and weekday
   year = unixYear + years # variable

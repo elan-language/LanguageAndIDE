@@ -1,4 +1,4 @@
-# 3b68d30821bb7495c99d9c826b42683d6686ff1200d415c4c4a93747bbac843a Python with Elan 1.0.0-beta valid
+# 837b057b327d574ea9eeaec92eb4869c00e6f246305f6bdf82b25c5571d50f9c Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   grid = BlockGraphics() # variable
@@ -40,7 +40,7 @@ class Test_x(unittest.TestCase):
 # end test
 
 def y(cell: int) -> int:
-  return divAsInt(cell, 40)
+  return floor(cell/40)
 # end function
 
 class Test_y(unittest.TestCase):

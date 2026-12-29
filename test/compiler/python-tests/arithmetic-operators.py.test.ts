@@ -219,7 +219,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(divAsInt(7, 2)) 
+  printNoLine(floor(7/2)) 
 # end main
 
 main()
@@ -228,7 +228,7 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.divAsInt(7, 2));
+  await _stdlib.printNoLine(_stdlib.floor(7 / 2));
 }
 return [main, _tests];}`;
 
@@ -253,7 +253,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(divAsFloat(7, 2)) 
+  printNoLine(7/2) 
 # end main
 
 main()
@@ -262,7 +262,7 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.divAsFloat(7, 2));
+  await _stdlib.printNoLine(7 / 2);
 }
 return [main, _tests];}`;
 

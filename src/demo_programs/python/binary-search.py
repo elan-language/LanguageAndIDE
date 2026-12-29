@@ -1,4 +1,4 @@
-# 608987e65a365baecb66e0f159ca7ff82f92ca265c6f90ed306f50657d3bed8d Python with Elan 1.0.0-beta valid
+# 733a64126556b7099f2a8af584949724110dba37e3138fd711f9ef8936a9f8ee Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   fruit = ["apple", "avocado", "banana", "blueberry", "cherry", "fig", "grape", "kiwi", "lemon", "lychee", "mango", "orange", "papaya", "peach", "pear", "pineapple", "plum", "raspberry", "strawberry", "watermelon"] # variable
@@ -21,7 +21,7 @@ def main() -> None:
 def binarySearch(li: list[str], item: str) -> bool:
   result = False # variable
   if li.length() > 0:
-    mid = divAsInt(li.length(), 2) # variable
+    mid = floor(li.length()/2) # variable
     value = li[mid] # variable
     if item == value:
       result = True

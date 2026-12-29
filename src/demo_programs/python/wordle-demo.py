@@ -116,7 +116,7 @@ def playReverseGame() -> None: # procedure
       print("No possible answer matches marks so far. Press any key to continue")
       attemptNo = 6 # reassign variable
     else:
-      attempt = possible[divAsInt(possible.length(), 2)] # reassign variable
+      attempt = possible[floor(possible.length()/2)] # reassign variable
 
 def enterMark(attemptNo: int, grid: list[list[str]], markRef: AsRef[str]) -> None: # procedure
   mark = markRef.value() # variable
@@ -160,7 +160,7 @@ def analyse() -> None: # procedure
     weightedSum = weightedSum + (i*outcomes[i]) # reassign variable
   clearPrintedText() # call procedure
   solved = floor(success/2309.0*100) # constant
-  avg = divAsFloat(weightedSum, success).round(2) # constant
+  avg = weightedSum/success).round(2 # constant
   pc = "%" # constant
   print(f"For all 2309 possible answers,\nthe current reverse-game algorithm \nsolved {solved}{pc} within 6 attempts,\nwith an average of {avg} attempts.")
 
