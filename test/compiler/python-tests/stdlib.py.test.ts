@@ -1079,7 +1079,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(unicode(65)) 
+  printNoLine(chr(65)) 
 # end main
 
 main()
@@ -1088,7 +1088,7 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.unicode(65));
+  await _stdlib.printNoLine(_stdlib.chr(65));
 }
 return [main, _tests];}`;
 
@@ -1485,7 +1485,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   s1 = "[a] [b]" # variable
-  s2 = s1.replace("[", unicode(123)).replace("]", unicode(125)) # variable
+  s2 = s1.replace("[", chr(123)).replace("]", chr(125)) # variable
   printNoLine(s1) 
   printNoLine(s2) 
 # end main
@@ -1497,7 +1497,7 @@ main()
 const global = new class {};
 async function main() {
   let s1 = "[a] [b]";
-  let s2 = _stdlib.replace(_stdlib.replace(s1, "[", _stdlib.unicode(123)), "]", _stdlib.unicode(125));
+  let s2 = _stdlib.replace(_stdlib.replace(s1, "[", _stdlib.chr(123)), "]", _stdlib.chr(125));
   await _stdlib.printNoLine(s1);
   await _stdlib.printNoLine(s2);
 }

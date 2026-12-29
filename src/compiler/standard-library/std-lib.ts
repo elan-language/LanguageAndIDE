@@ -191,7 +191,7 @@ export class StdLib {
   }
 
   @elanFunction(["value"])
-  unicode(@elanIntType() n: number): string {
+  chr(@elanIntType() n: number): string {
     return String.fromCharCode(n);
   }
 
