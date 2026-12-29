@@ -510,7 +510,7 @@ export class DivCompileError extends CompileError {
     super(
       DisplayPriority.fourth,
       Severity.advisory,
-      `'div' is deprecated. Recommended code for integer division is e.g. (10/3).floor()`,
+      `'div' is deprecated. Recommended code for integer division is e.g. floor(10/3)`,
       location,
       "ErrorMessages.html#div",
     );

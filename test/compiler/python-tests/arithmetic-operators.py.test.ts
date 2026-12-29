@@ -155,7 +155,7 @@ return [main, _tests];}`;
     await assertObjectCodeExecutes(fileImpl, "7");
   });
 
-  test("Fail_DivideIntegersToFloat", async () => {
+  test("Pass_DivideIntegersToFloat", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
@@ -177,16 +177,15 @@ main()
     await fileImpl.parseFrom(new CodeSourceFromString(code));
 
     assertParses(fileImpl);
-    assertDoesNotCompile(fileImpl, [
-      "Cannot apply / to two integer values. Use the function divAsInt or divAsFloat, or ensure that at least one value is a float.ErrorMessages.html#compile_error",
-    ]);
+    assertCompiles(fileImpl);
+    assertObjectCodeExecutes(fileImpl, "1.5");
   });
 
   test("Pass_IntegerDivision1", async () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(divAsFloat(7, 2).floor()) 
+  printNoLine(floor(7/2)) 
 # end main
 
 main()
@@ -195,7 +194,7 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.floor(_stdlib.divAsFloat(7, 2)));
+  await _stdlib.printNoLine(_stdlib.floor(7 / 2));
 }
 return [main, _tests];}`;
 

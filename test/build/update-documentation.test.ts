@@ -102,7 +102,7 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
   test("process main1", async () => {
     const code = `def main() -> None:
   for n in range(50, 73):
-    np = pow(2, n).floor() # variable
+    np = floor(2**n) # variable
     printTab(n.toString().length(), $"{n}")
     printTab(30 - np.toString().length(), f"{np}\n")
   # end for

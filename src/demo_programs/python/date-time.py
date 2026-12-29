@@ -1,4 +1,4 @@
-# 94cc09a63aa37ee9db34346f61a219bd0cfb216224fe388dbf21eeef222f8f35 Python with Elan 1.0.0-beta valid
+# 5832524b73a04f06d869240acc95b33598e3bd9c769746942e09ed68449a3276 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable
@@ -58,7 +58,7 @@ def dateTime(unixSecs: int) -> tuple[int, int, int, int, int, int]:
   second = (unixSecs % 60) # variable
   # days and years from Unix epoch
   unixDay = divAsInt(unixSecs, daySecs) # variable
-  years = ((unixDay + 1)/365.24).floor() # variable
+  years = floor((unixDay + 1)/365.24) # variable
   # this year and weekday
   year = unixYear + years # variable
   weekday = (unixDay + unixWeekday) % 7 # variable

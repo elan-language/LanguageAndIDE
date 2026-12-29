@@ -1,4 +1,4 @@
-# 1316fe7d20683338efaacdbce8b35ebeedb1ccaa45dc06d4792285618cccc8f9 Python with Elan 1.0.0-beta valid
+# ee7e2ce0387d65bf792dd68501f4cca28d7464dc0cf4fec4a37c9312ccf12548 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12) # variable
@@ -20,7 +20,7 @@ left = "1"
 right = "0"
 
 def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) -> None:
-  p = (200.0/order).floor() # variable
+  p = floor(200.0/order) # variable
   turnI = 0 # variable
   for turn in turns:
     turnI = (-45 if turn == left else 45)

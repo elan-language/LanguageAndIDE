@@ -7,7 +7,6 @@ import {
   mustBeIntegerType,
   mustBeKnownOperation,
   mustBeNumberTypes,
-  mustNotBeIntegerTypesToDivide,
 } from "../compile-rules";
 import { AstNode } from "../compiler-interfaces/ast-node";
 import { Scope } from "../compiler-interfaces/scope";
@@ -156,10 +155,6 @@ export class BinaryExpressionAsn extends AbstractAstNode implements AstNode {
 
     if (this.isLogicalOp(opSymbol)) {
       mustBeBooleanTypes(lst, rst, this.compileErrors, this.fieldId, this.scope);
-    }
-
-    if (opSymbol === OperationSymbol.Divide) {
-      mustNotBeIntegerTypesToDivide(lst, rst, this.compileErrors, this.fieldId);
     }
 
     if (opSymbol === OperationSymbol.Div) {

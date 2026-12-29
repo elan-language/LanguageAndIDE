@@ -124,7 +124,7 @@ def hexDigit(i: int) -> str: # function
 
 def main() -> None:
   for n in range(50, 73):
-    np = pow(2, n).floor() # variable
+    np = floor(2**n) # variable
     printTab(n.toString().length(), f"{n}")
     printTab(30 - np.toString().length(), f"{np}\n")
   # end for
@@ -252,7 +252,7 @@ Its type is <code>float</code>.
 <codeblock>
 def main() -> None:
   for n in range(50, 73):
-    np = pow(2, n).floor() # variable
+    np = floor(2**n) # variable
     printTab(n.toString().length(), f"{n}")
     printTab(30 - np.toString().length(), f"{np}\n")
   # end for
@@ -262,15 +262,13 @@ class Test_floor(unittest.TestCase):
  def test_floor(self: Test_floor) -> None:
   p = pi # variable
   mp = -pi # variable
-  self.assertEqual(p.floor(), 3)
-  self.assertEqual(mp.floor(), -4)
+  self.assertEqual(floor(p), 3)
+  self.assertEqual(floor(mp), -4)
   self.assertEqual(p.ceiling(), 4)
   self.assertEqual(mp.ceiling(), -3)
   self.assertEqual(p.round(3), 3.142)
   self.assertEqual(mp.round(2), -3.14)
   self.assertEqual(sqrt(-p).isNaN(), True)
-  q = divAsInt(1, 0).floor() # variable
-  self.assertEqual(q.isInfinite(), True)
 # end test
 
 main()
@@ -513,7 +511,7 @@ See <a href="#InterpolatedString">Interpolated fields <i class="fa">&#xf14c;</i>
 <p>If <code>velocity</code> and <code>fuel</code> have values 3.0 and 50.4:</p>
 <table class="tablePlain">
 <tr>
- <td><code>message = f"LANDED SAFELY AT SPEED {(velocity*100).floor()} FUEL {fuel.floor()}"</code>
+ <td><code>message = f"LANDED SAFELY AT SPEED {floor(velocity*100)} FUEL {floor(fuel)}"</code>
   <code>print(message)</code>
  </td>
  <td><br><br><br>&#x27f6;</td><td><br>LANDED SAFELY AT SPEED 300 FUEL 50</td>
@@ -527,15 +525,13 @@ class Test_floor(unittest.TestCase):
  def test_floor(self: Test_floor) -> None:
   p = pi # variable
   mp = -pi # variable
-  self.assertEqual(p.floor(), 3)
-  self.assertEqual(mp.floor(), -4)
+  self.assertEqual(floor(p), 3)
+  self.assertEqual(floor(mp), -4)
   self.assertEqual(p.ceiling(), 4)
   self.assertEqual(mp.ceiling(), -3)
   self.assertEqual(p.round(3), 3.142)
   self.assertEqual(mp.round(2), -3.14)
   self.assertEqual(sqrt(-p).isNaN(), True)
-  q = divAsInt(1, 0).floor() # variable
-  self.assertEqual(q.isInfinite(), True)
 # end test
 
 def main() -> None:
@@ -2980,7 +2976,7 @@ main()
 def main() -> None:
   tab = 10 # variable
   for i in range(1, tab):
-    j = pow(9, i).floor() # variable
+    j = floor(9**i) # variable
     printTab(tab - strLen(j), f"{j}\n")
   # end for
 # end main

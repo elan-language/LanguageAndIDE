@@ -833,22 +833,6 @@ export function mustBeIntegerType(
   mustBeAssignableType(IntType.Instance, rhs, compileErrors, location, scope);
 }
 
-export function mustNotBeIntegerTypesToDivide(
-  lhs: SymbolType,
-  rhs: SymbolType,
-  compileErrors: CompileError[],
-  location: string,
-) {
-  if (lhs === IntType.Instance && rhs === IntType.Instance) {
-    compileErrors.push(
-      new SyntaxCompileError(
-        "Cannot apply / to two integer values. Use the function divAsInt or divAsFloat, or ensure that at least one value is a float.",
-        location,
-      ),
-    );
-  }
-}
-
 export function mustBeImmutableType(
   name: string,
   type: SymbolType,

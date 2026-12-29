@@ -306,7 +306,7 @@ export class StdLib {
     return Math.pow(n1, n2);
   }
 
-  @elanFunction(["number"], FunctionOptions.pureExtension, ElanInt)
+  @elanFunction(["number"], FunctionOptions.pure, ElanInt)
   floor(n: number) {
     return Math.floor(n);
   }
