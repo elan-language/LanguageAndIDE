@@ -43,8 +43,6 @@ export abstract class LanguageAbstract implements Language {
   abstract renderBottomAsHtml(frame: Frame): string;
   abstract renderBottomAsSource(frame: Frame): string;
 
-  abstract renderFileImportsAsHtml(): string;
-
   abstract renderSpecificHeaderAsHtml(f: FileImpl): string;
   abstract renderSpecificHeaderAsSource(f: FileImpl): string;
 

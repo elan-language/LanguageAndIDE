@@ -282,11 +282,10 @@ export class FileImpl implements File, ParseErrorHolder {
   async renderAsSource(): Promise<string> {
     const globals = parentHelper_renderChildrenAsSource(this);
     // No need to remove HTML as this has none as it is for export only
-    const imports = this.language().renderFileImportsAsHtml();
     const languageSpecificHeader = this.language().renderSpecificHeaderAsSource(this);
     const trailer = this.language().renderFileTrailerAsSource(this);
     const lang = this.language().languageFullName;
-    let content = `${this.getVersionString(lang)} ${this.getParseStatusLabel()}\r\n\r\n${imports}${languageSpecificHeader}${globals}${trailer}`;
+    let content = `${this.getVersionString(lang)} ${this.getParseStatusLabel()}\r\n\r\n${languageSpecificHeader}${globals}${trailer}`;
     this.currentHash = await this.getHash(content);
     if (!content.endsWith("\r\n")) {
       content += "\r\n";

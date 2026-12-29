@@ -21,8 +21,6 @@ export interface Language {
   renderBottomAsHtml(frame: Frame): string;
   renderBottomAsSource(frame: Frame): string;
 
-  renderFileImportsAsHtml(): string;
-
   renderSpecificHeaderAsHtml(f: FileImpl): string;
   renderSpecificHeaderAsSource(f: FileImpl): string;
 

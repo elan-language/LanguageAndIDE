@@ -25,8 +25,6 @@ import { GlobalProcedure } from "./globals/global-procedure";
 import { MainRoutine } from "./globals/main-routine";
 import { TestFrame } from "./globals/test-frame";
 import { LanguageAbstract } from "./language-abstract";
-import { LanguageExportHelpers } from "./language-export-helpers";
-import { LanguageExportPython } from "./language-export-python";
 import { AssertStatement } from "./statements/assert-statement";
 import { Assignment } from "./statements/assignment";
 import { CatchClause } from "./statements/catch-clause";
@@ -317,9 +315,6 @@ export class LanguagePython extends LanguageAbstract {
     return frame.isGhostedExplicitly() ? `\r\n'''` : ``;
   }
 
-  renderFileImportsAsHtml(): string {
-    return this.languageExportHelpers.renderFileImportsAsHtml();
-  }
   renderSpecificHeaderAsHtml(_f: FileImpl): string {
     return "";
   }
@@ -332,9 +327,6 @@ export class LanguagePython extends LanguageAbstract {
   renderFileTrailerAsSource(f: FileImpl): string {
     return f.containsMain() ? "\r\n\r\nmain()" : "";
   }
-
-  // make instances of the two classes needed for export of expressions
-  private languageExportHelpers = new LanguageExportHelpers(new LanguageExportPython());
 
   postProcessHtml(html: string): string {
     return html;
