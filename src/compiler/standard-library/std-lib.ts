@@ -301,6 +301,16 @@ export class StdLib {
     return Math.floor(n);
   }
 
+  @elanFunction(["number"], FunctionOptions.pure, ElanFloat)
+  float(s: string) {
+    return this.parseAsFloat(s);
+  }
+
+  @elanFunction(["number"], FunctionOptions.pure, ElanFloat)
+  int(s: string) {
+    return this.parseAsInt(s);
+  }
+
   @elanFunction(["number"], FunctionOptions.pureExtension, ElanBoolean)
   isNaN(n: number) {
     return isNaN(n);
