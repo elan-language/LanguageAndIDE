@@ -143,7 +143,7 @@ export class PythonVisitorCompiler extends PythonVisitor<AstNode> {
   };
 
   override visitMethodName = (ctx: MethodNameContext) =>
-    new IdentifierDefAsn(ctx.standardName().getText(), this.fieldId, this.scope);
+    new IdentifierDefAsn(ctx.getText(), this.fieldId, this.scope);
 
   override visitTestName = (ctx: TestNameContext) =>
     new IdentifierDefAsn(ctx.NAME_STARTING_TEST_().getText(), this.fieldId, this.scope);

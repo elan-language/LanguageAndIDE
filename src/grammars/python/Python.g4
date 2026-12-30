@@ -233,7 +233,7 @@ assignable:
     | assignable index                # indexedAssignable
 ;
 
-methodName: standardName;
+methodName: standardName | FLOAT_NAME | INT_NAME;
 testName: NAME_STARTING_TEST_;
 testClassName: NAME_STARTING_UC;
 typeName:

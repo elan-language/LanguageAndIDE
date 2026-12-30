@@ -388,6 +388,24 @@ export class StdLib {
   }
 
   @elanFunction(["string"], FunctionOptions.pure, ElanFloat)
+  float(s: string): number {
+    const [success, result] = this.parseAsFloat(s);
+    if (success) {
+      return result;
+    }
+    throw new ElanRuntimeError(`${s} does not parse as a float.`);
+  }
+
+  @elanFunction(["string"], FunctionOptions.pure, ElanInt)
+  int(s: string): number {
+    const [success, result] = this.parseAsInt(s);
+    if (success) {
+      return result;
+    }
+    throw new ElanRuntimeError(`${s} does not parse as an int.`);
+  }
+
+  @elanFunction(["string"], FunctionOptions.pure, ElanFloat)
   asFloat(s: string): number {
     if (StdLib.negatableLitFloatOnly.test(s)) {
       const f = parseFloat(s);

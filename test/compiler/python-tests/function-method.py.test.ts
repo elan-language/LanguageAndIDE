@@ -1231,7 +1231,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  def int(self: Foo, a: int) -> int:
+  def list(self: Foo, a: int) -> int:
     return 0
   # end function
 
@@ -1251,6 +1251,50 @@ main()
     );
     await fileImpl.parseFrom(new CodeSourceFromString(code));
     assertDoesNotParse(fileImpl);
+  });
+
+  test("Pass_UseOfIntOrFloatAsName", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+
+# end main
+
+class Foo: # concrete class
+
+  def __init__(self: Foo) -> None:
+
+  # end constructor
+
+  def toString(self: Foo) -> str:
+    return ""
+  # end function
+
+  def int(self: Foo, a: int) -> int:
+    return 0
+  # end function
+
+  def float(self: Foo, a: int) -> int:
+    return 0
+  # end function
+
+
+# end class
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+    assertParses(fileImpl);
   });
 
   test("Fail_NotUniqueParameterName", async () => {

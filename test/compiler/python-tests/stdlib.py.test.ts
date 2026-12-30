@@ -20,6 +20,88 @@ import {
 } from "../compiler-test-helpers";
 
 suite("Python StdLib", () => {
+  test("Pass_(parse)floatAndInt)", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  print(float("3.14")*2)
+  print(float("8") - 1)
+  print(int("3")+1)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "6.28\n7\n4\n");
+  });
+
+  test("Fail_(parse)floatAndInt1)", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  print(int("3.14")+1)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertCompiles(fileImpl);
+    await assertObjectCodeDoesNotExecute(fileImpl, "3.14 does not parse as an int.");
+  });
+
+  test("Fail_(parse)floatAndInt2)", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  print(float("one") + 1)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertCompiles(fileImpl);
+    await assertObjectCodeDoesNotExecute(fileImpl, "one does not parse as a float.");
+  });
+
   test("Pass_contains", async () => {
     const code = `${testPythonHeader}
 
