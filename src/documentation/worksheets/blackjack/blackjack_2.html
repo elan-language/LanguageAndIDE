@@ -139,8 +139,8 @@ function determinePlayerOutcome(dealer as Dealer, player as Player) returns Outc
 end function
 
 function dealCard(random as Float) returns Card
-  variable number set to (random*52).floor()
-  variable rank set to rankValue().keys()[divAsInt(number, 4)]
+  variable number set to floor(random*52)
+  variable rank set to rankValue().keys()[floor(number/4)]
   variable suit set to number mod 4
   return new Card(rank, intAsSuit(suit), false)
 end function

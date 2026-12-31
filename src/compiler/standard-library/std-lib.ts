@@ -191,7 +191,7 @@ export class StdLib {
   }
 
   @elanFunction(["value"])
-  unicode(@elanIntType() n: number): string {
+  chr(@elanIntType() n: number): string {
     return String.fromCharCode(n);
   }
 
@@ -291,22 +291,12 @@ export class StdLib {
     return this.system.initialise(new List(s.split(separator)));
   }
 
-  @elanFunction(["number", "number"], FunctionOptions.pure, ElanInt)
-  divAsInt(n1: number, n2: number) {
-    return Math.floor(n1 / n2);
-  }
-
-  @elanFunction(["number", "number"], FunctionOptions.pure, ElanFloat)
-  divAsFloat(n1: number, n2: number) {
-    return n1 / n2;
-  }
-
   @elanFunction(["number", "number"], FunctionOptions.pure, ElanFloat)
   pow(n1: number, n2: number) {
     return Math.pow(n1, n2);
   }
 
-  @elanFunction(["number"], FunctionOptions.pureExtension, ElanInt)
+  @elanFunction(["number"], FunctionOptions.pure, ElanInt)
   floor(n: number) {
     return Math.floor(n);
   }
@@ -395,6 +385,24 @@ export class StdLib {
       }
     }
     return this.system.tuple([false, 0]) as [boolean, number];
+  }
+
+  @elanFunction(["string"], FunctionOptions.pure, ElanFloat)
+  float(s: string): number {
+    const [success, result] = this.parseAsFloat(s);
+    if (success) {
+      return result;
+    }
+    throw new ElanRuntimeError(`${s} does not parse as a float.`);
+  }
+
+  @elanFunction(["string"], FunctionOptions.pure, ElanInt)
+  int(s: string): number {
+    const [success, result] = this.parseAsInt(s);
+    if (success) {
+      return result;
+    }
+    throw new ElanRuntimeError(`${s} does not parse as an int.`);
   }
 
   @elanFunction(["string"], FunctionOptions.pure, ElanFloat)

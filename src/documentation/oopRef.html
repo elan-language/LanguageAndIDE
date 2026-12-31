@@ -80,7 +80,7 @@ class Snake :
 
   def moveHead(self: Snake, dir: str) -> None:
     newCol = self.head % width # variable
-    newRow = divAsInt(self.head, width) # variable
+    newRow = floor(self.head/width) # variable
     if dir == "w":
       newRow = newRow - 1
     elif dir == "a":

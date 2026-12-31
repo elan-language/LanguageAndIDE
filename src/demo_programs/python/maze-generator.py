@@ -1,4 +1,4 @@
-# 87c23be38ac485d3084ca8bcaeaecd79dcf65054df50320275dc80fbc88e1c04 Python with Elan 1.0.0-beta valid
+# d53c654e5ed53c4b958d2ae1e24b7ebf332326e47262ea649e9421d4a0e8a2b1 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   blocks = BlockGraphics() # variable
@@ -9,7 +9,7 @@ def main() -> None:
     y = randint(0, 29) # variable
     p = Point(x, y) # variable
     existing = getValue(p, blocks) # variable
-    setTo = (random() + 0.7).floor() # variable
+    setTo = floor(random() + 0.7) # variable
     if okToSet(p, setTo, blocks):
       colour = white if setTo == 1 else black # variable
       blocks.put(p.x, p.y, colour)

@@ -1,4 +1,4 @@
-# ff5ebdc38cf7b200e85e361184f3167ef8c858374bc9bedad91443447d2a2ba8 Python with Elan 1.0.0-beta valid
+# 9166b79d063ab4a6f0e127eb0367255ec30362b7d140f6b17ad05ceede9e81c7 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   game = Game(1000) # variable
@@ -108,8 +108,8 @@ class Test_determinePlayerOutcome(unittest.TestCase):
 # end test
 
 def dealCard(random: float) -> Card:
-  number = (random*52).floor() # variable
-  rank = ranks()[divAsInt(number, 4)] # variable
+  number = floor(random*52) # variable
+  rank = ranks()[floor(number/4)] # variable
   suit = number % 4 # variable
   return Card(rank, intAsSuit(suit), False)
 # end function

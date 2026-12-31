@@ -1075,7 +1075,7 @@ def main() -> None:
 
 # end main
 
-def float(a: int) -> None: # procedure
+def list(a: int) -> None: # procedure
 
 # end procedure
 

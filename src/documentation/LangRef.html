@@ -471,7 +471,7 @@ def north(cell: tuple[int, int]) -> tuple[int, int]: # function
 def binarySearch(li: list[str], item: str) -> bool: # function
   result = False # variable
   if li.length() > 0:
-    mid = divAsInt(li.length(), 2) # variable
+    mid = floor(li.length()/2) # variable
     value = li[mid] # variable
     if item.equals(value):
       result = True
@@ -1295,7 +1295,7 @@ for i in range(1, 21):
 
   <codeblock class="python">
 def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) -> None: # procedure
-  p = (200.0/order).floor() # variable
+  p = floor(200.0/order) # variable
   turnI = 0 # variable
   for turn in turns:
     turnI = (1 if turn.equals(left) else -1)

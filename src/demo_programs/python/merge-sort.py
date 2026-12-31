@@ -1,4 +1,4 @@
-# 50a6b11a90d256686bf199854206774fdae058eaf9a0e51c461a9f92cc9c6913 Python with Elan 1.0.0-beta valid
+# f3eae217fd7509b0aa1573228e8508440774b84122c01c9dfab5e3602d618aca Python with Elan 1.0.0-beta valid
 
 #   recursive, because they delegate to other functions that invoke the function
 
@@ -13,13 +13,13 @@ def sort(li: list[str]) -> list[str]:
 # end function
 
 def sortedFrontHalf(li: list[str]) -> list[str]:
-  mid = divAsInt(li.length(), 2) # variable
+  mid = floor(li.length()/2) # variable
   frontHalf = li.subList(0, mid) # variable
   return sort(frontHalf)
 # end function
 
 def sortedBackHalf(li: list[str]) -> list[str]:
-  mid = divAsInt(li.length(), 2) # variable
+  mid = floor(li.length()/2) # variable
   backHalf = li.subList(mid, li.length()) # variable
   return sort(backHalf)
 # end function

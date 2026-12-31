@@ -20,6 +20,88 @@ import {
 } from "../compiler-test-helpers";
 
 suite("Python StdLib", () => {
+  test("Pass_(parse)floatAndInt)", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  print(float("3.14")*2)
+  print(float("8") - 1)
+  print(int("3")+1)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    await assertObjectCodeExecutes(fileImpl, "6.28\n7\n4\n");
+  });
+
+  test("Fail_(parse)floatAndInt1)", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  print(int("3.14")+1)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertCompiles(fileImpl);
+    await assertObjectCodeDoesNotExecute(fileImpl, "3.14 does not parse as an int.");
+  });
+
+  test("Fail_(parse)floatAndInt2)", async () => {
+    const code = `${testPythonHeader}
+
+def main() -> None:
+  print(float("one") + 1)
+# end main
+
+main()
+`;
+
+    const fileImpl = new FileImpl(
+      testHash,
+      new Paradigm(""),
+      "",
+      transforms(),
+      new StdLib(new StubInputOutput()),
+      false,
+      true,
+    );
+    await fileImpl.parseFrom(new CodeSourceFromString(code));
+
+    assertParses(fileImpl);
+    assertStatusIsValid(fileImpl);
+    assertCompiles(fileImpl);
+    await assertObjectCodeDoesNotExecute(fileImpl, "one does not parse as a float.");
+  });
+
   test("Pass_contains", async () => {
     const code = `${testPythonHeader}
 
@@ -1079,7 +1161,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(unicode(65)) 
+  printNoLine(chr(65)) 
 # end main
 
 main()
@@ -1088,7 +1170,7 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.unicode(65));
+  await _stdlib.printNoLine(_stdlib.chr(65));
 }
 return [main, _tests];}`;
 
@@ -1485,7 +1567,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   s1 = "[a] [b]" # variable
-  s2 = s1.replace("[", unicode(123)).replace("]", unicode(125)) # variable
+  s2 = s1.replace("[", chr(123)).replace("]", chr(125)) # variable
   printNoLine(s1) 
   printNoLine(s2) 
 # end main
@@ -1497,7 +1579,7 @@ main()
 const global = new class {};
 async function main() {
   let s1 = "[a] [b]";
-  let s2 = _stdlib.replace(_stdlib.replace(s1, "[", _stdlib.unicode(123)), "]", _stdlib.unicode(125));
+  let s2 = _stdlib.replace(_stdlib.replace(s1, "[", _stdlib.chr(123)), "]", _stdlib.chr(125));
   await _stdlib.printNoLine(s1);
   await _stdlib.printNoLine(s2);
 }
@@ -2250,14 +2332,14 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(divAsInt(1, 2)) 
-  printNoLine(divAsInt(1.0, 2.0)) 
-  printNoLine(divAsInt(1, 2.0)) 
-  printNoLine(divAsInt(1.0, 2)) 
-  printNoLine(divAsFloat(1, 2)) 
-  printNoLine(divAsFloat(1.0, 2.0)) 
-  printNoLine(divAsFloat(1, 2.0)) 
-  printNoLine(divAsFloat(1.0, 2)) 
+  printNoLine(floor(1/2)) 
+  printNoLine(floor(1.0/2.0)) 
+  printNoLine(floor(1/2.0)) 
+  printNoLine(floor(1.0/2)) 
+  printNoLine(1/2) 
+  printNoLine(1.0/2.0) 
+  printNoLine(1/2.0) 
+  printNoLine(1.0/2) 
 # end main
 
 main()
@@ -2266,14 +2348,14 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsInt(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
-  await _stdlib.printNoLine(_stdlib.divAsFloat(1, 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(_stdlib.floor(1 / 2));
+  await _stdlib.printNoLine(1 / 2);
+  await _stdlib.printNoLine(1 / 2);
+  await _stdlib.printNoLine(1 / 2);
+  await _stdlib.printNoLine(1 / 2);
 }
 return [main, _tests];}`;
 

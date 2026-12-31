@@ -1,4 +1,4 @@
-# da346b354fca88b5084a41f4f8a5be68228ffd1480d67dc29acfcc2d7eb05230 Python with Elan 1.0.0-beta valid
+# 50fd7bd8cfa7f42498da3d64c6aabec06bc9e82b577de358ad5176fa9a47fe74 Python with Elan 1.0.0-beta valid
 
 # Use the W,A,S,D keys to change Snake direction
 
@@ -40,7 +40,7 @@ def score(g: Game) -> int:
 def moveSnake(g: Game) -> Game:
   k = g.key # variable
   col = g.head % width # variable
-  row = divAsInt(g.head, width) # variable
+  row = floor(g.head/width) # variable
   newCol = col - 1 if k == "a" else (col + 1 if k == "d" else col) # variable
   newRow = row - 1 if k == "w" else (row + 1 if k == "s" else row) # variable
   inBounds = newCol >= 0 and newCol < width and newRow >= 0 and newRow < height # variable

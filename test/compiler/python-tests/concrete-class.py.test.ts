@@ -2053,7 +2053,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  x = int() # variable
+  x = str() # variable
 # end main
 
 main()
@@ -2073,7 +2073,7 @@ main()
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Cannot create instance of int.ErrorMessages.html#compile_error",
+      "Cannot create instance of str.ErrorMessages.html#compile_error",
     ]);
   });
 

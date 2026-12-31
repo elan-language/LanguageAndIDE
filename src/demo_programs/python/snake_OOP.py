@@ -1,4 +1,4 @@
-# 3538f2f5b45764f914883bbca7d5ad07980a0294a2f3601eea3b6c5c47025bcb Python with Elan 1.0.0-beta valid
+# a9e6399c81b579288fba8d076472cce4070dd8dab89985ed1045c1e9ddcc524a Python with Elan 1.0.0-beta valid
 
 width = 40
 
@@ -96,7 +96,7 @@ class Snake :
 
   def moveHead(self: Snake, dir: str) -> None:
     newCol = self.head % width # variable
-    newRow = divAsInt(self.head, width) # variable
+    newRow = floor(self.head/width) # variable
     if dir == "w":
       newRow = newRow - 1
     elif dir == "a":

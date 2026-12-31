@@ -109,7 +109,7 @@ export class PythonVisitorHtml extends PythonVisitor<string> {
 
   override visitIdentifierUse = (ctx: IdentifierUseContext) => id(ctx.standardName().getText());
 
-  override visitMethodName = (ctx: MethodNameContext) => method(ctx.standardName().getText());
+  override visitMethodName = (ctx: MethodNameContext) => method(ctx.getText());
 
   override visitParamDef = (ctx: ParamDefContext) =>
     `${this.visit(ctx.identifierDef() ?? ctx.THIS_INSTANCE()!)}: ${this.visit(ctx.type())}`;

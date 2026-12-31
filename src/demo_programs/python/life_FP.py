@@ -1,4 +1,4 @@
-# 72eea41a971a1d37c242a36546c6f31013dca142928a3243edac749793822949 Python with Elan 1.0.0-beta valid
+# 17324610e64493f8d2682dc194854512058957001cf46b72fa93f75e49a3d9d6 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   rng = Random() # variable
@@ -59,7 +59,7 @@ def x(cell: int) -> int:
 # end function
 
 def y(cell: int) -> int:
-  return divAsInt(cell, 40)
+  return floor(cell/40)
 # end function
 
 def cellNo(x: int, y: int) -> int:

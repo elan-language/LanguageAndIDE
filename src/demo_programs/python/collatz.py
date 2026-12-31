@@ -1,4 +1,4 @@
-# 1fb2eef5473751bac4fda8652d87c4793c115856486bcb28ed0e7a880eb1f401 Python with Elan 1.0.0-beta valid
+# cc66ec66654fe1990a28aaae76d01c0d7c89195dd9ec46b8aafdedd0fc6a3f14 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   x = 1 # variable
@@ -11,7 +11,7 @@ def main() -> None:
     while x > 1:
       # Collatz sequence
       if (x % 2) == 0:
-        x = divAsInt(x, 2)
+        x = floor(x/2)
       else:
         x = x*3 + 1
       # end if
@@ -35,7 +35,7 @@ def main() -> None:
 # scale x.  We pass in p just to get its length
 
 def scx(i: int, p: list[int]) -> float:
-  return divAsFloat(i*100, p.length())
+  return i*100/p.length()
 # end function
 
 # scale y
@@ -45,7 +45,7 @@ def scx(i: int, p: list[int]) -> float:
 # subtract 1 so that 1 is always at the same place on the canvas
 
 def scy(pi: int, max: int) -> float:
-  return 70 - divAsFloat((pi - 1)*65, (max - 1))
+  return 70 - (pi - 1)*65/(max - 1)
 # end function
 
 grey = 0x808080
