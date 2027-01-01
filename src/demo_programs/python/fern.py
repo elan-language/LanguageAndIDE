@@ -1,4 +1,4 @@
-# 0c9e90291692bc2b27f16af2eb4609c21d1e12f49be826631af38db0a73b85e6 Python with Elan 1.0.0-beta valid
+# 03095507c898dfd31eaafd533fa74633b08b9f228721bec23144eb04cb0f0b17 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   vg = createVectorGraphics() # variable
@@ -107,11 +107,11 @@ class Test_one(unittest.TestCase):
 # two approaches to rounding a tuple to N decimal places
 
 def roundtuple1(n: tuple[float, float]) -> tuple[float, float]:
-  return (n.item_0.round(8), n.item_1.round(8))
+  return (round(n.item_0, 8), round(n.item_1, 8))
 # end function
 
 def roundtuple2(n: tuple[float, float]) -> list[float]:
-  return [n.item_0, n.item_1].map(lambda x : x.round(8))
+  return [n.item_0, n.item_1].map(lambda x : round(x, 8))
 # end function
 
 scale = 7

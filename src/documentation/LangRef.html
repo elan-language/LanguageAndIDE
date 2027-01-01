@@ -681,7 +681,7 @@ This avoids rounding errors and is easier to read. For example:</p>
 <codeblock class="python">
 class Test_round(unittest.TestCase):
  def test_round(self: Test_round) -> None:
-  self.assertEqual(sqrt(2).round(3), 1.414)
+  self.assertEqual(round(sqrt(2), 3), 1.414)
 # end test
 </codeblock>
 
@@ -1714,18 +1714,18 @@ e.g. in a particular call to a Higher-order Function.</p>
   one or more parameters, and an expression that depends on the parameter value(s). Thus, the lambda:</p>
 
   <codeblock class="python">
-lambda x : x.round(8)
+lambda x : round(x, 8)
 </codeblock>
 
 <p>is equivalent to defining a function:</p>
 
 <codeblock class="python">
 def someName(x: float) -> float: # function
-  return x.round(8)
+  return round(x, 8)
 # end function
 </codeblock>
 
-<p>The lambda above is usually verbalised as 'lambda x returns x.round(8)`</p>
+<p>The lambda above is usually verbalised as 'lambda x returns round(x, 8)`</p>
 <p>The advantages of using a lambda (where one is allowed) <i>instead</i> of defining a function are:</p>
 <ul>
   <li>it is more succinct,</li>

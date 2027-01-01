@@ -20,9 +20,9 @@ def main() -> None:
   t = Turtle() # variable
   t.turn(30) 
   t.move(40) 
-  printNoLine(t.x.round(2)) 
+  printNoLine(round(t.x, 2)) 
   printNoLine(" ") 
-  printNoLine(t.y.round(2)) 
+  printNoLine(round(t.y, 2)) 
   printNoLine(" ") 
   printNoLine(t.heading) 
 # end main

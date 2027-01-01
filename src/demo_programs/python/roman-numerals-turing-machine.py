@@ -1,4 +1,4 @@
-# ff2f411f696df6f670fe9b9972074293fd92e4560df920865aa29ae44db4939e Python with Elan 1.0.0-beta valid
+# a80357d0a06e8d5839778d8f9a5f57649e373c1681d1ad6cb7244479343c57a0 Python with Elan 1.0.0-beta valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -28,7 +28,7 @@ def main() -> None:
     print(f"Rule applied: {rule.toString()}")
     sleep(0.04)
   # end while
-  print(f"The roman numeral equivalent for {dec} is {tm.tape.trim()}")
+  print(f"The roman numeral equivalent for {dec} is {tm.tape.strip()}")
 # end main
 
 initState = "init"

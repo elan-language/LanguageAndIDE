@@ -266,8 +266,8 @@ class Test_floor(unittest.TestCase):
   self.assertEqual(floor(mp), -4)
   self.assertEqual(p.ceiling(), 4)
   self.assertEqual(mp.ceiling(), -3)
-  self.assertEqual(p.round(3), 3.142)
-  self.assertEqual(mp.round(2), -3.14)
+  self.assertEqual(round(p, 3), 3.142)
+  self.assertEqual(round(mp, 2), -3.14)
   self.assertEqual(sqrt(-p).isNaN(), True)
 # end test
 
@@ -529,14 +529,14 @@ class Test_floor(unittest.TestCase):
   self.assertEqual(floor(mp), -4)
   self.assertEqual(p.ceiling(), 4)
   self.assertEqual(mp.ceiling(), -3)
-  self.assertEqual(p.round(3), 3.142)
-  self.assertEqual(mp.round(2), -3.14)
+  self.assertEqual(round(p, 3), 3.142)
+  self.assertEqual(round(mp, 2), -3.14)
   self.assertEqual(sqrt(-p).isNaN(), True)
 # end test
 
 def main() -> None:
   r = 2.0 # variable
-  print(f"area = {(pi*r*r).round(2)}")
+  print(f"area = {round(pi*r*r, 2)}")
 # end main
 
 main()
@@ -3189,15 +3189,15 @@ class Test_maths(unittest.TestCase):
   self.assertEqual(pi, 3.141592653589793)
   self.assertEqual(abs(-3.7), 3.7)
   self.assertEqual(pow(2, 10), 1024)
-  self.assertEqual(sqrt(2).round(3), 1.414)
-  self.assertEqual(asin(0.5).round(3), 0.524)
-  self.assertEqual(acos(0.5).round(3), 1.047)
-  self.assertEqual(atan(1).round(2), 0.79)
-  self.assertEqual(sin(pi/6).round(2), 0.5)
-  self.assertEqual(cos(pi/4).round(3), 0.707)
-  self.assertEqual(tan(pi/4).round(2), 1)
-  self.assertEqual(exp(2).round(3), 7.389)
-  self.assertEqual(logE(7.389).round(2), 2)
+  self.assertEqual(round(sqrt(2), 3), 1.414)
+  self.assertEqual(round(asin(0.5), 3), 0.524)
+  self.assertEqual(round(acos(0.5), 3), 1.047)
+  self.assertEqual(round(atan(1), 2), 0.79)
+  self.assertEqual(round(sin(pi/6), 2), 0.5)
+  self.assertEqual(round(cos(pi/4), (3), 0.707)
+  self.assertEqual(round(tan(pi/4), 2), 1)
+  self.assertEqual(round(exp(2), 3), 7.389)
+  self.assertEqual(round(logE(7.389), 2), 2)
   self.assertEqual(log10(1000), 3)
   self.assertEqual(log2(65536), 16)
   self.assertEqual(log2(0x10000), 16)
@@ -3265,15 +3265,15 @@ class Test_maths(unittest.TestCase):
   self.assertEqual(pi, 3.141592653589793)
   self.assertEqual(abs(-3.7), 3.7)
   self.assertEqual(pow(2, 10), 1024)
-  self.assertEqual(sqrt(2).round(3), 1.414)
-  self.assertEqual(asin(0.5).round(3), 0.524)
-  self.assertEqual(acos(0.5).round(3), 1.047)
-  self.assertEqual(atan(1).round(2), 0.79)
-  self.assertEqual(sin(pi/6).round(2), 0.5)
-  self.assertEqual(cos(pi/4).round(3), 0.707)
-  self.assertEqual(tan(pi/4).round(2), 1)
-  self.assertEqual(exp(2).round(3), 7.389)
-  self.assertEqual(logE(7.389).round(2), 2)
+  self.assertEqual(round(sqrt(2), (3), 1.414)
+  self.assertEqual(round(asin(0.5), 3), 0.524)
+  self.assertEqual(round(acos(0.5), (3), 1.047)
+  self.assertEqual(round(atan(1), 2), 0.79)
+  self.assertEqual(round(sin(pi/6), 2), 0.5)
+  self.assertEqual(round(cos(pi/4), 3), 0.707)
+  self.assertEqual(round(tan(pi/4), 2), 1)
+  self.assertEqual(round(exp(2), 3), 7.389)
+  self.assertEqual(round(logE(7.389), (2), 2)
   self.assertEqual(log10(1000), 3)
   self.assertEqual(log2(65536), 16)
   self.assertEqual(log2(0x10000), 16)
@@ -3583,7 +3583,7 @@ n = p.neighbouringPoints().map(lambda p : getValue(p, g)) # variable
 <codeblock>
 def main() -> None:
   n = [0.1, 2, 2.5, 0.3, 5.75, 0.29] # variable
-  print(n.reduce(0.0, lambda sum, m : (sum + m).round(2)))
+  print(n.reduce(0.0, lambda sum, m : round(sum + m, 2)))
 # end main
 
 main()

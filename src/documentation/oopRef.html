@@ -612,7 +612,7 @@ class Point :
   # end function
 
   def isAdjacentTo(self: Point, p: Point) -> bool:
-    return (self.minDistTo(p) == 1) or (self.minDistTo(p).round(4) == sqrt(2).round(4))
+    return (self.minDistTo(p) == 1) or round(self.minDistTo(p), 4) == round(sqrt(2), 4))
   # end function
 
   # Returns the 8 theoretically-neighbouring points, whether or not within bounds

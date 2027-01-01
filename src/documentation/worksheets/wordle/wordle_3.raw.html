@@ -216,8 +216,8 @@
   </content>
   <hint>Hint HINTNUMBER: the two expressions in full</hint>
   <content>
-    <codeblock>(success/validTargets.len()*100).round(1)</codeblock>
-    <codeblock>(weightedSum/success).round(2)</codeblock>
+    <codeblock>round(success/validTargets.len()*100, 1)</codeblock>
+    <codeblock>round(weightedSum/success, 2)</codeblock>
   </content>
   <hint>Hint HINTNUMBER: the complete function so far</hint>
   <content>
@@ -226,8 +226,8 @@
       function analyseAlgorithm(firstAttempt as String, validTargets as List<of String>) returns (Float, Float)
         variable success set to 7
         variable weightedSum set to 28
-        let successPercent be success/validTargets.len()*100.round(1)
-        let average be weightedSum/success.round(2)
+        let successPercent be round(success/validTargets.len()*100, 1)
+        let average be round(weightedSum/success, 2)
         return tuple(successPercent, average)
       end function      
     </codeblock>
@@ -236,8 +236,8 @@
       function analyseAlgorithm(firstAttempt as String, validTargets as List<of String>) returns (Float, Float)
         variable success set to 0
         variable weightedSum set to 0
-        let successPercent be success/validTargets.len()*100.round(1)
-        let average be weightedSum/success.round(2)
+        let successPercent be round(success/validTargets.len()*100, 1)
+        let average be round(weightedSum/success, 2)
         return tuple(successPercent, average)
       end function      
     </codeblock>
@@ -271,8 +271,8 @@
             assign success to success + 1
           end if
         end each
-        let successPercent be success/validTargets.len()*100.round(1)
-        let average be weightedSum/success.round(2)
+        let successPercent be round(success/validTargets.len()*100, 1)
+        let average be round(weightedSum/success.round, 2)
         return tuple(successPercent, average)
       end function      
     </codeblock>
@@ -342,8 +342,8 @@
         for i from 1 to 6 step 1
           assign weightedSum to weightedSum + i*outcomes[i]
         end for
-        let successPercent be (success/validTargets.len()*100).round(1)
-        let average be (weightedSum/success).round(2)
+        let successPercent be round(success/validTargets.len()*100, 1)
+        let average be round(weightedSum/success, 2)
         return tuple(successPercent, average)
       end function      
     </codeblock>

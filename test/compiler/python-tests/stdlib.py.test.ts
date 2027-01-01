@@ -787,19 +787,19 @@ class Test_maths(unittest.TestCase):
   def test_maths(self : Test_maths) -> None:
     self.assertEqual(pi, 3.141592653589793)
     self.assertEqual(abs(-3.7), 3.7)
-    self.assertEqual(acos(0.5).round(3), 1.047)
-    self.assertEqual(asin(0.5).round(3), 0.524)
-    self.assertEqual(atan(1).round(2), 0.79)
-    self.assertEqual(cos(pi/4).round(3), 0.707)
-    self.assertEqual(exp(2).round(3), 7.389)
-    self.assertEqual(logE(7.398).round(2), 2)
+    self.assertEqual(round(acos(0.5), 3), 1.047)
+    self.assertEqual(round(asin(0.5), 3), 0.524)
+    self.assertEqual(round(atan(1), 2), 0.79)
+    self.assertEqual(round(cos(pi/4), 3), 0.707)
+    self.assertEqual(round(exp(2), 3), 7.389)
+    self.assertEqual(round(logE(7.398), 2), 2)
     self.assertEqual(log10(1000), 3)
     self.assertEqual(log2(65536), 16)
-    self.assertEqual(sin(pi/6).round(2), 0.5)
-    self.assertEqual(sqrt(2).round(3), 1.414)
-    self.assertEqual(tan(pi/4).round(2), 1)
-    self.assertEqual(radians(90).round(2), 1.57)
-    self.assertEqual(degrees(1).round(0), 57)
+    self.assertEqual(round(sin(pi/6), 2), 0.5)
+    self.assertEqual(round(sqrt(2), 3), 1.414)
+    self.assertEqual(round(tan(pi/4), 2), 1)
+    self.assertEqual(round(radians(90), 2), 1.57)
+    self.assertEqual(round(degrees(1), 0), 57)
 # end test
 
 main()
@@ -1740,8 +1740,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(sqrt(-1).isNaN()) 
-  printNoLine(sqrt(2).isNaN()) 
+  printNoLine(isnan(sqrt(-1))) 
+  printNoLine(isnan(sqrt(2))) 
 # end main
 
 main()
@@ -1750,8 +1750,8 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.isNaN(_stdlib.sqrt((-1))));
-  await _stdlib.printNoLine(_stdlib.isNaN(_stdlib.sqrt(2)));
+  await _stdlib.printNoLine(_stdlib.isnan(_stdlib.sqrt((-1))));
+  await _stdlib.printNoLine(_stdlib.isnan(_stdlib.sqrt(2)));
 }
 return [main, _tests];}`;
 

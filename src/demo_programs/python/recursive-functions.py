@@ -1,4 +1,4 @@
-# 741cc6ac131f8b57a27e32146b364c32d10f815a6e102077a0fad60ec0ceedcb Python with Elan 1.0.0-beta valid
+# 6668deeae0a5e358ddb2e25c9ac4933fc9f2b62f5306027d94d8efad42878d81 Python with Elan 1.0.0-beta valid
 
 def factorial(n: int) -> int:
   return 1 if n < 2 else n*factorial(n - 1)
@@ -22,7 +22,7 @@ def sum(li: list[float]) -> float:
 class Test_sum(unittest.TestCase):
  def test_sum(self: Test_sum) -> None:
   li = [3.1, 5.02, 4, 7.73, 9.9] # variable
-  self.assertEqual(sum(li).round(2), 29.75)
+  self.assertEqual(round(sum(li), 2), 29.75)
   # edge cases: empty, and one element lists
   le = list[float]() # variable
   self.assertEqual(sum(le), 0)

@@ -282,7 +282,7 @@ export class StdLib {
   }
 
   @elanFunction([], FunctionOptions.pureExtension)
-  trim(s: string): string {
+  strip(s: string): string {
     return s.trim();
   }
 
@@ -301,8 +301,8 @@ export class StdLib {
     return Math.floor(n);
   }
 
-  @elanFunction(["number"], FunctionOptions.pureExtension, ElanBoolean)
-  isNaN(n: number) {
+  @elanFunction(["number"], FunctionOptions.pure, ElanBoolean)
+  isnan(n: number) {
     return isNaN(n);
   }
 
@@ -311,7 +311,7 @@ export class StdLib {
     return n === Number.POSITIVE_INFINITY || n === Number.NEGATIVE_INFINITY;
   }
 
-  @elanFunction(["number", "decimalPlaces"], FunctionOptions.pureExtension)
+  @elanFunction(["number", "decimalPlaces"], FunctionOptions.pure)
   round(n: number, @elanIntType() places: number): number {
     const shift = 10 ** places;
     return Math.floor(n * shift + 0.5) / shift;

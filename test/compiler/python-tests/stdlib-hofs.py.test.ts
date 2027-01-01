@@ -887,8 +887,8 @@ main()
 
 def main() -> None:
   source = [2.3, 3.4, 5.6, 7.8] # variable
-  printNoLine(source.sumBy(lambda x: x).round(2)) 
-  printNoLine(source.sumBy(lambda x: x*x).round(2)) 
+  printNoLine(round(source.sumBy(lambda x: x), 2)) 
+  printNoLine(round(source.sumBy(lambda x: x*x), 2)) 
 # end main
 
 main()

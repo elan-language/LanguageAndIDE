@@ -1,4 +1,4 @@
-# 0f0e1c8c0e2af1ae99d05517be3b09c5f20f00157a679624058e21499ae14c30 Python with Elan 1.0.0-beta valid
+# a1ae65c7c917f29bb35f4f1dc9aac0bdc9d7eb9daeb7526e7f7f34b4e50c3d9d Python with Elan 1.0.0-beta valid
 
 def bestFitLine(points: list[Point]) -> tuple[float, float]:
   sumX = points.sumBy(lambda p : p.x) # variable
@@ -37,8 +37,8 @@ class Test_bestFit(unittest.TestCase):
   a_b = bestFitLine(l1) # variable
   a = a_b.item_0 # variable
   b = a_b.item_1 # variable
-  self.assertEqual(a.round(3), 0.766)
-  self.assertEqual(b.round(3), 1.093)
+  self.assertEqual(round(a, 3), 0.766)
+  self.assertEqual(round(b, 3), 1.093)
 # end test
 
 class Test_bestFit_empty(unittest.TestCase):
