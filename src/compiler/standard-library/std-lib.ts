@@ -252,12 +252,12 @@ export class StdLib {
   }
 
   @elanFunction([], FunctionOptions.pureExtension)
-  upperCase(s1: string): string {
+  upper(s1: string): string {
     return s1.toUpperCase();
   }
 
   @elanFunction([], FunctionOptions.pureExtension)
-  lowerCase(s1: string): string {
+  lower(s1: string): string {
     return s1.toLowerCase();
   }
 

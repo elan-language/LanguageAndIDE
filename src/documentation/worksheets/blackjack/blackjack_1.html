@@ -65,7 +65,7 @@ main
     call game.setMessage("Points updated. Do you want to play another round? (press y or n)")
     call clearKeyBuffer()
     call display(game)
-    variable k set to waitForKey().lowerCase()
+    variable k set to waitForKey().lower()
     if k.equals("y") then
       call game.setMessage("")
     else

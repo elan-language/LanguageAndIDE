@@ -34,7 +34,7 @@ procedure enterAttempt(attemptNo as Int, grid as Array2D<of String>, used as Dic
   variable chNo set to 0
   variable word set to ""
   while chNo <= 5
-    variable k set to waitForKey().upperCase()
+    variable k set to waitForKey().upper()
     if (k.equals("BACKSPACE")) and (chNo > 0) then
       assign chNo to chNo - 1
       assign grid[chNo][attemptNo] to ""
@@ -77,7 +77,7 @@ procedure enterMark(attemptNo as Int, grid as Array2D<of String>, markRef as AsR
   variable guess set to getWord(attemptNo, grid)
   variable chNo set to 0
   while chNo <= 5
-    variable k set to waitForKey().upperCase()
+    variable k set to waitForKey().upper()
     if (k.equals("BACKSPACE")) and (chNo > 0) then
       assign chNo to chNo - 1
       variable entry set to grid[chNo, attemptNo]

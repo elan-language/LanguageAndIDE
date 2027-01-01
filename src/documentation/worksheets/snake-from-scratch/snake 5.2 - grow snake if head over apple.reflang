@@ -8,7 +8,7 @@ main
   while true
     call display(snake, apple)
     call sleep(0.15)
-    variable key set to getKey().lowerCase()
+    variable key set to getKey().lower()
     if isValid(key) then
       assign direction to key
     end if

@@ -493,7 +493,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   s = "" # variable
-  s = "Hello World!".lowerCase().subString(0, 1).upperCase()
+  s = "Hello World!".lower().subString(0, 1).upper()
   printNoLine(s) 
 # end main
 
@@ -504,7 +504,7 @@ main()
 const global = new class {};
 async function main() {
   let s = "";
-  s = _stdlib.upperCase(_stdlib.subString(_stdlib.lowerCase("Hello World!"), 0, 1));
+  s = _stdlib.upper(_stdlib.subString(_stdlib.lower("Hello World!"), 0, 1));
   await _stdlib.printNoLine(s);
 }
 return [main, _tests];}`;
@@ -532,7 +532,7 @@ return [main, _tests];}`;
 def main() -> None:
   aStringVar = "abcdexefg" # variable
   s = "" # variable
-  s = aStringVar.upperCase().subString(1, 7).subString(2, 6).indexOf("X").toString()
+  s = aStringVar.upper().subString(1, 7).subString(2, 6).indexOf("X").toString()
   printNoLine(s) 
 # end main
 
@@ -544,7 +544,7 @@ const global = new class {};
 async function main() {
   let aStringVar = "abcdexefg";
   let s = "";
-  s = (await _stdlib.toString(_stdlib.indexOf(_stdlib.subString(_stdlib.subString(_stdlib.upperCase(aStringVar), 1, 7), 2, 6), "X")));
+  s = (await _stdlib.toString(_stdlib.indexOf(_stdlib.subString(_stdlib.subString(_stdlib.upper(aStringVar), 1, 7), 2, 6), "X")));
   await _stdlib.printNoLine(s);
 }
 return [main, _tests];}`;
@@ -570,7 +570,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = "" # variable
-  a = (Bar()).strArr[0].upperCase()[0]
+  a = (Bar()).strArr[0].upper()[0]
   printNoLine(a) 
 # end main
 
@@ -595,7 +595,7 @@ main()
 const global = new class {};
 async function main() {
   let a = "";
-  a = system.safeIndex(_stdlib.upperCase(system.safeIndex((system.initialise(await new Bar()._initialise())).strArr, 0)), 0);
+  a = system.safeIndex(_stdlib.upper(system.safeIndex((system.initialise(await new Bar()._initialise())).strArr, 0)), 0);
   await _stdlib.printNoLine(a);
 }
 

@@ -7,7 +7,7 @@ main
   while true
     call display(snake)
     call sleep(0.15)
-    variable key set to getKey().lowerCase()
+    variable key set to getKey().lower()
     if not key is "" then
       assign direction to key
     end if

@@ -23,7 +23,7 @@ def executeOption(choice: int) -> None: # procedure
     print("Please wait for analysis to complete ...")
     analyse() # call procedure
   else:
-    word = inputStringWithLimits("Enter word: ", 5, 5).upperCase() # constant
+    word = inputStringWithLimits("Enter word: ", 5, 5).upper() # constant
     if allValidAnswers.contains(word):
       print(f"{word} is a valid answer")
     elif allWords.contains(word): # else if
@@ -62,7 +62,7 @@ def enterAttempt(attemptNo: int, grid: list[list[str]], used: Dictionary[str, st
   chNo = 0 # variable
   word = "" # variable
   while chNo <= 5:
-    k = waitForKey().upperCase() # variable
+    k = waitForKey().upper() # variable
     if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
       grid[chNo][attemptNo] = "" # reassign variable
@@ -123,7 +123,7 @@ def enterMark(attemptNo: int, grid: list[list[str]], markRef: AsRef[str]) -> Non
   guess = getWord(attemptNo, grid) # variable
   chNo = 0 # variable
   while chNo <= 5:
-    k = waitForKey().upperCase() # variable
+    k = waitForKey().upper() # variable
     if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
       entry = grid[chNo][attemptNo] # variable

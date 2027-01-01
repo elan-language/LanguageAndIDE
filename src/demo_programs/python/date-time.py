@@ -1,12 +1,12 @@
-# dfda618b104adaa47ca7f2e865d0971e050a367902873a8e4d5cc9082b6d84a5 Python with Elan 1.0.0-beta valid
+# ab863aa389e0cb7069cbaad29fe361a086c52733b3f8fa2dbbd7c5ecd5383b5e Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable
   while not quit:
     reply = input("t - for time now, q - to quit, or an integer value to convert") # variable
-    if reply.upperCase() == "Q":
+    if reply.upper() == "Q":
       quit = True
-    elif reply.upperCase() == "T":
+    elif reply.upper() == "T":
       now = floor(time()) # variable
       print(now)
       print(getDate(now))
@@ -187,10 +187,10 @@ def pad(d: str, p: str, s: str) -> str:
   # s: variable string
   sR = s # variable
   if len(p) > len(s):
-    if d.upperCase() == "L":
+    if d.upper() == "L":
       ps = p + s # variable
       sR = ps.subString(len(ps) - len(p), len(ps))
-    elif d.upperCase() == "R":
+    elif d.upper() == "R":
       sR = (s + p).subString(0, len(p))
     # end if
   # end if

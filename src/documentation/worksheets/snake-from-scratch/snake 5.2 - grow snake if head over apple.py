@@ -8,7 +8,7 @@ def main() -> None:
   while True:
     display(snake, apple)
     sleep(0.15)
-    key = readKey().lowerCase() # variable
+    key = readKey().lower() # variable
     if isValid(key):
       direction = key
     # end if
