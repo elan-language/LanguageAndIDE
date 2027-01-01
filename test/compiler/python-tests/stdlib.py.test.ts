@@ -1740,8 +1740,8 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(sqrt(-1).isNaN()) 
-  printNoLine(sqrt(2).isNaN()) 
+  printNoLine(isnan(sqrt(-1))) 
+  printNoLine(isnan(sqrt(2))) 
 # end main
 
 main()
@@ -1750,8 +1750,8 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine(_stdlib.isNaN(_stdlib.sqrt((-1))));
-  await _stdlib.printNoLine(_stdlib.isNaN(_stdlib.sqrt(2)));
+  await _stdlib.printNoLine(_stdlib.isnan(_stdlib.sqrt((-1))));
+  await _stdlib.printNoLine(_stdlib.isnan(_stdlib.sqrt(2)));
 }
 return [main, _tests];}`;
 

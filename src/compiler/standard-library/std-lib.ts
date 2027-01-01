@@ -301,8 +301,8 @@ export class StdLib {
     return Math.floor(n);
   }
 
-  @elanFunction(["number"], FunctionOptions.pureExtension, ElanBoolean)
-  isNaN(n: number) {
+  @elanFunction(["number"], FunctionOptions.pure, ElanBoolean)
+  isnan(n: number) {
     return isNaN(n);
   }
 
