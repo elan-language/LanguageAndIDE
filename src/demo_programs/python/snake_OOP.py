@@ -1,4 +1,4 @@
-# 892dd618268a72e7d6752dc71980e3a13280c5eaed7a71038e030285f040d4b2 Python with Elan 1.0.0-beta valid
+# 0a43866439b326ca0fd42fcdf88d2c60f1966a9de588b2b0e21c64ab1be5705e Python with Elan 1.0.0-beta valid
 
 width = 40
 
@@ -7,7 +7,7 @@ height = 30
 def main() -> None:
   game = Game() # variable
   while game.isOn:
-    game.clockTick(getKey())
+    game.clockTick(readKey())
     blocks = BlockGraphics() # variable
     game.updateBlocks(blocks)
     displayBlockGraphics(blocks)

@@ -7,7 +7,7 @@ def main() -> None:
   while True:
     display(snake)
     sleep(0.15)
-    key = getKey().lowerCase() # variable
+    key = readKey().lowerCase() # variable
     if key != "":
       direction = key
     # end if

@@ -1,4 +1,4 @@
-# 933024ca9aa84bb2dc01b226c1c2e0d735d413bea91cfc4896f5371c53748b9a Python with Elan 1.0.0-beta valid
+# e07cf22911abf2949c16dfc47c1f9dadf3fbf9cf90295db28ffce13525924a86 Python with Elan 1.0.0-beta valid
 
 # Use the W,A,S,D keys to change Snake direction
 
@@ -16,7 +16,7 @@ def main() -> None:
     blocks = updateGraphics(game, blocks)
     displayBlockGraphics(blocks)
     sleep(0.15)
-    game = clockTick(game, getKey())
+    game = clockTick(game, readKey())
   # end while
   print(f"Game Over! Score: {score(game)}")
 # end main

@@ -2073,7 +2073,7 @@ main()
     const code = `${testPythonHeader}
 
 def main() -> None:
-  body = [getKey] # variable
+  body = readKey # variable
 # end main
 
 main()
@@ -2092,7 +2092,7 @@ main()
 
     assertParses(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Library or class function 'getKey' cannot be used without bracketsErrorMessages.html#NotGlobalFunctionRefCompileError",
+      "Library or class function 'readKey' cannot be used without bracketsErrorMessages.html#NotGlobalFunctionRefCompileError",
     ]);
   });
 

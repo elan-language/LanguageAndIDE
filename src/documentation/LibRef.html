@@ -2239,8 +2239,8 @@ main()
   <th>argument<br>types</th>
   <th>return<br>types</th>
   <th>action</th>
- </tr><tr id="getKey">
-  <td><el-method>getKey</el-method></td>
+ </tr><tr id="readKey">
+  <td><el-method>readKey</el-method></td>
   <td>(none)</td>
   <td><code>str</code></td>
   <td>returns the last character last pressed on the keyboard during program execution</td>
@@ -2321,7 +2321,7 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  key1 = getKey() # variable
+  key1 = readKey() # variable
   key2 = getNumericKey() # variable
   km = getKeyWithModifier() # variable
   keyCap = km.item_0 # variable
@@ -2332,7 +2332,7 @@ main()
 </codeblock>
 <ul>
  <li>When any of these functions (except<el-method> waitForKey</el-method>) is called, the system <i>does not wait for a response</i>, but immediately returns a <code>str</code> or Tuple.</li>
- <li><el-method>getKey</el-method> returns a string containing the keyboard character last pressed, possibly shifted, e.g. "z" or "@".</li>
+ <li><el-method>readKey</el-method> returns a string containing the keyboard character last pressed, possibly shifted, e.g. "z" or "@".</li>
  <li><el-method>getNumericKey</el-method> returns a string containing either a digit ("0".."9") or, if the last key pressed was not numeric, then "-1".
  A digit will be returned if the key pressed was either from the main keyboard, or from the numeric keypad when <b>NumLock</b> is on.</li>
  <li><el-method>getKeyWithModifier</el-method> returns a 2-tuple of two strings: the key last pressed and the name of <i>one</i> modifier key <code>"Shift"</code>,
@@ -2341,7 +2341,7 @@ main()
  <li>Non-printable keys will also be returned as strings, e.g. <code>"Home"</code>, <code>"End"</code>, <code>"Delete"</code>, <code>"Tab"</code>,
  <code>"Backspace"</code>, <code>"Enter"</code>, <code>"Escape"</code>,
  <code>"ArrowUp"</code> etc., function key <code>"Fn"</code>, <code>"AltGraph"</code>, <code>"Meta"</code>, <code>"ContextMenu"</code>, as well as most others.</li>
- <li>Pressing <i>just</i> control keys <b>Shift</b>, <b>Ctrl</b> (<b>&#x2318; Command</b> under macOS) or <b>Alt</b> keys will not be detected by <el-method>getKey</el-method>.</li>
+ <li>Pressing <i>just</i> control keys <b>Shift</b>, <b>Ctrl</b> (<b>&#x2318; Command</b> under macOS) or <b>Alt</b> keys will not be detected by <el-method>readKey</el-method>.</li>
  <li>If no key has been pressed (since the last time the method was called), it will return the empty string.</li>
  <li>All these  methods are system methods because they have a dependency on the system and so may be used only within a <b>procedure</b> or in <b>main routine</b>.</li>
  <li>Use the procedure method <el-method>clearKeyBuffer</el-method> if you want to enforce that the user cannot get too far ahead of the program by hitting keys in rapid succession.</li>
@@ -2353,7 +2353,7 @@ main()
 </ul>
 <codeblock>
 def main() -> None:
-  key1 = getKey() # variable
+  key1 = readKey() # variable
   key2 = getNumericKey() # variable
   km = getKeyWithModifier() # variable
   keyCap = km.item_0 # variable

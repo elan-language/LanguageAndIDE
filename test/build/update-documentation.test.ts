@@ -274,7 +274,7 @@ def hex(self : Foo, n : int) -> str:
   head = headRef.value() # variable
   tail = tailRef.value() # variable
   currentDir = currentDirRef.value() # variable
-  currentDir = directionByKey(currentDir, getKey())
+  currentDir = directionByKey(currentDir, readKey())
   tailRef.put(body[0])
   body.append(head)
   headRef.put(getAdjacentSquare(head, currentDir))

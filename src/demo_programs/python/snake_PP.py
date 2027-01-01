@@ -1,4 +1,4 @@
-# 41066078063694e294462167c5262754fd7bdd03f7d996ce7e9a6b11bb8e092f Python with Elan 1.0.0-beta valid
+# 837a1eb550e723b6071353d6a91ad167dc094dc505581cce1245de7d6c5d3585 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   head = 620 # variable
@@ -12,7 +12,7 @@ def main() -> None:
     # end if
     display(snake, apple)
     sleep(0.15)
-    key = getKey().lowerCase() # variable
+    key = readKey().lowerCase() # variable
     if isValid(key):
       direction = key
     # end if

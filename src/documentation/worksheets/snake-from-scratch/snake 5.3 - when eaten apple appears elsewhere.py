@@ -11,7 +11,7 @@ def main() -> None:
     # end if
     display(snake, apple)
     sleep(0.15)
-    key = getKey().lowerCase() # variable
+    key = readKey().lowerCase() # variable
     if isValid(key):
       direction = key
     # end if

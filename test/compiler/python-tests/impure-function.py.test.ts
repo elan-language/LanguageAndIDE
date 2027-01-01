@@ -19,14 +19,14 @@ suite("Python Impure Function", () => {
     const code = `${testPythonHeader}
 
 def main() -> None:
-  k = getKey() # variable
+  k = readKey() # variable
   r = randint(1, 6) # variable
   r = randint(1, 6)*10
   bar(randint(1, 6)) 
 # end main
 
 def foo() -> None: # procedure
-  k = getKey() # variable
+  k = readKey() # variable
   r = randint(1, 6) # variable
   r = randint(1, 6)*10
 # end procedure
@@ -41,14 +41,14 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  let k = (await _stdlib.getKey());
+  let k = (await _stdlib.readKey());
   let r = _stdlib.randint(1, 6);
   r = _stdlib.randint(1, 6) * 10;
   await bar(_stdlib.randint(1, 6));
 }
 
 async function foo() {
-  let k = (await _stdlib.getKey());
+  let k = (await _stdlib.readKey());
   let r = _stdlib.randint(1, 6);
   r = _stdlib.randint(1, 6) * 10;
 }

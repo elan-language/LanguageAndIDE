@@ -247,10 +247,10 @@
             <li>Within this new loop, add the instruction:
 
             <el-code-block>
-                <el-statement class="ok" ><el-kw>variable </el-kw><el-field id="var44" class="ok" tabindex="0"><el-txt><el-id>k</el-id></el-txt></el-field><el-kw> set to </el-kw><el-field id="expr45" class="ok" tabindex="0"><el-txt><el-method>getKey</el-method>()</el-txt></el-field></el-statement>
+                <el-statement class="ok" ><el-kw>variable </el-kw><el-field id="var44" class="ok" tabindex="0"><el-txt><el-id>k</el-id></el-txt></el-field><el-kw> set to </el-kw><el-field id="expr45" class="ok" tabindex="0"><el-txt><el-method>readKey</el-method>()</el-txt></el-field></el-statement>
             </el-code-block>
 
-            noting that <i>if a key has been pressed</i> (since the last time it was called), the method <el-method>getKey</el-method>
+            noting that <i>if a key has been pressed</i> (since the last time it was called), the method <el-method>readKey</el-method>
             will return that key as a string. If no key has been pressed, it will return the empty string <el-code>""</el-code>.</li>
             <li>We now need to detect whether the key that the user has pressed (if any) corresponds to the current <el-id>molePosition</el-id>.
             So, immediately after the instruction just created, add an <el-kw>if</el-kw> instruction, with the condition:
