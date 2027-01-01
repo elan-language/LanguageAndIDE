@@ -91,7 +91,7 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
   test("process main", async () => {
     const code = `def main() -> None:
   r = 2.0 # variable
-  print(f"area = {(pi*r*r).round(2)}")
+  print(f"area = {round(pi*r*r,2)}")
 # end main`;
 
     const actual = await processInnerCode(code);

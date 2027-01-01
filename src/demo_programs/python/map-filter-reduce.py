@@ -1,4 +1,4 @@
-# 4139b990dfcaa1b010c0ba217843400131ede5656bc2698de70adc92b119b6bf Python with Elan 1.0.0-beta valid
+# 1fd8b052ea9b7d028aaa9656a68313384d0fe450c1d541eee1744210d0b1730a Python with Elan 1.0.0-beta valid
 
 class Test_Map_Filter_Reduce(unittest.TestCase):
  def test_Map_Filter_Reduce(self: Test_Map_Filter_Reduce) -> None:
@@ -15,11 +15,11 @@ def lessThan5(n: float) -> bool:
 # end function
 
 def cube(n: float) -> float:
-  return pow(n, 3).round(2)
+  return round(pow(n, 3), 2)
 # end function
 
 def inverse(n: float) -> float:
-  return (1/n).round(2)
+  return round(1/n, 2)
 # end function
 
 def asString(n: float) -> str:

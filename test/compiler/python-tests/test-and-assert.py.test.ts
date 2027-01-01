@@ -583,28 +583,28 @@ def main() -> None:
 class Test_round1(unittest.TestCase):
   def test_round1(self: Test_round1) -> None:
     a = 1/3.0 # variable
-    b = a.round(4) # variable
+    b = round(a, 4) # variable
     self.assertEqual(b, 0.3333)
 # end test
 
 class Test_round2(unittest.TestCase):
   def test_round2(self: Test_round2) -> None:
     a = 0.9999 # variable
-    b = a.round(2) # variable
+    b = round(a, 2) # variable
     self.assertEqual(b, 1)
 # end test
 
 class Test_round3(unittest.TestCase):
   def test_round3(self: Test_round3) -> None:
     a = 1.25 # variable
-    b = a.round(1) # variable
+    b = round(a, 1) # variable
     self.assertEqual(b, 1.3)
 # end test
 
 class Test_round4(unittest.TestCase):
   def test_round4(self: Test_round4) -> None:
     a = 44.444 # variable
-    b = a.round(2) # variable
+    b = round(a, 2) # variable
     self.assertEqual(b, 44.44)
 # end test
 

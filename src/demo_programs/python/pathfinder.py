@@ -1,4 +1,4 @@
-# b2a8c3de41052874852e1a850f40268e563bdf3abbe2b8f2db8809da24fa5d80 Python with Elan 1.0.0-beta valid
+# 69c8bbf802c4a1fc400d37d20eb6adea664b982e5939f01f17db5daba08c665f Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   start = Point(5, 5) # variable
@@ -34,7 +34,7 @@ def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[P
     length = rl.item_1 # variable
     gr2 = addRoute(gr2, route)
     displayBlockGraphics(gr2)
-    printNoLine(f"Length of route: {length.round(2)} ")
+    printNoLine(f"Length of route: {round(length, 2)} ")
   else:
     printNoLine("No path found. ")
   # end if
@@ -281,7 +281,7 @@ class Point :
   # end function
 
   def isAdjacentTo(self: Point, p: Point) -> bool:
-    return (self.minDistTo(p) == 1) or (self.minDistTo(p).round(4) == sqrt(2).round(4))
+    return self.minDistTo(p) == 1 or round(self.minDistTo(p), 4) == round(sqrt(2), 4)
   # end function
 
   # Returns the 8 theoretically-neighbouring points, whether or not within bounds

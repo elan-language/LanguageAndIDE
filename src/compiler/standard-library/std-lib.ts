@@ -311,7 +311,7 @@ export class StdLib {
     return n === Number.POSITIVE_INFINITY || n === Number.NEGATIVE_INFINITY;
   }
 
-  @elanFunction(["number", "decimalPlaces"], FunctionOptions.pureExtension)
+  @elanFunction(["number", "decimalPlaces"], FunctionOptions.pure)
   round(n: number, @elanIntType() places: number): number {
     const shift = 10 ** places;
     return Math.floor(n * shift + 0.5) / shift;

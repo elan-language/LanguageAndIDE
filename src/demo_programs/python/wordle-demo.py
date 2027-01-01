@@ -160,7 +160,7 @@ def analyse() -> None: # procedure
     weightedSum = weightedSum + (i*outcomes[i]) # reassign variable
   clearPrintedText() # call procedure
   solved = floor(success/2309.0*100) # constant
-  avg = weightedSum/success).round(2 # constant
+  avg = round(weightedSum/success, 2) # constant
   pc = "%" # constant
   print(f"For all 2309 possible answers,\nthe current reverse-game algorithm \nsolved {solved}{pc} within 6 attempts,\nwith an average of {avg} attempts.")
 
