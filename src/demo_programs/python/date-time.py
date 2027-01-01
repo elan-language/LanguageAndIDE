@@ -1,4 +1,4 @@
-# eab3154e62e2b58238bcacac5298d26bf8a6762013f9165cda3b7a8eeaa6e89f Python with Elan 1.0.0-beta valid
+# dfda618b104adaa47ca7f2e865d0971e050a367902873a8e4d5cc9082b6d84a5 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable
@@ -186,12 +186,12 @@ def pad(d: str, p: str, s: str) -> str:
   # p: output string pattern of pad characters and of length
   # s: variable string
   sR = s # variable
-  if p.length() > s.length():
+  if len(p) > len(s):
     if d.upperCase() == "L":
       ps = p + s # variable
-      sR = ps.subString(ps.length() - p.length(), ps.length())
+      sR = ps.subString(len(ps) - len(p), len(ps))
     elif d.upperCase() == "R":
-      sR = (s + p).subString(0, p.length())
+      sR = (s + p).subString(0, len(p))
     # end if
   # end if
   return sR

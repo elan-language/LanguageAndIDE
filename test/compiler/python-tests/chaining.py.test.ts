@@ -637,7 +637,7 @@ return [main, _tests];}`;
 def main() -> None:
   aFoo = Foo() # variable
   b = 0 # variable
-  b = aFoo.createLst(10).subList(1, 5).length() + 3
+  b = aFoo.createLst(10).subList(1, 5).len() + 3
   printNoLine(b) 
 # end main
 
@@ -665,7 +665,7 @@ const global = new class {};
 async function main() {
   let aFoo = system.initialise(await new Foo()._initialise());
   let b = 0;
-  b = (await aFoo.createLst(10)).subList(1, 5).length() + 3;
+  b = (await aFoo.createLst(10)).subList(1, 5).len() + 3;
   await _stdlib.printNoLine(b);
 }
 
@@ -848,7 +848,7 @@ return [main, _tests];}`;
 def main() -> None:
   a = [1, 2, 3, 4, 5, 6] # variable
   c = a.subList(0, 5).map(lambda x: x*x) # variable
-  printNoLine(c.subList(2, c.length()).reduce(0, lambda s, x: s + x)) 
+  printNoLine(c.subList(2, c.len()).reduce(0, lambda s, x: s + x)) 
 # end main
 
 main()
@@ -859,7 +859,7 @@ const global = new class {};
 async function main() {
   let a = system.list([1, 2, 3, 4, 5, 6]);
   let c = (await a.subList(0, 5).map(async (x) => x * x));
-  await _stdlib.printNoLine((await c.subList(2, c.length()).reduce(0, async (s, x) => s + x)));
+  await _stdlib.printNoLine((await c.subList(2, c.len()).reduce(0, async (s, x) => s + x)));
 }
 return [main, _tests];}`;
 

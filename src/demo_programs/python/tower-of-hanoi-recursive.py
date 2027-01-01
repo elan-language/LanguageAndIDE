@@ -1,4 +1,4 @@
-# a65bcb32ce5713ea2e6b0d59f24c13cf15e4e2247908418ee41cc389e01e29da Python with Elan 1.0.0-beta valid
+# 2ac56bcad4a9673e9f0290077efeb10044afcbc986e4c11381c85bf3d27e3776 Python with Elan 1.0.0-beta valid
 
 nDiscs = 7
 
@@ -38,7 +38,7 @@ def display(stacks: list[list[int]]) -> None:
 # end procedure
 
 def drawStack(s: list[int], peg: int, vg: list[VectorGraphic]) -> None:
-  for n in range(0, s.length()):
+  for n in range(0, s.len()):
     discVG = createDisc(s[n], peg, n) # variable
     vg.append(discVG)
   # end for
@@ -106,7 +106,7 @@ class Test_colour(unittest.TestCase):
 # end test
 
 def top(s: list[int]) -> int:
-  return s[s.length() - 1]
+  return s[s.len() - 1]
 # end function
 
 class Test_top(unittest.TestCase):

@@ -1,4 +1,4 @@
-# 0a43866439b326ca0fd42fcdf88d2c60f1966a9de588b2b0e21c64ab1be5705e Python with Elan 1.0.0-beta valid
+# d013a56e0fe34efd36a4da351d854d8a850765cc4c26425e8450ee2475aab569 Python with Elan 1.0.0-beta valid
 
 width = 40
 
@@ -72,7 +72,7 @@ class Game :
   # end procedure
 
   def score(self: Game) -> int:
-    return self._snake.length() - 2
+    return self._snake.len() - 2
   # end function
 
   def toString(self: Game) -> str:
@@ -135,8 +135,8 @@ class Snake :
     return self._body.contains(sq)
   # end function
 
-  def length(self: Snake) -> int:
-    return self._body.length()
+  def len(self: Snake) -> int:
+    return self._body.len()
   # end function
 
   def toString(self: Snake) -> str:

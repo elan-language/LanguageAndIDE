@@ -504,7 +504,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   f = Foo() # variable
-  printNoLine(f.length()) 
+  printNoLine(f.len()) 
 # end main
 
 class Foo: # concrete class
@@ -515,8 +515,8 @@ class Foo: # concrete class
 
   p1: Bar
 
-  def length(self: Foo) -> float:
-    return self.p1.length() + 2
+  def len(self: Foo) -> float:
+    return self.p1.len() + 2
   # end function
 
   def toString(self: Foo) -> str:
@@ -533,7 +533,7 @@ class Bar: # concrete class
 
   p1: float = 0
 
-  def length(self: Bar) -> float:
+  def len(self: Bar) -> float:
     return self.p1
   # end function
 
@@ -550,7 +550,7 @@ main()
 const global = new class {};
 async function main() {
   let f = system.initialise(await new Foo()._initialise());
-  await _stdlib.printNoLine((await f.length()));
+  await _stdlib.printNoLine((await f.len()));
 }
 
 class Foo {
@@ -562,8 +562,8 @@ class Foo {
 
   p1;
 
-  async length() {
-    return (await this.p1.length()) + 2;
+  async len() {
+    return (await this.p1.len()) + 2;
   }
 
   async toString() {
@@ -581,7 +581,7 @@ class Bar {
 
   p1 = 0;
 
-  async length() {
+  async len() {
     return this.p1;
   }
 

@@ -337,7 +337,7 @@ myNewString = myString.upperCase() # variable
    <b>Recursive functions</b> demo calculates the sum of all items in any <code class="python">list</code> of floating point numbers (the tests included in the demo show example results):</p>
 <codeblock class="python">
 def sum(li: list[float]) -> float: # function
-  return 0.0 if li.length() == 0 else li.head() + sum(li.tail())
+  return 0.0 if li.len() == 0 else li.head() + sum(li.tail())
 # end function
 </codeblock>
 
@@ -349,7 +349,7 @@ def sum(li: list[float]) -> float: # function
 </ul>
 
 <p>In FP, algorithms to process lists are often written in terms of the 'head' and 'tail' of the List.
-You could just write e.g. <code class="python">li[0]</code> and <code class="python">li.substring(1, li.length())</code> instead, with the same result.
+You could just write e.g. <code class="python">li[0]</code> and <code class="python">li[.subList(1, li.len())</code> instead, with the same result.
   But using the <el-method>head</el-method> and <el-method>tail</el-method> methods
    makes your code easier to read and may make your intention clearer.
 </p>
@@ -365,7 +365,7 @@ in a function to reverse the order or items in a <code class="python">list</code
 
 <codeblock class="python">
 def reverse(li: list[float]) -> list[float]: # function
-  return li if li.length() < 2 else reverse(li.tail()).withAppend(li.head())
+  return li if li.len() < 2 else reverse(li.tail()).withAppend(li.head())
 # end function
 </codeblock>
 

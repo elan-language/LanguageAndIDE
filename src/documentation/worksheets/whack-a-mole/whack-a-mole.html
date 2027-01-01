@@ -96,7 +96,7 @@ end function
 
 function htmlForFullGame(holes as Array&lt;of Hole&gt;, score as Int) returns String
   variable core set to ""
-  for i in range(0, holes.length())
+  for i in range(0, holes.len())
     assign core to core + htmlForHole(holes[i], i.toString())
   end for
   return $"&lt;style&gt;{styleSheet}&lt;/style&gt;&lt;div class='game'&gt;{core}&lt;/div&gt;&lt;div class='score'&gt;Score: {score}&lt;/score&gt;"
@@ -253,7 +253,7 @@ end function
 
 function htmlForFullGame(holes as Array&lt;of Hole&gt;, score as Int) returns String
   variable core set to ""
-  for i in range(0, holes.length())
+  for i in range(0, holes.len())
     assign core to core + htmlForHole(holes[i], i.toString())
   end for
   return $"&lt;style&gt;{styleSheet}&lt;/style&gt;&lt;div class='game'&gt;{core}&lt;/div&gt;&lt;div class='score'&gt;Score: {score}&lt;/score&gt;"

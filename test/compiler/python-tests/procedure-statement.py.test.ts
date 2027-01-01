@@ -449,7 +449,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   f = Foo() # variable
-  f.length() 
+  f.len() 
 # end main
 
 class Foo: # concrete class
@@ -496,7 +496,7 @@ main()
 const global = new class {};
 async function main() {
   let f = system.initialise(await new Foo()._initialise());
-  await f.length();
+  await f.len();
 }
 
 class Foo {
@@ -508,7 +508,7 @@ class Foo {
 
   p1;
 
-  async length() {
+  async len() {
     let p1 = this.p1;
     await p1.length(2);
   }

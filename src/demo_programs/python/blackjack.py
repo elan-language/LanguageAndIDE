@@ -1,4 +1,4 @@
-# 9166b79d063ab4a6f0e127eb0367255ec30362b7d140f6b17ad05ceede9e81c7 Python with Elan 1.0.0-beta valid
+# fa7ea1a197e2942ebb54b5adad830a35d217564476a0e7ab65f085b0128912cc Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   game = Game(1000) # variable
@@ -384,7 +384,7 @@ class Player(ABC):
   # end procedure
 
   def cardCount(self: Player) -> int:
-    return self.cards.length()
+    return self.cards.len()
   # end function
 
   def changePointsBy(self: Player, amount: int) -> None:

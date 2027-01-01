@@ -20,13 +20,13 @@ suite("Python Set", () => {
 def main() -> None:
   st = HashSet[int]() # variable
   st = st.add(3).add(7).add(5)
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   st = st.add(7)
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   st = st.remove(3)
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   st = st.remove(3)
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   printNoLine(st) 
 # end main
 
@@ -38,13 +38,13 @@ const global = new class {};
 async function main() {
   let st = system.initialise(await new _stdlib.HashSet()._initialise());
   st = st.add(3).add(7).add(5);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   st = st.add(7);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   st = st.remove(3);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   st = st.remove(3);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   await _stdlib.printNoLine(st);
 }
 return [main, _tests];}`;

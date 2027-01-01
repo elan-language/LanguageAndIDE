@@ -120,7 +120,7 @@ class Snake :
   # end function
 
   def length(self: Snake) -> int:
-    return self._body.length()
+    return self._body.len()
   # end function
 
   def toString(self: Snake) -> str:
@@ -358,7 +358,7 @@ defined on the <code>Snake</code> class to:
 
 <codeblock>
 def toString() -> str: # function
-  return f"A snake with {self.body.length() + 1} segments"
+  return f"A snake with {self.body.len() + 1} segments"
 # end function
 </codeblock>
 
@@ -384,7 +384,7 @@ def clockTick(key: str, apple: Apple) -> None: # procedure
   if self.head.equals(apple.location):
     apple.newRandomPosition(self)
   else:
-    self.body = self.body.subList(1, self.body.length())
+    self.body = self.body.subList(1, self.body.len())
   # end if
 # end procedure
 </codeblock>
@@ -746,7 +746,7 @@ class Player(ABC):
   # end procedure
 
   def cardCount(self: Player) -> int:
-    return self.cards.length()
+    return self.cards.len()
   # end function
 
   def changePointsBy(self: Player, amount: int) -> None:
@@ -1036,7 +1036,7 @@ def isHalted() -> bool: # function
 
 def findMatchingRule() -> Rule: # function
   matches = self.rules.filter(lambda r : (r.currentState.equals(self.currentState)) and (r.currentSymbol.equals(self.tape[self.headPosition]))) # variable
-  if matches.length() == 0:
+  if matches.len() == 0:
     raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
   # end if
   return matches.head()

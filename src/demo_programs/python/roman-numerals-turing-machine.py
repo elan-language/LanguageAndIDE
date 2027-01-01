@@ -1,4 +1,4 @@
-# f9d0368f2c37eeab10296fa3f257c8423991028d0c8d71c93406e694b8151347 Python with Elan 1.0.0-beta valid
+# ff2f411f696df6f670fe9b9972074293fd92e4560df920865aa29ae44db4939e Python with Elan 1.0.0-beta valid
 
 # Turing Machine that converts a Year from decimal to roman numerals
 
@@ -80,7 +80,7 @@ class TuringMachine :
 
   def findMatchingRule(self: TuringMachine) -> Rule:
     matches = self.rules.filter(lambda r : (r.currentState == self.currentState) and (r.currentSymbol == self.tape[self.headPosition])) # variable
-    if matches.length() == 0:
+    if matches.len() == 0:
       raise ElanRuntimeError(f"No rule matching state {self.currentState} and symbol {self.tape[self.headPosition]}")
     # end if
     return matches.head()
@@ -88,7 +88,7 @@ class TuringMachine :
 
   def write(self: TuringMachine, newSymbol: str) -> None:
     hp = self.headPosition # variable
-    self.tape = self.tape.subString(0, hp) + newSymbol + self.tape.subString(hp + 1, self.tape.length())
+    self.tape = self.tape.subString(0, hp) + newSymbol + self.tape.subString(hp + 1, len(self.tape))
   # end procedure
 
   def execute(self: TuringMachine, rule: Rule) -> None:
@@ -96,7 +96,7 @@ class TuringMachine :
     self.write(rule.writeSymbol)
     if rule.move == Dir.right:
       self.headPosition = self.headPosition + 1
-      if self.headPosition >= self.tape.length():
+      if self.headPosition >= len(self.tape):
         self.tape = self.tape + " "
       # end if
     else:

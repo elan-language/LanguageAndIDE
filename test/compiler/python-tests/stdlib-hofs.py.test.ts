@@ -390,7 +390,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [[1], [2, 2]] # variable
-  printNoLine(source.maxBy(lambda x: x.length())) 
+  printNoLine(source.maxBy(lambda x: x.len())) 
 # end main
 
 main()
@@ -400,7 +400,7 @@ main()
 const global = new class {};
 async function main() {
   let source = system.list([system.list([1]), system.list([2, 2])]);
-  await _stdlib.printNoLine((await source.maxBy(async (x) => x.length())));
+  await _stdlib.printNoLine((await source.maxBy(async (x) => x.len())));
 }
 return [main, _tests];}`;
 
@@ -425,7 +425,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  printNoLine(source().maxBy(lambda t: t.length())) 
+  printNoLine(source().maxBy(lambda t: len(t))) 
 # end main
 
 def source() -> list[str]: # function
@@ -438,7 +438,7 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.printNoLine((await (await global.source()).maxBy(async (t) => _stdlib.length(t))));
+  await _stdlib.printNoLine((await (await global.source()).maxBy(async (t) => _stdlib.len(t))));
 }
 
 async function source() {
@@ -468,7 +468,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = [2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37] # variable
-  printNoLine(source.length()) 
+  printNoLine(source.len()) 
 # end main
 
 main()
@@ -478,7 +478,7 @@ main()
 const global = new class {};
 async function main() {
   let source = system.list([2, 3, 5, 7, 11, 13, 17, 19, 23, 27, 31, 37]);
-  await _stdlib.printNoLine(source.length());
+  await _stdlib.printNoLine(source.len());
 }
 return [main, _tests];}`;
 
@@ -766,7 +766,7 @@ def main() -> None:
 # end main
 
 def getTrailingNumber(s: str) -> str: # function
-  return if_(s.equals(""), "", s[last(range(0, s.length()).filter(lambda n as int => not isnumberchar(s[n]))) + 1..s.length()])
+  return if_(s.equals(""), "", s[last(range(0, s.len()).filter(lambda n as int => not isnumberchar(s[n]))) + 1..s.len()])
 # end function
 
 main()
@@ -792,7 +792,7 @@ async function isnumberchar(s) {
 global["isnumberchar"] = isnumberchar;
 
 async function last(l) {
-  return system.safeIndex(l, l.length() - 1);
+  return system.safeIndex(l, l.len() - 1);
 }
 global["last"] = last;
 return [main, _tests];}`;
@@ -925,7 +925,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   source = ["a", "bb", "ccc"] # variable
-  printNoLine(source.sumBy(lambda x: x.length())) 
+  printNoLine(source.sumBy(lambda x: len(x))) 
 # end main
 
 main()
@@ -935,7 +935,7 @@ main()
 const global = new class {};
 async function main() {
   let source = system.list(["a", "bb", "ccc"]);
-  await _stdlib.printNoLine((await source.sumBy(async (x) => _stdlib.length(x))));
+  await _stdlib.printNoLine((await source.sumBy(async (x) => _stdlib.len(x))));
 }
 return [main, _tests];}`;
 

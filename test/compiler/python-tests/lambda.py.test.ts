@@ -161,7 +161,7 @@ def main() -> None:
 
 def liveNeighbours(grid: BlockGraphics, cell: int) -> int: # function
   neighbours = [1, 2] # variable
-  return neighbours.filter(lambda c: grid.getBlockNo(c) == black).length()
+  return neighbours.filter(lambda c: grid.getBlockNo(c) == black).len()
 # end function`;
 
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
@@ -173,7 +173,7 @@ async function main() {
 
 async function liveNeighbours(grid, cell) {
   let neighbours = system.list([1, 2]);
-  return (await neighbours.filter(async (c) => grid.getBlockNo(c) === _stdlib.black)).length();
+  return (await neighbours.filter(async (c) => grid.getBlockNo(c) === _stdlib.black)).len();
 }
 global["liveNeighbours"] = liveNeighbours;
 return [main, _tests];}`;

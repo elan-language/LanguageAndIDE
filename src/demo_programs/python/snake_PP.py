@@ -1,4 +1,4 @@
-# 837a1eb550e723b6071353d6a91ad167dc094dc505581cce1245de7d6c5d3585 Python with Elan 1.0.0-beta valid
+# ef8485f3ead808e1554f30fa967e68b3f9863b391565e035880867c03c2ddc6d Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   head = 620 # variable
@@ -27,7 +27,7 @@ def main() -> None:
       snake.removeAt(0)
     # end if
   # end while
-  print(f"Game Over! Score: {snake.length() - 2}")
+  print(f"Game Over! Score: {snake.len() - 2}")
 # end main
 
 def display(snake: list[int], apple: int) -> None:

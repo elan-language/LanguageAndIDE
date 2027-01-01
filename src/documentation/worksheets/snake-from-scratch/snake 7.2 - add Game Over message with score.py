@@ -27,7 +27,7 @@ def main() -> None:
       snake.removeAt(0)
     # end if
   # end while
-  print(f"Game Over! Score: {snake.length() - 2}")
+  print(f"Game Over! Score: {snake.len() - 2}")
 # end main
 
 def display(snake: list[int], apple: int) -> None: # procedure

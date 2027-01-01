@@ -1,4 +1,4 @@
-# abeabf40e7ea9bdfb13ba789a709276df8e3f6ba4f42b9cc477d065e913bc20d Python with Elan 1.0.0-beta valid
+# 33faeec125370646744f9f81feed4c718d2d352ee558edff9cff0ac8e457a4bc Python with Elan 1.0.0-beta valid
 
 # gW, gH : grid width, height
 
@@ -18,9 +18,9 @@ w2 = 1
 
 # colours : cellColour.s in descending order of RGB value
 
-# state : of a cell is colours.indexOf(cellColour) in [0..colours.length() - 1]
+# state : of a cell is colours.indexOf(cellColour) in [0..colours.len() - 1]
 
-# colours[0] = healthy; colours[colours.length() - 1] = ill, otherwise infected
+# colours[0] = healthy; colours[colours.len() - 1] = ill, otherwise infected
 
 healthy = 0xffffff
 
@@ -53,7 +53,7 @@ def updateGrid(hodge: BlockGraphics, podge: BlockGraphics, initial: bool) -> Non
   for j in range(0, gH):
     for i in range(0, gW):
       if initial:
-        podge.put(i, j, colours[randint(0, (colours.length()) - 1)])
+        podge.put(i, j, colours[randint(0, (colours.len()) - 1)])
         # [ghosted] podge[1][1] = 0x1a001a
       else:
         podge.put(i, j, newColour(getNeighbourColours(hodge, i, j), hodge.get(i, j)))
@@ -129,7 +129,7 @@ def updateColour(nowColour: int, sumStates: int, nInfected: int, nIll: int) -> i
   elif nowColour != ill:
     state = floor(sumStates/(nInfected + 1)) + iR
   # end if
-  return ill if state > (colours.length() - 1) else colours[state]
+  return ill if state > (colours.len() - 1) else colours[state]
 # end function
 
 main()

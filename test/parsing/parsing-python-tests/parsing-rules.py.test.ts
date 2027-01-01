@@ -1,9 +1,9 @@
 import { ParserRuleContext } from "antlr4ng";
+import { PythonParser } from "../../../src/generated/python/PythonParser";
 import { Language } from "../../../src/ide/frames/frame-interfaces/language";
 import { LanguagePython } from "../../../src/ide/frames/language-python";
 import { ignore_test } from "../../compiler/compiler-test-helpers";
 import { Parser, testAntlrParse } from "../../testHelpers";
-import { PythonParser } from "../../../src/generated/python/PythonParser";
 
 suite("Parsing Rules Python", () => {
   ignore_test("Expression", () => {
@@ -963,7 +963,7 @@ suite("Parsing Rules Python", () => {
     );
     testAntlrParse(term, `a.b`, true, `a.b`, `a.b`, `<el-id>a</el-id>.<el-id>b</el-id>`, "", "a.b");
     testAntlrParse(term, `length(bar)`, true, `length(bar)`, "", "", "length(bar)");
-    testAntlrParse(term, `bar.length()`, true, `bar.length()`, "", "", "bar.length()");
+    testAntlrParse(term, `bar.len()`, true, `bar.len()`, "", "", "bar.len()");
     testAntlrParse(term, `bar.asList()`, true, `bar.asList()`);
     testAntlrParse(
       term,
@@ -974,7 +974,7 @@ suite("Parsing Rules Python", () => {
       "",
       "[1, 2, 3, 4, 5].asList()",
     );
-    testAntlrParse(term, `"Hello World".length()`, true, `"Hello World".length()`);
+    testAntlrParse(term, `"Hello World".len()`, true, `"Hello World".len()`);
     testAntlrParse(term, `12.3.toString()`, true, `12.3.toString()`);
     testAntlrParse(term, `bar.`, false);
     testAntlrParse(term, `abc`, true, "abc", "");

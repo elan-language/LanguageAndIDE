@@ -131,7 +131,7 @@ export class Turtle {
   }
   private removeTurtleIfShown() {
     if (this.shown) {
-      const len = this.vg.length();
+      const len = this.vg.len();
       this.vg.removeAt(len - 1);
       this.vg.removeAt(len - 2); // circle and line
     }

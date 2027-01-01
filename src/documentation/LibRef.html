@@ -125,8 +125,8 @@ def hexDigit(i: int) -> str: # function
 def main() -> None:
   for n in range(50, 73):
     np = floor(2**n) # variable
-    printTab(n.toString().length(), f"{n}")
-    printTab(30 - np.toString().length(), f"{np}\n")
+    printTab(len(n.toString()), f"{n}")
+    printTab(30 - len(np.toString()), f"{np}\n")
   # end for
 # end main
 
@@ -253,8 +253,8 @@ Its type is <code>float</code>.
 def main() -> None:
   for n in range(50, 73):
     np = floor(2**n) # variable
-    printTab(n.toString().length(), f"{n}")
-    printTab(30 - np.toString().length(), f"{np}\n")
+    printTab(len(n.toString()), f"{n}")
+    printTab(30 - len(np.toString()), f"{np}\n")
   # end for
 # end main
 
@@ -1010,12 +1010,12 @@ def main() -> None:
 def main() -> None:
   st = HashSet[int]() # variable
   st = st.addFromList([3, 5, 7])
-  print(st.length())
+  print(st.len())
   st = st.add(7)
   st = st.remove(3)
-  print(st.length())
+  print(st.len())
   st = st.remove(3)
-  print(st.length())
+  print(st.len())
   print(st)
 # end main
 
@@ -1275,11 +1275,11 @@ def main() -> None:
 # end main
 
 def stackProc(sk: Stack[str]) -> None: # procedure
-  print(sk.length())
+  print(sk.len())
   sk.push("apple")
   sk.push("banana")
   sk.push("cherry")
-  print(sk.length())
+  print(sk.len())
   print(sk)
   print(sk.peek())
   print(sk)
@@ -1301,11 +1301,11 @@ main()
 <tr><td>
 <codeblock>
 def stackProc(sk: Stack[str]) -> None: # procedure
-  print(sk.length())
+  print(sk.len())
   sk.push("apple")
   sk.push("banana")
   sk.push("cherry")
-  print(sk.length())
+  print(sk.len())
   print(sk)
   print(sk.peek())
   print(sk)
@@ -1315,11 +1315,11 @@ def stackProc(sk: Stack[str]) -> None: # procedure
 # end procedure
 
 def queueProc(qu: Queue[str]) -> None: # procedure
-  print(qu.length())
+  print(qu.len())
   qu.enqueue("apple")
   qu.enqueue("banana")
   qu.enqueue("cherry")
-  print(qu.length())
+  print(qu.len())
   print(qu)
   print(qu.peek())
   print(qu)
@@ -1369,11 +1369,11 @@ of differing types held together and referenced by a single identifier.</p>
 <tr><td>
 <codeblock>
 def queueProc(qu: Queue[str]) -> None: # procedure
-  print(qu.length())
+  print(qu.len())
   qu.enqueue("apple")
   qu.enqueue("banana")
   qu.enqueue("cherry")
-  print(qu.length())
+  print(qu.len())
   print(qu)
   print(qu.peek())
   print(qu)
@@ -2615,7 +2615,7 @@ main()
 <codeblock>
 def main() -> None:
   scale = [262, 294, 330, 349, 392, 440, 494, 523] # variable
-  scaleL = scale.length() # variable
+  scaleL = scale.len() # variable
   quaver = 250 # variable
   volume = 1.5 # variable
   for i in range(0, scaleL):
@@ -2848,7 +2848,7 @@ main()
  <li>methods <el-method>ceiling</el-method>, <el-method>floor</el-method>, <el-method>isInfinite</el-method>, <el-method>isNaN</el-method> and <el-method>round</el-method> are designed for use on <code>float</code> values, but they can accept <code>int</code> values without raising an error.</li>
  <li>The length of a <code>dict</code> can be found by applying method <el-method>length</el-method> to the <code>list</code> returned by method <el-method>keys</el-method> on the dictionary:<br>
 <table class="tablePlain">
-  <tr><td><code>print(di.keys().length())</code></td><td>&#x27f6;</td><td>15</tr>
+  <tr><td><code>print(di.keys().len())</code></td><td>&#x27f6;</td><td>15</tr>
 </table></li>
  <li>Checking whether an item is contained in a <code>dict</code> can be
   done by applying method <el-method>contains</el-method> to the <code>list</code> returned by methods <el-method>keys</el-method> and <el-method>values</el-method> on the dictionary:<br>
@@ -2976,7 +2976,7 @@ def main() -> None:
 # end main
 
 def strLen(j: int) -> int: # function
-  return j.toString().length()
+  return len(j.toString())
 # end function
 
 main()
@@ -3079,7 +3079,7 @@ main()
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Test assertions that use methods <el-method>asInt</el-method> and <el-method>asFloat</el-method>:</p>
 <codeblock>
 def strLen(j: int) -> int: # function
-  return j.toString().length()
+  return j.toString().len()
 # end function
 
 class Test_parse(unittest.TestCase):
@@ -3118,7 +3118,7 @@ class Test_parse(unittest.TestCase):
 
 def main() -> None:
   numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable
-  for n in rangeInSteps(0, numbers.length() + 1, 2):
+  for n in rangeInSteps(0, numbers.len() + 1, 2):
     print(numbers[n])
   # end for
 # end main
@@ -3131,7 +3131,7 @@ main()
 <codeblock>
 def main() -> None:
   numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable
-  for n in rangeInSteps(0, numbers.length() + 1, 2):
+  for n in rangeInSteps(0, numbers.len() + 1, 2):
     print(numbers[n])
   # end for
 # end main
@@ -3142,7 +3142,7 @@ def main() -> None:
 
 def primesFromList(li: list[int]) -> list[int]: # function
   # returns primes from the list assuming it starts with a prime (e.g. 2)
-  return li if li.length() == 0 else [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n : (n % li.head()) > 0)))
+  return li if li.len() == 0 else [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n : (n % li.head()) > 0)))
 # end function
 
 main()
@@ -3462,7 +3462,7 @@ class Test_matchesRegExp(unittest.TestCase):
 
 def getNodeFor(p: Point) -> Node: # function
   matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable
-  return matches.head() if matches.length() == 1 else emptyNode()
+  return matches.head() if matches.len() == 1 else emptyNode()
 # end function
 </codeblock>
 <hr>
@@ -3682,7 +3682,7 @@ main()
 <codeblock>
 def main() -> None:
   fruit = ["apple", "orange", "pear"] # variable
-  print(fruit.minBy(lambda x : x.length()))
+  print(fruit.minBy(lambda x : x.len()))
 # end main
 
 main()
@@ -3713,7 +3713,7 @@ def bestFitLine(points: list[Point]) -> tuple[float, float]: # function
   sumXsq = points.sumBy(lambda p : p.x*p.x) # variable
   sumY = points.sumBy(lambda p : p.y) # variable
   sumXY = points.sumBy(lambda p : p.x*p.y) # variable
-  n = points.length() # variable
+  n = points.len() # variable
   a = (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX) # variable
   b = (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX) # variable
   return (a, b)

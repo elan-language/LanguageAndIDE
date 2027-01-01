@@ -103,8 +103,8 @@ def createDictionary(kvps : list[tuple(str, int)]) -> dict[str, int]
     const code = `def main() -> None:
   for n in range(50, 73):
     np = floor(2**n) # variable
-    printTab(n.toString().length(), $"{n}")
-    printTab(30 - np.toString().length(), f"{np}\n")
+    printTab(n.toString().len(), $"{n}")
+    printTab(30 - np.toString().len(), f"{np}\n")
   # end for
 # end main`;
 

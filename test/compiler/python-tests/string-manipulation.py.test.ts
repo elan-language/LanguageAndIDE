@@ -265,7 +265,7 @@ return [main, _tests];}`;
 def main() -> None:
   a = "abcde" # variable
   printNoLine(a.subString(1, 3)) 
-  printNoLine(a.subString(2, a.length())) 
+  printNoLine(a.subString(2, len(a))) 
   printNoLine(a.subString(0, 2)) 
 # end main
 
@@ -277,7 +277,7 @@ const global = new class {};
 async function main() {
   let a = "abcde";
   await _stdlib.printNoLine(_stdlib.subString(a, 1, 3));
-  await _stdlib.printNoLine(_stdlib.subString(a, 2, _stdlib.length(a)));
+  await _stdlib.printNoLine(_stdlib.subString(a, 2, _stdlib.len(a)));
   await _stdlib.printNoLine(_stdlib.subString(a, 0, 2));
 }
 return [main, _tests];}`;

@@ -1,4 +1,4 @@
-# 5559ace3d8bd83f123f2c1cee700cc49d460309171dbfa8277b7b955610df972 Python with Elan 1.0.0-beta valid
+# c0fa1a0506e663068a04a8449e3a6d9173b30d9cedd3732353d1d08313326083 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   rng = Random() # variable
@@ -193,7 +193,7 @@ class Test_neighbourCells(unittest.TestCase):
 
 def liveNeighbours(grid: BlockGraphics, cell: int) -> int:
   neighbours = neighbourCells(cell) # variable
-  return neighbours.filter(lambda c : grid.getBlockNo(c) == black).length()
+  return neighbours.filter(lambda c : grid.getBlockNo(c) == black).len()
 # end function
 
 class Test_liveNeighbours(unittest.TestCase):

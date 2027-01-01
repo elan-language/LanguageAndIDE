@@ -1,4 +1,4 @@
-# 739dd5136b69268857cefb8d91933175293dc72ac563a6b224d4ce3c6b09bc70 Python with Elan 1.0.0-beta valid
+# ec623c27671353827ad9f497444d0fba14d39a496d7918a616bb19cf471e5123 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12) # variable
@@ -45,13 +45,12 @@ def setupTurtle(t: Turtle, order: int) -> None:
 
 def setTurns(turns: str) -> str:
   turnsR = turns + left + reflect(turns) # variable
-  # turnsR[0..turnsR.length() - 1]
-  return turnsR.subString(0, turnsR.length() - 1)
+  return turnsR.subString(0, len(turnsR) - 1)
 # end function
 
 def reflect(s: str) -> str:
   sR = "" # variable
-  for i in range(1, s.length() + 1):
+  for i in range(1, len(s) + 1):
     inverse = right if (s[i - 1]) == left else left # variable
     sR = inverse + sR
   # end for

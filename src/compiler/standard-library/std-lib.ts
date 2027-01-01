@@ -246,9 +246,9 @@ export class StdLib {
     return instance.replaceAll(match, replacement);
   }
 
-  @elanFunction([], FunctionOptions.pureExtension, ElanInt)
-  length(coll: string) {
-    return coll.length;
+  @elanFunction([], FunctionOptions.pure, ElanInt)
+  len(s: string) {
+    return s.length;
   }
 
   @elanFunction([], FunctionOptions.pureExtension)
@@ -825,12 +825,12 @@ export class StdLib {
   async displayBlocks(
     @elanClassType(List, [ElanClass(List, [ElanInt])]) blocks: List<List<number>>,
   ): Promise<void> {
-    if (blocks.length() !== 40) {
+    if (blocks.len() !== 40) {
       throw new ElanRuntimeError(`argument must be List<of List<of Int>> with dimensions 40 x 30`);
     }
 
     for (const subArr of blocks) {
-      if (subArr.length() !== 30) {
+      if (subArr.len() !== 30) {
         throw new ElanRuntimeError(
           `argument must be  List<of List<of Int>> with dimensions 40 x 30`,
         );
@@ -890,7 +890,7 @@ export class StdLib {
     @elanClassType(List, [ElanT1Constrained(ElanClass(VectorGraphic))]) vgs: List<T>,
   ): string {
     let content = ``;
-    for (let i = 0; i < vgs.length(); i++) {
+    for (let i = 0; i < vgs.len(); i++) {
       const vg = vgs.read(i);
       content = content + vg.asSVG() + "\n";
     }

@@ -51,7 +51,7 @@ export class HashSet<T1> {
   }
 
   @elanFunction([], FunctionOptions.pure, ElanInt)
-  length() {
+  len() {
     return this.contents.size;
   }
 

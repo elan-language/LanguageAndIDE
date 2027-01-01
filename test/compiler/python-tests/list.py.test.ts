@@ -203,7 +203,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = list[str]() # variable
-  printNoLine(a.length()) 
+  printNoLine(a.len()) 
 # end main
 
 main()
@@ -213,7 +213,7 @@ main()
 const global = new class {};
 async function main() {
   let a = system.initialise(await new _stdlib.List()._initialise());
-  await _stdlib.printNoLine(a.length());
+  await _stdlib.printNoLine(a.len());
 }
 return [main, _tests];}`;
 
@@ -239,7 +239,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = createPopulatedList(3, "") # variable
-  printNoLine(a[0].length()) 
+  printNoLine(len(a[0])) 
   printNoLine(a) 
 # end main
 
@@ -250,7 +250,7 @@ main()
 const global = new class {};
 async function main() {
   let a = _stdlib.createPopulatedList(3, "");
-  await _stdlib.printNoLine(_stdlib.length(system.safeIndex(a, 0)));
+  await _stdlib.printNoLine(_stdlib.len(system.safeIndex(a, 0)));
   await _stdlib.printNoLine(a);
 }
 return [main, _tests];}`;
@@ -474,7 +474,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = ["foo", "bar", "yon"] # variable
-  a = a.subList(1, a.length())
+  a = a.subList(1, a.len())
   printNoLine(a) 
 # end main
 
@@ -485,7 +485,7 @@ main()
 const global = new class {};
 async function main() {
   let a = system.list(["foo", "bar", "yon"]);
-  a = a.subList(1, a.length());
+  a = a.subList(1, a.len());
   await _stdlib.printNoLine(a);
 }
 return [main, _tests];}`;

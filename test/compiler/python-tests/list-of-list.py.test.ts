@@ -61,7 +61,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   a = createPopulatedList(0, "") # variable
-  printNoLine(a.length()) 
+  printNoLine(a.len()) 
 # end main
 
 main()
@@ -71,7 +71,7 @@ main()
 const global = new class {};
 async function main() {
   let a = _stdlib.createPopulatedList(0, "");
-  await _stdlib.printNoLine(a.length());
+  await _stdlib.printNoLine(a.len());
 }
 return [main, _tests];}`;
 
