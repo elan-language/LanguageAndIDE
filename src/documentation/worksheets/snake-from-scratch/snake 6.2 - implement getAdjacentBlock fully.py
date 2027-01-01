@@ -10,7 +10,7 @@ def main() -> None:
       apple = randint(0, 1200)
     # end if
     display(snake, apple)
-    sleep_ms(150)
+    sleep(0.15)
     key = getKey().lowerCase() # variable
     if isValid(key):
       direction = key

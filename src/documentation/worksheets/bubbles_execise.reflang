@@ -53,6 +53,6 @@ main
       end if
     end for
     call displayVectorGraphics(bubbles)
-    call sleep_ms(50)
+    call sleep(0.05)
   end while
 end main

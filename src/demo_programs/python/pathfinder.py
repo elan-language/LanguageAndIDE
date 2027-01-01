@@ -1,4 +1,4 @@
-# 3349f40a5d62fd1a8429f421d54b2ff137cc7a447f53b2f75cac58f66c75b1ec Python with Elan 1.0.0-beta valid
+# 920ef8ca5eb02840e0b37036ab7cbf2fff60ece70fafbc8e0da61ecfa9d96e06 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   start = Point(5, 5) # variable
@@ -26,7 +26,7 @@ def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[P
     solver.visitNextPoint()
     gr2 = addVisited(gr2, solver.getLastVisited())
     displayBlockGraphics(gr2)
-    sleep_ms(0)
+    sleep(0)
   # end while
   if solver.getLastVisited().equals(destination):
     rl = solver.getRouteAndLength() # variable

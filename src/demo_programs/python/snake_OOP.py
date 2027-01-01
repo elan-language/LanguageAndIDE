@@ -1,4 +1,4 @@
-# a9e6399c81b579288fba8d076472cce4070dd8dab89985ed1045c1e9ddcc524a Python with Elan 1.0.0-beta valid
+# 892dd618268a72e7d6752dc71980e3a13280c5eaed7a71038e030285f040d4b2 Python with Elan 1.0.0-beta valid
 
 width = 40
 
@@ -11,7 +11,7 @@ def main() -> None:
     blocks = BlockGraphics() # variable
     game.updateBlocks(blocks)
     displayBlockGraphics(blocks)
-    sleep_ms(150)
+    sleep(0.15)
   # end while
   print(f"Game Over! Score: {game.score()}")
 # end main

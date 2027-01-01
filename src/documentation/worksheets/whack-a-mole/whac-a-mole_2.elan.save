@@ -10,8 +10,8 @@ main
     assign holes[holeNumber] to Hole.mole
     variable html set to htmlForFullGame(holes, score)
     call displayHtml(html)
-    variable stop set to clock() + 1000
-    while clock() < stop
+    variable stop set to time() + 1
+    while time() < stop
       call processKey(hole, score)
     end while
   end while

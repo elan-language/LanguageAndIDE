@@ -2918,12 +2918,6 @@ main()
   <td><code>int</code></td>
   <td>(none)</td>
   <td>pauses the execution of the program for the specified number of seconds,<br> e.g. for a game <code>sleep(1.5)</code> delays execution for 1.5 seconds</td>
-</tr><tr id="sleep_ms">
-  <td><el-method>sleep_ms</el-method></td>
-  <td><code>int</code></td>
-  <td>(none)</td>
-  <td>pauses the execution of the  program for the specified number of milliseconds,<br> e.g. <code>sleep(100)</code> delays execution for one tenth of a second</td>
- </tr>
 </table>
 
 <div class="accordion">
@@ -3385,7 +3379,7 @@ They may not be used inside a <b>function</b> that you have defined, because to 
 </ul>
 
 <h2 id="ClockMethod">Clock</h2>
-<p>Method <el-method>clock</el-method> returns the current value of the system clock.
+<p>Method <el-method>time</el-method> returns the current value of the system clock.
 This can be useful for measuring elapsed time by comparing the values returned by two calls.</p>
 <table class="tableMethod">
  <tr>
@@ -3393,11 +3387,11 @@ This can be useful for measuring elapsed time by comparing the values returned b
   <th>argument<br>types</th>
   <th>return<br>types</th>
   <th>returns</th>
- </tr><tr id="clock">
-  <td><el-method>clock</el-method></td>
+ </tr><tr id="time">
+  <td><el-method>time</el-method></td>
   <td>(none)</td>
   <td><code>int</code></td>
-  <td>the current value (in  milliseconds) of the system clock</td>
+  <td>the current value (in seconds) of the system clock</td>
  </tr>
 </table>
 

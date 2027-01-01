@@ -1,4 +1,4 @@
-# 7ed09b6922be2f31f96d44fa80bf404fda6a58ee33538d86845ec514f704664d Python with Elan 1.0.0-beta valid
+# abeabf40e7ea9bdfb13ba789a709276df8e3f6ba4f42b9cc477d065e913bc20d Python with Elan 1.0.0-beta valid
 
 # gW, gH : grid width, height
 
@@ -69,7 +69,7 @@ def updateGrid(hodge: BlockGraphics, podge: BlockGraphics, initial: bool) -> Non
     # end for
   # end for
   displayBlockGraphics(hodge)
-  sleep_ms(50)
+  sleep(0.05)
 # end procedure
 
 def uniform(grid: BlockGraphics) -> bool:

@@ -9,7 +9,7 @@ def main() -> None:
       bg.putBlockNo(segment, green)
     # end for
     displayBlockGraphics(bg)
-    sleep_ms(150)
+    sleep(0.15)
     head = head + 1
     snake.append(head)
     snake.removeAt(0)

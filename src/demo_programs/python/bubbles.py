@@ -1,4 +1,4 @@
-# 67edc8de4b5b47963700cfc67964f3e67bb069083c351e4825d20befc0db1cb1 Python with Elan 1.0.0-beta valid
+# e9614469a3f71e4812237ab1944342c4d7d10befebe12f13317af1b4a734768d Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   bubbles = list[CircleVG]() # variable
@@ -9,7 +9,7 @@ def main() -> None:
   # end for
   while True:
     moveGrowBurst(bubbles)
-    sleep_ms(100)
+    sleep(0.1)
   # end while
 # end main
 
@@ -26,7 +26,7 @@ def moveGrowBurst(bubbles: list[CircleVG]) -> None:
     # end if
   # end for
   displayVectorGraphics(bubbles)
-  sleep_ms(5)
+  sleep(0.005)
 # end procedure
 
 main()

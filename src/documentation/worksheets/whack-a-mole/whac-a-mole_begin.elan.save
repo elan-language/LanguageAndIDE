@@ -9,8 +9,8 @@ main
     end if
     variable html set to htmlForSimpleGame(hole, score)
     call displayHtml(html)
-    variable stop set to clock() + 1000
-    while clock() < stop
+    variable stop set to time() + 1
+    while time() < stop
       call processKey(hole, score)
     end while
   end while

@@ -227,19 +227,19 @@
             <li>Start by deleting the instruction doing the pause, and replacing it with:
 
             <el-code-block>
-                <el-statement class="ok"><el-kw>variable </el-kw><el-field class="ok"><el-txt><el-id>stopTime</el-id></el-txt></el-field><el-kw> set to </el-kw><el-field id="expr36" class="ok" tabindex="0"><el-txt><el-method>clock</el-method>() + <el-lit>2000</el-lit></el-txt></el-field></el-statement>
+                <el-statement class="ok"><el-kw>variable </el-kw><el-field class="ok"><el-txt><el-id>stopTime</el-id></el-txt></el-field><el-kw> set to </el-kw><el-field id="expr36" class="ok" tabindex="0"><el-txt><el-method>time</el-method>() + <el-lit>2</el-lit></el-txt></el-field></el-statement>
             </el-code-block>
 
             noting that:
             <ul>
-                <li>The method <el-method>clock</el-method> returns a single integer representing the current time in milliseconds.</li>
+                <li>The method <el-method>time</el-method> returns a single float representing the current time in seconds.</li>
                 <li>By adding <el-lit>2000</el-lit> to this we are defining a <el-id>stopTime</el-id> (time) as two seconds after this instruction is executed.</li>
             </ul></li>
             <li>On the next line, add another <el-kw>while</el-kw> loop, specifying that the condition for continuing the
             loop is:
 
             <el-code-block>
-                <el-method>clock</el-method>() &lt; <el-id>stopTime</el-id>
+                <el-method>time</el-method>() &lt; <el-id>stopTime</el-id>
             </el-code-block>
 
             which is saying 'keep repeating the loop while the <i>current</i> time is less than the defined stop time'.</li>

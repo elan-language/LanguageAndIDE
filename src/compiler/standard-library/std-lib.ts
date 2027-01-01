@@ -345,16 +345,9 @@ export class StdLib {
     });
   }
 
-  @elanProcedure(["milliseconds"], ProcedureOptions.async)
-  sleep_ms(@elanIntType() ms: number): Promise<void> {
-    return new Promise((resolve) => {
-      setTimeout(() => resolve(), ms);
-    });
-  }
-
-  @elanFunction([], FunctionOptions.impure, ElanInt)
-  clock(): number {
-    return new Date().getTime();
+  @elanFunction([], FunctionOptions.impure, ElanFloat)
+  time(): number {
+    return new Date().getTime() / 1000;
   }
 
   @elanFunction([], FunctionOptions.impure)

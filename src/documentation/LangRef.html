@@ -265,7 +265,7 @@ def main() -> None:
   while True:
     displayBlockGraphics(grid)
     nextGeneration(grid)
-    sleep_ms(50)
+    sleep(0.05)
   # end while
 # end main
 
@@ -309,7 +309,7 @@ def moveGrowBurst(bubbles: list[CircleVG]) -> None: # procedure
     # end if
   # end for
   displayVectorGraphics(bubbles)
-  sleep_ms(5)
+  sleep(0.005)
 # end procedure
 </codeblock>
 
@@ -952,7 +952,7 @@ def moveGrowBurst(bubbles: list[CircleVG]) -> None: # procedure
     # end if
   # end for
   displayVectorGraphics(bubbles)
-  sleep_ms(5)
+  sleep(0.005)
 # end procedure
 </codeblock>
 </div></div>
@@ -1224,7 +1224,7 @@ while hasChanged == True:
   <codeblock class="python">
   while True:
     moveGrowBurst(bubbles)
-    sleep_ms(100)
+    sleep(0.1)
   # end while
 </codeblock>
 
@@ -1295,7 +1295,7 @@ for i in range(1, 21):
 
   <codeblock class="python">
 def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) -> None: # procedure
-  p = floor(200.0/order) # variable
+  p = 0.2/order # variable
   turnI = 0 # variable
   for turn in turns:
     turnI = (1 if turn.equals(left) else -1)
@@ -1303,7 +1303,7 @@ def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) ->
     t.move(corner)
     t.turn(-45*turnI)
     t.move(side)
-    sleep_ms(p)
+    sleep(p)
   # end for
   t.penUp()
   t.hide()
@@ -1378,7 +1378,7 @@ def main() -> None:
   for i in rangeInSteps(150, -1, -5):
     t.move(i)
     t.turn(90)
-    sleep_ms(300)
+    sleep(0.3)
   # end for
 # end main
 </codeblock>

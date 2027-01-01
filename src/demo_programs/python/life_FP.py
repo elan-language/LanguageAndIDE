@@ -1,4 +1,4 @@
-# 17324610e64493f8d2682dc194854512058957001cf46b72fa93f75e49a3d9d6 Python with Elan 1.0.0-beta valid
+# 5559ace3d8bd83f123f2c1cee700cc49d460309171dbfa8277b7b955610df972 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   rng = Random() # variable
@@ -7,7 +7,7 @@ def main() -> None:
   while True:
     displayBlockGraphics(grid)
     grid = nextGeneration(grid)
-    sleep_ms(50)
+    sleep(0.05)
   # end while
 # end main
 

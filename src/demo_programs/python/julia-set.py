@@ -1,4 +1,4 @@
-# 4d74927346274118b6209d0865dfaa30a5bfa4439e3f21241b0e9b14fc5df3c3 Python with Elan 1.0.0-beta valid
+# 0c0078f578dad8dc900e06e619f6163655e49b2bc64e62af77db92f355856378 Python with Elan 1.0.0-beta valid
 
 # Acknowledgements:
 
@@ -113,7 +113,7 @@ class Coords :
         # another key may have been pressed
         k = getKey()
       # end while
-      sleep_ms(10)
+      sleep(0.01)
     # end while
   # end procedure
 

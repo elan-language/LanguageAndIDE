@@ -1,4 +1,4 @@
-# cc66ec66654fe1990a28aaae76d01c0d7c89195dd9ec46b8aafdedd0fc6a3f14 Python with Elan 1.0.0-beta valid
+# d031b043af7c68f99e7b9dffe1b4e88ad5219724e7570de78e5b70379fa5e27d Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   x = 1 # variable
@@ -26,7 +26,7 @@ def main() -> None:
       # end for
       displayVectorGraphics(vg)
       print(x)
-      sleep_ms(100)
+      sleep(0.1)
     # end while
   # end while
   print("Finished")

@@ -1,4 +1,4 @@
-# e8705ce3fadc3e49214da7dfe820a98d18f6bac31a5289b2f828dc47c0a56822 Python with Elan 1.0.0-beta valid
+# eab3154e62e2b58238bcacac5298d26bf8a6762013f9165cda3b7a8eeaa6e89f Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable
@@ -7,7 +7,7 @@ def main() -> None:
     if reply.upperCase() == "Q":
       quit = True
     elif reply.upperCase() == "T":
-      now = floor(clock()/1000) # variable
+      now = floor(time()) # variable
       print(now)
       print(getDate(now))
     else:
