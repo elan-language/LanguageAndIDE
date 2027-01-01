@@ -282,7 +282,7 @@ export class StdLib {
   }
 
   @elanFunction([], FunctionOptions.pureExtension)
-  trim(s: string): string {
+  strip(s: string): string {
     return s.trim();
   }
 
