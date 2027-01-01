@@ -4,7 +4,7 @@ main
   variable w set to words.split(" ")
   variable len set to inputIntBetween("Enter number of characters?", 2, 15)
   assign w to w.filter(lambda w as String => w.length() <= len)
-  variable rgx assign to inputStringWithLimits("Enter {len} characters to match, using a . for 'unknown'", len, len).lowerCase().asRegExp()
+  variable rgx assign to inputStringWithLimits("Enter {len} characters to match, using a . for 'unknown'", len, len).lower().asRegExp()
   assign w to w.filter(lambda w as String => w.matchesRegExp(rgx))
   variable a set to inputStringFromOptions("Clue is an anagram? (y/n)", ["y", "n"])
   if a is "y" then

@@ -50,5 +50,5 @@ procedure displayMove(move as Int, interval as Int)
   call displayVectorGraphics([circle])
   call tone(interval, tones[move - 1], 0.1)
   call clearVectorGraphics()
-  call sleep_ms(100)
+  call sleep(0.1)
 end procedure

@@ -125,8 +125,8 @@ def hexDigit(i: int) -> str: # function
 def main() -> None:
   for n in range(50, 73):
     np = floor(2**n) # variable
-    printTab(n.toString().length(), f"{n}")
-    printTab(30 - np.toString().length(), f"{np}\n")
+    printTab(len(n.toString()), f"{n}")
+    printTab(30 - len(np.toString()), f"{np}\n")
   # end for
 # end main
 
@@ -253,8 +253,8 @@ Its type is <code>float</code>.
 def main() -> None:
   for n in range(50, 73):
     np = floor(2**n) # variable
-    printTab(n.toString().length(), f"{n}")
-    printTab(30 - np.toString().length(), f"{np}\n")
+    printTab(len(n.toString()), f"{n}")
+    printTab(30 - len(np.toString()), f"{np}\n")
   # end for
 # end main
 
@@ -1010,12 +1010,12 @@ def main() -> None:
 def main() -> None:
   st = HashSet[int]() # variable
   st = st.addFromList([3, 5, 7])
-  print(st.length())
+  print(st.len())
   st = st.add(7)
   st = st.remove(3)
-  print(st.length())
+  print(st.len())
   st = st.remove(3)
-  print(st.length())
+  print(st.len())
   print(st)
 # end main
 
@@ -1275,11 +1275,11 @@ def main() -> None:
 # end main
 
 def stackProc(sk: Stack[str]) -> None: # procedure
-  print(sk.length())
+  print(sk.len())
   sk.push("apple")
   sk.push("banana")
   sk.push("cherry")
-  print(sk.length())
+  print(sk.len())
   print(sk)
   print(sk.peek())
   print(sk)
@@ -1301,11 +1301,11 @@ main()
 <tr><td>
 <codeblock>
 def stackProc(sk: Stack[str]) -> None: # procedure
-  print(sk.length())
+  print(sk.len())
   sk.push("apple")
   sk.push("banana")
   sk.push("cherry")
-  print(sk.length())
+  print(sk.len())
   print(sk)
   print(sk.peek())
   print(sk)
@@ -1315,11 +1315,11 @@ def stackProc(sk: Stack[str]) -> None: # procedure
 # end procedure
 
 def queueProc(qu: Queue[str]) -> None: # procedure
-  print(qu.length())
+  print(qu.len())
   qu.enqueue("apple")
   qu.enqueue("banana")
   qu.enqueue("cherry")
-  print(qu.length())
+  print(qu.len())
   print(qu)
   print(qu.peek())
   print(qu)
@@ -1369,11 +1369,11 @@ of differing types held together and referenced by a single identifier.</p>
 <tr><td>
 <codeblock>
 def queueProc(qu: Queue[str]) -> None: # procedure
-  print(qu.length())
+  print(qu.len())
   qu.enqueue("apple")
   qu.enqueue("banana")
   qu.enqueue("cherry")
-  print(qu.length())
+  print(qu.len())
   print(qu)
   print(qu.peek())
   print(qu)
@@ -2239,8 +2239,8 @@ main()
   <th>argument<br>types</th>
   <th>return<br>types</th>
   <th>action</th>
- </tr><tr id="getKey">
-  <td><el-method>getKey</el-method></td>
+ </tr><tr id="readKey">
+  <td><el-method>readKey</el-method></td>
   <td>(none)</td>
   <td><code>str</code></td>
   <td>returns the last character last pressed on the keyboard during program execution</td>
@@ -2321,7 +2321,7 @@ def main() -> None:
 # end main
 
 def main() -> None:
-  key1 = getKey() # variable
+  key1 = readKey() # variable
   key2 = getNumericKey() # variable
   km = getKeyWithModifier() # variable
   keyCap = km.item_0 # variable
@@ -2332,7 +2332,7 @@ main()
 </codeblock>
 <ul>
  <li>When any of these functions (except<el-method> waitForKey</el-method>) is called, the system <i>does not wait for a response</i>, but immediately returns a <code>str</code> or Tuple.</li>
- <li><el-method>getKey</el-method> returns a string containing the keyboard character last pressed, possibly shifted, e.g. "z" or "@".</li>
+ <li><el-method>readKey</el-method> returns a string containing the keyboard character last pressed, possibly shifted, e.g. "z" or "@".</li>
  <li><el-method>getNumericKey</el-method> returns a string containing either a digit ("0".."9") or, if the last key pressed was not numeric, then "-1".
  A digit will be returned if the key pressed was either from the main keyboard, or from the numeric keypad when <b>NumLock</b> is on.</li>
  <li><el-method>getKeyWithModifier</el-method> returns a 2-tuple of two strings: the key last pressed and the name of <i>one</i> modifier key <code>"Shift"</code>,
@@ -2341,7 +2341,7 @@ main()
  <li>Non-printable keys will also be returned as strings, e.g. <code>"Home"</code>, <code>"End"</code>, <code>"Delete"</code>, <code>"Tab"</code>,
  <code>"Backspace"</code>, <code>"Enter"</code>, <code>"Escape"</code>,
  <code>"ArrowUp"</code> etc., function key <code>"Fn"</code>, <code>"AltGraph"</code>, <code>"Meta"</code>, <code>"ContextMenu"</code>, as well as most others.</li>
- <li>Pressing <i>just</i> control keys <b>Shift</b>, <b>Ctrl</b> (<b>&#x2318; Command</b> under macOS) or <b>Alt</b> keys will not be detected by <el-method>getKey</el-method>.</li>
+ <li>Pressing <i>just</i> control keys <b>Shift</b>, <b>Ctrl</b> (<b>&#x2318; Command</b> under macOS) or <b>Alt</b> keys will not be detected by <el-method>readKey</el-method>.</li>
  <li>If no key has been pressed (since the last time the method was called), it will return the empty string.</li>
  <li>All these  methods are system methods because they have a dependency on the system and so may be used only within a <b>procedure</b> or in <b>main routine</b>.</li>
  <li>Use the procedure method <el-method>clearKeyBuffer</el-method> if you want to enforce that the user cannot get too far ahead of the program by hitting keys in rapid succession.</li>
@@ -2353,7 +2353,7 @@ main()
 </ul>
 <codeblock>
 def main() -> None:
-  key1 = getKey() # variable
+  key1 = readKey() # variable
   key2 = getNumericKey() # variable
   km = getKeyWithModifier() # variable
   keyCap = km.item_0 # variable
@@ -2615,7 +2615,7 @@ main()
 <codeblock>
 def main() -> None:
   scale = [262, 294, 330, 349, 392, 440, 494, 523] # variable
-  scaleL = scale.length() # variable
+  scaleL = scale.len() # variable
   quaver = 250 # variable
   volume = 1.5 # variable
   for i in range(0, scaleL):
@@ -2848,7 +2848,7 @@ main()
  <li>methods <el-method>ceiling</el-method>, <el-method>floor</el-method>, <el-method>isInfinite</el-method>, <el-method>isNaN</el-method> and <el-method>round</el-method> are designed for use on <code>float</code> values, but they can accept <code>int</code> values without raising an error.</li>
  <li>The length of a <code>dict</code> can be found by applying method <el-method>length</el-method> to the <code>list</code> returned by method <el-method>keys</el-method> on the dictionary:<br>
 <table class="tablePlain">
-  <tr><td><code>print(di.keys().length())</code></td><td>&#x27f6;</td><td>15</tr>
+  <tr><td><code>print(di.keys().len())</code></td><td>&#x27f6;</td><td>15</tr>
 </table></li>
  <li>Checking whether an item is contained in a <code>dict</code> can be
   done by applying method <el-method>contains</el-method> to the <code>list</code> returned by methods <el-method>keys</el-method> and <el-method>values</el-method> on the dictionary:<br>
@@ -2918,12 +2918,6 @@ main()
   <td><code>int</code></td>
   <td>(none)</td>
   <td>pauses the execution of the program for the specified number of seconds,<br> e.g. for a game <code>sleep(1.5)</code> delays execution for 1.5 seconds</td>
-</tr><tr id="sleep_ms">
-  <td><el-method>sleep_ms</el-method></td>
-  <td><code>int</code></td>
-  <td>(none)</td>
-  <td>pauses the execution of the  program for the specified number of milliseconds,<br> e.g. <code>sleep(100)</code> delays execution for one tenth of a second</td>
- </tr>
 </table>
 
 <div class="accordion">
@@ -2982,7 +2976,7 @@ def main() -> None:
 # end main
 
 def strLen(j: int) -> int: # function
-  return j.toString().length()
+  return len(j.toString())
 # end function
 
 main()
@@ -3085,7 +3079,7 @@ main()
 <p>&nbsp;&nbsp;&nbsp;&#x25cf; Test assertions that use methods <el-method>asInt</el-method> and <el-method>asFloat</el-method>:</p>
 <codeblock>
 def strLen(j: int) -> int: # function
-  return j.toString().length()
+  return j.toString().len()
 # end function
 
 class Test_parse(unittest.TestCase):
@@ -3124,7 +3118,7 @@ class Test_parse(unittest.TestCase):
 
 def main() -> None:
   numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable
-  for n in rangeInSteps(0, numbers.length() + 1, 2):
+  for n in rangeInSteps(0, numbers.len() + 1, 2):
     print(numbers[n])
   # end for
 # end main
@@ -3137,7 +3131,7 @@ main()
 <codeblock>
 def main() -> None:
   numbers = ["zero", "one", "two", "three", "four", "five", "six"] # variable
-  for n in rangeInSteps(0, numbers.length() + 1, 2):
+  for n in rangeInSteps(0, numbers.len() + 1, 2):
     print(numbers[n])
   # end for
 # end main
@@ -3148,7 +3142,7 @@ def main() -> None:
 
 def primesFromList(li: list[int]) -> list[int]: # function
   # returns primes from the list assuming it starts with a prime (e.g. 2)
-  return li if li.length() == 0 else [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n : (n % li.head()) > 0)))
+  return li if li.len() == 0 else [li.head()].withAppendList(primesFromList(li.tail().filter(lambda n : (n % li.head()) > 0)))
 # end function
 
 main()
@@ -3385,7 +3379,7 @@ They may not be used inside a <b>function</b> that you have defined, because to 
 </ul>
 
 <h2 id="ClockMethod">Clock</h2>
-<p>Method <el-method>clock</el-method> returns the current value of the system clock.
+<p>Method <el-method>time</el-method> returns the current value of the system clock.
 This can be useful for measuring elapsed time by comparing the values returned by two calls.</p>
 <table class="tableMethod">
  <tr>
@@ -3393,11 +3387,11 @@ This can be useful for measuring elapsed time by comparing the values returned b
   <th>argument<br>types</th>
   <th>return<br>types</th>
   <th>returns</th>
- </tr><tr id="clock">
-  <td><el-method>clock</el-method></td>
+ </tr><tr id="time">
+  <td><el-method>time</el-method></td>
   <td>(none)</td>
   <td><code>int</code></td>
-  <td>the current value (in  milliseconds) of the system clock</td>
+  <td>the current value (in seconds) of the system clock</td>
  </tr>
 </table>
 
@@ -3468,7 +3462,7 @@ class Test_matchesRegExp(unittest.TestCase):
 
 def getNodeFor(p: Point) -> Node: # function
   matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable
-  return matches.head() if matches.length() == 1 else emptyNode()
+  return matches.head() if matches.len() == 1 else emptyNode()
 # end function
 </codeblock>
 <hr>
@@ -3507,7 +3501,7 @@ main()
 <codeblock>
 def main() -> None:
   names = ["Tom", "Dick", "Harriet"] # variable
-  print(names.map(lambda s : s.upperCase()))
+  print(names.map(lambda s : s.upper()))
 # end main
 
 main()
@@ -3688,7 +3682,7 @@ main()
 <codeblock>
 def main() -> None:
   fruit = ["apple", "orange", "pear"] # variable
-  print(fruit.minBy(lambda x : x.length()))
+  print(fruit.minBy(lambda x : x.len()))
 # end main
 
 main()
@@ -3719,7 +3713,7 @@ def bestFitLine(points: list[Point]) -> tuple[float, float]: # function
   sumXsq = points.sumBy(lambda p : p.x*p.x) # variable
   sumY = points.sumBy(lambda p : p.y) # variable
   sumXY = points.sumBy(lambda p : p.x*p.y) # variable
-  n = points.length() # variable
+  n = points.len() # variable
   a = (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX) # variable
   b = (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX) # variable
   return (a, b)

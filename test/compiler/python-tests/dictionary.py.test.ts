@@ -7,7 +7,6 @@ import {
   assertObjectCodeDoesNotExecute,
   assertObjectCodeExecutes,
   assertObjectCodeIs,
-  assertObjectCodeIsWithAdvisories,
   assertParses,
   assertStatusIsValid,
   testHash,
@@ -473,7 +472,7 @@ def main() -> None:
   a["Foo"] = 1 
   a["Bar"] = 3 
   k = a.keys() # variable
-  printNoLine(k.length()) 
+  printNoLine(k.len()) 
   printNoLine(a["Foo"]) 
   printNoLine(a["Bar"]) 
 # end main
@@ -488,7 +487,7 @@ async function main() {
   system.safeSet(a, 1, ["Foo"]);
   system.safeSet(a, 3, ["Bar"]);
   let k = a.keys();
-  await _stdlib.printNoLine(k.length());
+  await _stdlib.printNoLine(k.len());
   await _stdlib.printNoLine(system.safeIndex(a, "Foo"));
   await _stdlib.printNoLine(system.safeIndex(a, "Bar"));
 }
@@ -519,7 +518,7 @@ def main() -> None:
   a["Foo"] = {"ff":1}
   a["Bar"] = {"bb":3}
   k = a.keys() # variable
-  printNoLine(k.length()) 
+  printNoLine(k.len()) 
   printNoLine(a["Foo"]) 
   printNoLine(a["Bar"]) 
 # end main
@@ -534,7 +533,7 @@ async function main() {
   system.safeSet(a, system.dictionary([["ff", 1]]), ["Foo"]);
   system.safeSet(a, system.dictionary([["bb", 3]]), ["Bar"]);
   let k = a.keys();
-  await _stdlib.printNoLine(k.length());
+  await _stdlib.printNoLine(k.len());
   await _stdlib.printNoLine(system.safeIndex(a, "Foo"));
   await _stdlib.printNoLine(system.safeIndex(a, "Bar"));
 }
@@ -571,7 +570,7 @@ def main() -> None:
   a[Fruit.apple] = 1 
   a[Fruit.orange] = 3 
   k = a.keys() # variable
-  printNoLine(k.length()) 
+  printNoLine(k.len()) 
   printNoLine(a[Fruit.apple]) 
   printNoLine(a[Fruit.orange]) 
 # end main
@@ -590,7 +589,7 @@ async function main() {
   system.safeSet(a, 1, [Fruit.apple]);
   system.safeSet(a, 3, [Fruit.orange]);
   let k = a.keys();
-  await _stdlib.printNoLine(k.length());
+  await _stdlib.printNoLine(k.len());
   await _stdlib.printNoLine(system.safeIndex(a, Fruit.apple));
   await _stdlib.printNoLine(system.safeIndex(a, Fruit.orange));
 }

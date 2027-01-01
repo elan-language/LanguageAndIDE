@@ -1,4 +1,4 @@
-# 3349f40a5d62fd1a8429f421d54b2ff137cc7a447f53b2f75cac58f66c75b1ec Python with Elan 1.0.0-beta valid
+# b2a8c3de41052874852e1a850f40268e563bdf3abbe2b8f2db8809da24fa5d80 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   start = Point(5, 5) # variable
@@ -26,7 +26,7 @@ def runSolver(gr: BlockGraphics, start: Point, destination: Point, rocks: list[P
     solver.visitNextPoint()
     gr2 = addVisited(gr2, solver.getLastVisited())
     displayBlockGraphics(gr2)
-    sleep_ms(0)
+    sleep(0)
   # end while
   if solver.getLastVisited().equals(destination):
     rl = solver.getRouteAndLength() # variable
@@ -81,7 +81,7 @@ def addRoute(gr: BlockGraphics, route: list[Point]) -> BlockGraphics:
     gr2 = gr2.withPut(p.x, p.y, orange)
   # end for
   start = route[0] # variable
-  dest = route[route.length() - 1] # variable
+  dest = route[route.len() - 1] # variable
   gr2 = gr2.withPut(start.x, start.y, green)
   gr2 = gr2.withPut(dest.x, dest.y, red)
   return gr2
@@ -164,7 +164,7 @@ class Solver :
 
   def getNodeFor(self: Solver, p: Point) -> Node:
     matches = self.nodes.filter(lambda n : n.point.equals(p)) # variable
-    return matches.head() if matches.length() == 1 else emptyNode()
+    return matches.head() if matches.len() == 1 else emptyNode()
   # end function
 
   def getLastVisited(self: Solver) -> Point:

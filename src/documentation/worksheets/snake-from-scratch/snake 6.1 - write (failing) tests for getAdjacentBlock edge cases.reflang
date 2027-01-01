@@ -10,8 +10,8 @@ main
       assign apple to randint(0, 1200)
     end if
     call display(snake, apple)
-    call sleep_ms(150)
-    variable key set to getKey().lowerCase()
+    call sleep(0.15)
+    variable key set to getKey().lower()
     if isValid(key) then
       assign direction to key
     end if

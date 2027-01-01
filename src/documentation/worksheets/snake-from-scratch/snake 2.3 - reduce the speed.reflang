@@ -9,7 +9,7 @@ main
       call bg.putBlockNo(segment, green)
     end for
     call displayBlockGraphics(bg)
-    call sleep_ms(150)
+    call sleep(0.15)
     assign head to head + 1
     call snake.append(head)
   end while

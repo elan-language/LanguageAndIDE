@@ -20,19 +20,19 @@ suite("Python Queue", () => {
 
 def main() -> None:
   q = Queue[str]() # variable
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   q.enqueue("apple") 
   q.enqueue("pear") 
   printNoLine(q) 
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   printNoLine(q.peek()) 
   fruit = q.dequeue() # variable
   printNoLine(fruit) 
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   printNoLine(q) 
   fruit = q.dequeue()
   printNoLine(fruit) 
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   printNoLine(q) 
 # end main
 
@@ -43,19 +43,19 @@ main()
 const global = new class {};
 async function main() {
   let q = system.initialise(await new _stdlib.Queue()._initialise());
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   q.enqueue("apple");
   q.enqueue("pear");
   await _stdlib.printNoLine(q);
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   await _stdlib.printNoLine(q.peek());
   let fruit = q.dequeue();
   await _stdlib.printNoLine(fruit);
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   await _stdlib.printNoLine(q);
   fruit = q.dequeue();
   await _stdlib.printNoLine(fruit);
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   await _stdlib.printNoLine(q);
 }
 return [main, _tests];}`;
@@ -82,19 +82,19 @@ return [main, _tests];}`;
 
 def main() -> None:
   q = Queue[str]() # variable
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   q = q.withEnqueue("apple")
   q = q.withEnqueue("pear")
   printNoLine(q) 
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   printNoLine(q.peek()) 
   fruit = q.peek() # variable
   q = q.withDequeue()
   printNoLine(fruit) 
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   printNoLine(q) 
   q = q.withDequeue()
-  printNoLine(q.length()) 
+  printNoLine(q.len()) 
   printNoLine(q) 
 # end main
 
@@ -105,19 +105,19 @@ main()
 const global = new class {};
 async function main() {
   let q = system.initialise(await new _stdlib.Queue()._initialise());
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   q = q.withEnqueue("apple");
   q = q.withEnqueue("pear");
   await _stdlib.printNoLine(q);
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   await _stdlib.printNoLine(q.peek());
   let fruit = q.peek();
   q = q.withDequeue();
   await _stdlib.printNoLine(fruit);
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   await _stdlib.printNoLine(q);
   q = q.withDequeue();
-  await _stdlib.printNoLine(q.length());
+  await _stdlib.printNoLine(q.len());
   await _stdlib.printNoLine(q);
 }
 return [main, _tests];}`;
@@ -233,7 +233,7 @@ return [main, _tests];}`;
     assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeDoesNotExecute(
       fileImpl,
-      "Cannot peek an empty Queue - check using length()",
+      "Cannot peek an empty Queue - check using len()",
     );
   });
 
@@ -272,7 +272,7 @@ return [main, _tests];}`;
     assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeDoesNotExecute(
       fileImpl,
-      "Cannot dequeue an empty Queue - check using length()",
+      "Cannot dequeue an empty Queue - check using len()",
     );
   });
 

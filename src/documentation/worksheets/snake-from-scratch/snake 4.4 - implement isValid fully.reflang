@@ -6,8 +6,8 @@ main
   variable direction set to "d"
   while true
     call display(snake)
-    call sleep_ms(150)
-    variable key set to getKey().lowerCase()
+    call sleep(0.15)
+    variable key set to getKey().lower()
     if isValid(key) then
       assign direction to key
     end if

@@ -1,4 +1,4 @@
-# b784cb54ef6a11044b68f3574a292c0a1c2f145bb5dd087008660957a10412dd Python with Elan 1.0.0-beta valid
+# 1ae1532837250160846d6d3ccdc4a6dab711f76b7d833d10b88efab808747106 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   head = 620 # variable
@@ -11,8 +11,8 @@ def main() -> None:
       apple = randint(0, 1200)
     # end if
     display(snake, apple)
-    sleep_ms(150)
-    key = getKey().lowerCase() # variable
+    sleep(0.15)
+    key = readKey().lower() # variable
     if isValid(key):
       direction = key
     # end if
@@ -27,7 +27,7 @@ def main() -> None:
       snake.removeAt(0)
     # end if
   # end while
-  print(f"Game Over! Score: {snake.length() - 2}")
+  print(f"Game Over! Score: {snake.len() - 2}")
 # end main
 
 def display(snake: list[int], apple: int) -> None:

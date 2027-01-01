@@ -11,8 +11,8 @@ def main() -> None:
       apple = randint(0, 1200)
     # end if
     display(snake, apple)
-    sleep_ms(150)
-    key = getKey().lowerCase() # variable
+    sleep(0.15)
+    key = readKey().lower() # variable
     if isValid(key):
       direction = key
     # end if
@@ -27,7 +27,7 @@ def main() -> None:
       snake.removeAt(0)
     # end if
   # end while
-  print(f"Game Over! Score: {snake.length() - 2}")
+  print(f"Game Over! Score: {snake.len() - 2}")
 # end main
 
 def display(snake: list[int], apple: int) -> None: # procedure

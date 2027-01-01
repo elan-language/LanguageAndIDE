@@ -32,14 +32,14 @@ export class Queue<T1> {
   private system?: System;
 
   @elanFunction([], FunctionOptions.pure, ElanInt)
-  length() {
+  len() {
     return this.contents.length;
   }
 
   @elanFunction([], FunctionOptions.pure, ElanT1)
   peek(): T1 {
     if (this.contents.length === 0) {
-      throw new ElanRuntimeError(`Cannot peek an empty Queue - check using length()`);
+      throw new ElanRuntimeError(`Cannot peek an empty Queue - check using len()`);
     }
     return this.contents[0];
   }
@@ -52,7 +52,7 @@ export class Queue<T1> {
   @elanFunction([], FunctionOptions.impure, ElanT1)
   dequeue(): T1 {
     if (this.contents.length === 0) {
-      throw new ElanRuntimeError(`Cannot dequeue an empty Queue - check using length()`);
+      throw new ElanRuntimeError(`Cannot dequeue an empty Queue - check using len()`);
     }
     return this.contents.shift() as T1;
   }
@@ -67,7 +67,7 @@ export class Queue<T1> {
   @elanFunction([], FunctionOptions.impure, ElanClass(Queue))
   withDequeue(): Queue<T1> {
     if (this.contents.length === 0) {
-      throw new ElanRuntimeError(`Cannot dequeue an empty Queue - check using length()`);
+      throw new ElanRuntimeError(`Cannot dequeue an empty Queue - check using len()`);
     }
     const newContents = [...this.contents];
     newContents.shift();

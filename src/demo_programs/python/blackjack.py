@@ -1,4 +1,4 @@
-# 9166b79d063ab4a6f0e127eb0367255ec30362b7d140f6b17ad05ceede9e81c7 Python with Elan 1.0.0-beta valid
+# 5aed5e7f39a0d8331fd7b169e067764a33fea21bbb635c2cfc8bf34d9ea75c4a Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   game = Game(1000) # variable
@@ -9,7 +9,7 @@ def main() -> None:
     game.setMessage("Points updated. Do you want to play another round? (press y or n)")
     clearKeyBuffer()
     display(game)
-    k = waitForKey().lowerCase() # variable
+    k = waitForKey().lower() # variable
     if k == "y":
       game.setMessage("")
     else:
@@ -384,7 +384,7 @@ class Player(ABC):
   # end procedure
 
   def cardCount(self: Player) -> int:
-    return self.cards.length()
+    return self.cards.len()
   # end function
 
   def changePointsBy(self: Player, amount: int) -> None:

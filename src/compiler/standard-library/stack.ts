@@ -32,7 +32,7 @@ export class Stack<T1> {
   private system?: System;
 
   @elanFunction([], FunctionOptions.pure, ElanInt)
-  length() {
+  len() {
     return this.contents.length;
   }
 
@@ -44,7 +44,7 @@ export class Stack<T1> {
   @elanFunction([], FunctionOptions.impure, ElanT1)
   pop(): T1 {
     if (this.contents.length === 0) {
-      throw new ElanRuntimeError(`Cannot pop an empty Stack - check using length()`);
+      throw new ElanRuntimeError(`Cannot pop an empty Stack - check using len()`);
     }
     return this.contents.shift()! as T1;
   }
@@ -52,7 +52,7 @@ export class Stack<T1> {
   @elanFunction([], FunctionOptions.pure, ElanT1)
   peek(): T1 {
     if (this.contents.length === 0) {
-      throw new ElanRuntimeError(`Cannot peek an empty Stack - check using length()`);
+      throw new ElanRuntimeError(`Cannot peek an empty Stack - check using len()`);
     }
     return this.contents[0];
   }
@@ -67,7 +67,7 @@ export class Stack<T1> {
   @elanFunction([], FunctionOptions.pure, ElanClass(Stack))
   withPop(): Stack<T1> {
     if (this.contents.length === 0) {
-      throw new ElanRuntimeError(`Cannot pop an empty Stack - check using length()`);
+      throw new ElanRuntimeError(`Cannot pop an empty Stack - check using leng()`);
     }
     const newContents = [...this.contents];
     newContents.shift();

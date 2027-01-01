@@ -1,4 +1,4 @@
-# 4d74927346274118b6209d0865dfaa30a5bfa4439e3f21241b0e9b14fc5df3c3 Python with Elan 1.0.0-beta valid
+# d91edd1c777a9ba168e1b39f812ba65aa1f4048e1d9e37663cb36225600f3a82 Python with Elan 1.0.0-beta valid
 
 # Acknowledgements:
 
@@ -82,7 +82,7 @@ class Coords :
     # save some CPU by not recalculating until a parameter has been changed
     changed = False # variable
     while not changed:
-      k = getKey() # variable
+      k = readKey() # variable
       # loop because more than one key may have been pressed
       while k != "":
         if k == "z":
@@ -111,9 +111,9 @@ class Coords :
         # there is no harm in recalculating even if an invalid key was pressed
         changed = True
         # another key may have been pressed
-        k = getKey()
+        k = readKey()
       # end while
-      sleep_ms(10)
+      sleep(0.01)
     # end while
   # end procedure
 

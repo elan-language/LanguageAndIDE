@@ -131,7 +131,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   gr = BlockGraphics() # variable
-  a = getKey() # variable
+  a = readKey() # variable
   printNoLine(a)
 # end main
 
@@ -142,7 +142,7 @@ main()
 const global = new class {};
 async function main() {
   let gr = system.initialise(await new _stdlib.BlockGraphics()._initialise());
-  let a = (await _stdlib.getKey());
+  let a = (await _stdlib.readKey());
   await _stdlib.printNoLine(a);
 }
 return [main, _tests];}`;

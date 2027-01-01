@@ -246,18 +246,18 @@ export class StdLib {
     return instance.replaceAll(match, replacement);
   }
 
-  @elanFunction([], FunctionOptions.pureExtension, ElanInt)
-  length(coll: string) {
-    return coll.length;
+  @elanFunction([], FunctionOptions.pure, ElanInt)
+  len(s: string) {
+    return s.length;
   }
 
   @elanFunction([], FunctionOptions.pureExtension)
-  upperCase(s1: string): string {
+  upper(s1: string): string {
     return s1.toUpperCase();
   }
 
   @elanFunction([], FunctionOptions.pureExtension)
-  lowerCase(s1: string): string {
+  lower(s1: string): string {
     return s1.toLowerCase();
   }
 
@@ -345,16 +345,9 @@ export class StdLib {
     });
   }
 
-  @elanProcedure(["milliseconds"], ProcedureOptions.async)
-  sleep_ms(@elanIntType() ms: number): Promise<void> {
-    return new Promise((resolve) => {
-      setTimeout(() => resolve(), ms);
-    });
-  }
-
-  @elanFunction([], FunctionOptions.impure, ElanInt)
-  clock(): number {
-    return new Date().getTime();
+  @elanFunction([], FunctionOptions.impure, ElanFloat)
+  time(): number {
+    return new Date().getTime() / 1000;
   }
 
   @elanFunction([], FunctionOptions.impure)
@@ -778,14 +771,14 @@ export class StdLib {
   }
 
   @elanFunction([], FunctionOptions.impureAsync, ElanString)
-  async getKey(): Promise<string> {
+  async readKey(): Promise<string> {
     return await this.system!.elanInputOutput.getKey();
   }
 
   // If any key 0-9 is pressed, returns that integer. If no key, or any other key, is pressed, returns -1
   @elanFunction([], FunctionOptions.impureAsync, ElanInt)
   async getNumericKey(): Promise<number> {
-    const key = await this.getKey();
+    const key = await this.readKey();
     return key === "" ? -1 : "0123456789".indexOf(key);
   }
 
@@ -832,12 +825,12 @@ export class StdLib {
   async displayBlocks(
     @elanClassType(List, [ElanClass(List, [ElanInt])]) blocks: List<List<number>>,
   ): Promise<void> {
-    if (blocks.length() !== 40) {
+    if (blocks.len() !== 40) {
       throw new ElanRuntimeError(`argument must be List<of List<of Int>> with dimensions 40 x 30`);
     }
 
     for (const subArr of blocks) {
-      if (subArr.length() !== 30) {
+      if (subArr.len() !== 30) {
         throw new ElanRuntimeError(
           `argument must be  List<of List<of Int>> with dimensions 40 x 30`,
         );
@@ -897,7 +890,7 @@ export class StdLib {
     @elanClassType(List, [ElanT1Constrained(ElanClass(VectorGraphic))]) vgs: List<T>,
   ): string {
     let content = ``;
-    for (let i = 0; i < vgs.length(); i++) {
+    for (let i = 0; i < vgs.len(); i++) {
       const vg = vgs.read(i);
       content = content + vg.asSVG() + "\n";
     }

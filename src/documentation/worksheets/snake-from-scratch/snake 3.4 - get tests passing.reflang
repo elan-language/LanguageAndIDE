@@ -6,7 +6,7 @@ main
   variable direction set to "d"
   while true
     call display(snake)
-    call sleep_ms(150)
+    call sleep(0.15)
     assign head to getAdjacentBlock(head, direction)
     call snake.append(head)
     call snake.removeAt(0)

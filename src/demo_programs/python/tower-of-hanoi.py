@@ -1,14 +1,14 @@
-# 7d1fb889dfaa67abe4a02554e280c6388e2a90e9187cd325104238166094899a Python with Elan 1.0.0-beta valid
+# af4d944a1b4260669aa28e6b1215025d9c2b5c9d166b1354edbf0b0ee98e1b47 Python with Elan 1.0.0-beta valid
 
 nDiscs = 7
 
-delay_ms = 300
+delay = 0.3
 
 def main() -> None:
   stacks = create3Stacks(nDiscs) # variable
   display(stacks)
-  while stacks[2].length() != nDiscs:
-    if stacks[0].length() % 2 == 0:
+  while stacks[2].len() != nDiscs:
+    if stacks[0].len() % 2 == 0:
       moveBetween(stacks, 0, 1)
       moveBetween(stacks, 0, 2)
       moveBetween(stacks, 1, 2)
@@ -23,12 +23,12 @@ def main() -> None:
 def moveBetween(stacks: list[list[int]], fromStack: int, toStack: int) -> None:
   a = stacks[fromStack] # variable
   b = stacks[toStack] # variable
-  if b.length() < nDiscs:
-    if a.length() > 0 and (b.length() == 0 or top(a) < top(b)):
+  if b.len() < nDiscs:
+    if a.len() > 0 and (b.len() == 0 or top(a) < top(b)):
       disc = top(a) # variable
       a.removeFirst(disc)
       b.append(disc)
-    elif b.length() > 0:
+    elif b.len() > 0:
       disc = top(b) # variable
       b.removeFirst(disc)
       a.append(disc)
@@ -44,11 +44,11 @@ def display(stacks: list[list[int]]) -> None:
     drawStack(stacks[i], i + 1, vg)
   # end for
   displayVectorGraphics(vg)
-  sleep_ms(delay_ms)
+  sleep(delay)
 # end procedure
 
 def drawStack(s: list[int], peg: int, vg: list[VectorGraphic]) -> None:
-  for n in range(0, s.length()):
+  for n in range(0, s.len()):
     discVG = createDisc(s[n], peg, n) # variable
     vg.append(discVG)
   # end for
@@ -116,7 +116,7 @@ class Test_colour(unittest.TestCase):
 # end test
 
 def top(s: list[int]) -> int:
-  return s[s.length() - 1]
+  return s[s.len() - 1]
 # end function
 
 class Test_top(unittest.TestCase):

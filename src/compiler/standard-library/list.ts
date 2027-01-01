@@ -141,7 +141,7 @@ export class List<T1> {
   }
 
   @elanFunction([], FunctionOptions.pure, ElanInt)
-  length() {
+  len() {
     return this.contents.length;
   }
 

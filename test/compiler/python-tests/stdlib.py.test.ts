@@ -162,7 +162,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   printNoLine(1) 
-  sleep_ms(100) 
+  sleep(0.1) 
   printNoLine(2) 
 # end main
 
@@ -173,7 +173,7 @@ main()
 const global = new class {};
 async function main() {
   await _stdlib.printNoLine(1);
-  await _stdlib.sleep_ms(100);
+  await _stdlib.sleep(0.1);
   await _stdlib.printNoLine(2);
 }
 return [main, _tests];}`;
@@ -199,9 +199,9 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  a = clock() # variable
-  sleep_ms(100) 
-  b = clock() # variable
+  a = time() # variable
+  sleep(0.1) 
+  b = time() # variable
   printNoLine(b > a) 
 # end main
 
@@ -211,9 +211,9 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  let a = _stdlib.clock();
-  await _stdlib.sleep_ms(100);
-  let b = _stdlib.clock();
+  let a = _stdlib.time();
+  await _stdlib.sleep(0.1);
+  let b = _stdlib.time();
   await _stdlib.printNoLine(b > a);
 }
 return [main, _tests];}`;

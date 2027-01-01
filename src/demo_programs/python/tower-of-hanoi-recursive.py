@@ -1,8 +1,8 @@
-# 2e081c0e172689303941c8dbd7a16266a04d2259af575c29db755d9722d3bbb7 Python with Elan 1.0.0-beta valid
+# 2ac56bcad4a9673e9f0290077efeb10044afcbc986e4c11381c85bf3d27e3776 Python with Elan 1.0.0-beta valid
 
 nDiscs = 7
 
-delay_ms = 300
+delay = 0.3
 
 def main() -> None:
   stacks = create3Stacks(nDiscs) # variable
@@ -34,11 +34,11 @@ def display(stacks: list[list[int]]) -> None:
     drawStack(stacks[i], i + 1, vg)
   # end for
   displayVectorGraphics(vg)
-  sleep_ms(delay_ms)
+  sleep(delay)
 # end procedure
 
 def drawStack(s: list[int], peg: int, vg: list[VectorGraphic]) -> None:
-  for n in range(0, s.length()):
+  for n in range(0, s.len()):
     discVG = createDisc(s[n], peg, n) # variable
     vg.append(discVG)
   # end for
@@ -106,7 +106,7 @@ class Test_colour(unittest.TestCase):
 # end test
 
 def top(s: list[int]) -> int:
-  return s[s.length() - 1]
+  return s[s.len() - 1]
 # end function
 
 class Test_top(unittest.TestCase):

@@ -1,11 +1,11 @@
-# a0e547e047026211f6d936ef31ec1d3e9c9f0f48495c6e725633eef0e0d75881 Python with Elan 1.0.0-beta valid
+# 0f0e1c8c0e2af1ae99d05517be3b09c5f20f00157a679624058e21499ae14c30 Python with Elan 1.0.0-beta valid
 
 def bestFitLine(points: list[Point]) -> tuple[float, float]:
   sumX = points.sumBy(lambda p : p.x) # variable
   sumXsq = points.sumBy(lambda p : p.x*p.x) # variable
   sumY = points.sumBy(lambda p : p.y) # variable
   sumXY = points.sumBy(lambda p : p.x*p.y) # variable
-  n = points.length() # variable
+  n = points.len() # variable
   a = (sumY*sumXsq - sumX*sumXY)/(n*sumXsq - sumX*sumX) # variable
   b = (n*sumXY - sumX*sumY)/(n*sumXsq - sumX*sumX) # variable
   return (a, b)

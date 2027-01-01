@@ -65,8 +65,8 @@ main
     end if
     variable html set to htmlForSimpleGame(hole, score)
     call displayHtml(html)
-    variable stop set to clock() + 1000
-    while clock() &lt; stop
+    variable stop set to time() + 1
+    while time() &lt; stop
       call processKey(hole, score)
     end while
   end while
@@ -96,7 +96,7 @@ end function
 
 function htmlForFullGame(holes as Array&lt;of Hole&gt;, score as Int) returns String
   variable core set to ""
-  for i in range(0, holes.length())
+  for i in range(0, holes.len())
     assign core to core + htmlForHole(holes[i], i.toString())
   end for
   return $"&lt;style&gt;{styleSheet}&lt;/style&gt;&lt;div class='game'&gt;{core}&lt;/div&gt;&lt;div class='score'&gt;Score: {score}&lt;/score&gt;"
@@ -200,7 +200,7 @@ watch the following video, exploring the code alongside the video:
   <ul>
     <li>At the start of the program allow the user to select a level of play - say as a number in the range 1-5. 
       (Look up the library method <el-method>inputIntBetween</el-method> in the <b>Help</b> tab <a class="help" href="LibRef.html#inputIntBetween" id="help8-0">show in Help</a>.)
-      Use this number in a formula to alter the time specified in this instruction: <code>let stop be clock() + 1000</code>
+      Use this number in a formula to alter the time specified in this instruction: <code>let stop be time() + 1</code>
     </li>
     <li>Keep track of how many moles have actually appeared, and display this as well as the score.</li>
     <li>Award a bonus point if, whenever three moles are shown at once, you hit all three before they disappear.</li>
@@ -222,8 +222,8 @@ main
     end for
     variable html set to htmlForFullGame(holes, score)
     call displayHtml(html)
-    variable stop set to clock() + 1000
-    while clock() &lt; stop
+    variable stop set to time() + 1
+    while time() &lt; stop
       call processKey(holes, score)
     end while
   end while
@@ -253,7 +253,7 @@ end function
 
 function htmlForFullGame(holes as Array&lt;of Hole&gt;, score as Int) returns String
   variable core set to ""
-  for i in range(0, holes.length())
+  for i in range(0, holes.len())
     assign core to core + htmlForHole(holes[i], i.toString())
   end for
   return $"&lt;style&gt;{styleSheet}&lt;/style&gt;&lt;div class='game'&gt;{core}&lt;/div&gt;&lt;div class='score'&gt;Score: {score}&lt;/score&gt;"

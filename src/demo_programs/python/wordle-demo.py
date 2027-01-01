@@ -23,7 +23,7 @@ def executeOption(choice: int) -> None: # procedure
     print("Please wait for analysis to complete ...")
     analyse() # call procedure
   else:
-    word = inputStringWithLimits("Enter word: ", 5, 5).upperCase() # constant
+    word = inputStringWithLimits("Enter word: ", 5, 5).upper() # constant
     if allValidAnswers.contains(word):
       print(f"{word} is a valid answer")
     elif allWords.contains(word): # else if
@@ -62,7 +62,7 @@ def enterAttempt(attemptNo: int, grid: list[list[str]], used: Dictionary[str, st
   chNo = 0 # variable
   word = "" # variable
   while chNo <= 5:
-    k = waitForKey().upperCase() # variable
+    k = waitForKey().upper() # variable
     if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
       grid[chNo][attemptNo] = "" # reassign variable
@@ -112,18 +112,18 @@ def playReverseGame() -> None: # procedure
     else:
       attemptNo = attemptNo + 1 # reassign variable
       possible = possibleAnswersAfterAttempt(possible, attempt, mark) # reassign variable
-    if possible.length() == 0:
+    if possible.len() == 0:
       print("No possible answer matches marks so far. Press any key to continue")
       attemptNo = 6 # reassign variable
     else:
-      attempt = possible[floor(possible.length()/2)] # reassign variable
+      attempt = possible[floor(possible.len()/2)] # reassign variable
 
 def enterMark(attemptNo: int, grid: list[list[str]], markRef: AsRef[str]) -> None: # procedure
   mark = markRef.value() # variable
   guess = getWord(attemptNo, grid) # variable
   chNo = 0 # variable
   while chNo <= 5:
-    k = waitForKey().upperCase() # variable
+    k = waitForKey().upper() # variable
     if (k == "BACKSPACE") and (chNo > 0):
       chNo = chNo - 1 # reassign variable
       entry = grid[chNo][attemptNo] # variable
@@ -166,7 +166,7 @@ def analyse() -> None: # procedure
 
 def isUCLetter(k: str) -> bool: # function
   unicode = k.asUnicode() # constant
-  return (k.length() == 1) and (unicode > 64) and (unicode < 91)
+  return (k.len() == 1) and (unicode > 64) and (unicode < 91)
 
 def test_isUCLetter(self: Test_isUCLetter) -> None:
   self.assertEqual(isUCLetter("A"), True)
@@ -182,7 +182,7 @@ def getWord(attemptNo: int, grid: list[list[str]]) -> str: # function
   return guessWord
 
 def setChar(word: str, n: int, newChar: str) -> str: # function
-  return word.subString(0, n) + newChar + word.subString(n + 1, word.length())
+  return word.subString(0, n) + newChar + word.subString(n + 1, word.len())
 
 def test_setChar(self: Test_setChar) -> None:
   self.assertEqual(setChar("ABCDE", 0, "_"), "_BCDE")
@@ -235,8 +235,8 @@ def drawGrid(grid: list[list[str]]) -> str: # function
     html = html + "<word>" # reassign variable
     for col in range(0, 5):
       entry = grid[col][row] # constant
-      ch = entry[0] if entry.length() > 0 else "") # constant
-      mark = entry.subString(1 if entry.length() > 1 else entry.length()), "") # constant
+      ch = entry[0] if entry.len() > 0 else "") # constant
+      mark = entry.subString(1 if entry.len() > 1 else entry.len()), "") # constant
       html = html + f"<ch class='_{mark}'>{ch}</ch>" # reassign variable
     html = html + "</word>" # reassign variable
   return html + "</grid>"

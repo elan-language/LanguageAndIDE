@@ -5,7 +5,7 @@ main
   variable snake set to [698, 658, 659, 619, head]
   while true
     call display(snake)
-    call sleep_ms(150)
+    call sleep(0.15)
     assign head to head + 1
     call snake.append(head)
     call snake.removeAt(0)

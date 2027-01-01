@@ -1,4 +1,4 @@
-# a9e6399c81b579288fba8d076472cce4070dd8dab89985ed1045c1e9ddcc524a Python with Elan 1.0.0-beta valid
+# d013a56e0fe34efd36a4da351d854d8a850765cc4c26425e8450ee2475aab569 Python with Elan 1.0.0-beta valid
 
 width = 40
 
@@ -7,11 +7,11 @@ height = 30
 def main() -> None:
   game = Game() # variable
   while game.isOn:
-    game.clockTick(getKey())
+    game.clockTick(readKey())
     blocks = BlockGraphics() # variable
     game.updateBlocks(blocks)
     displayBlockGraphics(blocks)
-    sleep_ms(150)
+    sleep(0.15)
   # end while
   print(f"Game Over! Score: {game.score()}")
 # end main
@@ -72,7 +72,7 @@ class Game :
   # end procedure
 
   def score(self: Game) -> int:
-    return self._snake.length() - 2
+    return self._snake.len() - 2
   # end function
 
   def toString(self: Game) -> str:
@@ -135,8 +135,8 @@ class Snake :
     return self._body.contains(sq)
   # end function
 
-  def length(self: Snake) -> int:
-    return self._body.length()
+  def len(self: Snake) -> int:
+    return self._body.len()
   # end function
 
   def toString(self: Snake) -> str:

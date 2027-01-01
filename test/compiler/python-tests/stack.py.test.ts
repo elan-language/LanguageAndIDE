@@ -20,17 +20,17 @@ suite("Python Stack", () => {
 
 def main() -> None:
   st = Stack[str]() # variable
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   st.push("apple") 
   st.push("pear") 
   printNoLine(st) 
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   printNoLine(st.peek()) 
   fruit = st.pop() # variable
   printNoLine(fruit) 
   fruit = st.pop()
   printNoLine(fruit) 
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   printNoLine(st) 
 # end main
 
@@ -41,17 +41,17 @@ main()
 const global = new class {};
 async function main() {
   let st = system.initialise(await new _stdlib.Stack()._initialise());
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   st.push("apple");
   st.push("pear");
   await _stdlib.printNoLine(st);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   await _stdlib.printNoLine(st.peek());
   let fruit = st.pop();
   await _stdlib.printNoLine(fruit);
   fruit = st.pop();
   await _stdlib.printNoLine(fruit);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   await _stdlib.printNoLine(st);
 }
 return [main, _tests];}`;
@@ -78,21 +78,21 @@ return [main, _tests];}`;
 
 def main() -> None:
   st = Stack[str]() # variable
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   st = st.withPush("apple")
   st = st.withPush("pear")
   printNoLine(st) 
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   printNoLine(st.peek()) 
   fruit = st.peek() # variable
   st = st.withPop()
   printNoLine(fruit) 
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   printNoLine(st) 
   fruit = st.peek()
   st = st.withPop()
   printNoLine(fruit) 
-  printNoLine(st.length()) 
+  printNoLine(st.len()) 
   printNoLine(st) 
 # end main
 
@@ -103,21 +103,21 @@ main()
 const global = new class {};
 async function main() {
   let st = system.initialise(await new _stdlib.Stack()._initialise());
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   st = st.withPush("apple");
   st = st.withPush("pear");
   await _stdlib.printNoLine(st);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   await _stdlib.printNoLine(st.peek());
   let fruit = st.peek();
   st = st.withPop();
   await _stdlib.printNoLine(fruit);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   await _stdlib.printNoLine(st);
   fruit = st.peek();
   st = st.withPop();
   await _stdlib.printNoLine(fruit);
-  await _stdlib.printNoLine(st.length());
+  await _stdlib.printNoLine(st.len());
   await _stdlib.printNoLine(st);
 }
 return [main, _tests];}`;
@@ -235,7 +235,7 @@ return [main, _tests];}`;
     assertObjectCodeIs(fileImpl, objectCode);
     await assertObjectCodeDoesNotExecute(
       fileImpl,
-      "Cannot peek an empty Stack - check using length()",
+      "Cannot peek an empty Stack - check using len()",
     );
   });
 
@@ -272,10 +272,7 @@ return [main, _tests];}`;
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
     assertObjectCodeIs(fileImpl, objectCode);
-    await assertObjectCodeDoesNotExecute(
-      fileImpl,
-      "Cannot pop an empty Stack - check using length()",
-    );
+    await assertObjectCodeDoesNotExecute(fileImpl, "Cannot pop an empty Stack - check using len()");
   });
 
   test("Fail_StackWithoutGenericParm", async () => {

@@ -65,7 +65,7 @@ This changes two things: </p>
     <li>The value returned by the function (which may be a data structure) must be derived solely and deterministically from the data provided in parameters.
         This means it may not depend on data obtained from user input, from a file, or from over the network,
         though such data may be obtained <i>outside</i> the function and passed into it in parameters.</li>
-    <li>Similarly, within the function, you cannot make direct use of the system clock or system-generated random numbers. (There is a technique
+    <li>Similarly, within the function, you cannot make direct use of the system clock (<el-method>time()</el-method>) or system-generated random numbers. (There is a technique
         to <a href="#Random">generate random numbers <i class="fa">&#xf14c;</i></a> within a function, but this is best left until you have a thorough understanding of the basics of FP.)</li>
     <li>The function may not generate any <i>side effects</i>, that is changes to the state of the system that may be observed outside the function.</li>
     <li>When the function has completed its execution the only legitimate observable effect is its returned value.</li>
@@ -77,7 +77,7 @@ Elan editor enforces the rules automatically.</p>
 <p>This means that every function you see within Elan, and every function you have ever written within Elan
    <b>is</b> a pure function. That is the reason why, even when you are using the <b>procedural</b> or <b>object-oriented</b> paradigms
 and you are <i>within a function</i>, you cannot add a <b>procedure call</b>, nor can you make use of system methods such as <el-method>input</el-method>,
-<el-method>random</el-method>, or <el-method>clock</el-method>. This experience gives you a huge advantage in transitioning to FP.</p>
+<el-method>random</el-method>, or <el-method>time</el-method>. This experience gives you a huge advantage in transitioning to FP.</p>
 
 <h2>As much of the code as possible should be in functions</h2>
 
@@ -328,7 +328,7 @@ myNewSubjects = mySubjects.withAppend("Music") # variable
   You can never actually mutate a string, such as converting it to upper case or trimming off the leading spaces. You have to write, for example:</p>
 
 <codeblock class="python">
-myNewString = myString.upperCase() # variable
+myNewString = myString.upper() # variable
 </codeblock>
 
 <p>When you want to apply operations to all items in a <code class="python">list</code> you need to use iteration, which means using
@@ -337,7 +337,7 @@ myNewString = myString.upperCase() # variable
    <b>Recursive functions</b> demo calculates the sum of all items in any <code class="python">list</code> of floating point numbers (the tests included in the demo show example results):</p>
 <codeblock class="python">
 def sum(li: list[float]) -> float: # function
-  return 0.0 if li.length() == 0 else li.head() + sum(li.tail())
+  return 0.0 if li.len() == 0 else li.head() + sum(li.tail())
 # end function
 </codeblock>
 
@@ -349,7 +349,7 @@ def sum(li: list[float]) -> float: # function
 </ul>
 
 <p>In FP, algorithms to process lists are often written in terms of the 'head' and 'tail' of the List.
-You could just write e.g. <code class="python">li[0]</code> and <code class="python">li.substring(1, li.length())</code> instead, with the same result.
+You could just write e.g. <code class="python">li[0]</code> and <code class="python">li[.subList(1, li.len())</code> instead, with the same result.
   But using the <el-method>head</el-method> and <el-method>tail</el-method> methods
    makes your code easier to read and may make your intention clearer.
 </p>
@@ -365,7 +365,7 @@ in a function to reverse the order or items in a <code class="python">list</code
 
 <codeblock class="python">
 def reverse(li: list[float]) -> list[float]: # function
-  return li if li.length() < 2 else reverse(li.tail()).withAppend(li.head())
+  return li if li.len() < 2 else reverse(li.tail()).withAppend(li.head())
 # end function
 </codeblock>
 

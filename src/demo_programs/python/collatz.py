@@ -1,4 +1,4 @@
-# cc66ec66654fe1990a28aaae76d01c0d7c89195dd9ec46b8aafdedd0fc6a3f14 Python with Elan 1.0.0-beta valid
+# d33471bea2ecb34c7c8c93ec6bcc129c96593abe0d6da6cef0c608292f865e5d Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   x = 1 # variable
@@ -21,12 +21,12 @@ def main() -> None:
       p.append(x)
       # draw what we have got so far, scaled to the canvas
       vg = createVectorGraphics() # variable
-      for i in range(0, p.length() - 1):
+      for i in range(0, p.len() - 1):
         vg = vg.withAppend((LineVG()).withX1(scx(i, p)).withY1(scy(p[i], max)).withX2(scx(i + 1, p)).withY2(scy(p[i + 1], max)).withStrokeWidth(1))
       # end for
       displayVectorGraphics(vg)
       print(x)
-      sleep_ms(100)
+      sleep(0.1)
     # end while
   # end while
   print("Finished")
@@ -35,7 +35,7 @@ def main() -> None:
 # scale x.  We pass in p just to get its length
 
 def scx(i: int, p: list[int]) -> float:
-  return i*100/p.length()
+  return i*100/p.len()
 # end function
 
 # scale y

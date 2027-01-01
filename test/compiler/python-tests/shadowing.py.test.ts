@@ -176,11 +176,11 @@ return [main, _tests];}`;
 
 def main() -> None:
   f = Foo() # variable
-  f.sleep_ms(1) 
-  sleep_ms(1) 
+  f.sleep(0.001) 
+  sleep(0.001) 
 # end main
 
-def sleep_ms(x: float) -> None: # procedure
+def sleep(x: float) -> None: # procedure
   printNoLine(111) 
 # end procedure
 
@@ -194,7 +194,7 @@ class Foo: # concrete class
     return ""
   # end function
 
-  def sleep_ms(self: Foo, x: float) -> None:
+  def sleep(self: Foo, x: float) -> None:
     printNoLine(222) 
   # end procedure
 
@@ -207,14 +207,14 @@ main()
 const global = new class {};
 async function main() {
   let f = system.initialise(await new Foo()._initialise());
-  await f.sleep_ms(1);
-  await sleep_ms(1);
+  await f.sleep(0.001);
+  await sleep(0.001);
 }
 
-async function sleep_ms(x) {
+async function sleep(x) {
   await _stdlib.printNoLine(111);
 }
-global["sleep_ms"] = sleep_ms;
+global["sleep"] = sleep;
 
 class Foo {
 
@@ -227,7 +227,7 @@ class Foo {
     return "";
   }
 
-  async sleep_ms(x) {
+  async sleep(x) {
     await _stdlib.printNoLine(222);
   }
 

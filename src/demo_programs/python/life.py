@@ -1,4 +1,4 @@
-# 837b057b327d574ea9eeaec92eb4869c00e6f246305f6bdf82b25c5571d50f9c Python with Elan 1.0.0-beta valid
+# acba2d32dd8e89e79f2e91d8ebd556e42f02189d041a04f7846e1ff90d8504a3 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   grid = BlockGraphics() # variable
@@ -8,7 +8,7 @@ def main() -> None:
     nextGen = BlockGraphics() # variable
     fillNextGeneration(grid, nextGen)
     grid = nextGen
-    sleep_ms(50)
+    sleep(0.05)
   # end while
 # end main
 

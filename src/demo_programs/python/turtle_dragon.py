@@ -1,4 +1,4 @@
-# ee7e2ce0387d65bf792dd68501f4cca28d7464dc0cf4fec4a37c9312ccf12548 Python with Elan 1.0.0-beta valid
+# ec623c27671353827ad9f497444d0fba14d39a496d7918a616bb19cf471e5123 Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   order = inputIntBetween("Enter order of dragon [1..12]: ", 1, 12) # variable
@@ -20,7 +20,7 @@ left = "1"
 right = "0"
 
 def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) -> None:
-  p = floor(200.0/order) # variable
+  p = 0.2/order # variable
   turnI = 0 # variable
   for turn in turns:
     turnI = (-45 if turn == left else 45)
@@ -28,7 +28,7 @@ def drawDragon(t: Turtle, order: int, turns: str, side: float, corner: float) ->
     t.move(corner)
     t.turn(turnI)
     t.move(side)
-    sleep_ms(p)
+    sleep(p)
   # end for
   t.penUp()
   t.hide()
@@ -45,13 +45,12 @@ def setupTurtle(t: Turtle, order: int) -> None:
 
 def setTurns(turns: str) -> str:
   turnsR = turns + left + reflect(turns) # variable
-  # turnsR[0..turnsR.length() - 1]
-  return turnsR.subString(0, turnsR.length() - 1)
+  return turnsR.subString(0, len(turnsR) - 1)
 # end function
 
 def reflect(s: str) -> str:
   sR = "" # variable
-  for i in range(1, s.length() + 1):
+  for i in range(1, len(s) + 1):
     inverse = right if (s[i - 1]) == left else left # variable
     sR = inverse + sR
   # end for

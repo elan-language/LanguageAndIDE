@@ -8,7 +8,7 @@ main
   variable grid set to new BlockGraphics()
   for i in range(1, 1001)
     call displayBlockGraphics(grid)
-    call sleep_ms(500)
+    call sleep(0.5)
   end for
 end main
 

@@ -117,7 +117,7 @@ return [main, _tests];}`;
     const code = `${testPythonHeader}
 
 def main() -> None:
-  sleep_ms(1) 
+  sleep(0.001) 
   printNoLine(1) 
 # end main
 
@@ -127,7 +127,7 @@ main()
     const objectCode = `let system; let _stdlib; let _tests = []; export function _inject(l,s) { system = l; _stdlib = s; }; export async function program() {
 const global = new class {};
 async function main() {
-  await _stdlib.sleep_ms(1);
+  await _stdlib.sleep(0.001);
   await _stdlib.printNoLine(1);
 }
 return [main, _tests];}`;
@@ -449,7 +449,7 @@ return [main, _tests];}`;
 
 def main() -> None:
   f = Foo() # variable
-  f.length() 
+  f.len() 
 # end main
 
 class Foo: # concrete class
@@ -496,7 +496,7 @@ main()
 const global = new class {};
 async function main() {
   let f = system.initialise(await new Foo()._initialise());
-  await f.length();
+  await f.len();
 }
 
 class Foo {
@@ -508,7 +508,7 @@ class Foo {
 
   p1;
 
-  async length() {
+  async len() {
     let p1 = this.p1;
     await p1.length(2);
   }

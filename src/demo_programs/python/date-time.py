@@ -1,13 +1,13 @@
-# e8705ce3fadc3e49214da7dfe820a98d18f6bac31a5289b2f828dc47c0a56822 Python with Elan 1.0.0-beta valid
+# ab863aa389e0cb7069cbaad29fe361a086c52733b3f8fa2dbbd7c5ecd5383b5e Python with Elan 1.0.0-beta valid
 
 def main() -> None:
   quit = False # variable
   while not quit:
     reply = input("t - for time now, q - to quit, or an integer value to convert") # variable
-    if reply.upperCase() == "Q":
+    if reply.upper() == "Q":
       quit = True
-    elif reply.upperCase() == "T":
-      now = floor(clock()/1000) # variable
+    elif reply.upper() == "T":
+      now = floor(time()) # variable
       print(now)
       print(getDate(now))
     else:
@@ -186,12 +186,12 @@ def pad(d: str, p: str, s: str) -> str:
   # p: output string pattern of pad characters and of length
   # s: variable string
   sR = s # variable
-  if p.length() > s.length():
-    if d.upperCase() == "L":
+  if len(p) > len(s):
+    if d.upper() == "L":
       ps = p + s # variable
-      sR = ps.subString(ps.length() - p.length(), ps.length())
-    elif d.upperCase() == "R":
-      sR = (s + p).subString(0, p.length())
+      sR = ps.subString(len(ps) - len(p), len(ps))
+    elif d.upper() == "R":
+      sR = (s + p).subString(0, len(p))
     # end if
   # end if
   return sR

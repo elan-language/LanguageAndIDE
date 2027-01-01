@@ -1,4 +1,4 @@
-# d26fdeb2c7b2ab2cd1cd6f516cab40ba3159bcb2bb5eab1e7da3757aefef8538 Python with Elan 1.0.0-beta valid
+# e6a063af3921c2349cc6b7d6d78695248362299050843b86bb968cb9c7f0c6ba Python with Elan 1.0.0-beta valid
 
 # Wordle Solver: in 'hard' mode (every attempt must be a valid possible answer)
 
@@ -32,7 +32,7 @@ def isGreen(attempt: str, target: str, n: int) -> bool:
 # end function
 
 def setChar(word: str, n: int, newChar: str) -> str:
-  return word.subString(0, n) + newChar + word.subString(n + 1, word.length())
+  return word.subString(0, n) + newChar + word.subString(n + 1, len(word))
 # end function
 
 def setAttemptIfGreen(attempt: str, target: str, n: int) -> str:

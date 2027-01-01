@@ -1547,7 +1547,7 @@ main()
 
 def main() -> None:
   g = "xxx" # variable
-  g2 = g.length # variable
+  g2 = len # variable
 # end main
 
 main()
@@ -1567,7 +1567,7 @@ main()
     assertParses(fileImpl);
     assertStatusIsValid(fileImpl);
     assertDoesNotCompile(fileImpl, [
-      "Library or class function 'length' cannot be used without bracketsErrorMessages.html#NotGlobalFunctionRefCompileError",
+      "Library or class function 'len' cannot be used without bracketsErrorMessages.html#NotGlobalFunctionRefCompileError",
     ]);
   });
 

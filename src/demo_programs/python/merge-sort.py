@@ -1,4 +1,4 @@
-# f3eae217fd7509b0aa1573228e8508440774b84122c01c9dfab5e3602d618aca Python with Elan 1.0.0-beta valid
+# e23b88d510700a49a5d158e74e278b93e9c6cfaeb2bd11aa989f1627821b3693 Python with Elan 1.0.0-beta valid
 
 #   recursive, because they delegate to other functions that invoke the function
 
@@ -9,23 +9,23 @@
 #   cases, and edge cases (where appropriate)
 
 def sort(li: list[str]) -> list[str]:
-  return li if li.length() < 2 else merge(sortedFrontHalf(li), sortedBackHalf(li))
+  return li if li.len() < 2 else merge(sortedFrontHalf(li), sortedBackHalf(li))
 # end function
 
 def sortedFrontHalf(li: list[str]) -> list[str]:
-  mid = floor(li.length()/2) # variable
+  mid = floor(li.len()/2) # variable
   frontHalf = li.subList(0, mid) # variable
   return sort(frontHalf)
 # end function
 
 def sortedBackHalf(li: list[str]) -> list[str]:
-  mid = floor(li.length()/2) # variable
-  backHalf = li.subList(mid, li.length()) # variable
+  mid = floor(li.len()/2) # variable
+  backHalf = li.subList(mid, li.len()) # variable
   return sort(backHalf)
 # end function
 
 def merge(a: list[str], b: list[str]) -> list[str]:
-  oneIsEmpty = (a.length() == 0) or (b.length() == 0) # variable
+  oneIsEmpty = (a.len() == 0) or (b.len() == 0) # variable
   return a.withAppendList(b) if oneIsEmpty else mergeNonEmpty(a, b)
 # end function
 
